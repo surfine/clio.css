@@ -38,9 +38,10 @@ export async function buildRetro({ root, pkg, components }: { root: string; pkg:
     menus: [
       { label: "clio.css", items: [
         { label: "Home", href: "index.html" },
-        { label: "Get started", href: "index.html#start" },
+        { label: "Read Me", href: "index.html#start" },
+        { label: "Installer", href: "index.html#install" },
         { label: "Evidence policy", href: "index.html#evidence-policy" },
-        { label: "For AI agents", href: "index.html#for-agents" },
+        { label: "About clio.css", href: "index.html#about" },
         { sep: true },
         { label: "GitHub", href: repo },
         { label: "npm", href: `https://www.npmjs.com/package/${pkg.name}` },

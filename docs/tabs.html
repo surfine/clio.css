@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-era="system6" class="clio-scrollbars"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Tabs — clio.css</title><meta name="description" content="Tabs in clio.css, for System 6, System 7, Drawing Board, Mac OS 9 Platinum and NeXTSTEP. A tab strip over a panel. Native in Platinum; an adaptation in System 6, which had no tab control."><link rel="canonical" href="https://clio-css.aaronlau.me/tabs.html"><meta name="color-scheme" content="light"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website"><meta property="og:site_name" content="clio.css"><meta property="og:title" content="Tabs — clio.css"><meta property="og:description" content="Tabs in clio.css, for System 6, System 7, Drawing Board, Mac OS 9 Platinum and NeXTSTEP. A tab strip over a panel. Native in Platinum; an adaptation in System 6, which had no tab control."><meta property="og:url" content="https://clio-css.aaronlau.me/tabs.html"><meta property="og:image" content="https://clio-css.aaronlau.me/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A System 6 window and a Mac OS 9 Platinum window drawn with clio.css"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt"><link rel="alternate" type="application/json" title="Component index" href="components.json"><link rel="stylesheet" href="dist/clio.css" id="clio-sheet"><script>(function(){var q=new URLSearchParams(location.search).get("era"),e=q;try{if(q)localStorage.setItem("clio-era",q);else e=localStorage.getItem("clio-era")}catch(_){}if(["system7","drawingboard","platinum","nextstep"].indexOf(e)<0)return;document.documentElement.setAttribute("data-era",e);if(e==="nextstep")document.getElementById("clio-sheet").setAttribute("href","dist/clio.nextstep.css")})();</script><script src="dist/clio.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Tabs","description":"A tab strip over a panel. Native in Platinum; an adaptation in System 6, which had no tab control.","url":"https://clio-css.aaronlau.me/tabs.html","inLanguage":"en","isPartOf":{"@id":"https://clio-css.aaronlau.me/#site"},"about":{"@id":"https://clio-css.aaronlau.me/#software"}}</script><style>
+<html lang="en" data-era="system6" class="clio-scrollbars"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Tabs — clio.css</title><meta name="description" content="Tabs in clio.css, for System 6, System 7, Drawing Board, Mac OS 9 Platinum and NeXTSTEP. A tab strip over a panel. Native in Platinum; an adaptation in System 6, which had no tab control."><link rel="canonical" href="https://clio-css.aaronlau.me/tabs.html"><meta name="color-scheme" content="light"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website"><meta property="og:site_name" content="clio.css"><meta property="og:title" content="Tabs — clio.css"><meta property="og:description" content="Tabs in clio.css, for System 6, System 7, Drawing Board, Mac OS 9 Platinum and NeXTSTEP. A tab strip over a panel. Native in Platinum; an adaptation in System 6, which had no tab control."><meta property="og:url" content="https://clio-css.aaronlau.me/tabs.html"><meta property="og:image" content="https://clio-css.aaronlau.me/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A System 6 window and a Mac OS 9 Platinum window drawn with clio.css"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt"><link rel="alternate" type="application/json" title="Component index" href="components.json"><link rel="stylesheet" href="dist/clio.css" id="clio-sheet"><script>(function(){var q=new URLSearchParams(location.search).get("era"),e=q;try{if(q)localStorage.setItem("clio-era",q);else e=localStorage.getItem("clio-era")}catch(_){}if(["system7","drawingboard","platinum","nextstep"].indexOf(e)<0)return;document.documentElement.setAttribute("data-era",e);var s=document.getElementById("clio-sheet");if(e==="nextstep")s.setAttribute("href",s.getAttribute("href").replace("clio.css","clio.nextstep.css"))})();</script><script src="dist/clio.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Tabs","description":"A tab strip over a panel. Native in Platinum; an adaptation in System 6, which had no tab control.","url":"https://clio-css.aaronlau.me/tabs.html","inLanguage":"en","isPartOf":{"@id":"https://clio-css.aaronlau.me/#site"},"about":{"@id":"https://clio-css.aaronlau.me/#software"}}</script><style>
     /* The site wears clio.css: the menu bar, the windows, the Contents list and the era pop-up are
        the library's own components, so they follow data-era with everything else. This file only
        places them and sets the reading text inside the windows. */
@@ -56,22 +56,43 @@
     /* A live specimen on the era's desktop, and its markup under it. */
     .example { position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; margin: 12px 0 0; padding: 24px; border: 1px solid var(--clio-ink); background: var(--clio-desktop); overflow-x: auto; }
     .example > * { max-width: 100%; }
+    /* the same example in the four Mac OS eras, as stills; NeXTSTEP is another stylesheet, so not beside them */
+    .compare { margin: 0 0 16px; }
+    .compare > summary, .evidence-details > summary { cursor: pointer; font-weight: 600; }
+    .compare-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+    .compare figure { margin: 0; min-width: 0; }
+    .compare figcaption { font-size: 13px; color: var(--doc-muted); }
+    .stage { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; padding: 16px; border: 1px solid var(--clio-ink); background: var(--clio-desktop); color: var(--clio-ink); overflow: hidden; }
+    .stage > * { max-width: 100%; }
+    [data-era="nextstep"] .compare { display: none; }
     .specimen { padding: 16px; border: 1px solid var(--clio-ink); background: var(--clio-pane-bg); }
     .example > .menu-bar { width: 100%; }
     .snippet { position: relative; margin: 0 0 16px; border: 1px solid var(--clio-ink); border-top: 0; background: #fff; }
     .snippet pre { margin: 0; padding: 12px 16px; overflow-x: auto; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; }
     /* the copy button has a strip of its own above the markup, so it never covers a line of it */
     .snippet-bar { display: flex; justify-content: flex-end; padding: 6px 8px; border-bottom: 1px solid var(--doc-rule); background: var(--clio-pane-bg); }
-    .install { display: grid; gap: 8px; margin: 0 0 12px; }
-    .install > * { min-width: 0; }
-    .install pre { margin: 0; padding: 10px 14px; border: 1px solid var(--doc-rule); background: var(--doc-tint); overflow-x: auto; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; }
-    .install p { margin: 4px 0 0; }
+    /* The Installer: the pop-up and its options above the lines they write. */
+    .installer { margin: 0 0 12px; }
+    .installer fieldset { margin: 8px 0 0; }
+    .install-snippet { border-top: 1px solid var(--clio-ink); }
+    table.eras th[scope="row"] { font-weight: 400; white-space: nowrap; }
+    table.tokens td { overflow-wrap: anywhere; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+
+    /* About and Find: modal dialogs over the page. */
+    dialog.site-dialog { position: fixed; inset: 0; margin: 12vh auto auto; width: min(460px, calc(100vw - 24px)); height: fit-content; max-height: calc(88vh - 24px); overflow-y: auto; }
+    dialog.site-dialog::backdrop { background: transparent; }
+    .site-dialog .heading { margin: 0 0 8px; }
+    .site-dialog p { margin: 0 0 8px; }
+    .site-dialog .find-results { width: auto; height: 200px; margin: 8px 0; overflow-x: hidden; }
+    .site-dialog .find-results > li { padding: 0; }
+    .site-dialog .find-results a { display: block; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; text-decoration: none; }
+    .site-dialog input[type="search"] { flex: 1; min-width: 0; }
+    header.bar .menu-bar > li.side { margin-left: auto; }
 
     .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 16px 0; font-size: 14px; }
     .facts dt { font-weight: 600; }
     .facts dd { margin: 0; }
     .aliases { font-size: 14px; color: var(--doc-muted); }
-    .evidence-details > summary { cursor: pointer; font-weight: 600; }
     table.evidence { width: 100%; margin: 8px 0 0; border-collapse: collapse; font-size: 13px; line-height: 1.45; }
     table.evidence caption { text-align: left; color: var(--doc-muted); padding: 4px 0; }
     table.evidence th, table.evidence td { padding: 6px 8px; border-top: 1px solid var(--doc-rule); text-align: left; vertical-align: top; }
@@ -97,11 +118,12 @@
       [data-era="nextstep"] header.bar { position: static; padding: 8px 8px 0; }
       .facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
       .facts dt { margin-top: 8px; }
+      .compare-row { grid-template-columns: minmax(0, 1fr); }
       table.evidence thead { display: none; }
       table.evidence tr { display: block; padding: 6px 0; border-top: 1px solid var(--doc-rule); }
       table.evidence td { display: block; padding: 2px 0; border: 0; }
     }
-</style></head><body><a class="skip clio" href="#main" data-html32="skip">Skip to the page</a><header class="bar" data-html32="skip"><ul class="menu-bar" role="menubar" aria-label="clio.css"><li role="none"><a role="menuitem" aria-haspopup="true" aria-expanded="false" href="index.html">clio.css</a><ul class="menu" role="menu" aria-label="clio.css"><li role="none"><a role="menuitem" href="index.html">Home</a></li><li role="none"><a role="menuitem" href="index.html#start">Get started</a></li><li role="none"><a role="menuitem" href="index.html#evidence-policy">Evidence policy</a></li><li role="none"><a role="menuitem" href="index.html#for-agents">For AI agents</a></li><li role="none"><a role="menuitem" href="retro/index.html">For 1990s browsers</a></li><li role="separator"></li><li role="none"><a role="menuitem" href="https://github.com/surfine/clio.css">GitHub</a></li><li role="none"><a role="menuitem" href="https://www.npmjs.com/package/clio.css">npm</a></li></ul></li><li role="none"><a role="menuitem" aria-haspopup="true" aria-expanded="false" href="index.html#windows">Windows</a><ul class="menu" role="menu" aria-label="Windows"><li role="none"><a role="menuitem" href="window.html">Window</a></li><li role="none"><a role="menuitem" href="dialog.html">Dialogs and alerts</a></li><li role="none"><a role="menuitem" href="rounded-window.html">Rounded-corner window</a></li><li role="none"><a role="menuitem" href="side-utility-window.html">Side-title utility window</a></li><li role="none"><a role="menuitem" href="menu.html">Menu bar and menus</a></li><li role="none"><a role="menuitem" href="desktop.html">Desktop and icons</a></li><li role="none"><a role="menuitem" href="control-strip.html">Control Strip</a></li><li role="none"><a role="menuitem" href="dock.html">Workspace dock (NeXTSTEP)</a></li><li role="none"><a role="menuitem" href="balloon.html">Help balloon</a></li><li role="none"><a role="menuitem" href="placard.html">Placard</a></li><li role="none"><a role="menuitem" href="split-bar.html">Split bar</a></li><li role="none"><a role="menuitem" href="scrollbar.html">Scroll bar</a></li></ul></li><li role="none"><a role="menuitem" aria-haspopup="true" aria-expanded="false" href="index.html#controls">Controls</a><ul class="menu" role="menu" aria-label="Controls"><li role="none"><a role="menuitem" href="button.html">Push button</a></li><li role="none"><a role="menuitem" href="bevel-button.html">Bevel button</a></li><li role="none"><a role="menuitem" href="help-button.html">Help button</a></li><li role="none"><a role="menuitem" href="checkbox.html">Check box</a></li><li role="none"><a role="menuitem" href="radio.html">Radio button</a></li><li role="none"><a role="menuitem" href="text-field.html">Text field</a></li><li role="none"><a role="menuitem" href="select.html">Pop-up menu</a></li><li role="none"><a role="menuitem" href="pull-down.html">Pull-down list (NeXTSTEP)</a></li><li role="none"><a role="menuitem" href="slider.html">Slider</a></li><li role="none"><a role="menuitem" href="little-arrows.html">Little arrows</a></li><li role="none"><a role="menuitem" href="disclosure.html">Disclosure triangle</a></li><li role="none"><a role="menuitem" href="tabs.html" class="checked" aria-current="page">Tabs</a></li><li role="none"><a role="menuitem" href="fieldset.html">Group box</a></li><li role="none"><a role="menuitem" href="progress.html">Progress bar</a></li><li role="none"><a role="menuitem" href="chasing-arrows.html">Chasing arrows</a></li><li role="none"><a role="menuitem" href="image-well.html">Image well</a></li></ul></li><li role="none"><a role="menuitem" aria-haspopup="true" aria-expanded="false" href="index.html#lists">Lists</a><ul class="menu" role="menu" aria-label="Lists"><li role="none"><a role="menuitem" href="listbox.html">List box</a></li><li role="none"><a role="menuitem" href="list-view.html">List view</a></li><li role="none"><a role="menuitem" href="browser.html">Browser (NeXTSTEP)</a></li><li role="none"><a role="menuitem" href="typography.html">Type and tokens</a></li></ul></li></ul></header><div class="desk"><main id="main"><section id="tabs" class="window" aria-labelledby="h-tabs"><div class="title-bar"><a class="close" href="index.html" data-html32="skip"><span class="visually-hidden">Home</span></a><h1 class="title" id="h-tabs">Tabs</h1></div><div class="window-pane doc"><p>A tab strip over a panel. Native in Platinum; an adaptation in System 6, which had no tab control.</p><div class="field-row era clio" data-html32="skip"><label for="era">Era:</label><select id="era" name="era" autocomplete="off"><option value="system6" selected>System 6</option><option value="system7">System 7</option><option value="drawingboard">Drawing Board</option><option value="platinum">Mac OS 9 Platinum</option><option value="nextstep">NeXTSTEP</option></select></div><div class="example" data-html32="picture" data-html32-alt="Example: tabs"><div class="specimen clio"><div style="width:320px;"><div aria-label="Appearance" role="tablist"><button role="tab" aria-selected="true">Appearance</button><button role="tab" aria-selected="false">Fonts</button><button role="tab" aria-selected="false">Sound</button></div><div role="tabpanel"><div class="field-row"><label for="clio-theme">Theme:</label><select id="clio-theme"><option>Mac OS Default</option></select></div></div></div></div></div><div class="snippet"><div class="snippet-bar clio" data-html32="skip"><button type="button" class="copy" data-copy="code-tabs">Copy HTML</button></div><pre id="code-tabs"><code>&lt;div style=&quot;width: 320px&quot;>
+</style></head><body><a class="skip clio" href="#main" data-html32="skip">Skip to the page</a><header class="bar" data-html32="skip"><ul class="menu-bar" role="menubar" aria-label="clio.css"><li role="none"><a role="menuitem" aria-haspopup="true" aria-expanded="false" href="index.html">clio.css</a><ul class="menu" role="menu" aria-label="clio.css"><li role="none"><a role="menuitem" href="index.html#about" data-open="about-box">About clio.css…</a></li><li role="separator"></li><li role="none"><a role="menuitem" href="index.html">Home</a></li><li role="none"><a role="menuitem" href="index.html#start">Read Me</a></li><li role="none"><a role="menuitem" href="index.html#install">Installer</a></li><li role="none"><a role="menuitem" href="index.html#evidence-policy">Evidence policy</a></li><li role="none"><a role="menuitem" href="index.html#components" data-open="find-box">Find…</a></li><li role="none"><a role="menuitem" href="retro/index.html">For 1990s browsers</a></li><li role="separator"></li><li role="none"><a role="menuitem" href="https://github.com/surfine/clio.css">GitHub</a></li><li role="none"><a role="menuitem" href="https://www.npmjs.com/package/clio.css">npm</a></li></ul></li><li role="none"><a role="menuitem" aria-haspopup="true" aria-expanded="false" href="index.html#windows">Windows</a><ul class="menu" role="menu" aria-label="Windows"><li role="none"><a role="menuitem" href="window.html">Window</a></li><li role="none"><a role="menuitem" href="dialog.html">Dialogs and alerts</a></li><li role="none"><a role="menuitem" href="rounded-window.html">Rounded-corner window</a></li><li role="none"><a role="menuitem" href="side-utility-window.html">Side-title utility window</a></li><li role="none"><a role="menuitem" href="menu.html">Menu bar and menus</a></li><li role="none"><a role="menuitem" href="desktop.html">Desktop and icons</a></li><li role="none"><a role="menuitem" href="control-strip.html">Control Strip</a></li><li role="none"><a role="menuitem" href="dock.html">Workspace dock (NeXTSTEP)</a></li><li role="none"><a role="menuitem" href="balloon.html">Help balloon</a></li><li role="none"><a role="menuitem" href="placard.html">Placard</a></li><li role="none"><a role="menuitem" href="split-bar.html">Split bar</a></li><li role="none"><a role="menuitem" href="scrollbar.html">Scroll bar</a></li></ul></li><li role="none"><a role="menuitem" aria-haspopup="true" aria-expanded="false" href="index.html#controls">Controls</a><ul class="menu" role="menu" aria-label="Controls"><li role="none"><a role="menuitem" href="button.html">Push button</a></li><li role="none"><a role="menuitem" href="bevel-button.html">Bevel button</a></li><li role="none"><a role="menuitem" href="help-button.html">Help button</a></li><li role="none"><a role="menuitem" href="checkbox.html">Check box</a></li><li role="none"><a role="menuitem" href="radio.html">Radio button</a></li><li role="none"><a role="menuitem" href="text-field.html">Text field</a></li><li role="none"><a role="menuitem" href="select.html">Pop-up menu</a></li><li role="none"><a role="menuitem" href="pull-down.html">Pull-down list (NeXTSTEP)</a></li><li role="none"><a role="menuitem" href="slider.html">Slider</a></li><li role="none"><a role="menuitem" href="little-arrows.html">Little arrows</a></li><li role="none"><a role="menuitem" href="disclosure.html">Disclosure triangle</a></li><li role="none"><a role="menuitem" href="tabs.html" class="checked" aria-current="page">Tabs</a></li><li role="none"><a role="menuitem" href="fieldset.html">Group box</a></li><li role="none"><a role="menuitem" href="progress.html">Progress bar</a></li><li role="none"><a role="menuitem" href="chasing-arrows.html">Chasing arrows</a></li><li role="none"><a role="menuitem" href="image-well.html">Image well</a></li></ul></li><li role="none"><a role="menuitem" aria-haspopup="true" aria-expanded="false" href="index.html#lists">Lists</a><ul class="menu" role="menu" aria-label="Lists"><li role="none"><a role="menuitem" href="listbox.html">List box</a></li><li role="none"><a role="menuitem" href="list-view.html">List view</a></li><li role="none"><a role="menuitem" href="browser.html">Browser (NeXTSTEP)</a></li><li role="none"><a role="menuitem" href="typography.html">Type and tokens</a></li></ul></li></ul></header><div class="desk"><main id="main"><section id="tabs" class="window" aria-labelledby="h-tabs"><div class="title-bar"><a class="close" href="index.html" data-html32="skip"><span class="visually-hidden">Home</span></a><h1 class="title" id="h-tabs">Tabs</h1></div><div class="window-pane doc"><p>A tab strip over a panel. Native in Platinum; an adaptation in System 6, which had no tab control.</p><div class="field-row era clio" data-html32="skip"><label for="era">Era:</label><select id="era" name="era" autocomplete="off"><option value="system6" selected>System 6</option><option value="system7">System 7</option><option value="drawingboard">Drawing Board</option><option value="platinum">Mac OS 9 Platinum</option><option value="nextstep">NeXTSTEP</option></select></div><div class="example" data-html32="picture" data-html32-alt="Example: tabs"><div class="specimen clio"><div style="width:320px;"><div aria-label="Appearance" role="tablist"><button role="tab" aria-selected="true">Appearance</button><button role="tab" aria-selected="false">Fonts</button><button role="tab" aria-selected="false">Sound</button></div><div role="tabpanel"><div class="field-row"><label for="clio-theme">Theme:</label><select id="clio-theme"><option>Mac OS Default</option></select></div></div></div></div></div><div class="snippet"><div class="snippet-bar clio" data-html32="skip"><button type="button" class="copy" data-copy="code-tabs" data-done="Copied">Copy HTML</button></div><pre id="code-tabs"><code>&lt;div style=&quot;width: 320px&quot;>
   &lt;div role=&quot;tablist&quot; aria-label=&quot;Appearance&quot;>
     &lt;button role=&quot;tab&quot; aria-selected=&quot;true&quot;>Appearance&lt;/button>
     &lt;button role=&quot;tab&quot; aria-selected=&quot;false&quot;>Fonts&lt;/button>
@@ -112,11 +134,56 @@
       &lt;select id=&quot;clio-theme&quot;>&lt;option>Mac OS Default&lt;/option>&lt;/select>
     &lt;/div>
   &lt;/div>
-&lt;/div></code></pre></div><dl class="facts"><dt>Selectors</dt><dd><code>[role=tablist]</code> <code>[role=tab]</code> <code>[aria-selected=true]</code> <code>[role=tabpanel]</code> <code>.tabs</code> <code>.tab-panel</code></dd><dt>Tokens</dt><dd><code>--clio-tab-height</code> <code>--clio-tab-panel-bg</code> <code>--clio-tab-panel-border</code></dd><dt>Accessibility</dt><dd>Use role=tablist, role=tab with aria-selected and aria-controls, and role=tabpanel; arrow keys between tabs are up to your script.</dd></dl><details class="evidence-details"><summary>Evidence (5)</summary><table class="evidence"><caption>Where each value comes from</caption><thead><tr><th scope="col">Era</th><th scope="col">Value</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead><tbody><tr><td>System 7</td><td>System 7 had no tab control; the System 6 adaptation is used</td><td><span class="status status-adapted">Adapted</span></td><td><code>clio.css</code><br><span class="upstream">System 7.5.3</span></td></tr><tr><td>System 6</td><td>Boxed labels that join the panel</td><td><span class="status status-adapted">Adapted</span></td><td><code>clio.css</code><br><span class="upstream">System 6 had no tab control</span></td></tr><tr><td>Platinum</td><td>Tab art: sloped caps, #ccc tabs, the front tab #eee and 2px taller, drawn by tooling/tab-art.py from the measured geometry</td><td><span class="status status-measured">Measured</span></td><td><code>tooling/tab-art.py, from AI System 6 specimen selected-tab (GUIdebook Mac OS 9.0 Appearance)</code><br><span class="upstream">95.7% identical against GUIdebook (selected-tab)</span></td></tr><tr><td>Drawing Board</td><td>Tabs: the theme's left end (6px) and right end (17px, 2px taller) with the right end's first column stretched between; the front tab is the content colour and opens into the panel</td><td><span class="status status-measured">Measured</span></td><td><code>clio.css capture, Mac OS 8.5 with the 8.5b6 Drawing Board theme in Infinite Mac (npm run capture:drawingboard), frame appearance; the theme file's pxm# pixmaps, decoded by tooling/theme-resources.py and redrawn by tooling/db-art.py</code><br><span class="upstream">NTabLeft and NTabRight found 1:1 at (244,96) and (327,94)</span></td></tr><tr><td>NeXTSTEP</td><td>NeXTSTEP 3.3 had no tab control; tabs take the button's bevel</td><td><span class="status status-adapted">Adapted</span></td><td><code>clio.css</code><br><span class="upstream">NeXTSTEP User Interface Guidelines, Release 3 has no tab view</span></td></tr></tbody></table></details></div></section><footer class="legal clio"><p>clio.css 2.0.3 · MIT · Not affiliated with or endorsed by Apple Inc. Macintosh, Mac OS and Chicago are trademarks of Apple Inc., named here only to describe the eras recreated.</p></footer></main><nav class="window inactive contents" aria-labelledby="h-contents" data-html32="skip"><div class="title-bar"><h2 class="title" id="h-contents">Contents</h2></div><div class="window-pane"><ul class="listbox"><li><a href="index.html">Home</a></li><li class="group">Windows and desktop</li><li><a href="window.html">Window</a></li><li><a href="dialog.html">Dialogs and alerts</a></li><li><a href="rounded-window.html">Rounded-corner window</a></li><li><a href="side-utility-window.html">Side-title utility window</a></li><li><a href="menu.html">Menu bar and menus</a></li><li><a href="desktop.html">Desktop and icons</a></li><li><a href="control-strip.html">Control Strip</a></li><li><a href="dock.html">Workspace dock (NeXTSTEP)</a></li><li><a href="balloon.html">Help balloon</a></li><li><a href="placard.html">Placard</a></li><li><a href="split-bar.html">Split bar</a></li><li><a href="scrollbar.html">Scroll bar</a></li><li class="group">Controls</li><li><a href="button.html">Push button</a></li><li><a href="bevel-button.html">Bevel button</a></li><li><a href="help-button.html">Help button</a></li><li><a href="checkbox.html">Check box</a></li><li><a href="radio.html">Radio button</a></li><li><a href="text-field.html">Text field</a></li><li><a href="select.html">Pop-up menu</a></li><li><a href="pull-down.html">Pull-down list (NeXTSTEP)</a></li><li><a href="slider.html">Slider</a></li><li><a href="little-arrows.html">Little arrows</a></li><li><a href="disclosure.html">Disclosure triangle</a></li><li class="selected"><a href="tabs.html" aria-current="page">Tabs</a></li><li><a href="fieldset.html">Group box</a></li><li><a href="progress.html">Progress bar</a></li><li><a href="chasing-arrows.html">Chasing arrows</a></li><li><a href="image-well.html">Image well</a></li><li class="group">Lists and type</li><li><a href="listbox.html">List box</a></li><li><a href="list-view.html">List view</a></li><li><a href="browser.html">Browser (NeXTSTEP)</a></li><li><a href="typography.html">Type and tokens</a></li></ul></div></nav></div><script>
+&lt;/div></code></pre></div><details class="compare" data-html32="skip"><summary>The four Mac OS eras side by side</summary><div class="compare-row"><figure><figcaption>System 6</figcaption><div class="stage" data-era="system6" inert aria-hidden="true"><div class="specimen clio"><div style="width:320px;"><div aria-label="Appearance" role="tablist"><button role="tab" aria-selected="true">Appearance</button><button role="tab" aria-selected="false">Fonts</button><button role="tab" aria-selected="false">Sound</button></div><div role="tabpanel"><div class="field-row"><label>Theme:</label><select><option>Mac OS Default</option></select></div></div></div></div></div></figure><figure><figcaption>System 7</figcaption><div class="stage" data-era="system7" inert aria-hidden="true"><div class="specimen clio"><div style="width:320px;"><div aria-label="Appearance" role="tablist"><button role="tab" aria-selected="true">Appearance</button><button role="tab" aria-selected="false">Fonts</button><button role="tab" aria-selected="false">Sound</button></div><div role="tabpanel"><div class="field-row"><label>Theme:</label><select><option>Mac OS Default</option></select></div></div></div></div></div></figure><figure><figcaption>Drawing Board</figcaption><div class="stage" data-era="drawingboard" inert aria-hidden="true"><div class="specimen clio"><div style="width:320px;"><div aria-label="Appearance" role="tablist"><button role="tab" aria-selected="true">Appearance</button><button role="tab" aria-selected="false">Fonts</button><button role="tab" aria-selected="false">Sound</button></div><div role="tabpanel"><div class="field-row"><label>Theme:</label><select><option>Mac OS Default</option></select></div></div></div></div></div></figure><figure><figcaption>Mac OS 9 Platinum</figcaption><div class="stage" data-era="platinum" inert aria-hidden="true"><div class="specimen clio"><div style="width:320px;"><div aria-label="Appearance" role="tablist"><button role="tab" aria-selected="true">Appearance</button><button role="tab" aria-selected="false">Fonts</button><button role="tab" aria-selected="false">Sound</button></div><div role="tabpanel"><div class="field-row"><label>Theme:</label><select><option>Mac OS Default</option></select></div></div></div></div></div></figure></div></details></div></section><section id="info" class="window inactive" aria-labelledby="h-info"><div class="title-bar"><h2 class="title" id="h-info">Tabs Info</h2></div><div class="window-pane doc"><dl class="facts"><dt>Selectors</dt><dd><code>[role=tablist]</code> <code>[role=tab]</code> <code>[aria-selected=true]</code> <code>[role=tabpanel]</code> <code>.tabs</code> <code>.tab-panel</code></dd><dt>Tokens</dt><dd data-tokens="Token|Value in this era"><code>--clio-tab-height</code> <code>--clio-tab-panel-bg</code> <code>--clio-tab-panel-border</code></dd><dt>Accessibility</dt><dd>Use role=tablist, role=tab with aria-selected and aria-controls, and role=tabpanel; arrow keys between tabs are up to your script.</dd></dl><details class="evidence-details"><summary>Evidence (5)</summary><table class="evidence"><caption>Where each value comes from</caption><thead><tr><th scope="col">Era</th><th scope="col">Value</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead><tbody><tr><td>System 7</td><td>System 7 had no tab control; the System 6 adaptation is used</td><td><span class="status status-adapted">Adapted</span></td><td><code>clio.css</code><br><span class="upstream">System 7.5.3</span></td></tr><tr><td>System 6</td><td>Boxed labels that join the panel</td><td><span class="status status-adapted">Adapted</span></td><td><code>clio.css</code><br><span class="upstream">System 6 had no tab control</span></td></tr><tr><td>Platinum</td><td>Tab art: sloped caps, #ccc tabs, the front tab #eee and 2px taller, drawn by tooling/tab-art.py from the measured geometry</td><td><span class="status status-measured">Measured</span></td><td><code>tooling/tab-art.py, from AI System 6 specimen selected-tab (GUIdebook Mac OS 9.0 Appearance)</code><br><span class="upstream">95.7% identical against GUIdebook (selected-tab)</span></td></tr><tr><td>Drawing Board</td><td>Tabs: the theme's left end (6px) and right end (17px, 2px taller) with the right end's first column stretched between; the front tab is the content colour and opens into the panel</td><td><span class="status status-measured">Measured</span></td><td><code>clio.css capture, Mac OS 8.5 with the 8.5b6 Drawing Board theme in Infinite Mac (npm run capture:drawingboard), frame appearance; the theme file's pxm# pixmaps, decoded by tooling/theme-resources.py and redrawn by tooling/db-art.py</code><br><span class="upstream">NTabLeft and NTabRight found 1:1 at (244,96) and (327,94)</span></td></tr><tr><td>NeXTSTEP</td><td>NeXTSTEP 3.3 had no tab control; tabs take the button's bevel</td><td><span class="status status-adapted">Adapted</span></td><td><code>clio.css</code><br><span class="upstream">NeXTSTEP User Interface Guidelines, Release 3 has no tab view</span></td></tr></tbody></table></details></div></section></main><nav class="window inactive contents" aria-labelledby="h-contents" data-html32="skip"><div class="title-bar"><h2 class="title" id="h-contents">Contents</h2></div><div class="window-pane"><ul class="listbox"><li><a href="index.html">Home</a></li><li class="group">Windows and desktop</li><li><a href="window.html">Window</a></li><li><a href="dialog.html">Dialogs and alerts</a></li><li><a href="rounded-window.html">Rounded-corner window</a></li><li><a href="side-utility-window.html">Side-title utility window</a></li><li><a href="menu.html">Menu bar and menus</a></li><li><a href="desktop.html">Desktop and icons</a></li><li><a href="control-strip.html">Control Strip</a></li><li><a href="dock.html">Workspace dock (NeXTSTEP)</a></li><li><a href="balloon.html">Help balloon</a></li><li><a href="placard.html">Placard</a></li><li><a href="split-bar.html">Split bar</a></li><li><a href="scrollbar.html">Scroll bar</a></li><li class="group">Controls</li><li><a href="button.html">Push button</a></li><li><a href="bevel-button.html">Bevel button</a></li><li><a href="help-button.html">Help button</a></li><li><a href="checkbox.html">Check box</a></li><li><a href="radio.html">Radio button</a></li><li><a href="text-field.html">Text field</a></li><li><a href="select.html">Pop-up menu</a></li><li><a href="pull-down.html">Pull-down list (NeXTSTEP)</a></li><li><a href="slider.html">Slider</a></li><li><a href="little-arrows.html">Little arrows</a></li><li><a href="disclosure.html">Disclosure triangle</a></li><li class="selected"><a href="tabs.html" aria-current="page">Tabs</a></li><li><a href="fieldset.html">Group box</a></li><li><a href="progress.html">Progress bar</a></li><li><a href="chasing-arrows.html">Chasing arrows</a></li><li><a href="image-well.html">Image well</a></li><li class="group">Lists and type</li><li><a href="listbox.html">List box</a></li><li><a href="list-view.html">List view</a></li><li><a href="browser.html">Browser (NeXTSTEP)</a></li><li><a href="typography.html">Type and tokens</a></li></ul></div></nav></div><dialog id="about-box" class="modal-dialog site-dialog" aria-labelledby="h-about-box" data-html32="skip"><p class="heading" id="h-about-box">About clio.css</p><p>Version 2.0.3</p><p>MIT licence. <a href="https://github.com/surfine/clio.css">Source on GitHub</a>.</p><p>Fonts: Clio Sans '84, Clio Text '84 and Clio Sans '97 are new fonts built from measured bitmaps. ChicagoFLF is by Robin Casady (public domain). Asap is by Omnibus-Type, Clio Sans NX comes from Liberation Sans 2, and Clio Pixel comes from Fusion Pixel Font by TakWolf (all three: SIL Open Font License 1.1). Details are in <a href="https://github.com/surfine/clio.css/blob/main/THIRD-PARTY.md">THIRD-PARTY.md</a>.</p><p>Not affiliated with or endorsed by Apple Inc. Macintosh, Mac OS and Chicago are trademarks of Apple Inc., named here only to describe the eras recreated.</p><form method="dialog" class="dialog-buttons"><button type="submit" class="default">OK</button></form></dialog><dialog id="find-box" class="modal-dialog site-dialog" aria-labelledby="h-find-box" data-html32="skip" data-index="components.json" data-none="Nothing found." data-failed="The index did not load." data-component="Component" data-token="Token" data-evidence="Evidence"><p class="heading" id="h-find-box">Find</p><div class="field-row"><label for="find-q">Find:</label><input type="search" id="find-q" autocomplete="off" spellcheck="false"></div><p class="find-hint" aria-live="polite">Type a component, a selector, a token or a value.</p><ul class="listbox find-results" hidden></ul><form method="dialog" class="dialog-buttons"><button type="submit" class="default">Done</button></form></dialog><script>
 (function() {
+	// packages/site/src/install.ts
+	function installCode(o) {
+		const file = o.sheet === "all" ? "clio.css" : `clio.${o.sheet}.css`;
+		const cdn = `https://unpkg.com/${o.name}@${o.version}/dist/`;
+		if (o.use === "html") return [`<link rel="stylesheet" href="${cdn}${file}">`, ...o.js ? [`<script src="${cdn}clio.js" defer><\/script>`] : []].join("\n");
+		const sheet = o.sheet === "all" ? o.name : o.sheet === "drawingboard" ? `${o.name}/dist/${file}` : `${o.name}/${o.sheet}`;
+		const lines = [
+			`npm install ${o.name}${o.use === "esm" ? "" : ` ${o.name}-${o.use} ${o.use}`}`,
+			"",
+			`import "${sheet}";`
+		];
+		if (o.use !== "esm") lines.push(`import { Window, Button } from "${o.name}-${o.use}";`);
+		if (o.js) lines.push(`import { install } from "${o.name}/js.esm";`, "install();");
+		return lines.join("\n");
+	}
 	// packages/site/src/client.ts
 	var root = document.documentElement;
-	var sheet = document.getElementById("clio-sheet");
+	var $ = (id) => document.getElementById(id);
+	var sheet = $("clio-sheet");
+	var popup = document.querySelector("select#era");
+	var tokens = document.querySelector("dd[data-tokens]");
+	function readTokens() {
+		const stage = document.querySelector(".example");
+		if (!tokens || !stage) return;
+		const places = [...stage.querySelectorAll("*"), stage].map((e) => getComputedStyle(e));
+		for (const cell of tokens.querySelectorAll("td[data-token]")) {
+			const name = cell.getAttribute("data-token");
+			const value = places.map((s) => s.getPropertyValue(name).trim()).find(Boolean) ?? "";
+			cell.textContent = value.length > 72 ? `${value.slice(0, 70)}…` : value || "—";
+			cell.title = value.length > 72 ? value : "";
+		}
+	}
+	if (tokens) {
+		const [name, value] = tokens.getAttribute("data-tokens").split("|");
+		const table = document.createElement("table");
+		table.className = "evidence tokens";
+		table.innerHTML = `<thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody></tbody>`;
+		const heads = table.querySelectorAll("th");
+		heads[0].textContent = name ?? "";
+		heads[1].textContent = value ?? "";
+		for (const code of tokens.querySelectorAll("code")) {
+			const row = table.tBodies[0].insertRow();
+			row.insertCell().append(code.cloneNode(true));
+			row.insertCell().setAttribute("data-token", code.textContent ?? "");
+		}
+		tokens.replaceChildren(table);
+		readTokens();
+	}
 	function set(era) {
 		root.setAttribute("data-era", [
 			"platinum",
@@ -124,30 +191,131 @@
 			"drawingboard",
 			"nextstep"
 		].indexOf(era) >= 0 ? era : "system6");
-		const href = era === "nextstep" ? "dist/clio.nextstep.css" : "dist/clio.css";
-		if (sheet && sheet.getAttribute("href") !== href) sheet.setAttribute("href", href);
+		const now = sheet?.getAttribute("href") ?? "";
+		const href = now.replace(/clio(\.nextstep)?\.css$/, era === "nextstep" ? "clio.nextstep.css" : "clio.css");
+		if (sheet && now !== href) {
+			sheet.addEventListener("load", readTokens, { once: true });
+			sheet.setAttribute("href", href);
+		}
+		if (popup) popup.value = root.getAttribute("data-era");
+		try {
+			localStorage.setItem("clio-era", era);
+		} catch {}
+		readTokens();
 	}
-	var popup = document.querySelector("select#era");
 	if (popup) {
 		popup.value = root.getAttribute("data-era") ?? "system6";
-		popup.addEventListener("change", () => {
-			set(popup.value);
-			try {
-				localStorage.setItem("clio-era", popup.value);
-			} catch {}
-		});
+		popup.addEventListener("change", () => set(popup.value));
 	}
+	for (const link of document.querySelectorAll("a[data-era-link]")) link.addEventListener("click", (e) => {
+		e.preventDefault();
+		set(link.getAttribute("data-era-link"));
+	});
 	document.querySelectorAll("button.copy").forEach((button) => {
+		const label = button.textContent;
 		button.addEventListener("click", () => {
-			const text = document.getElementById(button.getAttribute("data-copy"))?.textContent ?? "";
+			const text = $(button.getAttribute("data-copy"))?.textContent ?? "";
 			const done = () => {
-				button.textContent = "Copied";
+				button.textContent = button.getAttribute("data-done");
 				setTimeout(() => {
-					button.textContent = "Copy HTML";
+					button.textContent = label;
 				}, 1500);
 			};
 			if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {});
 		});
 	});
+	var installer = document.querySelector("form.installer");
+	if (installer) {
+		const mode = $("install-mode"), options = $("install-options");
+		const use = $("install-use"), which = $("install-sheet"), js = $("install-js");
+		const code = document.querySelector("#install-code code");
+		const write = () => {
+			if (!mode || !options || !use || !which || !js || !code) return;
+			const custom = mode.value === "custom";
+			options.hidden = !custom;
+			code.textContent = installCode({
+				use: custom ? use.value : "html",
+				sheet: custom ? which.value : "all",
+				js: custom && js.checked,
+				name: installer.getAttribute("data-name"),
+				version: installer.getAttribute("data-version")
+			});
+		};
+		installer.hidden = false;
+		installer.addEventListener("change", write);
+		installer.addEventListener("submit", (e) => e.preventDefault());
+		write();
+	}
+	for (const link of document.querySelectorAll("a[data-open]")) {
+		const box = $(link.getAttribute("data-open"));
+		if (!box?.showModal) continue;
+		link.addEventListener("click", (e) => {
+			e.preventDefault();
+			if (!box.open) box.showModal();
+			box.querySelector("input")?.select();
+		});
+	}
+	var find = $("find-box");
+	if (find) {
+		const q = $("find-q");
+		const hint = find.querySelector(".find-hint"), list = find.querySelector(".find-results");
+		const start = hint.textContent;
+		let index, loading;
+		const load = () => loading ??= fetch(find.getAttribute("data-index")).then((r) => r.json()).then((d) => {
+			index = [
+				...d.components.map((c) => ({
+					kind: "component",
+					text: `${c.name} ${c.summary} ${c.selectors.join(" ")}`,
+					where: c.name,
+					href: `${c.id}.html`
+				})),
+				...d.components.flatMap((c) => c.tokens.map((t) => ({
+					kind: "token",
+					text: t,
+					where: c.name,
+					href: `${c.id}.html#info`
+				}))),
+				...d.components.flatMap((c) => c.evidence.map((e) => ({
+					kind: "evidence",
+					text: e.claim,
+					where: c.name,
+					href: `${c.id}.html#info`
+				})))
+			];
+		});
+		const show = () => {
+			const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+			if (!words.length || !index) {
+				list.hidden = true;
+				hint.hidden = false;
+				hint.textContent = start;
+				return;
+			}
+			const hits = index.filter((e) => words.every((w) => e.text.toLowerCase().includes(w))).slice(0, 40);
+			list.replaceChildren(...hits.map((e) => {
+				const li = document.createElement("li"), a = document.createElement("a"), kind = document.createElement("span");
+				kind.className = "find-kind";
+				kind.textContent = `${find.getAttribute(`data-${e.kind}`)}: `;
+				a.href = e.href;
+				a.append(kind, e.kind === "component" ? e.where : `${e.text.length > 90 ? `${e.text.slice(0, 88)}…` : e.text} (${e.where})`);
+				li.append(a);
+				return li;
+			}));
+			list.hidden = !hits.length;
+			hint.hidden = !!hits.length;
+			hint.textContent = find.getAttribute("data-none");
+		};
+		q.addEventListener("focus", () => {
+			load().then(show, () => {
+				hint.textContent = find.getAttribute("data-failed");
+			});
+		});
+		q.addEventListener("input", show);
+		q.addEventListener("keydown", (e) => {
+			if (e.key !== "Enter") return;
+			e.preventDefault();
+			list.querySelector("a")?.click();
+		});
+	}
 })();
   </script></body></html>

@@ -1,38 +1,37 @@
-// The docs page (docs/index.html) as Preact components. tooling/build-site.ts renders it to a
-// string at build time (Vite SSR + preact-render-to-string), so it reads in full without
-// JavaScript. Each component's live specimen is drawn by the shared components
-// (packages/components/examples/<id>.tsx); the snippet under it shows components.json's html.
+// The docs site as Preact components. tooling/build-site.ts renders every page to a string at build
+// time (Vite SSR + preact-render-to-string), so it reads in full without JavaScript. Each component's
+// live specimen is drawn by the shared components (packages/components/examples/<id>.tsx); the
+// snippet under it shows components.json's html. The words are in text/, one file per language.
 import type { ComponentChildren } from "preact";
-import type { Component, PackageInfo } from "../../core/src/types.ts";
-import { ERA, STATUS } from "./labels.ts";
+import { renderToString } from "preact-render-to-string";
+import type { Component, EvidenceStatus, PackageInfo } from "../../core/src/types.ts";
+import { SHEETS, USES, installCode } from "./install.ts";
+import { ERA } from "./labels.ts";
 import { groups } from "./nav.ts";
 import css from "./site.css?raw";
+import { TEXT, built } from "./text/index.ts";
+import type { Counts, Lang, Links, Text } from "./text/types.ts";
 
 /** One example module: the default export is the component's markup, `variants` its named variants. */
 export type ExampleModule = { default: () => ComponentChildren; variants?: Record<string, () => ComponentChildren> };
-/** `page` is a component id, or "index" for the home page. Every page is a file beside index.html. */
-export type SiteProps = { pkg: PackageInfo; components: Component[]; examples: Record<string, ExampleModule>; script: string; page: string };
+/** `page` is a component id, or "index" for the home page. Every page is a file beside its language's index.html. */
+export type SiteProps = { pkg: PackageInfo; components: Component[]; examples: Record<string, ExampleModule>; script: string; page: string; lang: Lang };
 
-const TITLE = "clio.css — Classic Mac OS and NeXTSTEP in CSS: System 6, System 7, Drawing Board, Mac OS 9 Platinum and NeXTSTEP 3.3";
-const DESCRIPTION =
-  "Classic Mac OS and NeXTSTEP in CSS: System 6, System 7, Drawing Board, Mac OS 9 Platinum and NeXTSTEP 3.3 windows, menus and controls, measured from real pixels. MIT.";
-
-/** The file a page is written to, which is also its link from any other page. */
+/** The file a page is written to, which is also its link from any other page in the same language. */
 export const fileOf = (page: string): string => `${page}.html`;
 
-/** A component page's meta description: its summary, cut at a word so the attribute as written stays within 200 characters. */
-function describe(c: Component): string {
+/** A meta description cut at a word, so the attribute as written stays within 200 characters. */
+function clip(text: string): string {
   const written = (t: string): number => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;").length;
-  let text = `${c.name} in clio.css, for System 6, System 7, Drawing Board, Mac OS 9 Platinum and NeXTSTEP. ${c.summary}`;
   if (written(text) <= 200) return text;
-  while (written(text) > 199) text = text.replace(/\s+\S*$/, "");
-  return `${text.replace(/[,;:(]$/, "")}…`;
+  while (written(text) > 199) text = /\s/.test(text) ? text.replace(/\s+\S*$/, "") : text.slice(0, -1);
+  return `${text.replace(/[,;:(，；：（]$/, "")}…`;
 }
 
 // Before the first paint: the era the reader chose (?era=, else the one kept from the last page), so
 // a page does not flash System 6 first. NeXTSTEP ships in its own file: the stylesheet is swapped.
 const EARLY_ERA =
-  '(function(){var q=new URLSearchParams(location.search).get("era"),e=q;try{if(q)localStorage.setItem("clio-era",q);else e=localStorage.getItem("clio-era")}catch(_){}if(["system7","drawingboard","platinum","nextstep"].indexOf(e)<0)return;document.documentElement.setAttribute("data-era",e);if(e==="nextstep")document.getElementById("clio-sheet").setAttribute("href","dist/clio.nextstep.css")})();';
+  '(function(){var q=new URLSearchParams(location.search).get("era"),e=q;try{if(q)localStorage.setItem("clio-era",q);else e=localStorage.getItem("clio-era")}catch(_){}if(["system7","drawingboard","platinum","nextstep"].indexOf(e)<0)return;document.documentElement.setAttribute("data-era",e);var s=document.getElementById("clio-sheet");if(e==="nextstep")s.setAttribute("href",s.getAttribute("href").replace("clio.css","clio.nextstep.css"))})();';
 
 // The single page this site used to be linked every component as index.html#<id> (also #h-<id> and
 // #code-<id>). The home page sends those links to the component's own page before it draws.
@@ -50,16 +49,16 @@ const Codes = ({ items, sep = " " }: { items: string[]; sep?: string }) => (
   </>
 );
 
-function Example({ id, html, live, reserve, bare }: { id: string; html: string; live: ComponentChildren; reserve: number | undefined; bare: boolean | undefined }) {
+function Example({ t, id, html, live, reserve, bare }: { t: Text; id: string; html: string; live: ComponentChildren; reserve: number | undefined; bare: boolean | undefined }) {
   return (
     <>
-      <div class="example" data-html32="picture" data-html32-alt={`Example: ${id}`} style={reserve ? `min-height: ${reserve}px` : undefined}>
+      <div class="example" data-html32="picture" data-html32-alt={`${t.example}${id}`} style={reserve ? `min-height: ${reserve}px` : undefined}>
         {bare ? live : <div class="specimen clio">{live}</div>}
       </div>
       <div class="snippet">
         <div class="snippet-bar clio" data-html32="skip">
-          <button type="button" class="copy" data-copy={`code-${id}`}>
-            Copy HTML
+          <button type="button" class="copy" data-copy={`code-${id}`} data-done={t.copied}>
+            {t.copyHtml}
           </button>
         </div>
         <pre id={`code-${id}`}>
@@ -70,16 +69,15 @@ function Example({ id, html, live, reserve, bare }: { id: string; html: string; 
   );
 }
 
-function EvidenceTable({ c }: { c: Component }) {
+function EvidenceTable({ t, c }: { t: Text; c: Component }) {
   return (
     <table class="evidence">
-      <caption>Where each value comes from</caption>
+      <caption>{t.info.caption}</caption>
       <thead>
         <tr>
-          <th scope="col">Era</th>
-          <th scope="col">Value</th>
-          <th scope="col">Status</th>
-          <th scope="col">Source</th>
+          {t.info.head.map((h) => (
+            <th scope="col">{h}</th>
+          ))}
         </tr>
       </thead>
       <tbody>
@@ -88,7 +86,7 @@ function EvidenceTable({ c }: { c: Component }) {
             <td>{ERA[e.era]}</td>
             <td>{e.claim}</td>
             <td>
-              <span class={`status status-${e.status}`}>{STATUS[e.status]}</span>
+              <span class={`status status-${e.status}`}>{t.status[e.status]}</span>
             </td>
             <td>
               <code>{e.source}</code>
@@ -102,58 +100,86 @@ function EvidenceTable({ c }: { c: Component }) {
   );
 }
 
+/** The page's example again, as a still: no ids (the live one keeps them) and its own radio groups. */
+const still = (live: ComponentChildren, era: string): string =>
+  renderToString(<>{live}</>)
+    .replace(/\s(?:id|for|aria-labelledby|aria-describedby|aria-controls|list)="[^"]*"/g, "")
+    .replace(/\sname="([^"]*)"/g, ` name="$1-${era}"`);
+
 /** A component's page: the inside of its window. The window's title is the page's h1; variants are h2. */
-function ComponentDoc({ c, mod }: { c: Component; mod: ExampleModule | undefined }) {
+function ComponentDoc({ t, c, mod }: { t: Text; c: Component; mod: ExampleModule | undefined }) {
   if (!mod) throw new Error(`site: no example for ${c.id} (packages/components/examples/${c.id}.tsx)`);
-  const aliases = c.aliases ? Object.entries(c.aliases) : [];
+  const prose = t.prose?.[c.id];
   return (
     <>
-      <p>{c.summary}</p>
-      <EraPopup />
-      <Example id={c.id} html={c.html} live={mod.default()} reserve={c.reserveHeight} bare={c.bare} />
+      <p>{prose?.summary ?? c.summary}</p>
+      <EraPopup t={t} />
+      <Example t={t} id={c.id} html={c.html} live={mod.default()} reserve={c.reserveHeight} bare={c.bare} />
+      {!c.eras && (
+        <details class="compare" data-html32="skip">
+          <summary>{t.compare}</summary>
+          <div class="compare-row">
+            {ERAS.filter(([era]) => era !== "nextstep").map(([era, label]) => (
+              <figure>
+                <figcaption>{label}</figcaption>
+                <div class="stage" data-era={era} inert aria-hidden="true" dangerouslySetInnerHTML={{ __html: c.bare ? still(mod.default(), era) : `<div class="specimen clio">${still(mod.default(), era)}</div>` }} />
+              </figure>
+            ))}
+          </div>
+        </details>
+      )}
       {(c.variants || []).map((v, i) => {
         const render = mod.variants?.[v.name];
         if (!render) throw new Error(`site: ${c.id} has no variant "${v.name}" in its example`);
         return (
           <>
-            <h2>{v.name}</h2>
-            <p>{v.note}</p>
-            <Example id={`${c.id}-${i}`} html={v.html} live={render()} reserve={0} bare={c.bare} />
+            <h2>{prose?.variants?.[i]?.name ?? v.name}</h2>
+            <p>{prose?.variants?.[i]?.note ?? v.note}</p>
+            <Example t={t} id={`${c.id}-${i}`} html={v.html} live={render()} reserve={0} bare={c.bare} />
           </>
         );
       })}
+    </>
+  );
+}
+
+/** Get Info: what the component is made of. The token values are read from the page by client.ts, in the chosen era. */
+function ComponentInfo({ t, c }: { t: Text; c: Component }) {
+  const aliases = c.aliases ? Object.entries(c.aliases) : [];
+  const prose = t.prose?.[c.id];
+  return (
+    <>
       <dl class="facts">
-        <dt>Selectors</dt>
+        <dt>{t.info.selectors}</dt>
         <dd>
           <Codes items={c.selectors} />
         </dd>
-        <dt>Tokens</dt>
-        <dd>
+        <dt>{t.info.tokens}</dt>
+        <dd data-tokens={t.info.tokenHead.join("|")}>
           <Codes items={c.tokens} />
         </dd>
-        <dt>Accessibility</dt>
-        <dd>{c.accessibility}</dd>
+        <dt>{t.info.accessibility}</dt>
+        <dd>{prose?.accessibility ?? c.accessibility}</dd>
       </dl>
       {c.aliases && (
         <p class="aliases">
-          Also accepts:{" "}
+          {t.info.aliasesLead}{" "}
           {aliases.map(([k, v], i) => (
             <>
               {i > 0 && "; "}
-              {k} markup (<Codes items={v} sep=", " />)
+              {t.info.aliases(k, <Codes items={v} sep=", " />)}
             </>
           ))}
           .
         </p>
       )}
       <details class="evidence-details">
-        <summary>Evidence ({c.evidence.length})</summary>
-        <EvidenceTable c={c} />
+        <summary>{t.info.evidence(c.evidence.length)}</summary>
+        <EvidenceTable t={t} c={c} />
       </details>
     </>
   );
 }
-
 
 const ERAS: [string, string][] = [
   ["system6", "System 6"],
@@ -164,10 +190,10 @@ const ERAS: [string, string][] = [
 ];
 
 /** The era switcher: the era's own pop-up menu. Every page has one, in its first window. */
-function EraPopup() {
+function EraPopup({ t }: { t: Text }) {
   return (
     <div class="field-row era clio" data-html32="skip">
-      <label for="era">Era:</label>
+      <label for="era">{t.era}</label>
       <select id="era" name="era" autocomplete="off">
         {ERAS.map(([value, label]) => (
           <option value={value} selected={value === "system6"}>
@@ -179,12 +205,12 @@ function EraPopup() {
   );
 }
 
-type Item = { label: string; href: string; current?: boolean } | "separator";
+type Item = { label: string; href: string; current?: boolean | undefined; open?: string | undefined; lang?: string | undefined } | "separator";
 
 /** One menu of the menu bar. Its title is a link too, so the bar still leads somewhere without clio.js. */
-function Menu({ title, href, items }: { title: string; href: string; items: Item[] }) {
+function Menu({ title, href, items, side }: { title: string; href: string; items: Item[]; side?: boolean }) {
   return (
-    <li role="none">
+    <li role="none" class={side ? "side" : undefined}>
       <a role="menuitem" aria-haspopup="true" aria-expanded="false" href={href}>
         {title}
       </a>
@@ -196,7 +222,7 @@ function Menu({ title, href, items }: { title: string; href: string; items: Item
             <li role="separator" />
           ) : (
             <li role="none">
-              <a role="menuitem" href={item.href} class={item.current ? "checked" : undefined} aria-current={item.current ? "page" : undefined}>
+              <a role="menuitem" href={item.href} class={item.current ? "checked" : undefined} aria-current={item.current ? "page" : undefined} data-open={item.open} lang={item.lang} hreflang={item.lang}>
                 {item.label}
               </a>
             </li>
@@ -208,14 +234,14 @@ function Menu({ title, href, items }: { title: string; href: string; items: Item
 }
 
 /** A window of the site. The first window of a page is the active one and carries the h1. */
-function Window({ id, title, first, close, children }: { id: string; title: string; first?: boolean; close?: boolean; children: ComponentChildren }) {
+function Window({ id, title, first, close, home, children }: { id: string; title: string; first?: boolean; close?: boolean; home?: string; children: ComponentChildren }) {
   const Title = first ? "h1" : "h2";
   return (
     <section id={id} class={first ? "window" : "window inactive"} aria-labelledby={`h-${id}`}>
       <div class="title-bar">
         {close && (
           <a class="close" href={fileOf("index")} data-html32="skip">
-            <span class="visually-hidden">Home</span>
+            <span class="visually-hidden">{home}</span>
           </a>
         )}
         <Title class="title" id={`h-${id}`}>
@@ -227,17 +253,157 @@ function Window({ id, title, first, close, children }: { id: string; title: stri
   );
 }
 
-export function Site({ pkg, components, examples, script, page }: SiteProps) {
+// The systems each era is measured from, oldest first, with the year that system shipped.
+const TIMELINE: ["system6" | "system7" | "drawingboard" | "platinum" | "nextstep", number][] = [
+  ["system6", 1991],
+  ["nextstep", 1992],
+  ["system7", 1996],
+  ["drawingboard", 1998],
+  ["platinum", 1999],
+];
+
+function ReadMe({ t, n, links, examples }: { t: Text; n: Counts; links: Links; examples: Record<string, ExampleModule> }) {
+  const r = t.readMe;
+  const live = (id: string): ComponentChildren => {
+    const mod = examples[id];
+    if (!mod) throw new Error(`site: no example for ${id}`);
+    return mod.default();
+  };
+  return (
+    <>
+      <p class="lede">{r.lede}</p>
+      <EraPopup t={t} />
+      <div class="example" data-html32="picture" data-html32-alt={`${t.example}window, dialog`}>
+        {live("window")}
+        {live("dialog")}
+      </div>
+      <h2>{r.packageTitle}</h2>
+      <ul>
+        {r.packageItems(n).map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      <h2 id="eras">{r.erasTitle}</h2>
+      <table class="evidence eras">
+        <thead>
+          <tr>
+            {r.erasHead.map((h) => (
+              <th scope="col">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {TIMELINE.map(([era, year]) => (
+            <tr>
+              <th scope="row">
+                <a href={`?era=${era}`} data-era-link={era}>
+                  {ERA[era]}
+                </a>
+              </th>
+              <td>
+                <code>{era === "nextstep" ? "clio.nextstep.css" : era}</code> {era === "system6" && `(${r.erasDefault})`}
+                {era === "nextstep" && `(${r.erasOwnFile})`}
+              </td>
+              <td>{r.measuredFrom[era]}</td>
+              <td>{year}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>{r.erasNote}</p>
+      <p>{r.systemCss}</p>
+      <p id="for-agents">{r.agents(links)}</p>
+    </>
+  );
+}
+
+function Installer({ t, links }: { t: Text; links: Links }) {
+  const i = t.installer;
+  return (
+    <>
+      <form class="installer clio" data-name={links.name} data-version={links.version} data-html32="skip" hidden>
+        <div class="field-row">
+          <label for="install-mode">{i.mode}</label>
+          <select id="install-mode" autocomplete="off">
+            <option value="easy" selected>
+              {i.easy}
+            </option>
+            <option value="custom">{i.custom}</option>
+          </select>
+        </div>
+        <fieldset id="install-options" hidden>
+          <legend>{i.options}</legend>
+          <div class="field-row">
+            <label for="install-use">{i.use}</label>
+            <select id="install-use" autocomplete="off">
+              {USES.map((u) => (
+                <option value={u} selected={u === "html"}>
+                  {i.uses[u]}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="install-sheet">{i.sheet}</label>
+            <select id="install-sheet" autocomplete="off">
+              {SHEETS.map((s) => (
+                <option value={s} selected={s === "all"}>
+                  {i.sheets[s]}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div class="field-row">
+            <label>
+              <input type="checkbox" id="install-js" autocomplete="off" /> {i.js}
+            </label>
+          </div>
+        </fieldset>
+      </form>
+      <div class="snippet install-snippet">
+        <div class="snippet-bar clio" data-html32="skip">
+          <button type="button" class="copy" data-copy="install-code" data-done={t.copied}>
+            {t.copy}
+          </button>
+        </div>
+        <pre id="install-code">
+          <code>{installCode({ use: "html", sheet: "all", js: false, name: links.name, version: links.version })}</code>
+        </pre>
+      </div>
+      <p>{i.easyNote}</p>
+      <p>{i.filesNote}</p>
+    </>
+  );
+}
+
+function About({ t, links }: { t: Text; links: Links }) {
+  return (
+    <>
+      <p>{t.about.version(links.version)}</p>
+      {t.about.body(links)}
+    </>
+  );
+}
+
+export function Site({ pkg, components, examples, script, page, lang }: SiteProps) {
+  const t = TEXT[lang.id];
+  if (!t) throw new Error(`site: no text for ${lang.id}`);
   const home = page === "index";
   const current = components.find((c) => c.id === page);
   if (!home && !current) throw new Error(`site: no page "${page}"`);
   const site = pkg.homepage;
-  const url = home ? site : `${site}${fileOf(page)}`;
-  const title = current ? `${current.name} — clio.css` : TITLE;
-  const description = current ? describe(current) : DESCRIPTION;
+  const root = lang.dir ? "../" : "";
+  const file = home ? "" : fileOf(page);
+  const url = `${site}${lang.dir}${file}`;
+  const title = current ? t.pageTitle(current.name) : t.title;
+  const description = current ? clip(t.pageDescription(current.name, t.prose?.[current.id]?.summary ?? current.summary)) : t.description;
   const repo = pkg.repository.url.replace(/^git\+/, "").replace(/\.git$/, "");
-  const nav = groups(components);
+  const links: Links = { repo, root, name: pkg.name, version: pkg.version };
+  const nav = groups(components).map((g) => ({ ...g, ...t.groups[g.id as keyof Text["groups"]] }));
   const index = fileOf("index");
+  const langs = built();
+  const n: Counts = { components: components.length, rows: 0, measured: 0, inferred: 0, adapted: 0, "third-party": 0 };
+  for (const c of components) for (const e of c.evidence) (n.rows++, n[e.status as EvidenceStatus]++);
   const jsonld = {
     "@context": "https://schema.org",
     "@graph": [
@@ -245,7 +411,7 @@ export function Site({ pkg, components, examples, script, page }: SiteProps) {
         "@type": "SoftwareSourceCode",
         "@id": `${site}#software`,
         name: "clio.css",
-        description: DESCRIPTION,
+        description: t.description,
         url: site,
         codeRepository: repo,
         programmingLanguage: "CSS",
@@ -254,29 +420,31 @@ export function Site({ pkg, components, examples, script, page }: SiteProps) {
         keywords: pkg.keywords.join(", "),
         runtimePlatform: "Web browsers",
         isAccessibleForFree: true,
-        hasPart: components.map((c) => ({ "@type": "WebPage", name: c.name, url: `${site}${fileOf(c.id)}` })),
+        hasPart: components.map((c) => ({ "@type": "WebPage", name: c.name, url: `${site}${lang.dir}${fileOf(c.id)}` })),
       },
-      { "@type": "WebSite", "@id": `${site}#site`, name: "clio.css", url: site, inLanguage: "en" },
+      { "@type": "WebSite", "@id": `${site}#site`, name: "clio.css", url: site, inLanguage: langs.map((l) => l.tag) },
     ],
   };
   const pageld = current && {
     "@context": "https://schema.org",
     "@type": "TechArticle",
     headline: current.name,
-    description: current.summary,
+    description: t.prose?.[current.id]?.summary ?? current.summary,
     url,
-    inLanguage: "en",
+    inLanguage: lang.tag,
     isPartOf: { "@id": `${site}#site` },
     about: { "@id": `${site}#software` },
   };
   return (
-    <html lang="en" data-era="system6" class="clio-scrollbars">
+    <html lang={lang.tag} data-era="system6" class="clio-scrollbars">
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <title>{title}</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={url} />
+        {langs.length > 1 && langs.map((l) => <link rel="alternate" hreflang={l.tag} href={`${site}${l.dir}${file}`} />)}
+        {langs.length > 1 && <link rel="alternate" hreflang="x-default" href={`${site}${file}`} />}
         <meta name="color-scheme" content="light" />
         <meta name="theme-color" content="#ffffff" />
         <meta property="og:type" content="website" />
@@ -287,19 +455,19 @@ export function Site({ pkg, components, examples, script, page }: SiteProps) {
         <meta property="og:image" content={`${site}og.png`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="A System 6 window and a Mac OS 9 Platinum window drawn with clio.css" />
+        <meta property="og:image:alt" content={t.ogAlt} />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt" />
-        <link rel="alternate" type="application/json" title="Component index" href="components.json" />
-        <link rel="stylesheet" href="dist/clio.css" id="clio-sheet" />
+        <link rel="alternate" type="text/plain" title="llms.txt" href={`${root}llms.txt`} />
+        <link rel="alternate" type="application/json" title="Component index" href={`${root}components.json`} />
+        <link rel="stylesheet" href={`${root}dist/clio.css`} id="clio-sheet" />
         <script dangerouslySetInnerHTML={{ __html: (home ? redirect(components.map((c) => c.id)) : "") + EARLY_ERA }} />
-        <script src="dist/clio.js" defer />
+        <script src={`${root}dist/clio.js`} defer />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageld ?? jsonld) }} />
         <style dangerouslySetInnerHTML={{ __html: css }} />
       </head>
       <body>
         <a class="skip clio" href="#main" data-html32="skip">
-          Skip to the page
+          {t.skip}
         </a>
         <header class="bar" data-html32="skip">
           {/* biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: the ARIA role is part of clio.css's markup contract (clio.js and the stylesheet select on it) */}
@@ -308,11 +476,14 @@ export function Site({ pkg, components, examples, script, page }: SiteProps) {
               title="clio.css"
               href={index}
               items={[
-                { label: "Home", href: index, current: home },
-                { label: "Get started", href: `${index}#start` },
-                { label: "Evidence policy", href: `${index}#evidence-policy` },
-                { label: "For AI agents", href: `${index}#for-agents` },
-                { label: "For 1990s browsers", href: "retro/index.html" },
+                { label: t.menu.about, href: `${index}#about`, open: home ? undefined : "about-box" },
+                "separator",
+                { label: t.menu.home, href: index, current: home },
+                { label: t.menu.readMe, href: `${index}#start` },
+                { label: t.menu.installer, href: `${index}#install` },
+                { label: t.menu.evidence, href: `${index}#evidence-policy` },
+                { label: t.menu.find, href: `${index}#components`, open: "find-box" },
+                { label: t.menu.retro, href: `${root}retro/${lang.dir}index.html` },
                 "separator",
                 { label: "GitHub", href: repo },
                 { label: "npm", href: `https://www.npmjs.com/package/${pkg.name}` },
@@ -321,52 +492,32 @@ export function Site({ pkg, components, examples, script, page }: SiteProps) {
             {nav.map((g) => (
               <Menu title={g.menu} href={`${index}#${g.id}`} items={g.components.map((c) => ({ label: c.name, href: fileOf(c.id), current: c.id === page }))} />
             ))}
+            {langs.length > 1 && (
+              <Menu side title={lang.label} href={`${root}${lang.dir}${file || index}`} items={langs.map((l) => ({ label: l.label, href: `${root}${l.dir}${file || index}`, current: l.id === lang.id, lang: l.tag }))} />
+            )}
           </ul>
         </header>
 
         <div class="desk">
           <main id="main">
             {current ? (
-              <Window id={current.id} title={current.name} first close>
-                <ComponentDoc c={current} mod={examples[current.id]} />
-              </Window>
+              <>
+                <Window id={current.id} title={current.name} first close home={t.menu.home}>
+                  <ComponentDoc t={t} c={current} mod={examples[current.id]} />
+                </Window>
+                <Window id="info" title={t.info.title(current.name)}>
+                  <ComponentInfo t={t} c={current} />
+                </Window>
+              </>
             ) : (
               <>
-                <Window id="start" title="clio.css" first>
-                  <p class="lede">
-                    A CSS library for Classic Mac OS and NeXTSTEP interfaces: <strong>System 6</strong>, <strong>System 7</strong>, Mac OS 8.5’s withdrawn{" "}
-                    <strong>Drawing Board</strong> theme, <strong>Mac OS 8/9 Platinum</strong> and <strong>NeXTSTEP 3.3</strong> (its own file). Windows, menus, buttons, check
-                    boxes, pop-up menus, scroll bars and dialogs, drawn with CSS and small SVGs. Every value is traced to measured pixels or marked as inferred. No JavaScript, no
-                    screenshots or Apple fonts. MIT.
-                  </p>
-                  <EraPopup />
-                  <h2>Get started</h2>
-                  <div class="install">
-                    <pre>
-                      <code>npm install {pkg.name}</code>
-                    </pre>
-                    <pre>
-                      <code>{`<link rel="stylesheet" href="https://unpkg.com/${pkg.name}@${pkg.version}/dist/clio.css">`}</code>
-                    </pre>
-                    <p>Optional behaviour (held controls, Return and Esc in dialogs, scroll bars with the era's fixed scroll box):</p>
-                    <pre>
-                      <code>{`<script src="https://unpkg.com/${pkg.name}@${pkg.version}/dist/clio.js" defer></script>`}</code>
-                    </pre>
-                  </div>
-                  <p>
-                    <code>clio.css</code> draws System 6 by default. Put <code>data-era="system7"</code>, <code>data-era="drawingboard"</code> or <code>data-era="platinum"</code>{" "}
-                    on <code>{"<html>"}</code>, or on any element, to switch everything inside it to that era. <code>clio.system6.css</code>, <code>clio.system7.css</code>,{" "}
-                    <code>clio.drawingboard.css</code> and <code>clio.platinum.css</code> are single-era builds. Every rule uses <code>:where()</code> or a single class, so your
-                    own CSS always wins, and every value is a <code>--clio-*</code> custom property.
-                  </p>
-                  <p>
-                    Coming from system.css? Its markup works unchanged: <code>.window</code>, <code>.title-bar</code> with <code>button.close</code> and{" "}
-                    <code>button.resize</code>, <code>.details-bar</code>, <code>.window-pane</code>, <code>.btn</code>, <code>.btn-default</code>,{" "}
-                    <code>.standard-dialog</code>, <code>.modal-dialog</code>, <code>.alert-box</code>, <code>.field-row</code> and <code>role="menu-bar"</code> menus.
-                  </p>
+                <Window id="start" title={t.readMe.title} first>
+                  <ReadMe t={t} n={n} links={links} examples={examples} />
                 </Window>
-
-                <Window id="components" title="Components">
+                <Window id="install" title={t.installer.title}>
+                  <Installer t={t} links={links} />
+                </Window>
+                <Window id="components" title={t.components}>
                   {nav.map((g) => (
                     <>
                       <h3 id={g.id}>{g.title}</h3>
@@ -376,69 +527,34 @@ export function Site({ pkg, components, examples, script, page }: SiteProps) {
                             <dt>
                               <a href={fileOf(c.id)}>{c.name}</a>
                             </dt>
-                            <dd>{c.summary}</dd>
+                            <dd>{t.prose?.[c.id]?.summary ?? c.summary}</dd>
                           </>
                         ))}
                       </dl>
                     </>
                   ))}
                 </Window>
-
-                <Window id="evidence-policy" title="Evidence policy">
-                  <p>
-                    The values come from <a href="https://github.com/surfine/AI-System-6">AI System 6</a>, a writing desktop that recreates these eras and measures them against
-                    real screens: System 6.0.8, System 7.5.3 and Mac OS 8.5 (with the 8.5b6 Drawing Board theme) in the Infinite Mac emulator, and Mac OS 9.0 in Infinite Mac and
-                    from GUIdebook captures. Each value carries one of four labels:
-                  </p>
-                  <ul>
-                    <li>
-                      <span class="status status-measured">Measured</span> read from real pixels of the era.
-                    </li>
-                    <li>
-                      <span class="status status-inferred">Inferred</span> reasoned from documentation or behaviour, not yet measured.
-                    </li>
-                    <li>
-                      <span class="status status-adapted">Adapted</span> a deliberate change for the web: touch sizes, keyboard focus, contrast.
-                    </li>
-                    <li>
-                      <span class="status status-third-party">Third-party</span> art or a font from a named, licensed project.
-                    </li>
-                  </ul>
-                  <p>
-                    clio.css ships no screenshots, icons, logos or Apple fonts; screenshots stay evidence only. Small control parts for System 7, Mac OS 9 and Drawing Board
-                    (boxes, arrows, check boxes, tab ends) are redrawn pixel for pixel by a script, from measured pixels or the theme’s own resources, and labelled in the
-                    evidence; large textures are not reproduced. The fonts are ChicagoFLF (public domain) and Asap (SIL Open Font License). The full table is in{" "}
-                    <a href={`${repo}/blob/main/EVIDENCE.md`}>EVIDENCE.md</a>.
-                  </p>
+                <Window id="evidence-policy" title={t.policy.title}>
+                  {t.policy.body(links)}
                 </Window>
-
-                <Window id="for-agents" title="For AI agents">
-                  <p>
-                    Machine-readable entry points: <a href="llms.txt">llms.txt</a> (summary and links), <a href="llms-full.txt">llms-full.txt</a> (every component's markup and the
-                    full stylesheet) and <a href="components.json">components.json</a> (selectors, tokens, markup and evidence per component).
-                  </p>
+                <Window id="about" title={t.about.title}>
+                  <About t={t} links={links} />
                 </Window>
               </>
             )}
-            <footer class="legal clio">
-              <p>
-                clio.css {pkg.version} · MIT · Not affiliated with or endorsed by Apple Inc. Macintosh, Mac OS and Chicago are trademarks of Apple Inc., named here only to
-                describe the eras recreated.
-              </p>
-            </footer>
           </main>
 
           <nav class="window inactive contents" aria-labelledby="h-contents" data-html32="skip">
             <div class="title-bar">
               <h2 class="title" id="h-contents">
-                Contents
+                {t.contents}
               </h2>
             </div>
             <div class="window-pane">
               <ul class="listbox">
                 <li class={home ? "selected" : undefined}>
                   <a href={index} aria-current={home ? "page" : undefined}>
-                    Home
+                    {t.menu.home}
                   </a>
                 </li>
                 {nav.map((g) => (
@@ -457,6 +573,49 @@ export function Site({ pkg, components, examples, script, page }: SiteProps) {
             </div>
           </nav>
         </div>
+
+        {!home && (
+          <dialog id="about-box" class="modal-dialog site-dialog" aria-labelledby="h-about-box" data-html32="skip">
+            <p class="heading" id="h-about-box">
+              {t.about.title}
+            </p>
+            <About t={t} links={links} />
+            <form method="dialog" class="dialog-buttons">
+              <button type="submit" class="default">
+                {t.about.ok}
+              </button>
+            </form>
+          </dialog>
+        )}
+        <dialog
+          id="find-box"
+          class="modal-dialog site-dialog"
+          aria-labelledby="h-find-box"
+          data-html32="skip"
+          data-index={`${root}components.json`}
+          data-none={t.find.none}
+          data-failed={t.find.failed}
+          data-component={t.find.kinds.component}
+          data-token={t.find.kinds.token}
+          data-evidence={t.find.kinds.evidence}
+        >
+          <p class="heading" id="h-find-box">
+            {t.find.title}
+          </p>
+          <div class="field-row">
+            <label for="find-q">{t.find.label}</label>
+            <input type="search" id="find-q" autocomplete="off" spellcheck={false} />
+          </div>
+          <p class="find-hint" aria-live="polite">
+            {t.find.hint}
+          </p>
+          <ul class="listbox find-results" hidden />
+          <form method="dialog" class="dialog-buttons">
+            <button type="submit" class="default">
+              {t.find.done}
+            </button>
+          </form>
+        </dialog>
 
         <script dangerouslySetInnerHTML={{ __html: script }} />
       </body>

@@ -1,33 +1,174 @@
-// The site's behaviour: the era pop-up and the copy buttons. tooling/build-site.ts bundles this with
+// The site's behaviour: the era pop-up, the copy buttons, the Installer's options, the token values
+// in a component's Info window, and the About and Find boxes. tooling/build-site.ts bundles this with
 // Vite and inlines the result at the end of every page. The era itself is applied before the first
 // paint by the script in <head> (Site.tsx, EARLY_ERA); this file keeps the pop-up in step with it.
+import { type Sheet, type Use, installCode } from "./install.ts";
+
 const root = document.documentElement;
+const $ = <T extends HTMLElement>(id: string): T | null => document.getElementById(id) as T | null;
 // NeXTSTEP ships in its own file (clio.nextstep.css): the page swaps stylesheets for it.
-const sheet = document.getElementById("clio-sheet");
+const sheet = $<HTMLLinkElement>("clio-sheet");
+const popup = document.querySelector<HTMLSelectElement>("select#era");
+
+/* ---- Info: each token's value in the chosen era ---- */
+const tokens = document.querySelector<HTMLElement>("dd[data-tokens]");
+function readTokens(): void {
+  const stage = document.querySelector(".example");
+  if (!tokens || !stage) return;
+  // a token may be declared on the component itself, not on the page: read it where it first has a value
+  const places = [...stage.querySelectorAll("*"), stage].map((e) => getComputedStyle(e));
+  for (const cell of tokens.querySelectorAll<HTMLElement>("td[data-token]")) {
+    const name = cell.getAttribute("data-token") as string;
+    const value = places.map((s) => s.getPropertyValue(name).trim()).find(Boolean) ?? "";
+    cell.textContent = value.length > 72 ? `${value.slice(0, 70)}…` : value || "—";
+    cell.title = value.length > 72 ? value : "";
+  }
+}
+if (tokens) {
+  const [name, value] = (tokens.getAttribute("data-tokens") as string).split("|");
+  const table = document.createElement("table");
+  table.className = "evidence tokens";
+  table.innerHTML = `<thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody></tbody>`;
+  const heads = table.querySelectorAll("th");
+  (heads[0] as HTMLElement).textContent = name ?? "";
+  (heads[1] as HTMLElement).textContent = value ?? "";
+  for (const code of tokens.querySelectorAll("code")) {
+    const row = (table.tBodies[0] as HTMLTableSectionElement).insertRow();
+    row.insertCell().append(code.cloneNode(true));
+    row.insertCell().setAttribute("data-token", code.textContent ?? "");
+  }
+  tokens.replaceChildren(table);
+  readTokens();
+}
+
+/* ---- Era ---- */
 function set(era: string): void {
   root.setAttribute("data-era", ["platinum", "system7", "drawingboard", "nextstep"].indexOf(era) >= 0 ? era : "system6");
-  const href = era === "nextstep" ? "dist/clio.nextstep.css" : "dist/clio.css";
-  if (sheet && sheet.getAttribute("href") !== href) sheet.setAttribute("href", href);
+  const now = sheet?.getAttribute("href") ?? "";
+  const href = now.replace(/clio(\.nextstep)?\.css$/, era === "nextstep" ? "clio.nextstep.css" : "clio.css");
+  if (sheet && now !== href) {
+    sheet.addEventListener("load", readTokens, { once: true });
+    sheet.setAttribute("href", href);
+  }
+  if (popup) popup.value = root.getAttribute("data-era") as string;
+  try {
+    localStorage.setItem("clio-era", era);
+  } catch {}
+  readTokens();
 }
-const popup = document.querySelector<HTMLSelectElement>("select#era");
 if (popup) {
   popup.value = root.getAttribute("data-era") ?? "system6";
-  popup.addEventListener("change", () => {
-    set(popup.value);
-    try {
-      localStorage.setItem("clio-era", popup.value);
-    } catch {}
+  popup.addEventListener("change", () => set(popup.value));
+}
+for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-era-link]")) {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    set(link.getAttribute("data-era-link") as string);
   });
 }
+
+/* ---- Copy ---- */
 document.querySelectorAll<HTMLButtonElement>("button.copy").forEach((button) => {
+  const label = button.textContent;
   button.addEventListener("click", () => {
-    const text = document.getElementById(button.getAttribute("data-copy") as string)?.textContent ?? "";
+    const text = $(button.getAttribute("data-copy") as string)?.textContent ?? "";
     const done = (): void => {
-      button.textContent = "Copied";
+      button.textContent = button.getAttribute("data-done");
       setTimeout(() => {
-        button.textContent = "Copy HTML";
+        button.textContent = label;
       }, 1500);
     };
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {});
   });
 });
+
+/* ---- Installer ---- */
+const installer = document.querySelector<HTMLFormElement>("form.installer");
+if (installer) {
+  const mode = $<HTMLSelectElement>("install-mode"), options = $<HTMLFieldSetElement>("install-options");
+  const use = $<HTMLSelectElement>("install-use"), which = $<HTMLSelectElement>("install-sheet"), js = $<HTMLInputElement>("install-js");
+  const code = document.querySelector("#install-code code");
+  const write = (): void => {
+    if (!mode || !options || !use || !which || !js || !code) return;
+    const custom = mode.value === "custom";
+    options.hidden = !custom;
+    code.textContent = installCode({
+      use: custom ? (use.value as Use) : "html",
+      sheet: custom ? (which.value as Sheet) : "all",
+      js: custom && js.checked,
+      name: installer.getAttribute("data-name") as string,
+      version: installer.getAttribute("data-version") as string,
+    });
+  };
+  installer.hidden = false;
+  installer.addEventListener("change", write);
+  installer.addEventListener("submit", (e) => e.preventDefault());
+  write();
+}
+
+/* ---- About and Find: a menu item with data-open opens the box of that id ---- */
+for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-open]")) {
+  const box = $<HTMLDialogElement>(link.getAttribute("data-open") as string);
+  if (!box?.showModal) continue;
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (!box.open) box.showModal();
+    box.querySelector<HTMLInputElement>("input")?.select();
+  });
+}
+
+type Entry = { kind: "component" | "token" | "evidence"; text: string; where: string; href: string };
+const find = $<HTMLDialogElement>("find-box");
+if (find) {
+  const q = $<HTMLInputElement>("find-q") as HTMLInputElement;
+  const hint = find.querySelector(".find-hint") as HTMLElement, list = find.querySelector(".find-results") as HTMLElement;
+  const start = hint.textContent;
+  let index: Entry[] | undefined, loading: Promise<void> | undefined;
+  const load = (): Promise<void> =>
+    (loading ??= fetch(find.getAttribute("data-index") as string)
+      .then((r) => r.json())
+      .then((d: { components: { id: string; name: string; summary: string; selectors: string[]; tokens: string[]; evidence: { claim: string }[] }[] }) => {
+        // components first, then tokens, then evidence rows
+        index = [
+          ...d.components.map((c) => ({ kind: "component" as const, text: `${c.name} ${c.summary} ${c.selectors.join(" ")}`, where: c.name, href: `${c.id}.html` })),
+          ...d.components.flatMap((c) => c.tokens.map((t) => ({ kind: "token" as const, text: t, where: c.name, href: `${c.id}.html#info` }))),
+          ...d.components.flatMap((c) => c.evidence.map((e) => ({ kind: "evidence" as const, text: e.claim, where: c.name, href: `${c.id}.html#info` }))),
+        ];
+      }));
+  const show = (): void => {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length || !index) {
+      list.hidden = true;
+      hint.hidden = false;
+      hint.textContent = start;
+      return;
+    }
+    const hits = index.filter((e) => words.every((w) => e.text.toLowerCase().includes(w))).slice(0, 40);
+    list.replaceChildren(
+      ...hits.map((e) => {
+        const li = document.createElement("li"), a = document.createElement("a"), kind = document.createElement("span");
+        kind.className = "find-kind";
+        kind.textContent = `${find.getAttribute(`data-${e.kind}`)}: `;
+        a.href = e.href;
+        a.append(kind, e.kind === "component" ? e.where : `${e.text.length > 90 ? `${e.text.slice(0, 88)}…` : e.text} (${e.where})`);
+        li.append(a);
+        return li;
+      }),
+    );
+    list.hidden = !hits.length;
+    hint.hidden = !!hits.length;
+    hint.textContent = find.getAttribute("data-none");
+  };
+  q.addEventListener("focus", () => {
+    load().then(show, () => {
+      hint.textContent = find.getAttribute("data-failed");
+    });
+  });
+  q.addEventListener("input", show);
+  // Return opens the first result; it does not press Done (clio.js leaves a handled key alone)
+  q.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    list.querySelector<HTMLAnchorElement>("a")?.click();
+  });
+}

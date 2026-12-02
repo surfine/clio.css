@@ -643,7 +643,7 @@ async function sliceSegment(seg, from) {
 
 function nativeHTML(html, from, mode) {
   return inlineStyleToHTML32(html)
-    .replace(/<[a-z][^>]*>/gi, tag => tag.replace(/\s(class|id|data-seg|data-html32(?:-alt)?|aria-[a-z]+|role)="[^"]*"/gi, ""))
+    .replace(/<[a-z][^>]*>/gi, tag => tag.replace(/\s(class|id|data-(?!h32=)[a-z0-9-]+|aria-[a-z]+|role)="[^"]*"/gi, ""))
     .replace(/<a\s([^>]*?)href="([^"]*)"([^>]*)>/gi, (m, a, h, b) => { const u = resolveHref(h, from, mode); return u ? `<a ${a}href="${esc(u)}"${b}${TOP}>` : `<a ${a}${b}>`; })
     .replace(/<img\s([^>]*?)src="([^"]*)"([^>]*)>/gi, (m, a, s, b) => {
       const pic = (a + b).match(/data-h32="([^"]+)"/);
