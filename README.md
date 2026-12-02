@@ -315,6 +315,17 @@ frameworks by `npm test` and, from the packed tarballs, by `npm run verify`. The
 controlled components with no behaviour of their own: load clio.css beside them, and clio.js
 for behaviour.
 
+## Old browsers: clio.html32
+
+```bash
+npx clio-html32 --src ./site --out ./dist-html32 --era system7 --check-links
+```
+
+[`clio.html32`](packages/clio-html32/README.md) converts a static site into HTML 3.2 and GIFs
+for Netscape 3/4 and Internet Explorer 3–5 on a real Classic Mac: no script, no CSS. Windows,
+title bars and menus are cut from clio.css in any of the five eras. It needs Chromium (through
+Playwright) and ffmpeg. Its own version number starts at 0.1.0.
+
 ## Theming
 
 Tokens are declared on `:root` (System 6) and re-declared under `[data-era="system7"]`,

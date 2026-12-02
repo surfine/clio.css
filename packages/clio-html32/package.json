@@ -1,0 +1,54 @@
+{
+  "name": "clio.html32",
+  "version": "0.1.0",
+  "description": "Convert a static site into HTML 3.2 and GIFs drawn with clio.css, for Netscape 3/4 and Internet Explorer 3-5 on System 6, System 7, Mac OS 8/9 and NeXTSTEP: no script, no CSS.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "clio-html32": "./bin/clio-html32.mjs"
+  },
+  "exports": {
+    "./worker": "./worker/pages-worker.js",
+    "./chrome": "./src/chrome.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "worker",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "clio.css": "^2.0.2",
+    "playwright": "^1.63.0"
+  },
+  "homepage": "https://github.com/surfine/clio.css/tree/main/packages/clio-html32#readme",
+  "bugs": {
+    "url": "https://github.com/surfine/clio.css/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/surfine/clio.css.git",
+    "directory": "packages/clio-html32"
+  },
+  "keywords": [
+    "clio.css",
+    "html32",
+    "classic mac os",
+    "system 6",
+    "system 7",
+    "mac os 9",
+    "platinum",
+    "nextstep",
+    "netscape",
+    "retro",
+    "static site"
+  ],
+  "scripts": {
+    "prepublishOnly": "node ../../tooling/release-guard.ts --stamp"
+  }
+}
