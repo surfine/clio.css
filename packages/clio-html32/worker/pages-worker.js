@@ -5,7 +5,8 @@
 // ?win=main|nav|tips|news switches the active window on index.html;
 // ?era=system6|system7|platinum|drawingboard|nextstep switches the look (from the User-Agent if unset).
 // Pages carry markers (see src/chrome.mjs); for each request the worker rebuilds the menu bar and
-// every window frame from art/eras.json around the same page body.
+// every window frame from art/eras.json around the same page body, and points content pictures at
+// the copies made for that era (1-bit for System 6, colour for the others).
 import { windowFrame, menuHTML, pageBody } from "../src/chrome.mjs";
 
 const ERAS = ["system6", "system7", "platinum", "drawingboard", "nextstep"];
@@ -37,7 +38,9 @@ function fromLatin1(s) {
 const sp = (w, h) => `<img src="/art/sp.gif" width=${w} height=${h} alt="">`;
 
 function rebuild(html, cfg, { path, win, menuKey, subst, fallback }) {
-  let out = html.replace(/<body bgcolor="[^"]*"(?:\s+background="[^"]*")?/i,
+  let out = html;
+  if (cfg.images && cfg.images !== "i") out = out.replace(/(<img [^>]*?src=")\/i\//g, `$1/${cfg.images}/`);
+  out = out.replace(/<body bgcolor="[^"]*"(?:\s+background="[^"]*")?/i,
     `<body bgcolor="${cfg.deskBg}"${cfg.deskTile ? ` background="${cfg.deskTile}"` : ""}`);
   out = out.replace(/<!--W k=(\w+)(?: h=(\S+))? a=(\d) w=(\d+)-->([\s\S]*?)<!--\/W-->/g, (all, key, titleHref, a, w, block) => {
     const parts = cfg.titles?.[key], body = block.match(/<!--B-->([\s\S]*)<!--\/B-->/);
@@ -65,7 +68,7 @@ export default {
 
     const inFrame = path.startsWith("/n/");
     if (inFrame) path = path.slice(2);
-    if (!isPage || /^\/(f|g|i|art)\//.test(path)) return asset(path);
+    if (!isPage || /^\/(f|g|i|i1|ic|art)\//.test(path)) return asset(path);
 
     const cookieHeader = h.get("cookie") || "";
     const q = u.searchParams.get("cjk");
@@ -90,7 +93,7 @@ export default {
     const isNS3 = /^Mozilla\/[23]\./.test(ua) && !/MSIE/.test(ua);
     const needFrameset = !inFrame && isNS3;
     if (needFrameset && u.search) {
-      const frameHTML = `<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN"><html><head><title>Classic Mac</title></head>` +
+      const frameHTML = `<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN"><html><head><title>${(await getEras(env, u))?.title || "Classic Mac"}</title></head>` +
         `<frameset rows="100%,*" border=0 frameborder=0 framespacing=0><frame src="/n${path}${u.search}" marginwidth=1 marginheight=1 scrolling=auto noresize><frame src="/blank.html" scrolling=no noresize></frameset></html>`;
       const headers = new Headers({ "Content-Type": "text/html; charset=iso-8859-1", "Cache-Control": "no-cache", Vary: "User-Agent, Accept-Language, Cookie" });
       for (const c of cookies) headers.append("Set-Cookie", c);
@@ -116,7 +119,7 @@ export default {
         if (href === "__CLOSE_MENU__") return path + (keep ? `?${keep}` : "");
         if (href === "__IMG_MODE__") return `${rawPage}?cjk=img`;
         if (href === "__TEXT_MODE__") return `/t${rawPage}?cjk=text`;
-        if (href === "__ORIGIN_PAGE__") return `http://classicmac.top${rawPage}`;
+        if (href === "__ORIGIN_PAGE__") return `${(data.origin || "http://classicmac.top/").replace(/\/$/, "")}${rawPage}`;
         if (href.startsWith("__ERA_")) return `${path}?era=${href.slice(6, -2)}${keep ? `&${keep}` : ""}`;
         if (href.startsWith("?menu=")) return `${path}?${keep ? `${keep}&` : ""}${href.slice(1)}`;
         return href;

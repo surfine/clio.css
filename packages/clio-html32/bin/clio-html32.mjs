@@ -17,6 +17,7 @@ Options:
   --out <dir>       Output directory (default: ./dist-html32; emptied first)
   --base <path>     URL path the output is served from (default: /)
   --origin <url>    Original site, for links to files that are not converted (default: http://classicmac.top/)
+  --config <file>   Settings: title, menus, skip, pictureQuery (default: html32.json in --src; see README)
   --era <name>      system6 | system7 | platinum | drawingboard | nextstep (default: system7)
   --clio <file>     clio.css stylesheet to draw with (default: the installed clio.css for --era)
   --depth <mode>    Content image colours: auto | 1bit | 16 | 64 (default: 1bit for system6, else auto)
@@ -27,8 +28,7 @@ Options:
   -v, --version     Print the version
   -h, --help        Show this help
 
-Needs ffmpeg and ffprobe on PATH, iconv for GB2312/Big5 pages, and Chromium for Playwright
-(npx playwright install chromium).
+Needs Chromium for Playwright (npx playwright install chromium).
 `);
   exit(0);
 }

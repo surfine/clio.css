@@ -53,11 +53,11 @@ const Codes = ({ items, sep = " " }: { items: string[]; sep?: string }) => (
 function Example({ id, html, live, reserve, bare }: { id: string; html: string; live: ComponentChildren; reserve: number | undefined; bare: boolean | undefined }) {
   return (
     <>
-      <div class="example" style={reserve ? `min-height: ${reserve}px` : undefined}>
+      <div class="example" data-html32="picture" data-html32-alt={`Example: ${id}`} style={reserve ? `min-height: ${reserve}px` : undefined}>
         {bare ? live : <div class="specimen clio">{live}</div>}
       </div>
       <div class="snippet">
-        <div class="snippet-bar clio">
+        <div class="snippet-bar clio" data-html32="skip">
           <button type="button" class="copy" data-copy={`code-${id}`}>
             Copy HTML
           </button>
@@ -166,7 +166,7 @@ const ERAS: [string, string][] = [
 /** The era switcher: the era's own pop-up menu. Every page has one, in its first window. */
 function EraPopup() {
   return (
-    <div class="field-row era clio">
+    <div class="field-row era clio" data-html32="skip">
       <label for="era">Era:</label>
       <select id="era" name="era" autocomplete="off">
         {ERAS.map(([value, label]) => (
@@ -214,7 +214,7 @@ function Window({ id, title, first, close, children }: { id: string; title: stri
     <section id={id} class={first ? "window" : "window inactive"} aria-labelledby={`h-${id}`}>
       <div class="title-bar">
         {close && (
-          <a class="close" href={fileOf("index")}>
+          <a class="close" href={fileOf("index")} data-html32="skip">
             <span class="visually-hidden">Home</span>
           </a>
         )}
@@ -298,10 +298,10 @@ export function Site({ pkg, components, examples, script, page }: SiteProps) {
         <style dangerouslySetInnerHTML={{ __html: css }} />
       </head>
       <body>
-        <a class="skip clio" href="#main">
+        <a class="skip clio" href="#main" data-html32="skip">
           Skip to the page
         </a>
-        <header class="bar">
+        <header class="bar" data-html32="skip">
           {/* biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: the ARIA role is part of clio.css's markup contract (clio.js and the stylesheet select on it) */}
           <ul class="menu-bar" role="menubar" aria-label="clio.css">
             <Menu
@@ -312,6 +312,7 @@ export function Site({ pkg, components, examples, script, page }: SiteProps) {
                 { label: "Get started", href: `${index}#start` },
                 { label: "Evidence policy", href: `${index}#evidence-policy` },
                 { label: "For AI agents", href: `${index}#for-agents` },
+                { label: "For 1990s browsers", href: "retro/index.html" },
                 "separator",
                 { label: "GitHub", href: repo },
                 { label: "npm", href: `https://www.npmjs.com/package/${pkg.name}` },
@@ -427,7 +428,7 @@ export function Site({ pkg, components, examples, script, page }: SiteProps) {
             </footer>
           </main>
 
-          <nav class="window inactive contents" aria-labelledby="h-contents">
+          <nav class="window inactive contents" aria-labelledby="h-contents" data-html32="skip">
             <div class="title-bar">
               <h2 class="title" id="h-contents">
                 Contents

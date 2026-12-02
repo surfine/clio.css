@@ -219,6 +219,32 @@ section("12. The host contract mirrors the index and the CSS");
   for (const x of c.components) for (const t of x.tokens) ok(anyDeclared.has(t) || optional.has(t) || fromJs(t), `${x.id} names ${t}, which no CSS declares`);
 }
 
+section("13. The retro edition (docs/retro) is HTML 3.2 and has every page");
+if (!existsSync(join(root, "docs/retro/index.html"))) {
+  // built only where Playwright's Chromium is installed (tooling/build-retro.ts says so in the build log)
+  ok(true, "");
+} else {
+  const base = `${new URL(JSON.parse(read("package.json")).homepage).pathname}retro/`;
+  const pages = ["index", ...components.map((c) => c.id)];
+  for (const id of pages) {
+    const f = `docs/retro/${id}.html`;
+    ok(existsSync(join(root, f)), `missing ${f}`);
+    if (!existsSync(join(root, f))) continue;
+    const html = readFileSync(join(root, f), "latin1");
+    ok(html.startsWith('<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">'), `${f}: not an HTML 3.2 document`);
+    ok(!/<script|<style|<link|<[a-z][^<>]*\s(class|style|data-[\w-]+)=/i.test(html.replace(/\salt="[^"]*"/g, "")), `${f}: has script, style sheet, class or data attributes`);
+    ok(!/[^\x00-\x7f]/.test(html) || /charset=(big5|gb2312)/.test(html), `${f}: bytes outside ASCII without a Chinese charset`);
+    for (const m of html.matchAll(/<(?:img|body|table|td)\b[^<>]*?\s(?:src|background)="([^"]+)"/g)) ok(m[1].startsWith(base) && existsSync(join(root, "docs/retro", m[1].slice(base.length))), `${f}: picture ${m[1]} is missing`);
+  }
+  // every example on the modern page is a picture on the retro page
+  for (const c of components) {
+    const modern = (read(`docs/${c.id}.html`).match(/data-html32="picture"/g) ?? []).length;
+    const parts = readdirSync(join(root, "docs/retro")).filter((n) => n === `${c.id}.html` || new RegExp(`^${c.id}_\\d+\\.html$`).test(n));
+    const drawn = parts.reduce((n, part) => n + (readFileSync(join(root, "docs/retro", part), "latin1").match(/alt="Example: /g) ?? []).length, 0);
+    ok(modern > 0 && drawn === modern, `docs/retro/${c.id}.html: ${drawn} example pictures for ${modern} examples`);
+  }
+}
+
 for (const [name, r] of sections) {
   test(`${name} (${r.checks} checks)`, () => {
     expect(r.checks).toBeGreaterThan(0);

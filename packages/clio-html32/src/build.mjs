@@ -2,12 +2,14 @@
 // for vintage Classic Mac browsers (Netscape 3/4, IE 3-5, System 6/7, Mac OS 8/9).
 import { chromium } from "playwright";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync, statSync, copyFileSync } from "node:fs";
-import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { join, dirname, relative, posix, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
 import { encodeGif } from "./gif.mjs";
+import { decodePng } from "./png.mjs";
+import { reduce, oneBit } from "./quantize.mjs";
+import { encodeText } from "./encode.mjs";
 import { checkLinks } from "./checklinks.mjs";
 import { downgradeHTML5, inlineStyleToHTML32 } from "./downgrade.mjs";
 import { esc, imgMap, windowFrame, menuHTML, pageBody } from "./chrome.mjs";
@@ -46,6 +48,14 @@ const PRESET = arg("preset", "auto");
 const CHECK_LINKS = flag("check-links");
 
 if (!SRC) { console.error("--src <site dir> is required"); process.exit(2); }
+// Site settings: --config <file>, else html32.json in the source site. All optional:
+//   title         the site's name (NeXTSTEP main menu title; default: the home page's title)
+//   menus         [{ label, items: [{ label, href } | { sep: true }] }]; href is a source page or a URL
+//   skip          source pages to leave out
+//   pictureQuery  added to a page's address when its data-html32="picture" elements are drawn,
+//                 with {era} replaced by --era (a clio.css site that takes ?era= draws them in that era)
+const configFile = arg("config", existsSync(join(SRC, "html32.json")) ? join(SRC, "html32.json") : "");
+const CONFIG = configFile ? JSON.parse(readFileSync(configFile, "utf8")) : {};
 if (!existsSync(CLIO)) { console.error(`clio.css not found at ${CLIO}`); process.exit(2); }
 
 const W = 680, TW = W - 2 - 16;
@@ -72,17 +82,30 @@ const walk = d => readdirSync(d).flatMap(n => {
   return statSync(p).isDirectory() ? walk(p) : [p];
 });
 const files = walk(SRC);
-const pagesSrc = files.filter(f => /\.html?$/i.test(f)).map(f => relative(SRC, f).split("\\").join("/")).sort();
+const pagesSrc = files.filter(f => /\.html?$/i.test(f)).map(f => relative(SRC, f).split("\\").join("/")).filter(f => !(CONFIG.skip || []).includes(f)).sort();
 const pageSet = new Set(pagesSrc);
 const decode = buf => {
   if (!buf.some(b => b > 127)) return { text: buf.toString("latin1"), enc: "us-ascii" };
+  // UTF-8 (bytes of another charset are almost never valid UTF-8): the page goes out in the old charset
+  // that holds more of its text, or as ASCII when it has no Chinese
+  try {
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(buf).replace(/^\ufeff/, "");
+    if (!/[\u2e80-\u9fff\uff00-\uffef\u3000-\u303f]/.test(text)) return { text, enc: "us-ascii" };
+    const missed = enc => (encodeText(text.replace(/[\x00-\x7f]/g, ""), enc).toString("latin1").match(/&#\d+;/g) || []).length;
+    return { text, enc: missed("big5") < missed("gb2312") ? "big5" : "gb2312" };
+  } catch { /* not UTF-8 */ }
   const score = t => { const n = t.match(/[^\x00-\x7f]/g) || []; return n.filter(c => /[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(c)).length / (n.length || 1); };
   const gb = new TextDecoder("gb18030").decode(buf), b5 = new TextDecoder("big5").decode(buf);
   return score(b5) > score(gb) + 0.1 ? { text: b5, enc: "big5" } : { text: gb, enc: "gb2312" };
 };
-const encodeOut = (s, enc) => enc === "us-ascii"
-  ? Buffer.from(s.replace(/[^\x00-\x7f]/g, c => `&#${c.codePointAt(0)};`), "latin1")
-  : spawnSync("iconv", ["-c", "-f", "UTF-8", "-t", enc === "big5" ? "BIG5" : "GB18030"], { input: s, maxBuffer: 1 << 26 }).stdout;
+// A page with no text outside ASCII is served as ISO 8859-1 to a Mac that reads it as Mac Roman, and
+// Netscape 3 knows no numeric reference above 255: typographic punctuation is written in ASCII.
+const PLAIN = { "\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "--", "\u2026": "...", "\u2192": "->", "\u2190": "<-",
+  "\u00d7": "x", "\u2318": "Cmd-", "\u2325": "Option-", "\u21e7": "Shift-", "\u2303": "Control-", "\u2022": "&#183;", "\u00a0": "&nbsp;", "\u2265": ">=", "\u2264": "<=", "\u2212": "-" };
+const encodeOut = (s, enc) => {
+  s = s.replace(/\ufffd/g, "");   // bytes the source's own charset does not define
+  return encodeText(enc === "us-ascii" ? s.replace(/[\u00a0-\u2318]/g, c => PLAIN[c] ?? c) : s, enc);
+};
 
 // ---- Renderer --------------------------------------------------------------------------------
 const browser = await chromium.launch();
@@ -116,17 +139,15 @@ async function loadEra(era) {
 }
 await loadEra(ERA);
 
-const ffmpegGif = (png, colors = 256) => execFileSync("ffmpeg", ["-loglevel", "error", "-f", "png_pipe", "-i", "-",
-  "-vf", `split[a][b];[a]palettegen=max_colors=${colors}:reserve_transparent=0:stats_mode=full[p];[b][p]paletteuse=dither=none`, "-f", "gif", "-"], { input: png, maxBuffer: 1 << 28 });
-const rawOf = png => execFileSync("ffmpeg", ["-loglevel", "error", "-f", "png_pipe", "-i", "-", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], { input: png, maxBuffer: 1 << 28 });
-const gifOfRaw = (raw, w, h, png) => encodeGif(raw, w, h) || ffmpegGif(png);
+const rawOf = png => decodePng(png).rgb;
+// Chrome and text have a handful of exact colours; a picture with more than 256 is cut to 256.
+const gifOf = (raw, w, h) => encodeGif(raw, w, h) || encodeGif(reduce(raw, w, h, 256), w, h);
 const gifBytes = new Map();
 function store(gif) {
   const hash = createHash("sha1").update(gif).digest("hex").slice(0, 16), url = `${BASE}g/${hash}.gif`;
   if (!gifBytes.has(url)) { writeFileSync(join(OUT, "g", hash + ".gif"), gif); gifBytes.set(url, gif.length); }
   return url;
 }
-const pngOfRaw = (raw, w, h) => execFileSync("ffmpeg", ["-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", `${w}x${h}`, "-i", "-", "-f", "image2pipe", "-vcodec", "png", "-"], { input: raw, maxBuffer: 1 << 28 });
 
 const memo = new Map();
 let stageQueue = Promise.resolve();
@@ -147,7 +168,7 @@ async function snapHTML(key, html, width = 0) {
       return { x: t.x, y: t.y, w: Math.ceil(t.width), h: Math.ceil(t.height), areas };
     });
     const png = await chrome.screenshot({ clip: { x: r.x, y: r.y, width: r.w, height: r.h } });
-    const out = { url: store(gifOfRaw(rawOf(png), r.w, r.h, png)), w: r.w, h: r.h, areas: r.areas };
+    const out = { url: store(gifOf(rawOf(png), r.w, r.h)), w: r.w, h: r.h, areas: r.areas };
     memo.set(key, out); return out;
   });
 }
@@ -156,7 +177,7 @@ const hex = (raw, W, x, y) => { const o = (y * W + x) * 3; return "#" + [raw[o],
 function crop(raw, W, x, y, w, h) {
   const rows = Buffer.alloc(w * h * 3);
   for (let r = 0; r < h; r++) raw.copy(rows, r * w * 3, ((y + r) * W + x) * 3, ((y + r) * W + x + w) * 3);
-  return { url: store(encodeGif(rows, w, h) || ffmpegGif(pngOfRaw(rows, w, h))), w, h };
+  return { url: store(gifOf(rows, w, h)), w, h };
 }
 // One clio.css window drawn on magenta, so whatever is not magenta around it is its shadow.
 async function windowShot(title, active, width) {
@@ -213,7 +234,8 @@ async function titleParts(era, title, active, width) {
 }
 const isClassicMacSite = PRESET === "classicmac" || (PRESET === "auto" && pageSet.has("index.html") && decode(readFileSync(join(SRC, "index.html"))).text.includes("犄角旮旯"));
 const staticOrHome = target => (pageSet.has(target) || (isClassicMacSite && target === "fonts.html")) ? `${BASE}${target}` : `${BASE}index.html`;
-// Carefully partitioned menu items with zero duplicates across all 5 menus.
+// The classicmac preset's menus. Other sites get theirs from the settings file, or one menu of
+// their pages (genericMenus, below).
 const MENU_DEFS = [
   { key: "file", label: "文件", alt: "File", staticHref: () => `${BASE}index.html`, items: [
     { label: "主页", alt: "Home", href: `${BASE}index.html` },
@@ -254,18 +276,19 @@ const MENU_DEFS = [
 // the last title; the page fills the rest with the bar's own colour. NeXTSTEP: the main menu panel.
 async function measureMenus(era) {
   const layout = ALL_ERAS[era].layout, col = layout === "column";
-  const defs = MENU_DEFS.map(({ key, label, alt, items }) => ({ key, label, alt, items }));
-  const shoot = async clip => { const png = await chrome.screenshot({ clip }); return { url: store(gifOfRaw(rawOf(png), clip.width, clip.height, png)), w: clip.width, h: clip.height }; };
+  const defs = MENUS.map(({ key, label, alt, items }) => ({ key, label, alt, items }));
+  const siteTitle = SITE_TITLE;
+  const shoot = async clip => { const png = await chrome.screenshot({ clip }); return { url: store(gifOf(rawOf(png), clip.width, clip.height)), w: clip.width, h: clip.height }; };
   const draw = async active => {
-    await chrome.evaluate(([defs, activeKey, col]) => {
+    await chrome.evaluate(([defs, activeKey, col, siteTitle]) => {
       const lis = defs.map(d => {
         const btn = open => `<button role="menuitem"${col ? ` aria-haspopup="true"` : ""}${open ? ` aria-expanded="true"` : ""}>${d.label}</button>`;
         if (d.key !== activeKey) return `<li role="none">${btn(false)}</li>`;
         const sub = d.items.map(it => it.sep ? `<li role="separator"></li>` : `<li role="none"><button role="menuitem"${it.disabled ? ` aria-disabled="true"` : ""}>${it.label}</button></li>`).join("");
         return `<li role="none" class="open">${btn(true)}<ul class="menu" role="menu"${col ? ` aria-label="${d.label}"` : ""}>${sub}</ul></li>`;
       }).join("");
-      document.getElementById("stage").innerHTML = `<div style="padding-bottom:300px;width:1100px"><ul class="menu-bar" role="menubar"${col ? ` aria-label="Classic Mac"` : ` style="width:1000px"`}>${lis}</ul></div>`;
-    }, [defs, active, col]);
+      document.getElementById("stage").innerHTML = `<div style="padding-bottom:300px;width:1100px"><ul class="menu-bar" role="menubar"${col ? ` aria-label="${siteTitle.replace(/[&<"]/g, "")}"` : ` style="width:1000px"`}>${lis}</ul></div>`;
+    }, [defs, active, col, siteTitle]);
     await chrome.evaluate(() => document.fonts.ready);
     return chrome.evaluate(([defs, activeKey, col]) => {
       const m = document.querySelector(".menu-bar").getBoundingClientRect();
@@ -318,9 +341,11 @@ async function exportEras() {
     await loadEra(name);
     const frame = await measureFrame(name), m = await measureMenus(name), titles = {};
     for (const [k, t] of titleSpecs) titles[k] = await titleParts(name, t.title, t.active, t.width);
-    eras[name] = { deskBg: cfg.deskBg, deskTile: cfg.deskTile ? `${BASE}art/${cfg.deskTile}` : "", frame, ...m, titles };
+    // content pictures: System 6 takes the 1-bit copies, the colour eras the colour ones
+    const images = name === "system6" ? (DEPTH === "1bit" ? "i" : "i1") : (DEPTH === "1bit" ? "ic" : "i");
+    eras[name] = { deskBg: cfg.deskBg, deskTile: cfg.deskTile ? `${BASE}art/${cfg.deskTile}` : "", frame, ...m, titles, images };
   }
-  writeFileSync(join(OUT, "art", "eras.json"), JSON.stringify({ default: ERA, eras }));
+  writeFileSync(join(OUT, "art", "eras.json"), JSON.stringify({ default: ERA, title: SITE_TITLE, origin: ORIGIN, eras }));
 }
 
 // ---- HTML 3.2 building blocks --------------------------------------------------------------
@@ -329,7 +354,29 @@ const sp = (w, h) => `<img src="${BASE}art/sp.gif" width=${w} height=${h} alt=""
 let mapSeq = 0;
 const TOP = ` target="_top"`;
 const img = (b, alt = "") => imgMap(b, { alt, name: `m${++mapSeq}` });
-let FRAME, ERA_MENUS;
+let FRAME, ERA_MENUS, MENUS = MENU_DEFS, SITE_TITLE = "Classic Mac", anyCjk = true;
+// Menus for a site without a preset: the settings file's, else one menu listing the pages. A build for
+// the edge worker adds View (pictures or text, the eras); on a file host each title opens a page of its
+// own, m/<key>.html, with the menu down.
+function genericMenus() {
+  const href = h => /^[a-z][\w+.-]*:/i.test(h) ? h : (resolveHref(h, "index.html", "img") || h);
+  let defs = CONFIG.menus;
+  if (!defs) {
+    const pages = [...plan.keys()].sort((a, b) => (b === "index.html") - (a === "index.html") || a.localeCompare(b)).slice(0, 24);
+    defs = [{ label: "Pages", items: pages.map(p => ({ label: plan.get(p).winTitle.slice(0, 40), href: p })) }];
+  }
+  const menus = defs.map((d, i) => ({ key: `m${i + 1}`, label: d.label, alt: d.alt || d.label, staticHref: () => `${BASE}m/m${i + 1}.html`,
+    items: d.items.map(it => it.sep ? { sep: true } : { label: it.label, alt: it.alt || it.label, href: href(it.href) }) }));
+  if (!STATIC_ONLY) menus.push({ key: "view", label: "View", alt: "View", staticHref: () => `${BASE}index.html`, items: [
+    ...(anyCjk ? [{ label: "Show Pictures", alt: "Show Pictures", href: "__IMG_MODE__" }, { label: "Show Text", alt: "Show Text", href: "__TEXT_MODE__" }, { sep: true }] : []),
+    { label: "System 6", alt: "System 6", href: "__ERA_system6__" },
+    { label: "System 7", alt: "System 7", href: "__ERA_system7__" },
+    { label: "Mac OS 8/9 (Platinum)", alt: "Platinum", href: "__ERA_platinum__" },
+    { label: "Drawing Board", alt: "Drawing Board", href: "__ERA_drawingboard__" },
+    { label: "NeXTSTEP", alt: "NeXTSTEP", href: "__ERA_nextstep__" },
+  ] });
+  return menus;
+}
 async function windowHTML({ title, width, active, body, titleHref = "" }) {
   const key = winKey(title, active, width);
   titleSpecs.set(key, { title, active, width });
@@ -339,17 +386,30 @@ async function windowHTML({ title, width, active, body, titleHref = "" }) {
 function closedMenu(pagePath, mode) {
   const M = ERA_MENUS, fullPage = `${BASE}${mode === "text" ? "t/" : ""}${pagePath}`;
   const bar = { ...M.closedBar, areas: M.closedBar.boxes.map((b, i) => ({
-    href: STATIC_ONLY ? MENU_DEFS[i].staticHref(pagePath, mode) : `${fullPage}?menu=${b.key}`, alt: b.alt, x: b.x, y: b.y, w: b.w, h: b.h })) };
+    href: STATIC_ONLY ? MENUS[i].staticHref(pagePath, mode) : `${fullPage}?menu=${b.key}`, alt: b.alt, x: b.x, y: b.y, w: b.w, h: b.h })) };
   return menuHTML(M, { layout: M.layout, bar, sp });
 }
-async function pageShell(title, inner, charset, pagePath = "index.html", mode = "img") {
+function shellHTML(title, charset, body) {
   const bgAttr = ERA_CONFIG.deskTile ? ` background="${BASE}art/${ERA_CONFIG.deskTile}"` : "";
   return `<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
 <html><head><meta http-equiv="Content-Type" content="text/html; charset=${charset}"><title>${hEsc(title)}</title></head>
 <body bgcolor="${ERA_CONFIG.deskBg}"${bgAttr} text="#000000" link="#0000cc" vlink="#551a8b" topmargin=0 leftmargin=0 marginwidth=0 marginheight=0>
-${pageBody(ERA_MENUS.layout, closedMenu(pagePath, mode), inner, sp)}
+${body}
 </body></html>
 `;
+}
+async function pageShell(title, inner, charset, pagePath = "index.html", mode = "img") {
+  return shellHTML(title, charset, pageBody(ERA_MENUS.layout, closedMenu(pagePath, mode), inner, sp));
+}
+// A file host cannot open a menu over a page, so each menu has a page: the bar with that menu down.
+function emitMenuPages() {
+  const M = ERA_MENUS;
+  const subst = h => h === "__CLOSE_MENU__" ? `${BASE}index.html` : h.startsWith("?menu=") ? `${BASE}m/${h.slice(6)}.html` : h;
+  for (const d of MENUS) {
+    const o = M.menus[d.key];
+    const menu = menuHTML(M, { layout: M.layout, bar: o.bar, drop: o.drop, href: subst, sp, fallback: true });
+    writeOut(`m/${d.key}.html`, encodeOut(shellHTML(`${d.label} - ${SITE_TITLE}`, "iso-8859-1", pageBody(M.layout, menu, "", sp)), "us-ascii"));
+  }
 }
 const indent = inner => `<table border=0 cellspacing=0 cellpadding=0><tr><td>${sp(16, 1)}</td><td valign=top>${inner}</td></tr></table>`;
 
@@ -364,7 +424,7 @@ function resolveHref(href, from, mode) {
   if (/^[a-z][\w+.-]*:/i.test(href)) return href;
   const [pathPart, frag] = href.split("#");
   const target = pathPart ? posix.normalize(posix.join(posix.dirname(from), pathPart)).replace(/^\.\//, "") : from;
-  if (pageSet.has(target) || target === "fonts.html") {
+  if (pageSet.has(target) || (isClassicMacSite && target === "fonts.html")) {
     let file = target;
     if (mode === "img" && frag && anchorsAt.get(target)?.has(frag)) file = partName(target, anchorsAt.get(target).get(frag));
     return (mode === "img" ? pic(file) : txt(file)) + (frag ? "#" + frag : "");
@@ -374,39 +434,119 @@ function resolveHref(href, from, mode) {
 }
 
 // ---- Content images (converted to GIF, width <= TW) ------------------------------------------
+// Chromium decodes and scales the source picture, whatever its format; the colours are reduced here.
+// A build for the edge worker also writes each picture at the other depth, so the worker can hand
+// System 6 black-and-white pictures and the colour eras colour ones: i/ holds the build's own depth,
+// i1/ the 1-bit copies of a colour build, ic/ the colour copies of a 1-bit build.
+const imgPage = await ctxB.newPage();
+const imgHtmlPath = join(OUT, ".img.tmp.html");
+async function renderImage(file, fit) {
+  writeFileSync(imgHtmlPath, `<!doctype html><body style="margin:0;background:#fff"><img id="i" src="${pathToFileURL(file).href}" style="display:block">`);
+  await imgPage.goto("file://" + imgHtmlPath, { waitUntil: "load" });
+  const nat = await imgPage.evaluate(() => { const i = document.getElementById("i"); return i.naturalWidth ? [i.naturalWidth, i.naturalHeight] : null; });
+  if (!nat) return null;
+  const [w, h] = fit(nat[0], nat[1]);
+  await imgPage.evaluate(([w, h]) => { const i = document.getElementById("i"); i.style.width = w + "px"; i.style.height = h + "px"; }, [w, h]);
+  const png = await imgPage.screenshot({ clip: { x: 0, y: 0, width: w, height: h }, fullPage: true });
+  return { nat, w, h, rgb: rawOf(png) };
+}
+const depthGif = (rgb, w, h, depth) => depth === "1bit"
+  ? encodeGif(oneBit(rgb, w, h), w, h)
+  : encodeGif(reduce(rgb, w, h, depth === "16" ? 16 : 64, "bayer"), w, h);
+const OTHER_DEPTH = STATIC_ONLY ? null : DEPTH === "1bit" ? { dir: "ic", depth: "auto" } : { dir: "i1", depth: "1bit" };
 const imgDone = new Map();
-function contentImage(srcPath, maxW = TW) {
+async function prepareImage(srcPath, maxW = TW) {
   const key = srcPath + "|" + maxW;
   if (imgDone.has(key)) return imgDone.get(key);
   const file = join(SRC, srcPath);
-  if (!existsSync(file)) { imgDone.set(key, null); return null; }
-  const probe = execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", file]).toString().trim().split(",").map(Number);
-  let [w, h] = probe; if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
-  const outRel = "i/" + srcPath.replace(/\.[^.]+$/, "") + (maxW !== TW ? `.${maxW}` : "") + ".gif";
-  mkdirSync(dirname(join(OUT, outRel)), { recursive: true });
-  if (/\.gif$/i.test(srcPath) && w === probe[0] && DEPTH !== "1bit") copyFileSync(file, join(OUT, outRel));
-  else {
-    const vf = DEPTH === "1bit"
-      ? `scale=${w}:${h}:flags=area,format=gray,split[a][b];[a]palettegen=max_colors=2:stats_mode=full[p];[b][p]paletteuse=dither=floyd_steinberg`
-      : `scale=${w}:${h}:flags=area,split[a][b];[a]palettegen=max_colors=${DEPTH === "16" ? 16 : 64}:stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=3`;
-    writeFileSync(join(OUT, outRel), execFileSync("ffmpeg", ["-loglevel", "error", "-i", file, "-vf", vf, "-f", "gif", "-"], { maxBuffer: 1 << 28 }));
-  }
-  const out = { url: BASE + outRel, w, h, bytes: statSync(join(OUT, outRel)).size };
+  const r = existsSync(file) && statSync(file).isFile() ? await renderImage(file, (w, h) => w > maxW ? [maxW, Math.max(1, Math.round(h * maxW / w))] : [w, h]) : null;
+  if (!r) { imgDone.set(key, null); return null; }
+  const rel = srcPath.replace(/\.[^.]+$/, "") + (maxW !== TW ? `.${maxW}` : "") + ".gif";
+  const put = (dir, depth) => {
+    const f = join(OUT, dir, rel);
+    mkdirSync(dirname(f), { recursive: true });
+    // a GIF that needs no scaling is kept as it is (it may be animated), unless it must lose its colours
+    if (/\.gif$/i.test(srcPath) && r.w === r.nat[0] && depth !== "1bit") copyFileSync(file, f);
+    else writeFileSync(f, depthGif(r.rgb, r.w, r.h, depth));
+    return f;
+  };
+  const f = put("i", DEPTH);
+  if (OTHER_DEPTH) put(OTHER_DEPTH.dir, OTHER_DEPTH.depth);
+  const out = { url: BASE + "i/" + rel, w: r.w, h: r.h, bytes: statSync(f).size };
   imgDone.set(key, out); return out;
 }
+// Pictures are prepared while a page is analysed; after that the answer is at hand.
+const contentImage = (srcPath, maxW = TW) => imgDone.get(srcPath + "|" + maxW) ?? null;
+const localImage = (src, from) => src && !/^[a-z][\w+.-]*:/i.test(src) ? posix.normalize(posix.join(posix.dirname(from), src.split(/[?#]/)[0])) : "";
 
 // ---- Layout one source page in Chromium and cut it into segments ----------------------------
 const doc = await ctxB.newPage();
-async function layout(srcPath, html) {
+// Elements marked data-html32="picture" mean nothing without the site's own style sheets (a
+// styled component, a chart): each is drawn once from the real page, scripts running, and becomes a GIF.
+const liveCtx = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: TW + 38, height: 900 } });
+const live = await liveCtx.newPage();
+async function capturePictures(srcPath, html) {
+  if (!/data-html32\s*=\s*["']?picture/i.test(html)) return [];
+  await live.goto(pathToFileURL(join(SRC, srcPath)).href + (CONFIG.pictureQuery || "").replaceAll("{era}", ERA), { waitUntil: "load" });
+  await live.evaluate(() => document.fonts.ready);
+  await live.waitForTimeout(300);   // scripts that lay out on the next frames
+  const boxes = await live.evaluate(() => [...document.querySelectorAll('[data-html32="picture"]')].map(e => {
+    const r = e.getBoundingClientRect();
+    return { x: Math.round(r.x + scrollX), y: Math.round(r.y + scrollY), width: Math.round(r.width), height: Math.round(r.height), alt: e.getAttribute("data-html32-alt") || e.getAttribute("aria-label") || "" };
+  }));
+  const out = [];
+  for (const { alt, ...box } of boxes) {
+    if (box.width < 1 || box.height < 1) { out.push(null); continue; }
+    const clip = { ...box, width: Math.min(box.width, TW) };
+    const raw = rawOf(await live.screenshot({ clip, fullPage: true, animations: "disabled", caret: "hide" }));
+    const url = store(DEPTH === "1bit" ? encodeGif(oneBit(raw, clip.width, clip.height), clip.width, clip.height) : gifOf(raw, clip.width, clip.height));
+    out.push({ url, file: pathToFileURL(join(OUT, url.slice(BASE.length))).href, w: clip.width, h: clip.height, alt });
+  }
+  return out;
+}
+async function layout(srcPath, html, pictures = [], winTitle = "") {
   const clean = downgradeHTML5(html);
   const body = (clean.match(/<body[^>]*>([\s\S]*)<\/body>/i) || [, clean])[1];
   writeFileSync(docHtmlPath, `<!doctype html><html lang="zh-CN" data-era="${ERA}"><head><meta charset="utf-8"><base href="file://${join(SRC, dirname(srcPath))}/">
 <link rel="stylesheet" href="file://${CLIO}"><style>${reading}</style></head><body style="margin:0;padding:20px;background:#ffffff"><div class="doc clio" id="doc">${body}</div></body></html>`);
   await doc.goto("file://" + docHtmlPath, { waitUntil: "load" });
   await doc.evaluate(() => document.fonts.ready);
-  return doc.evaluate(() => {
+  return doc.evaluate(([pictures, winTitle]) => {
     const BLOCK = /^(P|H[1-6]|UL|OL|DL|TABLE|PRE|BLOCKQUOTE|HR|FORM|ADDRESS)$/, WRAP = /^(DIV|CENTER|SECTION|ARTICLE|MAIN|HEADER|FOOTER|NAV)$/;
     const root = document.getElementById("doc");
+    // What an HTML 3.2 browser cannot use, before the page is measured.
+    root.querySelectorAll('[data-html32="skip"]').forEach(e => e.remove());
+    [...root.querySelectorAll('[data-html32="picture"]')].forEach((e, i) => {
+      const p = pictures[i];
+      if (!p) { e.remove(); return; }
+      const im = document.createElement("img"), wrap = document.createElement("p");
+      im.src = p.file; im.width = p.w; im.height = p.h; im.alt = p.alt; im.setAttribute("data-h32", p.url);
+      wrap.append(im); e.replaceWith(wrap);
+    });
+    // controls that only a script answers; links with nothing to show
+    root.querySelectorAll("button:not([type=submit]), select").forEach(e => { if (!e.closest("form")) e.remove(); });
+    root.querySelectorAll("a[href]").forEach(a => { if (!a.textContent.trim() && !a.querySelector("img")) a.remove(); });
+    // <details>: its summary as a bold line, its content always shown
+    root.querySelectorAll("details").forEach(d => {
+      const sum = d.querySelector(":scope > summary"), box = document.createElement("div");
+      if (sum) { const p = document.createElement("p"), b = document.createElement("b"); b.append(...sum.childNodes); p.append(b); box.append(p); sum.remove(); }
+      box.append(...d.childNodes); d.replaceWith(box);
+    });
+    // a data table written for a style sheet gets its grid back
+    root.querySelectorAll("table").forEach(t => {
+      if (!t.querySelector("th") || ["border", "cellpadding", "cellspacing", "width", "bgcolor"].some(a => t.hasAttribute(a))) return;
+      t.setAttribute("border", "1"); t.setAttribute("cellpadding", "3"); t.setAttribute("cellspacing", "0");
+    });
+    // the window's title bar already says it
+    const h1 = winTitle && root.querySelector("h1");
+    if (h1 && h1.textContent.replace(/\s+/g, " ").trim() === winTitle) h1.remove();
+    // a section's id is a link target: it moves to the section's first block, which is what stays
+    root.querySelectorAll("div[id], section[id], article[id], main[id], header[id], footer[id], nav[id]").forEach(w => {
+      const b = w.querySelector("p, h1, h2, h3, h4, h5, h6, ul, ol, dl, table, pre, blockquote, address");
+      if (!b) return;
+      if (b.id) { const a = document.createElement("a"); a.setAttribute("name", w.id); b.prepend(a); } else b.id = w.id;
+      w.removeAttribute("id");
+    });
     function normalize(el) {
       const kids = [...el.childNodes]; let run = [];
       const flush = () => {
@@ -438,7 +578,7 @@ async function layout(srcPath, html) {
     return segs.map((n, i) => {
       n.dataset.seg = i;
       const b = n.getBoundingClientRect(), text = n.textContent.replace(/\s+/g, " ").trim();
-      const imgs = [...n.querySelectorAll("img")].map(m => ({ src: m.getAttribute("src"), alt: m.alt || "", w: m.width, h: m.height, href: m.closest("a")?.getAttribute("href") || null }));
+      const imgs = [...n.querySelectorAll("img")].map(m => ({ src: m.getAttribute("src"), pic: m.getAttribute("data-h32") || "", alt: m.alt || "", w: m.width, h: m.height, href: m.closest("a")?.getAttribute("href") || null }));
       const links = [...n.querySelectorAll("a[href]")].flatMap(a => [...a.getClientRects()].map(r => ({ href: a.getAttribute("href"), alt: a.textContent.replace(/\s+/g, " ").trim(), x: Math.floor(r.x - R.x), y: Math.floor(r.y - b.y), w: Math.ceil(r.width), h: Math.ceil(r.height) })));
       const names = [...n.querySelectorAll("a[name], [id]")].map(a => a.getAttribute("name") || a.id).filter(Boolean);
       if (n.getAttribute("name") || n.id) names.push(n.getAttribute("name") || n.id);
@@ -446,7 +586,7 @@ async function layout(srcPath, html) {
       return { i, tag: n.nodeName, html: n.outerHTML, text, cjk: /[\u2e80-\u9fff\uff00-\uffef\u3000-\u303f]/.test(text), imgs, links, names, align,
         x: Math.floor(b.x - R.x), y: Math.floor(b.y + scrollY), w: Math.ceil(b.width), h: Math.ceil(b.height), top: b.y + scrollY, mt: parseFloat(getComputedStyle(n).marginTop) || 0 };
     });
-  });
+  }, [pictures, winTitle]);
 }
 
 async function sliceSegment(seg, from) {
@@ -470,7 +610,7 @@ async function sliceSegment(seg, from) {
     const y0 = cuts[k], y1 = cuts[k + 1], sh = y1 - y0;
     const rows = Buffer.alloc(cw * sh * 3);
     for (let y = 0; y < sh; y++) raw.copy(rows, y * cw * 3, ((y0 + y) * w) * 3, ((y0 + y) * w + cw) * 3);
-    const gif = encodeGif(rows, cw, sh) || ffmpegGif(pngOfRaw(rows, cw, sh));
+    const gif = gifOf(rows, cw, sh);
     const areas = seg.links.filter(l => l.y < y1 && l.y + l.h > y0).map(l => {
       const yy = Math.max(l.y, y0), yb = Math.min(l.y + l.h, y1);
       return { href: l.href, alt: l.alt, x: l.x, y: yy - y0, w: l.w, h: yb - yy };
@@ -482,11 +622,13 @@ async function sliceSegment(seg, from) {
 
 function nativeHTML(html, from, mode) {
   return inlineStyleToHTML32(html)
-    .replace(/\s(class|id|data-seg)="[^"]*"/gi, "")
+    .replace(/<[a-z][^>]*>/gi, tag => tag.replace(/\s(class|id|data-seg|data-html32(?:-alt)?|aria-[a-z]+|role)="[^"]*"/gi, ""))
     .replace(/<a\s([^>]*?)href="([^"]*)"([^>]*)>/gi, (m, a, h, b) => { const u = resolveHref(h, from, mode); return u ? `<a ${a}href="${esc(u)}"${b}${TOP}>` : `<a ${a}${b}>`; })
     .replace(/<img\s([^>]*?)src="([^"]*)"([^>]*)>/gi, (m, a, s, b) => {
+      const pic = (a + b).match(/data-h32="([^"]+)"/);
+      if (pic) { const at = n => ((a + b).match(new RegExp(`\\s${n}="([^"]*)"`)) || [])[1] || ""; return `<img src="${pic[1]}" width=${at("width")} height=${at("height")} alt="${at("alt")}" border=0>`; }
       if (/^[a-z]+:/i.test(s)) return `<img ${a}src="${s}"${b}>`;
-      const ci = contentImage(posix.normalize(posix.join(posix.dirname(from), s)));
+      const ci = contentImage(localImage(s, from));
       if (!ci) return "";
       const rest = (a + b).replace(/\s(width|height|src)="?[^"\s>]*"?/gi, "").replace(/\/\s*$/, "");
       return `<img src="${ci.url}" width=${ci.w} height=${ci.h}${rest} border=0>`;
@@ -499,20 +641,31 @@ const report = [];
 const plan = new Map();
 async function analyse(p) {
   const buf = readFileSync(join(SRC, p)), { text, enc } = decode(buf);
-  const title = ((text.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || p).replace(/\s+/g, " ").trim();
-  const segs = await layout(p, text);
+  const title = ((text.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || p).replace(/\s+/g, " ").trim()
+    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n));
+  // "Window - Site name": the window is titled by the page, as a document window is
+  const winTitle = isClassicMacSite ? title : (title.split(/\s+[\u2014\u2013|\u00b7:-]\s+/)[0].trim() || title);
+  const pictures = await capturePictures(p, text);
+  const segs = await layout(p, text, pictures, winTitle);
+  for (const s of segs) for (const m of s.imgs) { const f = !m.pic && localImage(m.src, p); if (f) await prepareImage(f); }
+  const picBytes = m => m.pic ? gifBytes.get(m.pic) || 0 : 0;
   const chromeImgs = 6, overhead = 12 * 1024;
   let bytes = overhead, imgs = chromeImgs, part = 0; const at = new Map();
   for (const s of segs) {
-    const imgBytes = s.imgs.reduce((a, m) => { const ci = m.src && !/^[a-z]+:/i.test(m.src) && contentImage(posix.normalize(posix.join(posix.dirname(p), m.src))); return a + (ci ? ci.bytes : 0); }, 0);
+    const imgBytes = s.imgs.reduce((a, m) => { const ci = !m.pic && contentImage(localImage(m.src, p)); return a + (ci ? ci.bytes : 0) + picBytes(m); }, 0);
     const est = s.cjk ? Math.ceil(s.w * s.h / 10) : imgBytes + s.html.length;
     const n = s.cjk ? s.h / SLICE + (s.names.length ? 1 : 0) : s.imgs.length;
     if ((bytes + est > BUDGET.bytes || imgs + n > BUDGET.images) && bytes > overhead) { part++; bytes = overhead; imgs = chromeImgs; }
     bytes += est; imgs += n; s.part = part;
     for (const nm of s.names) at.set(nm, part);
   }
+  // a heading goes to the next page with the text it heads
+  for (let i = segs.length - 2; i >= 0; i--) if (/^H[1-6]$/.test(segs[i].tag) && segs[i + 1].part > segs[i].part && i > 0 && segs[i - 1].part === segs[i].part) {
+    segs[i].part = segs[i + 1].part;
+    for (const nm of segs[i].names) at.set(nm, segs[i].part);
+  }
   anchorsAt.set(p, at); parts.set(p, Array.from({ length: part + 1 }, (_, i) => partName(p, i)));
-  plan.set(p, { title, enc, segs, html: text });
+  plan.set(p, { title, winTitle, enc, segs, pictures, html: text });
 }
 
 const charsetOf = enc => enc === "us-ascii" ? "iso-8859-1" : enc;
@@ -520,20 +673,25 @@ function modeBar(p, mode, enc) {
   if (enc === "us-ascii") return "";
   const q = STATIC_ONLY ? "" : (mode === "img" ? "?cjk=text" : "?cjk=img");
   const other = mode === "img" ? `${txt(p)}${q}` : `${pic(p)}${q}`;
+  // the classicmac preset writes a guide to installing the fonts (fonts.html)
+  const guide = (label, lead) => isClassicMacSite ? `${lead}<a href="${pic("fonts.html")}"${TOP}>${label}</a>` : "";
   return mode === "img"
-    ? `<table border=0 cellspacing=0 cellpadding=4 width=${TW} bgcolor="#ffffcc"><tr><td>No Chinese fonts: Chinese is shown as pictures and cannot be copied. <a href="${pic("fonts.html")}"${TOP}>How to install Chinese fonts</a> | <a href="${other}"${TOP}>I have Chinese fonts: show text</a></td></tr></table>${sp(1, 8)}<br>`
-    : `<a href="${other}"${TOP}>Chinese text garbled? Show it as pictures</a> | <a href="${pic("fonts.html")}"${TOP}>Install Chinese fonts</a><br>${sp(1, 8)}<br>`;
+    ? `<table border=0 cellspacing=0 cellpadding=4 width=${TW} bgcolor="#ffffcc"><tr><td>No Chinese fonts: Chinese is shown as pictures and cannot be copied. ${guide("How to install Chinese fonts", "")}${isClassicMacSite ? " | " : ""}<a href="${other}"${TOP}>I have Chinese fonts: show text</a></td></tr></table>${sp(1, 8)}<br>`
+    : `<a href="${other}"${TOP}>Chinese text garbled? Show it as pictures</a>${guide("Install Chinese fonts", " | ")}<br>${sp(1, 8)}<br>`;
 }
 
 async function emitPage(p) {
-  const { title, enc, segs, html: srcHTML } = plan.get(p), names = parts.get(p), cs = charsetOf(enc);
-  const again = await layout(p, srcHTML);
+  const { title, winTitle, enc, segs, pictures, html: srcHTML } = plan.get(p), names = parts.get(p), cs = charsetOf(enc);
+  const again = await layout(p, srcHTML, pictures, winTitle);
   if (again.length !== segs.length || again.some((s, i) => Math.abs(s.top - segs[i].top) > 0.5)) throw new Error(`layout of ${p} is not stable`);
   mapSeq = 0;
-  let body = segs.map(s => (s.names.map(n => `<a name="${esc(n)}"></a>`).join("")) + nativeHTML(s.html, p, "text")).join("\n");
-  const tHtml = await pageShell(title, indent(await windowHTML({ title, width: W, active: true, body: modeBar(p, "text", enc) + body })), cs, p, "text");
-  writeOut("t/" + p, encodeOut(tHtml, enc));
-  frameset("t/" + p, title, enc);
+  // Text mode is for Macs that have the fonts; a site with no Chinese, Japanese or Korean page has no use for it.
+  if (anyCjk) {
+    const body = segs.map(s => (s.names.map(n => `<a name="${esc(n)}"></a>`).join("")) + nativeHTML(s.html, p, "text")).join("\n");
+    const tHtml = await pageShell(title, indent(await windowHTML({ title: winTitle, width: W, active: true, body: modeBar(p, "text", enc) + body })), cs, p, "text");
+    writeOut("t/" + p, encodeOut(tHtml, enc));
+    frameset("t/" + p, title, enc);
+  }
   for (let k = 0; k < names.length; k++) {
     mapSeq = 0;
     const out = [];
@@ -552,13 +710,13 @@ async function emitPage(p) {
       if (s.cjk) { if (s.names.length) await flush(); group.push(s); continue; }
       await flush();
       out.push(s.names.map(n => `<a name="${esc(n)}"></a>`).join("") + nativeHTML(s.html, p, "img"));
-      for (const m of s.imgs) { const ci = m.src && !/^[a-z]+:/i.test(m.src) && contentImage(posix.normalize(posix.join(posix.dirname(p), m.src))); if (ci) bytes += ci.bytes; }
+      for (const m of s.imgs) { const ci = !m.pic && contentImage(localImage(m.src, p)); bytes += (ci ? ci.bytes : 0) + (m.pic ? gifBytes.get(m.pic) || 0 : 0); }
     }
     await flush();
     const nav = names.length > 1 ? `Page ${k + 1} / ${names.length}: ` + names.map((n, i) => i === k ? `<b>${i + 1}</b>` : `<a href="${pic(n)}"${TOP}>${i + 1}</a>`).join(" ") +
       (k < names.length - 1 ? ` | <a href="${pic(names[k + 1])}"${TOP}>Next &gt;&gt;</a>` : "") + `<br>${sp(1, 8)}<br>` : "";
     const html = await pageShell(title + (names.length > 1 ? ` (${k + 1}/${names.length})` : ""),
-      indent(await windowHTML({ title, width: W, active: true, body: (k === 0 ? modeBar(p, "img", enc) : "") + nav + out.join("\n") + (names.length > 1 ? `<br>${nav}` : "") })), cs, p, "img");
+      indent(await windowHTML({ title: winTitle, width: W, active: true, body: (k === 0 ? modeBar(p, "img", enc) : "") + nav + out.join("\n") + (names.length > 1 ? `<br>${nav}` : "") })), cs, p, "img");
     const file = encodeOut(html, enc);
     writeOut(names[k], file); frameset(names[k], title, enc);
     report.push({ page: names[k], segs: segs.filter(s => s.part === k).length, gifBytes: bytes, html: file.length, total: bytes + file.length + 3000, imgs: new Set([...html.matchAll(/<img src="([^"]+)"/g)].map(m => m[1])).size });
@@ -576,10 +734,16 @@ function frameset(rel, title, enc) {
 
 // ---- Run --------------------------------------------------------------------------------------
 FRAME = await measureFrame(ERA);
-ERA_MENUS = await measureMenus(ERA);
 const only = arg("only");
 const todo = only ? pagesSrc.filter(p => only.split(",").includes(p)) : pagesSrc;
 for (const p of pagesSrc) if (!only || todo.includes(p)) { process.stdout.write(`layout ${p}\n`); await analyse(p); }
+anyCjk = isClassicMacSite || [...plan.values()].some(v => v.enc !== "us-ascii");
+if (!isClassicMacSite) {
+  SITE_TITLE = CONFIG.title || plan.get("index.html")?.winTitle || "Home";
+  MENUS = genericMenus();
+}
+ERA_MENUS = await measureMenus(ERA);
+if (STATIC_ONLY && !isClassicMacSite) emitMenuPages();
 const useClassicMac = PRESET === "classicmac" || (PRESET === "auto" && (plan.get("index.html")?.html || "").includes("犄角旮旯"));
 const special = useClassicMac ? await import("./special-classicmac.mjs") : null;
 for (const p of todo) {
@@ -587,11 +751,13 @@ for (const p of todo) {
   process.stdout.write(`emit ${p}\n`); await emitPage(p);
 }
 { const shot = ["page.png", "page.gif"].map(f => join(SRC, f)).find(existsSync);
-  if (shot) writeFileSync(join(OUT, "i", "page.thumb.gif"), execFileSync("ffmpeg", ["-loglevel", "error", "-i", shot, "-vf", "scale=158:118:flags=area,split[a][b];[a]palettegen=max_colors=64[p];[b][p]paletteuse=dither=bayer:bayer_scale=3", "-f", "gif", "-"])); }
+  const r = shot && await renderImage(shot, () => [158, 118]);
+  if (r) writeFileSync(join(OUT, "i", "page.thumb.gif"), depthGif(r.rgb, r.w, r.h, "auto")); }
 if (special) await special.emit({ SRC, OUT, BASE, ORIGIN, TW, W, STATIC_ONLY, plan, pic, txt, img, sp, esc, hEsc, windowHTML, pageShell, indent, snapHTML, store, encodeOut, writeOut, frameset, resolveHref, contentImage, report, TOP, charsetOf, setMapSeq: v => (mapSeq = v) });
 await exportEras();
 rmSync(renderHtmlPath, { force: true });
 rmSync(docHtmlPath, { force: true });
+rmSync(imgHtmlPath, { force: true });
 writeFileSync(join(OUT, "report.json"), JSON.stringify(report, null, 1));
 const over = report.filter(r => r.total > BUDGET.bytes * 1.15 || r.imgs > BUDGET.images + 5);
 console.log(`${report.length} picture pages, ${gifBytes.size} block GIFs (${Math.round([...gifBytes.values()].reduce((a, b) => a + b, 0) / 1024)} KB), ${imgDone.size} content images`);

@@ -1,0 +1,79 @@
+// The retro edition of the site, docs/retro/: the same pages as HTML 3.2 and GIFs for Netscape 3 and 4
+// and Internet Explorer 3 to 5, made by packages/clio-html32 from the built site (docs/).
+//
+// It needs Playwright's Chromium, which draws the pictures. Without it the copy already in docs/retro
+// is kept. When nothing it reads has changed since the last build here, that copy is kept too.
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { join, relative } from "node:path";
+import type { Component } from "../packages/core/src/types.ts";
+import { groups } from "../packages/site/src/nav.ts";
+
+type Pkg = { name: string; homepage: string; repository: { url: string } };
+const SKIP = ["touch.html", "sounds-panel.html"];
+
+const walk = (dir: string): string[] => readdirSync(dir).sort().flatMap((n) => {
+  const p = join(dir, n);
+  return statSync(p).isDirectory() ? walk(p) : [p];
+});
+
+/** Move docs/retro out of the way before docs/ is emptied. */
+export function setRetroAside(root: string): void {
+  const kept = join(root, "node_modules/.cache/clio-retro/kept");
+  rmSync(kept, { recursive: true, force: true });
+  if (!existsSync(join(root, "docs/retro"))) return;
+  mkdirSync(join(root, "node_modules/.cache/clio-retro"), { recursive: true });
+  renameSync(join(root, "docs/retro"), kept);
+}
+
+export async function buildRetro({ root, pkg, components }: { root: string; pkg: Pkg; components: Component[] }): Promise<void> {
+  const docs = join(root, "docs"), out = join(docs, "retro"), kept = join(root, "node_modules/.cache/clio-retro/kept"), stamp = join(root, "node_modules/.cache/clio-retro/hash");
+  const tool = join(root, "packages/clio-html32");
+  const repo = pkg.repository.url.replace(/^git\+/, "").replace(/\.git$/, "");
+  const config = {
+    title: "clio.css",
+    skip: SKIP,
+    pictureQuery: "?era={era}",
+    menus: [
+      { label: "clio.css", items: [
+        { label: "Home", href: "index.html" },
+        { label: "Get started", href: "index.html#start" },
+        { label: "Evidence policy", href: "index.html#evidence-policy" },
+        { label: "For AI agents", href: "index.html#for-agents" },
+        { sep: true },
+        { label: "GitHub", href: repo },
+        { label: "npm", href: `https://www.npmjs.com/package/${pkg.name}` },
+      ] },
+      ...groups(components).map((g) => ({ label: g.menu, items: g.components.map((c) => ({ label: c.name, href: `${c.id}.html` })) })),
+    ],
+  };
+  const keep = (why: string): void => {
+    if (existsSync(kept)) renameSync(kept, out);
+    console.log(`retro edition: ${why}`);
+  };
+
+  // everything the converter reads: the built site, itself, and the browser that draws
+  const hash = createHash("sha256").update(JSON.stringify(config));
+  const inputs = [
+    ...walk(docs).filter((f) => !f.endsWith("sitemap.xml")),
+    ...["src", "bin", "assets"].flatMap((d) => (existsSync(join(tool, d)) ? walk(join(tool, d)) : [])),
+    join(root, "node_modules/playwright-core/package.json"),
+  ];
+  for (const f of inputs) hash.update(relative(root, f)).update(readFileSync(f));
+  const digest = hash.digest("hex");
+  if (existsSync(kept) && existsSync(stamp) && readFileSync(stamp, "utf8") === digest) return keep("unchanged");
+
+  const { chromium } = await import("playwright");
+  const canLaunch = await chromium.launch().then((b) => b.close().then(() => true), () => false);
+  if (!canLaunch) return keep(existsSync(kept) ? "kept as it is (no Chromium: npx playwright install chromium)" : "not built (no Chromium: npx playwright install chromium)");
+
+  mkdirSync(join(root, "node_modules/.cache/clio-retro"), { recursive: true });
+  const configFile = join(root, "node_modules/.cache/clio-retro/config.json");
+  writeFileSync(configFile, JSON.stringify(config));
+  const log = execFileSync(process.execPath, [join(tool, "bin/clio-html32.mjs"), "--src", docs, "--out", out, "--base", new URL(pkg.homepage).pathname + "retro/",
+    "--origin", pkg.homepage, "--static-only", "--preset", "none", "--config", configFile, "--check-links"], { encoding: "utf8", maxBuffer: 64 << 20 });
+  rmSync(kept, { recursive: true, force: true });
+  writeFileSync(stamp, digest);
+  console.log(`retro edition: ${log.trim().split("\n").filter((l) => !/^(layout|emit) /.test(l)).join("; ")}`);
+}

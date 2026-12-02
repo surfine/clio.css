@@ -1,6 +1,6 @@
 {
   "name": "clio.html32",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Convert a static site into HTML 3.2 and GIFs drawn with clio.css, for Netscape 3/4 and Internet Explorer 3-5 on System 6, System 7, Mac OS 8/9 and NeXTSTEP: no script, no CSS.",
   "license": "MIT",
   "type": "module",

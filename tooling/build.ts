@@ -6,7 +6,7 @@
 //   dist/clio.drawingboard.css  Mac OS 8.5 Drawing Board as the page default
 //   dist/clio.nextstep.css   NeXTSTEP 3.3 as the page default (D14; never in clio.css)
 //   *.min.css, dist/fonts/, dist/components.json
-//   docs/ (the site), llms.txt, llms-full.txt, EVIDENCE.md
+//   docs/ (the site), docs/retro/ (the same site for 1990s browsers), llms.txt, llms-full.txt, EVIDENCE.md
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, rmSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,6 +16,7 @@ import { build as viteBuild } from "vite";
 import { execFileSync } from "node:child_process";
 import { components, AIS6 } from "../packages/core/src/components.ts";
 import { buildSite } from "./build-site.ts";
+import { buildRetro, setRetroAside } from "./build-retro.ts";
 import { renderLlms, renderLlmsFull, renderEvidence, renderSitemap } from "./site.ts";
 // The layers (named as src/ named its files) come from the component fragments in packages/core.
 import { srcFiles, source } from "../packages/core/src/bundles.ts";
@@ -237,6 +238,7 @@ const tokenTypes = Object.entries(c.tokens).map(([era, t]) => `    ${era}: {\n${
 write("dist/contract.d.ts", `// clio.css ${pkg.version} host contract: dist/contract.js's eras, components and token names.\ndeclare const contract: ${JSON.stringify(shape, null, 2).replace(/\n}$/, ",\n  \"tokens\": {\n" + tokenTypes + "\n  }\n}")};\nexport default contract;\n`);
 
 // Site and agent-facing files.
+setRetroAside(root);
 rmSync(join(root, "docs"), { recursive: true, force: true });
 const pages = await buildSite({ pkg, components });
 for (const [file, html] of Object.entries(pages)) write(`docs/${file}`, html);
@@ -261,6 +263,7 @@ for (const f of readdirSync(join(root, "dist"))) {
 for (const f of readdirSync(join(root, "dist/fonts"))) copyFileSync(join(root, "dist/fonts", f), join(root, "docs/dist/fonts", f));
 copyArt("docs/dist");
 if (existsSync(join(root, "assets/og.png"))) copyFileSync(join(root, "assets/og.png"), join(root, "docs/og.png"));
+await buildRetro({ root, pkg, components });
 
 // Size report.
 for (const f of readdirSync(join(root, "dist")).filter((f) => f.endsWith(".css")).sort()) {
