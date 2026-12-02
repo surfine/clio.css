@@ -23,7 +23,7 @@ Drop-in for system.css markup (.window, .title-bar button.close, .btn, .btn-defa
 
 ## Components
 
-${components.map((c) => `- [${c.name}](${url}#${c.id}): ${c.summary}`).join("\n")}
+${components.map((c) => `- [${c.name}](${url}${c.id}.html): ${c.summary}`).join("\n")}
 
 ## Optional
 
@@ -92,11 +92,12 @@ ${rows}
 `;
 }
 
-export function renderSitemap({ pkg }: { pkg: PackageInfo }): string {
+export function renderSitemap({ pkg, pages }: { pkg: PackageInfo; pages: string[] }): string {
   const today = new Date().toISOString().slice(0, 10);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${pkg.homepage}</loc><lastmod>${today}</lastmod></url>
+${pages.filter((f) => f !== "index.html").map((f) => `  <url><loc>${pkg.homepage}${f}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
   <url><loc>${pkg.homepage}llms.txt</loc><lastmod>${today}</lastmod></url>
   <url><loc>${pkg.homepage}llms-full.txt</loc><lastmod>${today}</lastmod></url>
   <url><loc>${pkg.homepage}components.json</loc><lastmod>${today}</lastmod></url>

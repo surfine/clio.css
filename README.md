@@ -163,38 +163,38 @@ markup, tokens and evidence; the selectors are the first ones listed in the JSON
 
 | Component | Selectors |
 | --- | --- |
-| [Window](https://surfine.github.io/clio.css/#window) | `.window`, `.window.inactive`, `.title-bar`, `.title-bar > .title` |
-| [Menu bar and menus](https://surfine.github.io/clio.css/#menu) | `.menu-bar`, `[role=menubar]`, `.menu`, `[role=menu]` |
-| [Push button](https://surfine.github.io/clio.css/#button) | `button`, `.btn`, `.default`, `.btn-default` |
-| [Check box](https://surfine.github.io/clio.css/#checkbox) | `input[type=checkbox]`, `label > input[type=checkbox]`, `.field-row` |
-| [Radio button](https://surfine.github.io/clio.css/#radio) | `input[type=radio]` |
-| [Text field](https://surfine.github.io/clio.css/#text-field) | `input[type=text]`, `input[type=search]`, `input[type=email]`, `input[type=password]` |
-| [Pop-up menu](https://surfine.github.io/clio.css/#select) | `select`, `select[multiple]`, `select[size]` |
-| [List box](https://surfine.github.io/clio.css/#listbox) | `.listbox`, `[role=listbox]`, `[role=option]`, `[aria-selected=true]` |
-| [Scroll bar](https://surfine.github.io/clio.css/#scrollbar) | `.window-pane`, `.clio-scroll`, `html.clio-scrollbars`, `::-webkit-scrollbar` |
-| [Dialogs and alerts](https://surfine.github.io/clio.css/#dialog) | `.modal-dialog`, `.alert-box`, `.standard-dialog`, `.modeless-dialog` |
-| [Group box](https://surfine.github.io/clio.css/#fieldset) | `fieldset`, `legend` |
-| [Progress bar](https://surfine.github.io/clio.css/#progress) | `progress` |
-| [Tabs](https://surfine.github.io/clio.css/#tabs) | `[role=tablist]`, `[role=tab]`, `[aria-selected=true]`, `[role=tabpanel]` |
-| [Control Strip](https://surfine.github.io/clio.css/#control-strip) | `.control-strip`, `.control-strip.is-collapsed`, `.control-strip-scroll`, `.control-strip-scroll-back` |
-| [Desktop and icons](https://surfine.github.io/clio.css/#desktop) | `.desktop`, `.icon`, `.icon > img`, `.icon > figcaption` |
-| [Disclosure triangle](https://surfine.github.io/clio.css/#disclosure) | `.disclosure`, `.disclosure[aria-expanded=true]`, `details > summary`, `details[open] > summary` |
-| [List view](https://surfine.github.io/clio.css/#list-view) | `.list-view`, `.list-view th[aria-sort]`, `.list-view th.sort-direction`, `.list-view td.sorted` |
-| [Slider](https://surfine.github.io/clio.css/#slider) | `input[type=range]`, `input[type=range].ticks` |
-| [Little arrows](https://surfine.github.io/clio.css/#little-arrows) | `.little-arrows`, `.little-arrows > .up`, `.little-arrows > .down`, `.little-arrows[aria-disabled=true]` |
-| [Bevel button](https://surfine.github.io/clio.css/#bevel-button) | `.bevel`, `.bevel.menu`, `.bevel[aria-pressed=true]`, `.bevel:active` |
-| [Chasing arrows](https://surfine.github.io/clio.css/#chasing-arrows) | `.chasing-arrows` |
-| [Help button](https://surfine.github.io/clio.css/#help-button) | `.help-button` |
-| [Image well](https://surfine.github.io/clio.css/#image-well) | `.image-well` |
-| [Help balloon](https://surfine.github.io/clio.css/#balloon) | `.balloon` |
-| [Rounded-corner window](https://surfine.github.io/clio.css/#rounded-window) | `.rounded-window`, `.rounded-window.inactive`, `.rounded-title`, `.rounded-title > .close` |
-| [Side-title utility window](https://surfine.github.io/clio.css/#side-utility-window) | `.window.utility.side`, `.window.utility.side.inactive` |
-| [Placard](https://surfine.github.io/clio.css/#placard) | `.placard`, `.placard[aria-disabled=true]` |
-| [Split bar](https://surfine.github.io/clio.css/#split-bar) | `.split-view`, `.split-bar`, `.split-line` |
-| [Browser (NeXTSTEP)](https://surfine.github.io/clio.css/#browser) | `.browser`, `.browser > .listbox`, `.browser .branch` |
-| [Pull-down list (NeXTSTEP)](https://surfine.github.io/clio.css/#pull-down) | `.pull-down` |
-| [Workspace dock (NeXTSTEP)](https://surfine.github.io/clio.css/#dock) | `.dock`, `.dock > li`, `.dock > .not-running` |
-| [Type and tokens](https://surfine.github.io/clio.css/#typography) | `.clio`, `.text`, `.heading`, `.display` |
+| [Window](https://surfine.github.io/clio.css/window.html) | `.window`, `.window.inactive`, `.title-bar`, `.title-bar > .title` |
+| [Menu bar and menus](https://surfine.github.io/clio.css/menu.html) | `.menu-bar`, `[role=menubar]`, `.menu`, `[role=menu]` |
+| [Push button](https://surfine.github.io/clio.css/button.html) | `button`, `.btn`, `.default`, `.btn-default` |
+| [Check box](https://surfine.github.io/clio.css/checkbox.html) | `input[type=checkbox]`, `label > input[type=checkbox]`, `.field-row` |
+| [Radio button](https://surfine.github.io/clio.css/radio.html) | `input[type=radio]` |
+| [Text field](https://surfine.github.io/clio.css/text-field.html) | `input[type=text]`, `input[type=search]`, `input[type=email]`, `input[type=password]` |
+| [Pop-up menu](https://surfine.github.io/clio.css/select.html) | `select`, `select[multiple]`, `select[size]` |
+| [List box](https://surfine.github.io/clio.css/listbox.html) | `.listbox`, `[role=listbox]`, `[role=option]`, `[aria-selected=true]` |
+| [Scroll bar](https://surfine.github.io/clio.css/scrollbar.html) | `.window-pane`, `.clio-scroll`, `html.clio-scrollbars`, `::-webkit-scrollbar` |
+| [Dialogs and alerts](https://surfine.github.io/clio.css/dialog.html) | `.modal-dialog`, `.alert-box`, `.standard-dialog`, `.modeless-dialog` |
+| [Group box](https://surfine.github.io/clio.css/fieldset.html) | `fieldset`, `legend` |
+| [Progress bar](https://surfine.github.io/clio.css/progress.html) | `progress` |
+| [Tabs](https://surfine.github.io/clio.css/tabs.html) | `[role=tablist]`, `[role=tab]`, `[aria-selected=true]`, `[role=tabpanel]` |
+| [Control Strip](https://surfine.github.io/clio.css/control-strip.html) | `.control-strip`, `.control-strip.is-collapsed`, `.control-strip-scroll`, `.control-strip-scroll-back` |
+| [Desktop and icons](https://surfine.github.io/clio.css/desktop.html) | `.desktop`, `.icon`, `.icon > img`, `.icon > figcaption` |
+| [Disclosure triangle](https://surfine.github.io/clio.css/disclosure.html) | `.disclosure`, `.disclosure[aria-expanded=true]`, `details > summary`, `details[open] > summary` |
+| [List view](https://surfine.github.io/clio.css/list-view.html) | `.list-view`, `.list-view th[aria-sort]`, `.list-view th.sort-direction`, `.list-view td.sorted` |
+| [Slider](https://surfine.github.io/clio.css/slider.html) | `input[type=range]`, `input[type=range].ticks` |
+| [Little arrows](https://surfine.github.io/clio.css/little-arrows.html) | `.little-arrows`, `.little-arrows > .up`, `.little-arrows > .down`, `.little-arrows[aria-disabled=true]` |
+| [Bevel button](https://surfine.github.io/clio.css/bevel-button.html) | `.bevel`, `.bevel.menu`, `.bevel[aria-pressed=true]`, `.bevel:active` |
+| [Chasing arrows](https://surfine.github.io/clio.css/chasing-arrows.html) | `.chasing-arrows` |
+| [Help button](https://surfine.github.io/clio.css/help-button.html) | `.help-button` |
+| [Image well](https://surfine.github.io/clio.css/image-well.html) | `.image-well` |
+| [Help balloon](https://surfine.github.io/clio.css/balloon.html) | `.balloon` |
+| [Rounded-corner window](https://surfine.github.io/clio.css/rounded-window.html) | `.rounded-window`, `.rounded-window.inactive`, `.rounded-title`, `.rounded-title > .close` |
+| [Side-title utility window](https://surfine.github.io/clio.css/side-utility-window.html) | `.window.utility.side`, `.window.utility.side.inactive` |
+| [Placard](https://surfine.github.io/clio.css/placard.html) | `.placard`, `.placard[aria-disabled=true]` |
+| [Split bar](https://surfine.github.io/clio.css/split-bar.html) | `.split-view`, `.split-bar`, `.split-line` |
+| [Browser (NeXTSTEP)](https://surfine.github.io/clio.css/browser.html) | `.browser`, `.browser > .listbox`, `.browser .branch` |
+| [Pull-down list (NeXTSTEP)](https://surfine.github.io/clio.css/pull-down.html) | `.pull-down` |
+| [Workspace dock (NeXTSTEP)](https://surfine.github.io/clio.css/dock.html) | `.dock`, `.dock > li`, `.dock > .not-running` |
+| [Type and tokens](https://surfine.github.io/clio.css/typography.html) | `.clio`, `.text`, `.heading`, `.display` |
 
 Where an era never had a control (tabs or sliders in System 6, for example), it borrows a
 later era's so a page keeps working when it switches era; [dev/COVERAGE.md](dev/COVERAGE.md)
@@ -339,7 +339,7 @@ block, then overrides it). Override any of them on any element:
 }
 ```
 
-The full list is in the docs under [Type and tokens](https://surfine.github.io/clio.css/#typography)
+The full list is in the docs under [Type and tokens](https://surfine.github.io/clio.css/typography.html)
 and in each component's `tokens` in `dist/components.json`.
 
 ### Chinese, Japanese and Korean

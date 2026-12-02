@@ -1,4 +1,4 @@
-// The docs page (docs/index.html): packages/site/src as Preact components, rendered to static HTML
+// The docs site (docs/index.html and one page per component): packages/site/src as Preact components, rendered to static HTML
 // with Vite's SSR build and preact-render-to-string. The page's behaviour (era switcher, copy
 // buttons) is packages/site/src/client.ts, bundled by Vite and inlined at the end of the page.
 // "clio-jsx" resolves to the Preact seam, as in tooling/build-components.ts and vitest.config.ts.
@@ -25,7 +25,8 @@ async function bundleClient(): Promise<string> {
   return `\n${chunk.code.trim()}\n  `;
 }
 
-export async function buildSite({ pkg, components }: { pkg: PackageInfo; components: Component[] }): Promise<string> {
+/** The site's pages as HTML, keyed by file name (index.html and <component id>.html). */
+export async function buildSite({ pkg, components }: { pkg: PackageInfo; components: Component[] }): Promise<Record<string, string>> {
   const outDir = join(root, ".build/site");
   await build({
     ...shared,
@@ -33,8 +34,9 @@ export async function buildSite({ pkg, components }: { pkg: PackageInfo; compone
     resolve: { alias: { "clio-jsx": join(root, "packages/preact/src/jsx.ts") } },
     build: { ssr: join(site, "entry.tsx"), outDir, emptyOutDir: true, minify: false, target: "es2022", reportCompressedSize: false },
   });
-  const { renderPage } = (await import(pathToFileURL(join(outDir, "entry.js")).href)) as { renderPage: (props: { pkg: PackageInfo; components: Component[]; script: string }) => string };
-  const html = renderPage({ pkg, components, script: await bundleClient() });
+  const { renderPages } = (await import(pathToFileURL(join(outDir, "entry.js")).href)) as { renderPages: (props: { pkg: PackageInfo; components: Component[]; script: string }) => Record<string, string> };
+  const pages = renderPages({ pkg, components, script: await bundleClient() });
   // preact-render-to-string closes void elements with "/>"; the page has always written them plain
-  return html.replace(/<(meta|link|input|br)\b([^>]*?)\s?\/>/g, "<$1$2>");
+  // (an attribute value may hold ">", so quoted strings are skipped whole)
+  return Object.fromEntries(Object.entries(pages).map(([page, html]) => [`${page}.html`, html.replace(/<(meta|link|input|br)\b((?:"[^"]*"|[^">])*?)\s?\/>/g, "<$1$2>")]));
 }

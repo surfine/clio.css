@@ -122,17 +122,33 @@ const json = JSON.parse(read("dist/components.json"));
 ok(json.components.length === components.length, "components.json out of date");
 ok(read("docs/components.json") === read("dist/components.json"), "docs/components.json differs from dist");
 
-section("8. Docs site: sections, metadata, structured data.");
-// 8. Docs site: sections, metadata, structured data.
+section("8. Docs site: one page per component, metadata, structured data.");
+// 8. Docs site: the home page links every component's page; every page has its metadata and one h1.
 const site = read("docs/index.html");
-for (const c of components) ok(site.includes(`id="${c.id}"`) && site.includes(`href="#${c.id}"`), `docs: no section or link for ${c.id}`);
-ok(/<meta name="description" content="[^"]{80,200}">/.test(site), "docs: meta description missing or not 80–200 chars");
-ok(site.includes('<link rel="canonical"'), "docs: canonical link missing");
-ok(site.includes('property="og:image"'), "docs: og:image missing");
-const ld = site.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-ok(ld, "docs: JSON-LD missing");
-if (ld) { try { const d = JSON.parse(ld[1]) as { "@graph": { "@type": string }[] }; ok(d["@graph"].some((n) => n["@type"] === "SoftwareSourceCode"), "docs: no SoftwareSourceCode node"); } catch { fail("docs: JSON-LD does not parse"); } }
-ok((site.match(/<h1[\s>]/g) || []).length === 1, "docs: exactly one h1 expected");
+const sitemap = read("docs/sitemap.xml");
+const homepage = (JSON.parse(read("package.json")) as { homepage: string }).homepage;
+for (const c of components) {
+  ok(site.includes(`href="${c.id}.html"`), `docs: home page has no link to ${c.id}.html`);
+  ok(site.includes(`"${c.id}"`), `docs: home page does not redirect #${c.id}`);
+  ok(sitemap.includes(`${homepage}${c.id}.html`), `docs: sitemap misses ${c.id}.html`);
+}
+for (const [file, id] of [["index.html", ""], ...components.map((c) => [`${c.id}.html`, c.id])] as [string, string][]) {
+  const page = existsSync(join(root, "docs", file)) ? read(`docs/${file}`) : "";
+  ok(page, `docs: ${file} missing`);
+  if (id) ok(page.includes(`id="${id}"`) && page.includes(`id="code-${id}"`), `docs: ${file} has no section or snippet for ${id}`);
+  ok(/<meta name="description" content="[^"]{80,200}">/.test(page), `docs: ${file}: meta description missing or not 80–200 chars`);
+  ok(page.includes(`<link rel="canonical" href="${homepage}${id ? file : ""}">`), `docs: ${file}: canonical link missing or wrong`);
+  ok(page.includes('property="og:image"'), `docs: ${file}: og:image missing`);
+  ok((page.match(/<h1[\s>]/g) || []).length === 1, `docs: ${file}: exactly one h1 expected`);
+  const ld = page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  ok(ld, `docs: ${file}: JSON-LD missing`);
+  if (ld) {
+    try {
+      const d = JSON.parse(ld[1]) as { "@type"?: string; "@graph"?: { "@type": string }[] };
+      ok(id ? d["@type"] === "TechArticle" : !!d["@graph"]?.some((n) => n["@type"] === "SoftwareSourceCode"), `docs: ${file}: wrong JSON-LD node`);
+    } catch { fail(`docs: ${file}: JSON-LD does not parse`); }
+  }
+}
 ok(existsSync(join(root, "docs/dist/clio.css")), "docs: stylesheet not copied");
 ok(existsSync(join(root, "docs/og.png")), "docs: og.png missing (run the og capture)");
 

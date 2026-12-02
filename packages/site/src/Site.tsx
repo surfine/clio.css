@@ -9,11 +9,29 @@ import css from "./site.css?raw";
 
 /** One example module: the default export is the component's markup, `variants` its named variants. */
 export type ExampleModule = { default: () => ComponentChildren; variants?: Record<string, () => ComponentChildren> };
-export type SiteProps = { pkg: PackageInfo; components: Component[]; examples: Record<string, ExampleModule>; script: string };
+/** `page` is a component id, or "index" for the home page. Every page is a file beside index.html. */
+export type SiteProps = { pkg: PackageInfo; components: Component[]; examples: Record<string, ExampleModule>; script: string; page: string };
 
 const TITLE = "clio.css — Classic Mac OS and NeXTSTEP in CSS: System 6, System 7, Drawing Board, Mac OS 9 Platinum and NeXTSTEP 3.3";
 const DESCRIPTION =
   "Classic Mac OS and NeXTSTEP in CSS: System 6, System 7, Drawing Board, Mac OS 9 Platinum and NeXTSTEP 3.3 windows, menus and controls, measured from real pixels. MIT.";
+
+/** The file a page is written to, which is also its link from any other page. */
+export const fileOf = (page: string): string => `${page}.html`;
+
+/** A component page's meta description: its summary, cut at a word so the attribute as written stays within 200 characters. */
+function describe(c: Component): string {
+  const written = (t: string): number => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;").length;
+  let text = `${c.name} in clio.css, for System 6, System 7, Drawing Board, Mac OS 9 Platinum and NeXTSTEP. ${c.summary}`;
+  if (written(text) <= 200) return text;
+  while (written(text) > 199) text = text.replace(/\s+\S*$/, "");
+  return `${text.replace(/[,;:(]$/, "")}…`;
+}
+
+// The single page this site used to be linked every component as index.html#<id> (also #h-<id> and
+// #code-<id>). The home page sends those links to the component's own page before it draws.
+const redirect = (ids: string[]): string =>
+  `(function(){var h=location.hash.slice(1),k=h.replace(/^(h|code)-/,""),ids=${JSON.stringify(ids)};if(ids.indexOf(k)<0)k=k.replace(/-\\d+$/,"");if(ids.indexOf(k)>=0)location.replace(k+".html"+location.search+(h===k?"":"#"+h));})();`;
 
 const Codes = ({ items, sep = " " }: { items: string[]; sep?: string }) => (
   <>
@@ -77,13 +95,12 @@ function EvidenceTable({ c }: { c: Component }) {
 }
 
 function Section({ c, mod }: { c: Component; mod: ExampleModule | undefined }) {
+  // the component's own page: its name is the page's h1, variants are h2
   if (!mod) throw new Error(`site: no example for ${c.id} (packages/components/examples/${c.id}.tsx)`);
   const aliases = c.aliases ? Object.entries(c.aliases) : [];
   return (
     <section id={c.id} aria-labelledby={`h-${c.id}`}>
-      <h2 id={`h-${c.id}`}>
-        <a href={`#${c.id}`}>{c.name}</a>
-      </h2>
+      <h1 id={`h-${c.id}`}>{c.name}</h1>
       <p>{c.summary}</p>
       <Example id={c.id} html={c.html} live={mod.default()} reserve={c.reserveHeight} bare={c.bare} />
       {(c.variants || []).map((v, i) => {
@@ -91,7 +108,7 @@ function Section({ c, mod }: { c: Component; mod: ExampleModule | undefined }) {
         if (!render) throw new Error(`site: ${c.id} has no variant "${v.name}" in its example`);
         return (
           <>
-            <h3>{v.name}</h3>
+            <h2>{v.name}</h2>
             <p>{v.note}</p>
             <Example id={`${c.id}-${i}`} html={v.html} live={render()} reserve={0} bare={c.bare} />
           </>
@@ -129,18 +146,24 @@ function Section({ c, mod }: { c: Component; mod: ExampleModule | undefined }) {
   );
 }
 
-export function Site({ pkg, components, examples, script }: SiteProps) {
-  const url = pkg.homepage;
+export function Site({ pkg, components, examples, script, page }: SiteProps) {
+  const home = page === "index";
+  const current = components.find((c) => c.id === page);
+  if (!home && !current) throw new Error(`site: no page "${page}"`);
+  const site = pkg.homepage;
+  const url = home ? site : `${site}${fileOf(page)}`;
+  const title = current ? `${current.name} — clio.css` : TITLE;
+  const description = current ? describe(current) : DESCRIPTION;
   const repo = pkg.repository.url.replace(/^git\+/, "").replace(/\.git$/, "");
   const jsonld = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "SoftwareSourceCode",
-        "@id": `${url}#software`,
+        "@id": `${site}#software`,
         name: "clio.css",
         description: DESCRIPTION,
-        url,
+        url: site,
         codeRepository: repo,
         programmingLanguage: "CSS",
         license: "https://opensource.org/licenses/MIT",
@@ -148,10 +171,20 @@ export function Site({ pkg, components, examples, script }: SiteProps) {
         keywords: pkg.keywords.join(", "),
         runtimePlatform: "Web browsers",
         isAccessibleForFree: true,
-        hasPart: components.map((c) => ({ "@type": "WebPageElement", name: c.name, url: `${url}#${c.id}` })),
+        hasPart: components.map((c) => ({ "@type": "WebPage", name: c.name, url: `${site}${fileOf(c.id)}` })),
       },
-      { "@type": "WebSite", "@id": `${url}#site`, name: "clio.css", url, inLanguage: "en" },
+      { "@type": "WebSite", "@id": `${site}#site`, name: "clio.css", url: site, inLanguage: "en" },
     ],
+  };
+  const pageld = current && {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: current.name,
+    description: current.summary,
+    url,
+    inLanguage: "en",
+    isPartOf: { "@id": `${site}#site` },
+    about: { "@id": `${site}#software` },
   };
   const eras: [string, string][] = [
     ["system6", "System 6"],
@@ -165,17 +198,17 @@ export function Site({ pkg, components, examples, script }: SiteProps) {
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
+        <title>{title}</title>
+        <meta name="description" content={description} />
         <link rel="canonical" href={url} />
         <meta name="color-scheme" content="light" />
         <meta name="theme-color" content="#ffffff" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="clio.css" />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
         <meta property="og:url" content={url} />
-        <meta property="og:image" content={`${url}og.png`} />
+        <meta property="og:image" content={`${site}og.png`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="A System 6 window and a Mac OS 9 Platinum window drawn with clio.css" />
@@ -184,14 +217,23 @@ export function Site({ pkg, components, examples, script }: SiteProps) {
         <link rel="alternate" type="application/json" title="Component index" href="components.json" />
         <link rel="stylesheet" href="dist/clio.css" id="clio-sheet" />
         <script src="dist/clio.js" defer />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonld) }} />
+        {home && <script dangerouslySetInnerHTML={{ __html: redirect(components.map((c) => c.id)) }} />}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageld ?? jsonld) }} />
         <style dangerouslySetInnerHTML={{ __html: css }} />
       </head>
       <body>
         <header class="top">
-          <h1>
-            <span>clio.css</span>
-          </h1>
+          {home ? (
+            <h1>
+              <span>clio.css</span>
+            </h1>
+          ) : (
+            <p class="site-name">
+              <a href={fileOf("index")}>
+                <span>clio.css</span>
+              </a>
+            </p>
+          )}
           <p class="lede">
             A CSS library for Classic Mac OS and NeXTSTEP interfaces: <strong>System 6</strong>, <strong>System 7</strong>, Mac OS 8.5’s withdrawn <strong>Drawing Board</strong> theme,{" "}
             <strong>Mac OS 8/9 Platinum</strong> and <strong>NeXTSTEP 3.3</strong> (its own file). Windows, menus, buttons, check boxes, pop-up menus, scroll bars and dialogs, drawn with CSS and small SVGs. Every value is traced to
@@ -211,23 +253,29 @@ export function Site({ pkg, components, examples, script }: SiteProps) {
           <nav class="toc" aria-label="Contents">
             <ol>
               <li>
-                <a href="#start">Get started</a>
+                <a href={`${fileOf("index")}#start`}>Get started</a>
               </li>
               {components.map((c) => (
                 <li>
-                  <a href={`#${c.id}`}>{c.name}</a>
+                  <a href={fileOf(c.id)} aria-current={c.id === page ? "page" : undefined}>
+                    {c.name}
+                  </a>
                 </li>
               ))}
               <li>
-                <a href="#evidence-policy">Evidence policy</a>
+                <a href={`${fileOf("index")}#evidence-policy`}>Evidence policy</a>
               </li>
               <li>
-                <a href="#for-agents">For AI agents</a>
+                <a href={`${fileOf("index")}#for-agents`}>For AI agents</a>
               </li>
             </ol>
           </nav>
 
           <main>
+            {current ? (
+              <Section c={current} mod={examples[current.id]} />
+            ) : (
+              <>
             <section id="start" aria-labelledby="h-start" class="prose">
               <h2 id="h-start">Get started</h2>
               <div class="install">
@@ -255,9 +303,19 @@ export function Site({ pkg, components, examples, script }: SiteProps) {
               </p>
             </section>
 
-            {components.map((c) => (
-              <Section c={c} mod={examples[c.id]} />
-            ))}
+            <section id="components" aria-labelledby="h-components" class="prose">
+              <h2 id="h-components">Components</h2>
+              <dl class="overview">
+                {components.map((c) => (
+                  <>
+                    <dt>
+                      <a href={fileOf(c.id)}>{c.name}</a>
+                    </dt>
+                    <dd>{c.summary}</dd>
+                  </>
+                ))}
+              </dl>
+            </section>
 
             <section id="evidence-policy" aria-labelledby="h-evidence" class="prose">
               <h2 id="h-evidence">Evidence policy</h2>
@@ -294,6 +352,8 @@ export function Site({ pkg, components, examples, script }: SiteProps) {
                 stylesheet) and <a href="components.json">components.json</a> (selectors, tokens, markup and evidence per component).
               </p>
             </section>
+              </>
+            )}
           </main>
         </div>
 

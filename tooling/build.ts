@@ -238,14 +238,15 @@ write("dist/contract.d.ts", `// clio.css ${pkg.version} host contract: dist/cont
 
 // Site and agent-facing files.
 rmSync(join(root, "docs"), { recursive: true, force: true });
-write("docs/index.html", await buildSite({ pkg, components }));
+const pages = await buildSite({ pkg, components });
+for (const [file, html] of Object.entries(pages)) write(`docs/${file}`, html);
 write("docs/components.json", json);
 const llms = renderLlms({ pkg, components });
 const llmsFull = renderLlmsFull({ pkg, components, css: all });
 write("docs/llms.txt", llms);
 write("docs/llms-full.txt", llmsFull);
 write("llms.txt", llms);
-write("docs/sitemap.xml", renderSitemap({ pkg }));
+write("docs/sitemap.xml", renderSitemap({ pkg, pages: Object.keys(pages) }));
 write("docs/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${pkg.homepage}sitemap.xml\n`);
 write("docs/.nojekyll", "");
 // the touch bench for real phones (test/touch.html; not indexed)

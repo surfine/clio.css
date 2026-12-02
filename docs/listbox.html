@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-era="system6"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>List box — clio.css</title><meta name="description" content="List box in clio.css, for System 6, System 7, Drawing Board, Mac OS 9 Platinum and NeXTSTEP. A scrolling list with one or more selected rows, as in the Open dialog."><link rel="canonical" href="https://surfine.github.io/clio.css/listbox.html"><meta name="color-scheme" content="light"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website"><meta property="og:site_name" content="clio.css"><meta property="og:title" content="List box — clio.css"><meta property="og:description" content="List box in clio.css, for System 6, System 7, Drawing Board, Mac OS 9 Platinum and NeXTSTEP. A scrolling list with one or more selected rows, as in the Open dialog."><meta property="og:url" content="https://surfine.github.io/clio.css/listbox.html"><meta property="og:image" content="https://surfine.github.io/clio.css/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A System 6 window and a Mac OS 9 Platinum window drawn with clio.css"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt"><link rel="alternate" type="application/json" title="Component index" href="components.json"><link rel="stylesheet" href="dist/clio.css" id="clio-sheet"><script src="dist/clio.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"List box","description":"A scrolling list with one or more selected rows, as in the Open dialog.","url":"https://surfine.github.io/clio.css/listbox.html","inLanguage":"en","isPartOf":{"@id":"https://surfine.github.io/clio.css/#site"},"about":{"@id":"https://surfine.github.io/clio.css/#software"}}</script><style>
+    :root { --doc-ink: #111; --doc-muted: #555; --doc-rule: #d4d4d4; --doc-bg: #ffffff; --doc-tint: #f4f4f4; }
+    html { background: var(--doc-bg); }
+    body { margin: 0; color: var(--doc-ink); background: var(--doc-bg); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .page { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; max-width: 1120px; margin: 0 auto; padding: 0 24px 80px; }
+    header.top { max-width: 1120px; margin: 0 auto; padding: 40px 24px 24px; }
+    header.top h1 { margin: 0 0 8px; font-size: 40px; line-height: 1.1; letter-spacing: -0.01em; }
+    header.top h1 span, header.top .site-name span { font-family: "ChicagoFLF", sans-serif; font-weight: 400; }
+    header.top .site-name { margin: 0 0 8px; font-size: 40px; line-height: 1.1; letter-spacing: -0.01em; font-weight: 700; }
+    header.top .site-name a { color: inherit; text-decoration: none; }
+    .lede { max-width: 680px; margin: 0 0 20px; color: var(--doc-muted); font-size: 18px; }
+    nav.toc { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow: auto; font-size: 14px; }
+    nav.toc ol { margin: 0; padding: 0; list-style: none; }
+    nav.toc li { margin: 2px 0; }
+    nav.toc a { color: var(--doc-ink); text-decoration: none; }
+    nav.toc a:hover { text-decoration: underline; }
+    main > section > :is(h1, h2) { margin: 56px 0 8px; font-size: 26px; line-height: 1.2; }
+    main > section > h1 ~ h2 { margin: 24px 0 4px; font-size: 18px; }
+    main > section:first-child > :is(h1, h2):first-child { margin-top: 8px; }
+    nav.toc a[aria-current] { font-weight: 600; }
+    .overview dt { margin-top: 12px; font-weight: 600; }
+    .overview dd { margin: 0; color: var(--doc-muted); }
+    .era-switch { display: inline-flex; gap: 16px; align-items: center; padding: 8px 12px; border: 1px solid var(--doc-rule); border-radius: 8px; font-size: 14px; }
+    .era-switch legend { float: left; margin-right: 8px; padding: 0; font-weight: 600; background: none; font-family: inherit; font-size: inherit; }
+    .era-switch label { font-family: inherit; font-size: inherit; }
+    .example { position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; margin: 16px 0 0; padding: 24px; border: 1px solid var(--doc-rule); border-radius: 8px 8px 0 0; background: var(--clio-desktop); overflow-x: auto; }
+    .example > * { max-width: 100%; }
+    .specimen { padding: 16px; border: 1px solid var(--clio-ink); background: var(--clio-pane-bg); }
+    .example > .menu-bar { width: 100%; }
+    .snippet { position: relative; margin: 0 0 16px; border: 1px solid var(--doc-rule); border-top: 0; border-radius: 0 0 8px 8px; background: var(--doc-tint); }
+    .snippet pre { margin: 0; padding: 12px 16px; overflow-x: auto; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+    .snippet .copy { position: absolute; top: 8px; right: 8px; }
+    .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 16px 0; font-size: 14px; }
+    .facts dt { font-weight: 600; }
+    .facts dd { margin: 0; }
+    code { font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+    .aliases { font-size: 14px; color: var(--doc-muted); }
+    .evidence-details > summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+    table.evidence { width: 100%; margin: 8px 0 0; border-collapse: collapse; font-size: 13px; line-height: 1.45; }
+    table.evidence caption { text-align: left; color: var(--doc-muted); padding: 4px 0; }
+    table.evidence th, table.evidence td { padding: 6px 8px; border-top: 1px solid var(--doc-rule); text-align: left; vertical-align: top; }
+    table.evidence .upstream { color: var(--doc-muted); }
+    .status { display: inline-block; padding: 0 6px; border-radius: 4px; font-weight: 600; white-space: nowrap; }
+    .status-measured { background: #dff3e4; color: #0f5223; }
+    .status-inferred { background: #fdf0d5; color: #6b4500; }
+    .status-adapted { background: #e3ecfb; color: #183f86; }
+    .status-third-party { background: #ececec; color: #333; }
+    .install { display: grid; gap: 8px; max-width: 760px; }
+    .install pre { margin: 0; padding: 10px 14px; border-radius: 6px; background: var(--doc-tint); overflow-x: auto; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+    .prose { max-width: 720px; }
+    footer { max-width: 1120px; margin: 0 auto; padding: 24px; border-top: 1px solid var(--doc-rule); color: var(--doc-muted); font-size: 14px; }
+    @media (max-width: 820px) {
+      .page { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 16px 64px; }
+      header.top { padding: 28px 16px 16px; }
+      header.top h1, header.top .site-name { font-size: 30px; }
+      nav.toc { position: static; max-height: none; margin: 8px 0 16px; }
+      nav.toc ol { columns: 2; }
+      .example { padding: 16px; }
+      table.evidence thead { display: none; }
+      table.evidence tr { display: block; padding: 6px 0; border-top: 1px solid var(--doc-rule); }
+      table.evidence td { display: block; padding: 2px 0; border: 0; }
+    }
+  </style></head><body><header class="top"><p class="site-name"><a href="index.html"><span>clio.css</span></a></p><p class="lede">A CSS library for Classic Mac OS and NeXTSTEP interfaces: <strong>System 6</strong>, <strong>System 7</strong>, Mac OS 8.5’s withdrawn <strong>Drawing Board</strong> theme, <strong>Mac OS 8/9 Platinum</strong> and <strong>NeXTSTEP 3.3</strong> (its own file). Windows, menus, buttons, check boxes, pop-up menus, scroll bars and dialogs, drawn with CSS and small SVGs. Every value is traced to measured pixels or marked as inferred. No JavaScript, no screenshots or Apple fonts. MIT.</p><fieldset class="era-switch"><legend>Era</legend><label><input type="radio" name="era" value="system6" checked> System 6</label><label><input type="radio" name="era" value="system7"> System 7</label><label><input type="radio" name="era" value="drawingboard"> Drawing Board</label><label><input type="radio" name="era" value="platinum"> Mac OS 9 Platinum</label><label><input type="radio" name="era" value="nextstep"> NeXTSTEP</label></fieldset></header><div class="page"><nav class="toc" aria-label="Contents"><ol><li><a href="index.html#start">Get started</a></li><li><a href="window.html">Window</a></li><li><a href="menu.html">Menu bar and menus</a></li><li><a href="button.html">Push button</a></li><li><a href="checkbox.html">Check box</a></li><li><a href="radio.html">Radio button</a></li><li><a href="text-field.html">Text field</a></li><li><a href="select.html">Pop-up menu</a></li><li><a href="listbox.html" aria-current="page">List box</a></li><li><a href="scrollbar.html">Scroll bar</a></li><li><a href="dialog.html">Dialogs and alerts</a></li><li><a href="fieldset.html">Group box</a></li><li><a href="progress.html">Progress bar</a></li><li><a href="tabs.html">Tabs</a></li><li><a href="control-strip.html">Control Strip</a></li><li><a href="desktop.html">Desktop and icons</a></li><li><a href="disclosure.html">Disclosure triangle</a></li><li><a href="list-view.html">List view</a></li><li><a href="slider.html">Slider</a></li><li><a href="little-arrows.html">Little arrows</a></li><li><a href="bevel-button.html">Bevel button</a></li><li><a href="chasing-arrows.html">Chasing arrows</a></li><li><a href="help-button.html">Help button</a></li><li><a href="image-well.html">Image well</a></li><li><a href="balloon.html">Help balloon</a></li><li><a href="rounded-window.html">Rounded-corner window</a></li><li><a href="side-utility-window.html">Side-title utility window</a></li><li><a href="placard.html">Placard</a></li><li><a href="split-bar.html">Split bar</a></li><li><a href="browser.html">Browser (NeXTSTEP)</a></li><li><a href="pull-down.html">Pull-down list (NeXTSTEP)</a></li><li><a href="dock.html">Workspace dock (NeXTSTEP)</a></li><li><a href="typography.html">Type and tokens</a></li><li><a href="index.html#evidence-policy">Evidence policy</a></li><li><a href="index.html#for-agents">For AI agents</a></li></ol></nav><main><section id="listbox" aria-labelledby="h-listbox"><h1 id="h-listbox">List box</h1><p>A scrolling list with one or more selected rows, as in the Open dialog.</p><div class="example"><ul aria-label="Documents" style="width:220px;height:82px;" role="listbox" class="listbox"><li role="option" aria-selected="true">Apple DVD Player</li><li role="option">Apple Video Player</li><li role="option">AppleCD Audio Player</li><li role="option">QuickTime</li><li role="option">Security</li><li role="option">SimpleText</li></ul></div><div class="snippet"><pre id="code-listbox"><code>&lt;ul class=&quot;listbox&quot; role=&quot;listbox&quot; aria-label=&quot;Documents&quot; style=&quot;width: 220px; height: 82px&quot;>
+  &lt;li role=&quot;option&quot; aria-selected=&quot;true&quot;>Apple DVD Player&lt;/li>
+  &lt;li role=&quot;option&quot;>Apple Video Player&lt;/li>
+  &lt;li role=&quot;option&quot;>AppleCD Audio Player&lt;/li>
+  &lt;li role=&quot;option&quot;>QuickTime&lt;/li>
+  &lt;li role=&quot;option&quot;>Security&lt;/li>
+  &lt;li role=&quot;option&quot;>SimpleText&lt;/li>
+&lt;/ul></code></pre><button type="button" class="copy" data-copy="code-listbox">Copy HTML</button></div><dl class="facts"><dt>Selectors</dt><dd><code>.listbox</code> <code>[role=listbox]</code> <code>[role=option]</code> <code>[aria-selected=true]</code> <code>.selected</code></dd><dt>Tokens</dt><dd><code>--clio-list-bg</code> <code>--clio-list-border</code> <code>--clio-list-shadow</code> <code>--clio-list-row</code> <code>--clio-selection-bg</code> <code>--clio-selection-fg</code></dd><dt>Accessibility</dt><dd>Use role=listbox and role=option with aria-selected; move focus with your script (roving tabindex).</dd></dl><details class="evidence-details"><summary>Evidence (6)</summary><table class="evidence"><caption>Where each value comes from</caption><thead><tr><th scope="col">Era</th><th scope="col">Value</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead><tbody><tr><td>System 7</td><td>As System 6: a selected row inverts across the list</td><td><span class="status status-inferred">Inferred</span></td><td><code>seen in the Keyboard control panel during capture; the Color control panel's highlight colour is Black &amp; White (System 7.5.3 in Infinite Mac); the row itself not pixel-checked</code><br><span class="upstream">System 7.5.3</span></td></tr><tr><td>System 6</td><td>White list, 1px ink frame, 16px rows; a selected row inverts across the whole list width</td><td><span class="status status-measured">Measured</span></td><td><code>clio.css capture, System 6.0.8 in Infinite Mac (npm run capture:system6), frames save-dialog and list-selected (Standard File)</code><br><span class="upstream">System 6.0.8 TeachText Save As</span></td></tr><tr><td>Platinum</td><td>Selection is lavender #ccccff with black text</td><td><span class="status status-measured">Measured</span></td><td><code>apps/desktop/styles/65-appearance-themes.css:128</code><br><span class="upstream">GUIdebook Mac OS 9.0 Open dialog (open-list-scrollbar specimen)</span></td></tr><tr><td>Platinum</td><td>Rows carry no divider</td><td><span class="status status-measured">Measured</span></td><td><code>apps/desktop/styles/65-appearance-themes.css:860 (P10)</code><br><span class="upstream">Mac OS 9 native list capture 21</span></td></tr><tr><td>Drawing Board</td><td>List boxes: a 2px olive #9c9c63 line, 1px of whatever is behind inside it (the pane's paper), white rows, the chosen row #ccf with black text</td><td><span class="status status-measured">Measured</span></td><td><code>clio.css capture, Mac OS 8.5 with the 8.5b6 Drawing Board theme in Infinite Mac (npm run capture:drawingboard), frame desktop-tab</code><br><span class="upstream">pattern list, lower-left corner</span></td></tr><tr><td>NeXTSTEP</td><td>Lists: white, 1px black frame, 16px rows; a selected row is white on a light-grey cell in a browser, light grey in a plain list</td><td><span class="status status-inferred">Inferred</span></td><td><code>AI System 6 69-nextstep-appearance.css</code><br><span class="upstream">not captured</span></td></tr></tbody></table></details></section></main></div><footer><p>clio.css 2.0.2 · MIT · Not affiliated with or endorsed by Apple Inc. Macintosh, Mac OS and Chicago are trademarks of Apple Inc., named here only to describe the eras recreated.</p></footer><script>
+(function() {
+	// packages/site/src/client.ts
+	var root = document.documentElement;
+	var sheet = document.getElementById("clio-sheet");
+	function set(era) {
+		root.setAttribute("data-era", [
+			"platinum",
+			"system7",
+			"drawingboard",
+			"nextstep"
+		].indexOf(era) >= 0 ? era : "system6");
+		if (sheet) sheet.setAttribute("href", era === "nextstep" ? "dist/clio.nextstep.css" : "dist/clio.css");
+	}
+	var era = new URLSearchParams(location.search).get("era");
+	if (!era) try {
+		era = localStorage.getItem("clio-era");
+	} catch {}
+	if (era) {
+		set(era);
+		const input = document.querySelector(`input[name="era"][value="${root.getAttribute("data-era")}"]`);
+		if (input) input.checked = true;
+	}
+	document.querySelectorAll("input[name=\"era\"]").forEach((input) => {
+		input.addEventListener("change", () => {
+			set(input.value);
+			try {
+				localStorage.setItem("clio-era", input.value);
+			} catch {}
+		});
+	});
+	document.querySelectorAll("button.copy").forEach((button) => {
+		button.addEventListener("click", () => {
+			const text = document.getElementById(button.getAttribute("data-copy"))?.textContent ?? "";
+			const done = () => {
+				button.textContent = "Copied";
+				setTimeout(() => {
+					button.textContent = "Copy HTML";
+				}, 1500);
+			};
+			if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {});
+		});
+	});
+})();
+  </script></body></html>
