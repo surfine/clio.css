@@ -91,7 +91,10 @@ const decode = buf => {
   try {
     const text = new TextDecoder("utf-8", { fatal: true }).decode(buf).replace(/^\ufeff/, "");
     if (!/[\u2e80-\u9fff\uff00-\uffef\u3000-\u303f]/.test(text)) return { text, enc: "us-ascii" };
-    const missed = enc => (encodeText(text.replace(/[\x00-\x7f]/g, ""), enc).toString("latin1").match(/&#\d+;/g) || []).length;
+    // GB2312 proper is two bytes from A1 up; what the GBK table adds (Traditional characters among them)
+    // an old Mac's Simplified Chinese fonts do not have
+    const cjk = [...new Set(text.match(/[\u2e80-\u9fff\uff00-\uffef\u3000-\u303f]/g))];
+    const missed = enc => cjk.filter(c => { const b = encodeText(c, enc); return b.length !== 2 || (enc === "gb2312" && (b[0] < 0xa1 || b[1] < 0xa1)); }).length;
     return { text, enc: missed("big5") < missed("gb2312") ? "big5" : "gb2312" };
   } catch { /* not UTF-8 */ }
   const score = t => { const n = t.match(/[^\x00-\x7f]/g) || []; return n.filter(c => /[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(c)).length / (n.length || 1); };
@@ -102,6 +105,9 @@ const decode = buf => {
 // Netscape 3 knows no numeric reference above 255: typographic punctuation is written in ASCII.
 const PLAIN = { "\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "--", "\u2026": "...", "\u2192": "->", "\u2190": "<-",
   "\u00d7": "x", "\u2318": "Cmd-", "\u2325": "Option-", "\u21e7": "Shift-", "\u2303": "Control-", "\u2022": "&#183;", "\u00a0": "&nbsp;", "\u2265": ">=", "\u2264": "<=", "\u2212": "-" };
+// A window's title bar is drawn in the Mac's own script: a title with no Chinese in it, on a Chinese page
+// too, has its dashes and quotes written in ASCII, so a Mac without the language kit shows them right.
+const plainTitle = t => /[\u2e80-\u9fff\uff00-\uffef\u3000-\u303f]/.test(t) ? t : t.replace(/[\u00a0-\u2318]/g, c => (PLAIN[c] ?? c).replace(/^&.*;$/, " "));
 const encodeOut = (s, enc) => {
   s = s.replace(/\ufffd/g, "");   // bytes the source's own charset does not define
   return encodeText(enc === "us-ascii" ? s.replace(/[\u00a0-\u2318]/g, c => PLAIN[c] ?? c) : s, enc);
@@ -392,7 +398,7 @@ function closedMenu(pagePath, mode) {
 function shellHTML(title, charset, body) {
   const bgAttr = ERA_CONFIG.deskTile ? ` background="${BASE}art/${ERA_CONFIG.deskTile}"` : "";
   return `<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
-<html><head><meta http-equiv="Content-Type" content="text/html; charset=${charset}"><title>${hEsc(title)}</title></head>
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=${charset}"><title>${hEsc(plainTitle(title))}</title></head>
 <body bgcolor="${ERA_CONFIG.deskBg}"${bgAttr} text="#000000" link="#0000cc" vlink="#551a8b" topmargin=0 leftmargin=0 marginwidth=0 marginheight=0>
 ${body}
 </body></html>
@@ -540,6 +546,21 @@ async function layout(srcPath, html, pictures = [], winTitle = "") {
     // the window's title bar already says it
     const h1 = winTitle && root.querySelector("h1");
     if (h1 && h1.textContent.replace(/\s+/g, " ").trim() === winTitle) h1.remove();
+    // a line of <pre> wider than the window would widen the whole page (Internet Explorer 5 sets it at 8 pixels
+    // a character): it breaks at a space, the rest indented
+    root.querySelectorAll("pre").forEach(pre => {
+      const MAX = 78, lines = pre.textContent.split("\n");
+      if (!lines.some(l => l.length > MAX)) return;
+      pre.textContent = lines.flatMap(l => {
+        const out = [], pad = l.match(/^\s*/)[0] + "    ";
+        while (l.length > MAX) {
+          let cut = l.lastIndexOf(" ", MAX);
+          if (cut <= pad.length) cut = MAX;
+          out.push(l.slice(0, cut)); l = pad + l.slice(cut).trimStart();
+        }
+        return [...out, l];
+      }).join("\n");
+    });
     // a section's id is a link target: it moves to the section's first block, which is what stays
     root.querySelectorAll("div[id], section[id], article[id], main[id], header[id], footer[id], nav[id]").forEach(w => {
       const b = w.querySelector("p, h1, h2, h3, h4, h5, h6, ul, ol, dl, table, pre, blockquote, address");
@@ -726,7 +747,7 @@ function writeOut(rel, buf) { const f = join(OUT, rel); mkdirSync(dirname(f), { 
 function frameset(rel, title, enc) {
   const frameSrc = STATIC_ONLY ? `${BASE}${rel}` : `${BASE}n/${rel}`;
   const html = `<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Frameset//EN">
-<html><head><meta http-equiv="Content-Type" content="text/html; charset=${charsetOf(enc)}"><title>${hEsc(title)}</title></head>
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=${charsetOf(enc)}"><title>${hEsc(plainTitle(title))}</title></head>
 <frameset rows="100%,*" border=0 frameborder=0 framespacing=0><frame src="${frameSrc}" marginwidth=1 marginheight=1 scrolling=auto noresize><frame src="${BASE}blank.html" scrolling=no noresize></frameset></html>
 `;
   writeOut("f/" + rel, encodeOut(html, enc));

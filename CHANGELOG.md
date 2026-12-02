@@ -1,5 +1,37 @@
 # Changelog
 
+## 2.0.3 (2026-12-03)
+
+The docs site only; the CSS rules and clio.js behave as in 2.0.2.
+
+- **One page per component.** The home page keeps Get started and a list of every component.
+  Old links such as `#window` or `#code-menu` open the new page.
+- **The site is drawn with clio.css.** Its menu bar, windows, Contents list and era pop-up are
+  the library's own components, so choosing an era changes the whole site. The choice is kept
+  between pages.
+- **Phones.** The site fits a 390 px screen in portrait and landscape with no sideways scroll;
+  menus stay open after a tap, and Copy HTML has a strip of its own above each snippet.
+- **A retro edition** at [/retro/](https://surfine.github.io/clio.css/retro/): the same pages
+  as HTML 3.2 and GIFs for Netscape 3 and 4 and Internet Explorer 3 to 5, made by clio.html32
+  in the same build. Checked in Netscape 3.01, Netscape 4.08 and Internet Explorer 5.1 on
+  Mac OS 9.2.2 (QEMU).
+
+### clio.html32 0.2.0
+
+- **Needs only Node and Playwright's Chromium.** ffmpeg, ffprobe and iconv are no longer used.
+- **Any static site, not one.** Source pages may be UTF-8. `data-html32="skip"` leaves an
+  element out; `data-html32="picture"` draws it as a GIF from the real page. A settings file
+  sets the title, the menus and pages to leave out. A site with no Chinese, Japanese or Korean
+  page gets no text-mode copy.
+- **Menus on a file host.** With `--static-only`, each menu title opens a page that shows the
+  menu down.
+- **Content images follow the era** under the worker: System 6 gets a black-and-white copy,
+  the other eras the colour copy.
+- Headings stay with the text they head when a page is split; a section's `id` stays a link
+  target; data tables get a grid; long lines of `<pre>` are wrapped; page titles use ASCII
+  punctuation; bytes the source's charset does not define are dropped.
+- `--static-only --base` builds of a 0.1.x site keep their pages and addresses.
+
 ## 2.0.2 (2026-11-27)
 
 Documentation and packaging only; the CSS rules and clio.js behave as in 2.0.1.
