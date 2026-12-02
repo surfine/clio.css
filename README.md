@@ -85,9 +85,9 @@ are the newest commit or publish seen on 2026-11-27, on each project's GitHub pa
 
 clio.css covers Classic Mac OS from System 6 to Mac OS 9, and NeXTSTEP, in one library.
 
-- Every value has a row in [EVIDENCE.md](EVIDENCE.md) with a source and a status: 255 of 348
-  rows are **measured** from real pixels of the era, 44 **inferred**, 45 **adapted** for the
-  web and 4 **third-party**.
+- Every value has a row in [EVIDENCE.md](EVIDENCE.md) with a source and a status:
+  255 of 348 rows are **measured** from real pixels of the era, 44 **inferred**, 45 **adapted**
+  for the web and 4 **third-party**.
 - Controls are styled on `button`, `input`, `select`, `textarea`, `fieldset` and `progress`,
   so keyboard, forms and screen readers keep the browser's behaviour. Focus rings,
   forced-colours mode and a 45px touch hit area on title-bar boxes are
