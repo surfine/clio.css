@@ -21,7 +21,7 @@
     "clio.css": ">=2.0.0"
   },
   "sideEffects": false,
-  "homepage": "https://surfine.github.io/clio.css/",
+  "homepage": "https://clio-css.aaronlau.me/",
   "bugs": {
     "url": "https://github.com/surfine/clio.css/issues"
   },

@@ -1,4 +1,4 @@
-/*! clio.js — optional behaviour for clio.css | MIT | https://surfine.github.io/clio.css/
+/*! clio.js — optional behaviour for clio.css | MIT | https://clio-css.aaronlau.me/
  * Load after clio.css; nothing in clio.css needs it. It adds what CSS cannot do:
  *   - a pressed control lets go while the pointer is off it and presses again on return
  *   - Return/Enter clicks a dialog's default button, Esc or Cmd-. its cancel button,

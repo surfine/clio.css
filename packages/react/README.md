@@ -1,7 +1,7 @@
 # clio.css-react
 
 clio.css's 32 components (windows, menus, controls, dialogs, the NeXTSTEP dock…) as React
-components. Each renders exactly the markup documented at https://surfine.github.io/clio.css/,
+components. Each renders exactly the markup documented at https://clio-css.aaronlau.me/,
 so the look comes from [clio.css](https://www.npmjs.com/package/clio.css) itself and the
 behaviour (menu tracking, scroll bars, dragged outlines) from its optional clio.js. The
 components are controlled: props in, events out, no state or behaviour of their own.

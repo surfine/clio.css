@@ -294,7 +294,7 @@ function docNumbers(): void {
   // Components.
   const rc = need("README component count", readme.match(/(\d+) entries, the same as `dist\/components\.json`/));
   if (rc && Number(rc[1]) !== cj.components.length) bad.push(`README says ${rc[1]} components, components.json has ${cj.components.length}`);
-  const rows = [...readme.slice(readme.indexOf("| Component | Selectors |")).matchAll(/^\| \[[^\]]+\]\(https:\/\/surfine\.github\.io\/clio\.css\/([\w-]+)\.html\)/gm)].map((m) => m[1]);
+  const rows = [...readme.slice(readme.indexOf("| Component | Selectors |")).matchAll(/^\| \[[^\]]+\]\(https:\/\/clio-css\.aaronlau\.me\/([\w-]+)\.html\)/gm)].map((m) => m[1]);
   const missing = cj.components.filter((c: { id: string }) => !rows.includes(c.id)).map((c: { id: string }) => c.id);
   if (missing.length) bad.push(`README components table lacks ${missing.join(", ")}`);
   // Sizes: README's table and clio.js figures against dist/.

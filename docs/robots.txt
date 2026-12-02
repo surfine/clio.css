@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://surfine.github.io/clio.css/sitemap.xml
+Sitemap: https://clio-css.aaronlau.me/sitemap.xml

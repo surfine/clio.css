@@ -11,7 +11,7 @@
 
 <img src="assets/eras@2x.png" width="760" alt="clio.css 在 System 6、System 7、Drawing Board、Platinum 和 NeXTSTEP 中画出的同一个窗口和警告框">
 
-同一段 HTML 在五个年代里的样子，由 clio.css 在 Chromium 中渲染（[`tooling/readme-eras.ts`](tooling/readme-eras.ts)；1x 版本：[`assets/eras.png`](assets/eras.png)）。文档和在线示例：https://surfine.github.io/clio.css/
+同一段 HTML 在五个年代里的样子，由 clio.css 在 Chromium 中渲染（[`tooling/readme-eras.ts`](tooling/readme-eras.ts)；1x 版本：[`assets/eras.png`](assets/eras.png)）。文档和在线示例：https://clio-css.aaronlau.me/
 
 ## 安装
 
@@ -128,38 +128,38 @@ Drawing Board 用 128px 的图案画铅笔线。Mac OS 有时会根据窗口位�
 
 | 组件 | 选择器 |
 | --- | --- |
-| [窗口](https://surfine.github.io/clio.css/window.html) | `.window`、`.window.inactive`、`.title-bar`、`.title-bar > .title` |
-| [菜单栏和菜单](https://surfine.github.io/clio.css/menu.html) | `.menu-bar`、`[role=menubar]`、`.menu`、`[role=menu]` |
-| [按钮](https://surfine.github.io/clio.css/button.html) | `button`、`.btn`、`.default`、`.btn-default` |
-| [复选框](https://surfine.github.io/clio.css/checkbox.html) | `input[type=checkbox]`、`label > input[type=checkbox]`、`.field-row` |
-| [单选按钮](https://surfine.github.io/clio.css/radio.html) | `input[type=radio]` |
-| [文本框](https://surfine.github.io/clio.css/text-field.html) | `input[type=text]`、`input[type=search]`、`input[type=email]`、`input[type=password]` |
-| [弹出菜单](https://surfine.github.io/clio.css/select.html) | `select`、`select[multiple]`、`select[size]` |
-| [列表框](https://surfine.github.io/clio.css/listbox.html) | `.listbox`、`[role=listbox]`、`[role=option]`、`[aria-selected=true]` |
-| [滚动条](https://surfine.github.io/clio.css/scrollbar.html) | `.window-pane`、`.clio-scroll`、`html.clio-scrollbars`、`::-webkit-scrollbar` |
-| [对话框和警告框](https://surfine.github.io/clio.css/dialog.html) | `.modal-dialog`、`.alert-box`、`.standard-dialog`、`.modeless-dialog` |
-| [分组框](https://surfine.github.io/clio.css/fieldset.html) | `fieldset`、`legend` |
-| [进度条](https://surfine.github.io/clio.css/progress.html) | `progress` |
-| [标签页](https://surfine.github.io/clio.css/tabs.html) | `[role=tablist]`、`[role=tab]`、`[aria-selected=true]`、`[role=tabpanel]` |
-| [控制条](https://surfine.github.io/clio.css/control-strip.html) | `.control-strip`、`.control-strip.is-collapsed`、`.control-strip-scroll`、`.control-strip-scroll-back` |
-| [桌面和图标](https://surfine.github.io/clio.css/desktop.html) | `.desktop`、`.icon`、`.icon > img`、`.icon > figcaption` |
-| [展开三角](https://surfine.github.io/clio.css/disclosure.html) | `.disclosure`、`.disclosure[aria-expanded=true]`、`details > summary`、`details[open] > summary` |
-| [列表视图](https://surfine.github.io/clio.css/list-view.html) | `.list-view`、`.list-view th[aria-sort]`、`.list-view th.sort-direction`、`.list-view td.sorted` |
-| [滑块](https://surfine.github.io/clio.css/slider.html) | `input[type=range]`、`input[type=range].ticks` |
-| [小箭头](https://surfine.github.io/clio.css/little-arrows.html) | `.little-arrows`、`.little-arrows > .up`、`.little-arrows > .down`、`.little-arrows[aria-disabled=true]` |
-| [斜面按钮](https://surfine.github.io/clio.css/bevel-button.html) | `.bevel`、`.bevel.menu`、`.bevel[aria-pressed=true]`、`.bevel:active` |
-| [转圈箭头](https://surfine.github.io/clio.css/chasing-arrows.html) | `.chasing-arrows` |
-| [帮助按钮](https://surfine.github.io/clio.css/help-button.html) | `.help-button` |
-| [图像框](https://surfine.github.io/clio.css/image-well.html) | `.image-well` |
-| [帮助气球](https://surfine.github.io/clio.css/balloon.html) | `.balloon` |
-| [圆角窗口](https://surfine.github.io/clio.css/rounded-window.html) | `.rounded-window`、`.rounded-window.inactive`、`.rounded-title`、`.rounded-title > .close` |
-| [侧标题工具窗口](https://surfine.github.io/clio.css/side-utility-window.html) | `.window.utility.side`、`.window.utility.side.inactive` |
-| [信息牌](https://surfine.github.io/clio.css/placard.html) | `.placard`、`.placard[aria-disabled=true]` |
-| [分隔条](https://surfine.github.io/clio.css/split-bar.html) | `.split-view`、`.split-bar`、`.split-line` |
-| [分栏浏览器（NeXTSTEP）](https://surfine.github.io/clio.css/browser.html) | `.browser`、`.browser > .listbox`、`.browser .branch` |
-| [下拉列表（NeXTSTEP）](https://surfine.github.io/clio.css/pull-down.html) | `.pull-down` |
-| [Dock（NeXTSTEP）](https://surfine.github.io/clio.css/dock.html) | `.dock`、`.dock > li`、`.dock > .not-running` |
-| [字体和 token](https://surfine.github.io/clio.css/typography.html) | `.clio`、`.text`、`.heading`、`.display` |
+| [窗口](https://clio-css.aaronlau.me/window.html) | `.window`、`.window.inactive`、`.title-bar`、`.title-bar > .title` |
+| [菜单栏和菜单](https://clio-css.aaronlau.me/menu.html) | `.menu-bar`、`[role=menubar]`、`.menu`、`[role=menu]` |
+| [按钮](https://clio-css.aaronlau.me/button.html) | `button`、`.btn`、`.default`、`.btn-default` |
+| [复选框](https://clio-css.aaronlau.me/checkbox.html) | `input[type=checkbox]`、`label > input[type=checkbox]`、`.field-row` |
+| [单选按钮](https://clio-css.aaronlau.me/radio.html) | `input[type=radio]` |
+| [文本框](https://clio-css.aaronlau.me/text-field.html) | `input[type=text]`、`input[type=search]`、`input[type=email]`、`input[type=password]` |
+| [弹出菜单](https://clio-css.aaronlau.me/select.html) | `select`、`select[multiple]`、`select[size]` |
+| [列表框](https://clio-css.aaronlau.me/listbox.html) | `.listbox`、`[role=listbox]`、`[role=option]`、`[aria-selected=true]` |
+| [滚动条](https://clio-css.aaronlau.me/scrollbar.html) | `.window-pane`、`.clio-scroll`、`html.clio-scrollbars`、`::-webkit-scrollbar` |
+| [对话框和警告框](https://clio-css.aaronlau.me/dialog.html) | `.modal-dialog`、`.alert-box`、`.standard-dialog`、`.modeless-dialog` |
+| [分组框](https://clio-css.aaronlau.me/fieldset.html) | `fieldset`、`legend` |
+| [进度条](https://clio-css.aaronlau.me/progress.html) | `progress` |
+| [标签页](https://clio-css.aaronlau.me/tabs.html) | `[role=tablist]`、`[role=tab]`、`[aria-selected=true]`、`[role=tabpanel]` |
+| [控制条](https://clio-css.aaronlau.me/control-strip.html) | `.control-strip`、`.control-strip.is-collapsed`、`.control-strip-scroll`、`.control-strip-scroll-back` |
+| [桌面和图标](https://clio-css.aaronlau.me/desktop.html) | `.desktop`、`.icon`、`.icon > img`、`.icon > figcaption` |
+| [展开三角](https://clio-css.aaronlau.me/disclosure.html) | `.disclosure`、`.disclosure[aria-expanded=true]`、`details > summary`、`details[open] > summary` |
+| [列表视图](https://clio-css.aaronlau.me/list-view.html) | `.list-view`、`.list-view th[aria-sort]`、`.list-view th.sort-direction`、`.list-view td.sorted` |
+| [滑块](https://clio-css.aaronlau.me/slider.html) | `input[type=range]`、`input[type=range].ticks` |
+| [小箭头](https://clio-css.aaronlau.me/little-arrows.html) | `.little-arrows`、`.little-arrows > .up`、`.little-arrows > .down`、`.little-arrows[aria-disabled=true]` |
+| [斜面按钮](https://clio-css.aaronlau.me/bevel-button.html) | `.bevel`、`.bevel.menu`、`.bevel[aria-pressed=true]`、`.bevel:active` |
+| [转圈箭头](https://clio-css.aaronlau.me/chasing-arrows.html) | `.chasing-arrows` |
+| [帮助按钮](https://clio-css.aaronlau.me/help-button.html) | `.help-button` |
+| [图像框](https://clio-css.aaronlau.me/image-well.html) | `.image-well` |
+| [帮助气球](https://clio-css.aaronlau.me/balloon.html) | `.balloon` |
+| [圆角窗口](https://clio-css.aaronlau.me/rounded-window.html) | `.rounded-window`、`.rounded-window.inactive`、`.rounded-title`、`.rounded-title > .close` |
+| [侧标题工具窗口](https://clio-css.aaronlau.me/side-utility-window.html) | `.window.utility.side`、`.window.utility.side.inactive` |
+| [信息牌](https://clio-css.aaronlau.me/placard.html) | `.placard`、`.placard[aria-disabled=true]` |
+| [分隔条](https://clio-css.aaronlau.me/split-bar.html) | `.split-view`、`.split-bar`、`.split-line` |
+| [分栏浏览器（NeXTSTEP）](https://clio-css.aaronlau.me/browser.html) | `.browser`、`.browser > .listbox`、`.browser .branch` |
+| [下拉列表（NeXTSTEP）](https://clio-css.aaronlau.me/pull-down.html) | `.pull-down` |
+| [Dock（NeXTSTEP）](https://clio-css.aaronlau.me/dock.html) | `.dock`、`.dock > li`、`.dock > .not-running` |
+| [字体和 token](https://clio-css.aaronlau.me/typography.html) | `.clio`、`.text`、`.heading`、`.display` |
 
 某个年代从来没有的控件（比如 System 6 的标签页和滑块），会借用后来年代的样子，这样页面切换年代后照样能用。[dev/COVERAGE.md](dev/COVERAGE.md) 按年代逐一核对了 Apple 1987 年、1992 年和 Mac OS 8 界面规范里的每个控件和窗口。
 
@@ -233,7 +233,7 @@ npm install clio.css clio.css-preact   # 或 clio.css-react
 npx clio-html32 --src ./site --out ./dist-html32 --era system7 --check-links
 ```
 
-[`clio.html32`](packages/clio-html32/README.md) 把静态网站转成 HTML 3.2 加 GIF，给真正的经典 Mac 上的 Netscape 3/4 和 Internet Explorer 3–5 看，不用脚本，也不用 CSS。窗口、标题栏和菜单从 clio.css 切出来，五个年代任选。它只需要 Node 和 Chromium（通过 Playwright），有自己的版本号。本站的[复古版](https://surfine.github.io/clio.css/retro/)就是用它做的。
+[`clio.html32`](packages/clio-html32/README.md) 把静态网站转成 HTML 3.2 加 GIF，给真正的经典 Mac 上的 Netscape 3/4 和 Internet Explorer 3–5 看，不用脚本，也不用 CSS。窗口、标题栏和菜单从 clio.css 切出来，五个年代任选。它只需要 Node 和 Chromium（通过 Playwright），有自己的版本号。本站的[复古版](https://clio-css.aaronlau.me/retro/)就是用它做的。
 
 ## 主题
 
@@ -246,7 +246,7 @@ token 声明在 `:root`（System 6）上，并在 `[data-era="system7"]`、`[dat
 }
 ```
 
-完整列表见文档的[字体和 token](https://surfine.github.io/clio.css/typography.html)，以及 `dist/components.json` 中每个组件的 `tokens`。
+完整列表见文档的[字体和 token](https://clio-css.aaronlau.me/typography.html)，以及 `dist/components.json` 中每个组件的 `tokens`。
 
 ### 中文、日文和韩文
 
@@ -315,8 +315,8 @@ npm run fidelity:public    # 渲染每个样本，与它的摘要比较
 ## 给 AI 代理
 
 - [`llms.txt`](llms.txt)：摘要和链接（[llmstxt.org](https://llmstxt.org) 格式）
-- [`llms-full.txt`](https://surfine.github.io/clio.css/llms-full.txt)：每个组件的 HTML 和完整样式表
-- [`components.json`](https://surfine.github.io/clio.css/components.json)：每个组件的选择器、token、HTML 和证据
+- [`llms-full.txt`](https://clio-css.aaronlau.me/llms-full.txt)：每个组件的 HTML 和完整样式表
+- [`components.json`](https://clio-css.aaronlau.me/components.json)：每个组件的选择器、token、HTML 和证据
 - [`AGENTS.md`](AGENTS.md)：如何使用和修改这个仓库
 
 ## 参与贡献

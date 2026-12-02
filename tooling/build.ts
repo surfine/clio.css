@@ -251,6 +251,8 @@ write("llms.txt", llms);
 write("docs/sitemap.xml", renderSitemap({ pkg, pages: Object.keys(pages) }));
 write("docs/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${pkg.homepage}sitemap.xml\n`);
 write("docs/.nojekyll", "");
+// GitHub Pages serves the site at the host named here (the homepage in package.json)
+write("docs/CNAME", `${new URL(pkg.homepage).host}\n`);
 // the touch bench for real phones (test/touch.html; not indexed)
 copyFileSync(join(root, "test/touch.html"), join(root, "docs/touch.html"));
 // the sound panel's demo (test/sounds-panel.html; ?base= points it at a pack, none ship)

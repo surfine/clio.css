@@ -16,7 +16,7 @@ English | [简体中文](README.zh-CN.md)
 
 The same markup in five eras, rendered by clio.css in Chromium
 ([`tooling/readme-eras.ts`](tooling/readme-eras.ts); 1x: [`assets/eras.png`](assets/eras.png)).
-Docs and live examples: https://surfine.github.io/clio.css/
+Docs and live examples: https://clio-css.aaronlau.me/
 
 ## Install
 
@@ -163,38 +163,38 @@ markup, tokens and evidence; the selectors are the first ones listed in the JSON
 
 | Component | Selectors |
 | --- | --- |
-| [Window](https://surfine.github.io/clio.css/window.html) | `.window`, `.window.inactive`, `.title-bar`, `.title-bar > .title` |
-| [Menu bar and menus](https://surfine.github.io/clio.css/menu.html) | `.menu-bar`, `[role=menubar]`, `.menu`, `[role=menu]` |
-| [Push button](https://surfine.github.io/clio.css/button.html) | `button`, `.btn`, `.default`, `.btn-default` |
-| [Check box](https://surfine.github.io/clio.css/checkbox.html) | `input[type=checkbox]`, `label > input[type=checkbox]`, `.field-row` |
-| [Radio button](https://surfine.github.io/clio.css/radio.html) | `input[type=radio]` |
-| [Text field](https://surfine.github.io/clio.css/text-field.html) | `input[type=text]`, `input[type=search]`, `input[type=email]`, `input[type=password]` |
-| [Pop-up menu](https://surfine.github.io/clio.css/select.html) | `select`, `select[multiple]`, `select[size]` |
-| [List box](https://surfine.github.io/clio.css/listbox.html) | `.listbox`, `[role=listbox]`, `[role=option]`, `[aria-selected=true]` |
-| [Scroll bar](https://surfine.github.io/clio.css/scrollbar.html) | `.window-pane`, `.clio-scroll`, `html.clio-scrollbars`, `::-webkit-scrollbar` |
-| [Dialogs and alerts](https://surfine.github.io/clio.css/dialog.html) | `.modal-dialog`, `.alert-box`, `.standard-dialog`, `.modeless-dialog` |
-| [Group box](https://surfine.github.io/clio.css/fieldset.html) | `fieldset`, `legend` |
-| [Progress bar](https://surfine.github.io/clio.css/progress.html) | `progress` |
-| [Tabs](https://surfine.github.io/clio.css/tabs.html) | `[role=tablist]`, `[role=tab]`, `[aria-selected=true]`, `[role=tabpanel]` |
-| [Control Strip](https://surfine.github.io/clio.css/control-strip.html) | `.control-strip`, `.control-strip.is-collapsed`, `.control-strip-scroll`, `.control-strip-scroll-back` |
-| [Desktop and icons](https://surfine.github.io/clio.css/desktop.html) | `.desktop`, `.icon`, `.icon > img`, `.icon > figcaption` |
-| [Disclosure triangle](https://surfine.github.io/clio.css/disclosure.html) | `.disclosure`, `.disclosure[aria-expanded=true]`, `details > summary`, `details[open] > summary` |
-| [List view](https://surfine.github.io/clio.css/list-view.html) | `.list-view`, `.list-view th[aria-sort]`, `.list-view th.sort-direction`, `.list-view td.sorted` |
-| [Slider](https://surfine.github.io/clio.css/slider.html) | `input[type=range]`, `input[type=range].ticks` |
-| [Little arrows](https://surfine.github.io/clio.css/little-arrows.html) | `.little-arrows`, `.little-arrows > .up`, `.little-arrows > .down`, `.little-arrows[aria-disabled=true]` |
-| [Bevel button](https://surfine.github.io/clio.css/bevel-button.html) | `.bevel`, `.bevel.menu`, `.bevel[aria-pressed=true]`, `.bevel:active` |
-| [Chasing arrows](https://surfine.github.io/clio.css/chasing-arrows.html) | `.chasing-arrows` |
-| [Help button](https://surfine.github.io/clio.css/help-button.html) | `.help-button` |
-| [Image well](https://surfine.github.io/clio.css/image-well.html) | `.image-well` |
-| [Help balloon](https://surfine.github.io/clio.css/balloon.html) | `.balloon` |
-| [Rounded-corner window](https://surfine.github.io/clio.css/rounded-window.html) | `.rounded-window`, `.rounded-window.inactive`, `.rounded-title`, `.rounded-title > .close` |
-| [Side-title utility window](https://surfine.github.io/clio.css/side-utility-window.html) | `.window.utility.side`, `.window.utility.side.inactive` |
-| [Placard](https://surfine.github.io/clio.css/placard.html) | `.placard`, `.placard[aria-disabled=true]` |
-| [Split bar](https://surfine.github.io/clio.css/split-bar.html) | `.split-view`, `.split-bar`, `.split-line` |
-| [Browser (NeXTSTEP)](https://surfine.github.io/clio.css/browser.html) | `.browser`, `.browser > .listbox`, `.browser .branch` |
-| [Pull-down list (NeXTSTEP)](https://surfine.github.io/clio.css/pull-down.html) | `.pull-down` |
-| [Workspace dock (NeXTSTEP)](https://surfine.github.io/clio.css/dock.html) | `.dock`, `.dock > li`, `.dock > .not-running` |
-| [Type and tokens](https://surfine.github.io/clio.css/typography.html) | `.clio`, `.text`, `.heading`, `.display` |
+| [Window](https://clio-css.aaronlau.me/window.html) | `.window`, `.window.inactive`, `.title-bar`, `.title-bar > .title` |
+| [Menu bar and menus](https://clio-css.aaronlau.me/menu.html) | `.menu-bar`, `[role=menubar]`, `.menu`, `[role=menu]` |
+| [Push button](https://clio-css.aaronlau.me/button.html) | `button`, `.btn`, `.default`, `.btn-default` |
+| [Check box](https://clio-css.aaronlau.me/checkbox.html) | `input[type=checkbox]`, `label > input[type=checkbox]`, `.field-row` |
+| [Radio button](https://clio-css.aaronlau.me/radio.html) | `input[type=radio]` |
+| [Text field](https://clio-css.aaronlau.me/text-field.html) | `input[type=text]`, `input[type=search]`, `input[type=email]`, `input[type=password]` |
+| [Pop-up menu](https://clio-css.aaronlau.me/select.html) | `select`, `select[multiple]`, `select[size]` |
+| [List box](https://clio-css.aaronlau.me/listbox.html) | `.listbox`, `[role=listbox]`, `[role=option]`, `[aria-selected=true]` |
+| [Scroll bar](https://clio-css.aaronlau.me/scrollbar.html) | `.window-pane`, `.clio-scroll`, `html.clio-scrollbars`, `::-webkit-scrollbar` |
+| [Dialogs and alerts](https://clio-css.aaronlau.me/dialog.html) | `.modal-dialog`, `.alert-box`, `.standard-dialog`, `.modeless-dialog` |
+| [Group box](https://clio-css.aaronlau.me/fieldset.html) | `fieldset`, `legend` |
+| [Progress bar](https://clio-css.aaronlau.me/progress.html) | `progress` |
+| [Tabs](https://clio-css.aaronlau.me/tabs.html) | `[role=tablist]`, `[role=tab]`, `[aria-selected=true]`, `[role=tabpanel]` |
+| [Control Strip](https://clio-css.aaronlau.me/control-strip.html) | `.control-strip`, `.control-strip.is-collapsed`, `.control-strip-scroll`, `.control-strip-scroll-back` |
+| [Desktop and icons](https://clio-css.aaronlau.me/desktop.html) | `.desktop`, `.icon`, `.icon > img`, `.icon > figcaption` |
+| [Disclosure triangle](https://clio-css.aaronlau.me/disclosure.html) | `.disclosure`, `.disclosure[aria-expanded=true]`, `details > summary`, `details[open] > summary` |
+| [List view](https://clio-css.aaronlau.me/list-view.html) | `.list-view`, `.list-view th[aria-sort]`, `.list-view th.sort-direction`, `.list-view td.sorted` |
+| [Slider](https://clio-css.aaronlau.me/slider.html) | `input[type=range]`, `input[type=range].ticks` |
+| [Little arrows](https://clio-css.aaronlau.me/little-arrows.html) | `.little-arrows`, `.little-arrows > .up`, `.little-arrows > .down`, `.little-arrows[aria-disabled=true]` |
+| [Bevel button](https://clio-css.aaronlau.me/bevel-button.html) | `.bevel`, `.bevel.menu`, `.bevel[aria-pressed=true]`, `.bevel:active` |
+| [Chasing arrows](https://clio-css.aaronlau.me/chasing-arrows.html) | `.chasing-arrows` |
+| [Help button](https://clio-css.aaronlau.me/help-button.html) | `.help-button` |
+| [Image well](https://clio-css.aaronlau.me/image-well.html) | `.image-well` |
+| [Help balloon](https://clio-css.aaronlau.me/balloon.html) | `.balloon` |
+| [Rounded-corner window](https://clio-css.aaronlau.me/rounded-window.html) | `.rounded-window`, `.rounded-window.inactive`, `.rounded-title`, `.rounded-title > .close` |
+| [Side-title utility window](https://clio-css.aaronlau.me/side-utility-window.html) | `.window.utility.side`, `.window.utility.side.inactive` |
+| [Placard](https://clio-css.aaronlau.me/placard.html) | `.placard`, `.placard[aria-disabled=true]` |
+| [Split bar](https://clio-css.aaronlau.me/split-bar.html) | `.split-view`, `.split-bar`, `.split-line` |
+| [Browser (NeXTSTEP)](https://clio-css.aaronlau.me/browser.html) | `.browser`, `.browser > .listbox`, `.browser .branch` |
+| [Pull-down list (NeXTSTEP)](https://clio-css.aaronlau.me/pull-down.html) | `.pull-down` |
+| [Workspace dock (NeXTSTEP)](https://clio-css.aaronlau.me/dock.html) | `.dock`, `.dock > li`, `.dock > .not-running` |
+| [Type and tokens](https://clio-css.aaronlau.me/typography.html) | `.clio`, `.text`, `.heading`, `.display` |
 
 Where an era never had a control (tabs or sliders in System 6, for example), it borrows a
 later era's so a page keeps working when it switches era; [dev/COVERAGE.md](dev/COVERAGE.md)
@@ -325,7 +325,7 @@ npx clio-html32 --src ./site --out ./dist-html32 --era system7 --check-links
 for Netscape 3/4 and Internet Explorer 3–5 on a real Classic Mac: no script, no CSS. Windows,
 title bars and menus are cut from clio.css in any of the five eras. It needs only Node and
 Chromium (through Playwright), and has its own version number. This site's own
-[retro edition](https://surfine.github.io/clio.css/retro/) is made with it.
+[retro edition](https://clio-css.aaronlau.me/retro/) is made with it.
 
 ## Theming
 
@@ -340,7 +340,7 @@ block, then overrides it). Override any of them on any element:
 }
 ```
 
-The full list is in the docs under [Type and tokens](https://surfine.github.io/clio.css/typography.html)
+The full list is in the docs under [Type and tokens](https://clio-css.aaronlau.me/typography.html)
 and in each component's `tokens` in `dist/components.json`.
 
 ### Chinese, Japanese and Korean
@@ -458,8 +458,8 @@ Firefox gets the era's colours only, or full scroll bars with clio.js.
 ## For AI agents
 
 - [`llms.txt`](llms.txt): summary and links ([llmstxt.org](https://llmstxt.org) format)
-- [`llms-full.txt`](https://surfine.github.io/clio.css/llms-full.txt): every component's markup and the full stylesheet
-- [`components.json`](https://surfine.github.io/clio.css/components.json): selectors, tokens, HTML and evidence per component
+- [`llms-full.txt`](https://clio-css.aaronlau.me/llms-full.txt): every component's markup and the full stylesheet
+- [`components.json`](https://clio-css.aaronlau.me/components.json): selectors, tokens, HTML and evidence per component
 - [`AGENTS.md`](AGENTS.md): how to use and change this repository
 
 ## Contributing
