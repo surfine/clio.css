@@ -5,6 +5,8 @@ System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum and NeXTSTEP 3.3, drawn on
 elements, with every value traced to a source and labelled measured, inferred, adapted or
 third-party.
 
+English | [简体中文](README.zh-CN.md)
+
 [![npm](https://img.shields.io/npm/v/clio.css)](https://www.npmjs.com/package/clio.css)
 [![licence](https://img.shields.io/npm/l/clio.css)](LICENSE)
 [![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-36.7%20kB%20gzip-blue)](#install)
@@ -70,7 +72,7 @@ markup and evidence for each component.
 
 | Library | Era | Technology | Licence | Last activity seen | Values traced to sources |
 | --- | --- | --- | --- | --- | --- |
-| clio.css | System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum, NeXTSTEP 3.3 | CSS, optional JS, Preact and React components | MIT | 2.0.0, 2026-11-26 | A row per value in [EVIDENCE.md](EVIDENCE.md); pixel check in [FIDELITY.md](FIDELITY.md) |
+| clio.css | System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum, NeXTSTEP 3.3 | CSS, optional JS, Preact and React components | MIT | 2.0.3, 2026-12-03 | A row per value in [EVIDENCE.md](EVIDENCE.md); pixel check in [FIDELITY.md](FIDELITY.md) |
 | [system.css](https://github.com/sakofchit/system.css) | System 6 | CSS | MIT | 2023-03-18 | Not stated |
 | [New Dawn](https://github.com/npjg/new-dawn) (classic.css) | Mac OS 8.1 | CSS | Not found | 2019-06-20 | Not stated |
 | [Classicy](https://github.com/robbiebyrd/classicy) | Mac OS 8 (and a System 7 appearance) | React | Unlicense | 2026-11-23 | Not stated |
@@ -81,20 +83,18 @@ No NeXTSTEP CSS library was found (searched 2026-11-27). "Not stated" means no p
 evidence was found in the project's README or repository root, not that none exists; dates
 are the newest commit or publish seen on 2026-11-27, on each project's GitHub page and npm.
 
-**The gap clio.css fills:** one library for Classic Mac OS from System 6 to Mac OS 9 plus
-NeXTSTEP, where each value says where it came from and the pixel check can be re-run.
+clio.css covers Classic Mac OS from System 6 to Mac OS 9, and NeXTSTEP, in one library.
 
-- **Measured, and labelled.** Every value has a row in [EVIDENCE.md](EVIDENCE.md) with a
-  source and a status: 255 of 348 rows are **measured** from real pixels of the era, 44
-  **inferred**, 45 **adapted** for the web and 4 **third-party**. Inferred rows say so.
-- **Native elements, accessible by default.** Controls are styled on `button`, `input`,
-  `select`, `textarea`, `fieldset` and `progress`, so keyboard, forms and screen readers
-  keep the browser's behaviour. Focus rings, forced-colours mode and a 45px touch hit area
-  on title-bar boxes are [labelled adaptations](#what-the-era-did-not-have).
-- **Overridable.** Every rule uses `:where()` or a single class, and every value is a
-  `--clio-*` custom property, so your CSS wins without `!important` ([Theming](#theming)).
-- **Checkable.** The claims above can be checked rather than taken on trust: read the
-  evidence rows, and run `npm run fidelity:public` ([Fidelity](#fidelity)).
+- Every value has a row in [EVIDENCE.md](EVIDENCE.md) with a source and a status: 255 of 348
+  rows are **measured** from real pixels of the era, 44 **inferred**, 45 **adapted** for the
+  web and 4 **third-party**.
+- Controls are styled on `button`, `input`, `select`, `textarea`, `fieldset` and `progress`,
+  so keyboard, forms and screen readers keep the browser's behaviour. Focus rings,
+  forced-colours mode and a 45px touch hit area on title-bar boxes are
+  [labelled adaptations](#what-the-era-did-not-have).
+- Every rule uses `:where()` or a single class, and every value is a `--clio-*` custom
+  property, so your CSS wins without `!important` ([Theming](#theming)).
+- You can re-run the pixel check yourself with `npm run fidelity:public` ([Fidelity](#fidelity)).
 
 ## Quick start
 
@@ -146,10 +146,10 @@ element, and `--clio-db-phase: 64px` on a window or control matches the other ca
 `dist/clio.nextstep.css` draws NeXTSTEP 3.3 on the same markup: the menu bar becomes the
 vertical main menu (titled by its `aria-label`, submenus hanging level with its top), the
 collapse box becomes the miniaturize button, the close box moves to the right, and a window
-with a zoom box gets the resize bar instead (NeXT had no zoom). With clio.js the main menu is a column for the keyboard as well
-(Up and Down between titles, Right into a submenu), and NeXT's own arrow and I-beam cursors
-replace the Mac's. `data-clio-depth="2bit"` gives a black-and-white NeXT's workspace. `.window.main` is a main
-window that is not key. Three components exist only there: `.browser` (the column browser),
+with a zoom box gets the resize bar instead (NeXT had no zoom). With clio.js the main menu is
+a column for the keyboard as well (Up and Down between titles, Right into a submenu), and
+NeXT's own arrow and I-beam cursors replace the Mac's. `data-clio-depth="2bit"` gives a
+black-and-white NeXT's workspace. `.window.main` is a main window that is not key. Three components exist only there: `.browser` (the column browser),
 `.pull-down` and `.dock`. With clio.js the scrollers sit on the left with both arrows
 together, as measured; without it the browser keeps its own bar on the right. Helvetica is
 named locally; elsewhere Clio Sans NX (Liberation Sans 2, OFL, renamed) is fitted to NeXT's
@@ -158,7 +158,7 @@ NeXTSTEP never enters `clio.css`.
 
 ## Components
 
-32 entries, the same as `dist/components.json`. Each name links to its docs section with
+32 entries, the same as `dist/components.json`. Each name links to its docs page with
 markup, tokens and evidence; the selectors are the first ones listed in the JSON.
 
 | Component | Selectors |
@@ -399,8 +399,9 @@ same file has the WebKit, Firefox, 2x and 3x results (210 specimens compared). I
 fidelity, and are left out above. The three CJK specimens were not compared in that run: their
 frames were not on the machine that ran it.
 
-**What you can check yourself, and what only the author can.** The captures are Apple's
-pixels, so they are not in this repository. What is committed instead is
+### What you can check yourself
+
+The captures are Apple's pixels, so they are not in this repository. What is committed instead is
 [`test/fidelity-digests.json`](test/fidelity-digests.json): for each specimen, the SHA-256 of
 its reference crop (thresholded to 1-bit where the comparison is, masked pixels left out).
 204 of 213 specimens are publicly checkable:
