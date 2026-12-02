@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=gb2312"><title>Control Strip -- clio.css</title></head>
+<body bgcolor="#888888" background="/retro/zh-hans/art/s7-desk.gif" text="#000000" link="#0000cc" vlink="#551a8b" topmargin=0 leftmargin=0 marginwidth=0 marginheight=0>
+<!--L--><!--M--><table border=0 cellspacing=0 cellpadding=0 width="100%"><tr><td bgcolor="#ffffff"><map name="mb"><area shape=rect coords="8,0,68,19" href="/retro/zh-hans/m/m1.html" alt="clio.css" target="_top"><area shape=rect coords="68,0,110,19" href="/retro/zh-hans/m/m2.html" alt="窗口" target="_top"><area shape=rect coords="110,0,152,19" href="/retro/zh-hans/m/m3.html" alt="控件" target="_top"><area shape=rect coords="152,0,194,19" href="/retro/zh-hans/m/m4.html" alt="列表" target="_top"></map><img src="/retro/zh-hans/g/e3c01cd1bf4e0430.gif" width=194 height=19 alt="Menu" border=0 usemap="#mb"></td></tr><tr><td bgcolor="#000000"><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr></table><!--/M-->
+<br><!--P--><table border=0 cellspacing=0 cellpadding=0><tr><td><img src="/retro/zh-hans/art/sp.gif" width=16 height=1 alt=""></td><td valign=top><!--W k=24508e4e44 a=1 w=680--><table border=0 cellspacing=0 cellpadding=0 width=681><tr><td bgcolor="#000000" colspan=3><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td><td width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td colspan=1 width=678><img src="/retro/zh-hans/g/1b30432e275b8459.gif" width=678 height=18 alt="Control Strip" border=0></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td width=678 bgcolor="#ffffff"><table border=0 cellspacing=0 cellpadding=0 width=678><tr><td colspan=3><img src="/retro/zh-hans/art/sp.gif" width=1 height=8 alt=""></td></tr><tr><td width=8><img src="/retro/zh-hans/art/sp.gif" width=8 height=1 alt=""></td><td width=662 valign=top><!--B--><a href="/retro/zh-hans/control-strip.html" target="_top">Chinese text garbled? Show it as pictures</a><br><img src="/retro/zh-hans/art/sp.gif" width=1 height=8 alt=""><br><div></div>
+<a name="control-strip"></a><a name="main"></a><p><a name="control-strip"></a>System 7.5 到 Mac OS 9 的 Control Strip：带菜单三角的模块按钮、滚动箭头，以及把它收起来的拉柄。标记和 AI System 6 的一致。</p>
+<p><img src="/retro/zh-hans/g/8f4c2de949209610.gif" width=658 height=84 alt="示例：control-strip" border=0></p>
+<a name="code-control-strip"></a><pre>&lt;div class="control-strip"&gt;
+  &lt;button class="control-strip-scroll control-strip-scroll-back" disabled
+      aria-label="Scroll back"&gt;&lt;/button&gt;
+  &lt;div class="control-strip-modules" role="toolbar" aria-label="Control
+      Strip"&gt;
+    &lt;div class="control-strip-module-track"&gt;
+      &lt;button class="control-strip-module" aria-haspopup="menu"
+          aria-expanded="false" aria-label="Monitor bit depth"&gt;&lt;svg viewBox='0
+          0 16 16' aria-hidden='true'&gt;&lt;rect x='2' y='3' width='12' height='9'
+          fill='none' stroke='currentColor'/&gt;&lt;rect x='4' y='5' width='8'
+          height='5' fill='#ff0000'/&gt;&lt;rect x='6' y='12' width='4' height='2'
+          fill='currentColor'/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;button class="control-strip-module" aria-haspopup="menu"
+          aria-expanded="false" aria-label="Sound volume"&gt;&lt;svg viewBox='0 0 16
+          16' aria-hidden='true'&gt;&lt;rect x='2' y='3' width='12' height='9'
+          fill='none' stroke='currentColor'/&gt;&lt;rect x='4' y='5' width='8'
+          height='5' fill='currentColor'/&gt;&lt;rect x='6' y='12' width='4'
+          height='2' fill='currentColor'/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;button class="control-strip-module" aria-haspopup="menu"
+          aria-expanded="false" aria-label="File sharing"&gt;&lt;svg viewBox='0 0 16
+          16' aria-hidden='true'&gt;&lt;rect x='2' y='3' width='12' height='9'
+          fill='none' stroke='currentColor'/&gt;&lt;rect x='4' y='5' width='8'
+          height='5' fill='#3366cc'/&gt;&lt;rect x='6' y='12' width='4' height='2'
+          fill='currentColor'/&gt;&lt;/svg&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button class="control-strip-scroll control-strip-scroll-forward" disabled
+      aria-label="Scroll forward"&gt;&lt;/button&gt;
+  &lt;button class="control-strip-handle" aria-label="Collapse Control
+      Strip"&gt;&lt;/button&gt;
+&lt;/div&gt;</pre>
+<h2>收起</h2>
+<p>加上 .is-collapsed 后只显示拉柄。</p>
+<p><img src="/retro/zh-hans/g/6952b7b83856d047.gif" width=658 height=84 alt="示例：control-strip-0" border=0></p>
+<a name="code-control-strip-0"></a><pre>&lt;div class="control-strip is-collapsed"&gt;&lt;button class="control-strip-handle"
+    aria-label="Expand Control Strip"&gt;&lt;/button&gt;&lt;/div&gt;</pre>
+<a name="info"></a><a name="h-info"></a><h2><a name="info"></a>Control Strip 简介</h2>
+<dl><dt>选择器</dt><dd><code>.control-strip</code> <code>.control-strip.is-collapsed</code> <code>.control-strip-scroll</code> <code>.control-strip-scroll-back</code> <code>.control-strip-scroll-forward</code> <code>.control-strip-modules</code> <code>.control-strip-module-track</code> <code>.control-strip-module</code> <code>.control-strip-handle</code></dd><dt>Token</dt><dd><code>--clio-strip-height</code> <code>--clio-strip-bg</code> <code>--clio-strip-line</code> <code>--clio-strip-cell-shadow</code> <code>--clio-strip-sunken-shadow</code> <code>--clio-strip-pressed-bg</code> <code>--clio-strip-pressed-shadow</code> <code>--clio-strip-module-width</code> <code>--clio-strip-handle</code></dd><dt>无障碍</dt><dd>在 .control-strip-modules 上用 role=toolbar，并加 aria-label。每个模块和箭头都是带 aria-label 的 &lt;button&gt;。会打开菜单的模块要带 aria-haspopup="menu" 和 aria-expanded。没有内容可滚动时，停用滚动箭头。收起（.is-collapsed）和定位由你的脚本来做。</dd></dl>
+<p><b>证据（7）</b></p>
+<table border="1" cellpadding="3" cellspacing="0"><caption>每个数值的来源（英文）</caption><thead><tr><th scope="col">年代</th><th scope="col">数值</th><th scope="col">状态</th><th scope="col">来源</th></tr></thead><tbody><tr><td>Platinum</td><td>24px: 1px black lines round every cell; #c0c0c0 cells with a #c0c0c0 then white light and a #a0a0a0 then #808080 shade; an end cap, 13px scroll cells (sunken while there is nothing to scroll), 30px modules with the 16px icon 2px in and a 4x7 menu triangle 4px from the right, then 2px of black and the tab</td><td><span>实测</span></td><td><code>clio.css capture, Mac OS 9.0 in Infinite Mac (npm run capture:platinum), frame strip-expanded</code><br><span>Finder desktop; start of the strip 89.5% identical</span></td></tr><tr><td>Platinum</td><td>Held module: #808080 face, 2px #404040 light and 2px #c0c0c0 shade</td><td><span>实测</span></td><td><code>clio.css capture, Mac OS 9.0 in Infinite Mac (npm run capture:platinum), frame strip-slider</code><br><span>Sound module held</span></td></tr><tr><td>Platinum</td><td>End-cap icon, scroll arrows, menu triangle, the tab and the folded tab</td><td><span>实测</span></td><td><code>tooling/p9-art.py, redrawn from frames strip-expanded and strip-collapsed</code><br><span>tab and folded tab 100% identical</span></td></tr><tr><td>Drawing Board</td><td>The Control Strip is not themed: Mac OS 8.5 under Drawing Board draws it exactly as Mac OS 9 does</td><td><span>实测</span></td><td><code>clio.css capture, Mac OS 8.5 with Drawing Board (npm run capture:drawingboard), frame finder</code><br><span>same cells, bevels and tab, other modules</span></td></tr><tr><td>System 6</td><td>System 6 had no Control Strip: drawn at the Mac OS 9 geometry in ink and paper, with 1-bit arrows, triangle and tab drawn for clio.css</td><td><span>调整</span></td><td><code>clio.css</code><br><span>AI System 6 shows its Control Strip in every era</span></td></tr><tr><td>System 7</td><td>System 7.5.3 draws the Mac OS 9 strip in System 7 greys: #ccc cells, white light, #aaa then #888 shade, idle scroll cells sunken #888/white; end cap, arrows, triangle and tab identical pixel for pixel</td><td><span>实测</span></td><td><code>clio.css capture, System 7.5.3 in Infinite Mac (npm run capture:system7), frame folder-window</code><br><span>Finder desktop</span></td></tr><tr><td>System 7</td><td>Held module in System 7 greys (#888 face, #555 light, #ccc shade)</td><td><span>推断</span></td><td><code>clio.css, from Mac OS 9's held module</code><br><span>not captured in 7.5.3</span></td></tr></tbody></table><!--/B--></td><td width=8><img src="/retro/zh-hans/art/sp.gif" width=8 height=1 alt=""></td></tr><tr><td colspan=3><img src="/retro/zh-hans/art/sp.gif" width=1 height=8 alt=""></td></tr></table></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" colspan=3><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td colspan=4><table border=0 cellspacing=0 cellpadding=0><tr><td width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000"><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td></tr></table></td></tr></table><!--/W--></td></tr></table><!--/P--><!--/L-->
+</body></html>

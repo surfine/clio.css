@@ -24,10 +24,10 @@ Four ways in, from least to most code:
 
 ```html
 <!-- 1. One CSS file: the four Classic eras, System 6 by default -->
-<link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.3/dist/clio.css">
-<!-- NeXTSTEP is its own file: https://unpkg.com/clio.css@2.0.3/dist/clio.nextstep.css -->
+<link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">
+<!-- NeXTSTEP is its own file: https://unpkg.com/clio.css@2.0.4/dist/clio.nextstep.css -->
 <!-- optional behaviour (menus, scroll bars, window dragging): -->
-<script src="https://unpkg.com/clio.css@2.0.3/dist/clio.js" defer></script>
+<script src="https://unpkg.com/clio.css@2.0.4/dist/clio.js" defer></script>
 ```
 
 ```js
@@ -52,7 +52,7 @@ export const App = () => (
 Set `data-era` (`system6`, `system7`, `drawingboard`, `platinum`) on `<html>` or any
 element; the components render exactly the markup documented on the site, and the look comes
 from the stylesheet. The jsDelivr URL works the same way
-(`https://cdn.jsdelivr.net/npm/clio.css@2.0.3/dist/clio.css`).
+(`https://cdn.jsdelivr.net/npm/clio.css@2.0.4/dist/clio.css`).
 
 | File | Draws | Minified | gzip |
 | --- | --- | ---: | ---: |
@@ -72,7 +72,7 @@ markup and evidence for each component.
 
 | Library | Era | Technology | Licence | Last activity seen | Values traced to sources |
 | --- | --- | --- | --- | --- | --- |
-| clio.css | System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum, NeXTSTEP 3.3 | CSS, optional JS, Preact and React components | MIT | 2.0.3, 2026-12-03 | A row per value in [EVIDENCE.md](EVIDENCE.md); pixel check in [FIDELITY.md](FIDELITY.md) |
+| clio.css | System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum, NeXTSTEP 3.3 | CSS, optional JS, Preact and React components | MIT | 2.0.4, 2026-12-03 | A row per value in [EVIDENCE.md](EVIDENCE.md); pixel check in [FIDELITY.md](FIDELITY.md) |
 | [system.css](https://github.com/sakofchit/system.css) | System 6 | CSS | MIT | 2023-03-18 | Not stated |
 | [New Dawn](https://github.com/npjg/new-dawn) (classic.css) | Mac OS 8.1 | CSS | Not found | 2019-06-20 | Not stated |
 | [Classicy](https://github.com/robbiebyrd/classicy) | Mac OS 8 (and a System 7 appearance) | React | Unlicense | 2026-11-23 | Not stated |
@@ -103,7 +103,7 @@ clio.css covers Classic Mac OS from System 6 to Mac OS 9, and NeXTSTEP, in one l
 <html lang="en" data-era="system7"> <!-- system6 (default), system7, drawingboard or platinum -->
 <head>
   <meta charset="utf-8">
-  <link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.3/dist/clio.css">
+  <link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">
 </head>
 <body>
   <div class="window" style="width: 320px">
@@ -209,7 +209,7 @@ unchanged: `.title-bar button.close`, `button.resize`, `.inactive-title-bar`,
 ## clio.js (optional)
 
 ```html
-<script src="https://unpkg.com/clio.css@2.0.3/dist/clio.js" defer></script>
+<script src="https://unpkg.com/clio.css@2.0.4/dist/clio.js" defer></script>
 ```
 
 No dependencies; 72.4 kB, or 48.0 kB as `dist/clio.min.js`. clio.css works without it.

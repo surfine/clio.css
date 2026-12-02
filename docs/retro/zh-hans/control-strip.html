@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=gb2312"><title>Control Strip -- clio.css</title></head>
+<body bgcolor="#888888" background="/retro/zh-hans/art/s7-desk.gif" text="#000000" link="#0000cc" vlink="#551a8b" topmargin=0 leftmargin=0 marginwidth=0 marginheight=0>
+<!--L--><!--M--><table border=0 cellspacing=0 cellpadding=0 width="100%"><tr><td bgcolor="#ffffff"><map name="mb"><area shape=rect coords="8,0,68,19" href="/retro/zh-hans/m/m1.html" alt="clio.css" target="_top"><area shape=rect coords="68,0,110,19" href="/retro/zh-hans/m/m2.html" alt="窗口" target="_top"><area shape=rect coords="110,0,152,19" href="/retro/zh-hans/m/m3.html" alt="控件" target="_top"><area shape=rect coords="152,0,194,19" href="/retro/zh-hans/m/m4.html" alt="列表" target="_top"></map><img src="/retro/zh-hans/g/e3c01cd1bf4e0430.gif" width=194 height=19 alt="Menu" border=0 usemap="#mb"></td></tr><tr><td bgcolor="#000000"><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr></table><!--/M-->
+<br><!--P--><table border=0 cellspacing=0 cellpadding=0><tr><td><img src="/retro/zh-hans/art/sp.gif" width=16 height=1 alt=""></td><td valign=top><!--W k=24508e4e44 a=1 w=680--><table border=0 cellspacing=0 cellpadding=0 width=681><tr><td bgcolor="#000000" colspan=3><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td><td width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td colspan=1 width=678><img src="/retro/zh-hans/g/1b30432e275b8459.gif" width=678 height=18 alt="Control Strip" border=0></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td width=678 bgcolor="#ffffff"><table border=0 cellspacing=0 cellpadding=0 width=678><tr><td colspan=3><img src="/retro/zh-hans/art/sp.gif" width=1 height=8 alt=""></td></tr><tr><td width=8><img src="/retro/zh-hans/art/sp.gif" width=8 height=1 alt=""></td><td width=662 valign=top><!--B--><table border=0 cellspacing=0 cellpadding=4 width=662 bgcolor="#ffffcc"><tr><td>No Chinese fonts: Chinese is shown as pictures and cannot be copied. <a href="/retro/zh-hans/t/control-strip.html" target="_top">I have Chinese fonts: show text</a></td></tr></table><img src="/retro/zh-hans/art/sp.gif" width=1 height=8 alt=""><br><div></div>
+<a name="control-strip"></a><a name="main"></a><img src="/retro/zh-hans/g/2b0dbbef5df99211.gif" width=632 height=32 alt="System 7.5 到 Mac OS 9 的 Control Strip：带菜单三角的模块按钮、滚动箭头，以及把它收起" border=0><br><img src="/retro/zh-hans/art/sp.gif" width=1 height=12 alt=""><br>
+<p><img src="/retro/zh-hans/g/8f4c2de949209610.gif" width=658 height=84 alt="示例：control-strip" border=0></p>
+<a name="code-control-strip"></a><pre>&lt;div class="control-strip"&gt;
+  &lt;button class="control-strip-scroll control-strip-scroll-back" disabled
+      aria-label="Scroll back"&gt;&lt;/button&gt;
+  &lt;div class="control-strip-modules" role="toolbar" aria-label="Control
+      Strip"&gt;
+    &lt;div class="control-strip-module-track"&gt;
+      &lt;button class="control-strip-module" aria-haspopup="menu"
+          aria-expanded="false" aria-label="Monitor bit depth"&gt;&lt;svg viewBox='0
+          0 16 16' aria-hidden='true'&gt;&lt;rect x='2' y='3' width='12' height='9'
+          fill='none' stroke='currentColor'/&gt;&lt;rect x='4' y='5' width='8'
+          height='5' fill='#ff0000'/&gt;&lt;rect x='6' y='12' width='4' height='2'
+          fill='currentColor'/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;button class="control-strip-module" aria-haspopup="menu"
+          aria-expanded="false" aria-label="Sound volume"&gt;&lt;svg viewBox='0 0 16
+          16' aria-hidden='true'&gt;&lt;rect x='2' y='3' width='12' height='9'
+          fill='none' stroke='currentColor'/&gt;&lt;rect x='4' y='5' width='8'
+          height='5' fill='currentColor'/&gt;&lt;rect x='6' y='12' width='4'
+          height='2' fill='currentColor'/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;button class="control-strip-module" aria-haspopup="menu"
+          aria-expanded="false" aria-label="File sharing"&gt;&lt;svg viewBox='0 0 16
+          16' aria-hidden='true'&gt;&lt;rect x='2' y='3' width='12' height='9'
+          fill='none' stroke='currentColor'/&gt;&lt;rect x='4' y='5' width='8'
+          height='5' fill='#3366cc'/&gt;&lt;rect x='6' y='12' width='4' height='2'
+          fill='currentColor'/&gt;&lt;/svg&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button class="control-strip-scroll control-strip-scroll-forward" disabled
+      aria-label="Scroll forward"&gt;&lt;/button&gt;
+  &lt;button class="control-strip-handle" aria-label="Collapse Control
+      Strip"&gt;&lt;/button&gt;
+&lt;/div&gt;</pre>
+<img src="/retro/zh-hans/g/8a0a780ad2db44fb.gif" width=193 height=44 alt="收起 加上 .is-collapsed 后只显示拉柄。" border=0><br><img src="/retro/zh-hans/art/sp.gif" width=1 height=12 alt=""><br>
+<p><img src="/retro/zh-hans/g/6952b7b83856d047.gif" width=658 height=84 alt="示例：control-strip-0" border=0></p>
+<a name="code-control-strip-0"></a><pre>&lt;div class="control-strip is-collapsed"&gt;&lt;button class="control-strip-handle"
+    aria-label="Expand Control Strip"&gt;&lt;/button&gt;&lt;/div&gt;</pre>
+<a name="info"></a><a name="h-info"></a><img src="/retro/zh-hans/g/30bcf36de84c6c18.gif" width=662 height=320 alt="Control Strip 简介 选择器.control-strip .control-strip.is-collaps" border=0><br><img src="/retro/zh-hans/g/74eeee89606108fc.gif" width=662 height=320 alt="Control Strip 简介 选择器.control-strip .control-strip.is-collaps" border=0><br><img src="/retro/zh-hans/g/5e67e14bf8c1267d.gif" width=662 height=209 alt="Control Strip 简介 选择器.control-strip .control-strip.is-collaps" border=0><br><img src="/retro/zh-hans/art/sp.gif" width=1 height=12 alt=""><br><!--/B--></td><td width=8><img src="/retro/zh-hans/art/sp.gif" width=8 height=1 alt=""></td></tr><tr><td colspan=3><img src="/retro/zh-hans/art/sp.gif" width=1 height=8 alt=""></td></tr></table></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" colspan=3><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td colspan=4><table border=0 cellspacing=0 cellpadding=0><tr><td width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000"><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td></tr></table></td></tr></table><!--/W--></td></tr></table><!--/P--><!--/L-->
+</body></html>

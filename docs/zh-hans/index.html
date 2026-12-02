@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-Hans" data-era="system6" class="clio-scrollbars"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>clio.css：用 CSS 画出 Classic Mac OS 和 NeXTSTEP（System 6、System 7、Drawing Board、Mac OS 9 Platinum、NeXTSTEP 3.3）</title><meta name="description" content="用 CSS 画出 Classic Mac OS 和 NeXTSTEP：System 6、System 7、Drawing Board、Mac OS 9 Platinum 和 NeXTSTEP 3.3 的窗口、菜单和控件，数值取自当年系统的真实像素。MIT 许可。"><link rel="canonical" href="https://clio-css.aaronlau.me/zh-hans/"><link rel="alternate" hreflang="en" href="https://clio-css.aaronlau.me/"><link rel="alternate" hreflang="zh-Hans" href="https://clio-css.aaronlau.me/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://clio-css.aaronlau.me/zh-hant/"><link rel="alternate" hreflang="x-default" href="https://clio-css.aaronlau.me/"><meta name="color-scheme" content="light"><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website"><meta property="og:site_name" content="clio.css"><meta property="og:title" content="clio.css：用 CSS 画出 Classic Mac OS 和 NeXTSTEP（System 6、System 7、Drawing Board、Mac OS 9 Platinum、NeXTSTEP 3.3）"><meta property="og:description" content="用 CSS 画出 Classic Mac OS 和 NeXTSTEP：System 6、System 7、Drawing Board、Mac OS 9 Platinum 和 NeXTSTEP 3.3 的窗口、菜单和控件，数值取自当年系统的真实像素。MIT 许可。"><meta property="og:url" content="https://clio-css.aaronlau.me/zh-hans/"><meta property="og:image" content="https://clio-css.aaronlau.me/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="用 clio.css 画出的 System 6 窗口和 Mac OS 9 Platinum 窗口"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt"><link rel="alternate" type="application/json" title="Component index" href="../components.json"><link rel="stylesheet" href="../dist/clio.css" id="clio-sheet"><script>(function(){var h=location.hash.slice(1),k=h.replace(/^(h|code)-/,""),ids=["window","menu","button","checkbox","radio","text-field","select","listbox","scrollbar","dialog","fieldset","progress","tabs","control-strip","desktop","disclosure","list-view","slider","little-arrows","bevel-button","chasing-arrows","help-button","image-well","balloon","rounded-window","side-utility-window","placard","split-bar","browser","pull-down","dock","typography"];if(ids.indexOf(k)<0)k=k.replace(/-\d+$/,"");if(ids.indexOf(k)>=0)location.replace(k+".html"+location.search+(h===k?"":"#"+h));})();(function(){var q=new URLSearchParams(location.search).get("era"),e=q;try{if(q)localStorage.setItem("clio-era",q);else e=localStorage.getItem("clio-era")}catch(_){}if(["system7","drawingboard","platinum","nextstep"].indexOf(e)<0)return;document.documentElement.setAttribute("data-era",e);var s=document.getElementById("clio-sheet");if(e==="nextstep")s.setAttribute("href",s.getAttribute("href").replace("clio.css","clio.nextstep.css"))})();</script><script src="../dist/clio.js" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://clio-css.aaronlau.me/#software","name":"clio.css","description":"用 CSS 画出 Classic Mac OS 和 NeXTSTEP：System 6、System 7、Drawing Board、Mac OS 9 Platinum 和 NeXTSTEP 3.3 的窗口、菜单和控件，数值取自当年系统的真实像素。MIT 许可。","url":"https://clio-css.aaronlau.me/","codeRepository":"https://github.com/surfine/clio.css","programmingLanguage":"CSS","license":"https://opensource.org/licenses/MIT","version":"2.0.4","keywords":"css, css-framework, design-system, classic-mac, classic-macos, macintosh, system-6, system-7, mac-os-9, mac-os-8, platinum, drawing-board, appearance-manager, control-strip, retro, vintage, 1-bit, chicago, ui, system.css, nextstep, nextstep-3, next","runtimePlatform":"Web browsers","isAccessibleForFree":true,"hasPart":[{"@type":"WebPage","name":"Window","url":"https://clio-css.aaronlau.me/zh-hans/window.html"},{"@type":"WebPage","name":"Menu bar and menus","url":"https://clio-css.aaronlau.me/zh-hans/menu.html"},{"@type":"WebPage","name":"Push button","url":"https://clio-css.aaronlau.me/zh-hans/button.html"},{"@type":"WebPage","name":"Check box","url":"https://clio-css.aaronlau.me/zh-hans/checkbox.html"},{"@type":"WebPage","name":"Radio button","url":"https://clio-css.aaronlau.me/zh-hans/radio.html"},{"@type":"WebPage","name":"Text field","url":"https://clio-css.aaronlau.me/zh-hans/text-field.html"},{"@type":"WebPage","name":"Pop-up menu","url":"https://clio-css.aaronlau.me/zh-hans/select.html"},{"@type":"WebPage","name":"List box","url":"https://clio-css.aaronlau.me/zh-hans/listbox.html"},{"@type":"WebPage","name":"Scroll bar","url":"https://clio-css.aaronlau.me/zh-hans/scrollbar.html"},{"@type":"WebPage","name":"Dialogs and alerts","url":"https://clio-css.aaronlau.me/zh-hans/dialog.html"},{"@type":"WebPage","name":"Group box","url":"https://clio-css.aaronlau.me/zh-hans/fieldset.html"},{"@type":"WebPage","name":"Progress bar","url":"https://clio-css.aaronlau.me/zh-hans/progress.html"},{"@type":"WebPage","name":"Tabs","url":"https://clio-css.aaronlau.me/zh-hans/tabs.html"},{"@type":"WebPage","name":"Control Strip","url":"https://clio-css.aaronlau.me/zh-hans/control-strip.html"},{"@type":"WebPage","name":"Desktop and icons","url":"https://clio-css.aaronlau.me/zh-hans/desktop.html"},{"@type":"WebPage","name":"Disclosure triangle","url":"https://clio-css.aaronlau.me/zh-hans/disclosure.html"},{"@type":"WebPage","name":"List view","url":"https://clio-css.aaronlau.me/zh-hans/list-view.html"},{"@type":"WebPage","name":"Slider","url":"https://clio-css.aaronlau.me/zh-hans/slider.html"},{"@type":"WebPage","name":"Little arrows","url":"https://clio-css.aaronlau.me/zh-hans/little-arrows.html"},{"@type":"WebPage","name":"Bevel button","url":"https://clio-css.aaronlau.me/zh-hans/bevel-button.html"},{"@type":"WebPage","name":"Chasing arrows","url":"https://clio-css.aaronlau.me/zh-hans/chasing-arrows.html"},{"@type":"WebPage","name":"Help button","url":"https://clio-css.aaronlau.me/zh-hans/help-button.html"},{"@type":"WebPage","name":"Image well","url":"https://clio-css.aaronlau.me/zh-hans/image-well.html"},{"@type":"WebPage","name":"Help balloon","url":"https://clio-css.aaronlau.me/zh-hans/balloon.html"},{"@type":"WebPage","name":"Rounded-corner window","url":"https://clio-css.aaronlau.me/zh-hans/rounded-window.html"},{"@type":"WebPage","name":"Side-title utility window","url":"https://clio-css.aaronlau.me/zh-hans/side-utility-window.html"},{"@type":"WebPage","name":"Placard","url":"https://clio-css.aaronlau.me/zh-hans/placard.html"},{"@type":"WebPage","name":"Split bar","url":"https://clio-css.aaronlau.me/zh-hans/split-bar.html"},{"@type":"WebPage","name":"Browser (NeXTSTEP)","url":"https://clio-css.aaronlau.me/zh-hans/browser.html"},{"@type":"WebPage","name":"Pull-down list (NeXTSTEP)","url":"https://clio-css.aaronlau.me/zh-hans/pull-down.html"},{"@type":"WebPage","name":"Workspace dock (NeXTSTEP)","url":"https://clio-css.aaronlau.me/zh-hans/dock.html"},{"@type":"WebPage","name":"Type and tokens","url":"https://clio-css.aaronlau.me/zh-hans/typography.html"}]},{"@type":"WebSite","@id":"https://clio-css.aaronlau.me/#site","name":"clio.css","url":"https://clio-css.aaronlau.me/","inLanguage":["en","zh-Hans","zh-Hant"]}]}</script><style>
+    /* The site wears clio.css: the menu bar, the windows, the Contents list and the era pop-up are
+       the library's own components, so they follow data-era with everything else. This file only
+       places them and sets the reading text inside the windows. */
+    :root { --doc-ink: #111; --doc-muted: #555; --doc-rule: #c4c4c4; --doc-tint: #f4f4f4; --site-side: 216px; }
+    html { background: var(--clio-desktop); }
+    body { margin: 0; min-height: 100vh; color: var(--clio-ink); }
+    .skip { position: absolute; left: 8px; top: -40px; z-index: 40; padding: 4px 8px; background: #fff; color: #000; border: 1px solid #000; }
+    .skip:focus { top: 4px; }
+
+    /* Menu bar: across the top of the screen, as on a Mac. */
+    header.bar { position: sticky; top: 0; z-index: 30; }
+    /* System 6 and 7 menus stay open only while the button is held. The site's own bar keeps a clicked
+       menu open in every era, as Mac OS 8 does: a tap cannot be held. The specimen on the Menu page is unchanged. */
+    header.bar .menu-bar { width: 100%; --clio-menu-sticky: 1; }
+    header.bar .menu { max-height: calc(100vh - var(--clio-menubar-height) - 8px); overflow-y: auto; overscroll-behavior: contain; }
+    header.bar a { text-decoration: none; }
+
+    /* The desktop under it: the page's windows in one column, the Contents window beside them. */
+    /* window shadows and Drawing Board's pencil shade reach past a window's box: at the screen edge they are
+       cut, not scrolled to (on .desk, not body: body's overflow would pass to the viewport) */
+    .desk { overflow-x: clip; display: grid; grid-template-columns: var(--site-side) minmax(0, 820px); justify-content: center; align-items: start; gap: 16px 24px; padding: 16px 16px 48px; }
+    main { grid-column: 2; grid-row: 1; display: grid; gap: 16px; min-width: 0; }
+    main > .window, .contents { position: relative; }
+    main > .window { width: auto; min-width: 0; scroll-margin-top: calc(var(--clio-menubar-height) + 12px); }
+    .desk > .contents { grid-column: 1; grid-row: 1; position: sticky; top: calc(var(--clio-menubar-height) + 17px); display: flex; flex-direction: column; width: auto; max-height: calc(100vh - var(--clio-menubar-height) - 33px); }
+    .contents > .window-pane { padding: 0; }
+    .contents .listbox { width: auto; height: auto; margin: 0; border: 0; overflow: visible; }
+    .contents .listbox > li { padding: 0; }
+    .contents .listbox > li > a { display: block; padding: 0 8px; color: inherit; text-decoration: none; }
+    .contents .listbox > li.group { margin-top: 6px; padding: 0 8px; font-family: var(--clio-font-chrome); color: var(--doc-muted); }
+    .title-bar > a.close { display: block; }
+
+    /* NeXTSTEP: the menu bar is the main menu, a panel at the top left of the screen. */
+    [data-era="nextstep"] header.bar { position: fixed; top: 8px; left: 8px; }
+    [data-era="nextstep"] header.bar .menu-bar { width: auto; }
+    [data-era="nextstep"] .desk { padding-left: 120px; }
+    [data-era="nextstep"] .desk > .contents { top: 16px; max-height: calc(100vh - 32px); }
+
+    /* Reading text inside a window. */
+    .doc { padding: 16px 20px 20px; overflow: visible; color: var(--doc-ink); font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
+    .doc > p, .doc > ul { margin: 0 0 12px; }
+    .doc > ul { padding-left: 20px; }
+    .doc a { color: #0000c8; }
+    .doc > h2 { margin: 28px 0 8px; font-family: var(--clio-font-chrome); font-size: 24px; line-height: 28px; font-weight: var(--clio-chrome-weight); }
+    .doc > h3 { margin: 24px 0 4px; font: 600 16px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .doc > h3:first-child { margin-top: 0; }
+    .lede { font-size: 17px; }
+    .era { justify-content: flex-end; margin: 0 0 4px; }
+    .overview { margin: 0 0 8px; }
+    .overview dt { margin-top: 10px; font-weight: 600; }
+    .overview dd { margin: 0; color: var(--doc-muted); }
+    code { font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+
+    /* A live specimen on the era's desktop, and its markup under it. */
+    .example { position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; margin: 12px 0 0; padding: 24px; border: 1px solid var(--clio-ink); background: var(--clio-desktop); overflow-x: auto; }
+    .example > * { max-width: 100%; }
+    /* the same example in the four Mac OS eras, as stills; NeXTSTEP is another stylesheet, so not beside them */
+    .compare { margin: 0 0 16px; }
+    .compare > summary, .evidence-details > summary { cursor: pointer; font-weight: 600; }
+    .compare-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+    .compare figure { margin: 0; min-width: 0; }
+    .compare figcaption { font-size: 13px; color: var(--doc-muted); }
+    .stage { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; padding: 16px; border: 1px solid var(--clio-ink); background: var(--clio-desktop); color: var(--clio-ink); overflow: hidden; }
+    .stage > * { max-width: 100%; }
+    [data-era="nextstep"] .compare { display: none; }
+    .specimen { padding: 16px; border: 1px solid var(--clio-ink); background: var(--clio-pane-bg); }
+    .example > .menu-bar { width: 100%; }
+    .snippet { position: relative; margin: 0 0 16px; border: 1px solid var(--clio-ink); border-top: 0; background: #fff; }
+    .snippet pre { margin: 0; padding: 12px 16px; overflow-x: auto; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+    /* the copy button has a strip of its own above the markup, so it never covers a line of it */
+    .snippet-bar { display: flex; justify-content: flex-end; padding: 6px 8px; border-bottom: 1px solid var(--doc-rule); background: var(--clio-pane-bg); }
+    /* The Installer: the pop-up and its options above the lines they write. */
+    .installer { margin: 0 0 12px; }
+    .installer fieldset { margin: 8px 0 0; }
+    .install-snippet { border-top: 1px solid var(--clio-ink); }
+    table.eras th[scope="row"] { font-weight: 400; white-space: nowrap; }
+    table.tokens td { overflow-wrap: anywhere; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+
+    /* About and Find: modal dialogs over the page. */
+    dialog.site-dialog { position: fixed; inset: 0; margin: 12vh auto auto; width: min(460px, calc(100vw - 24px)); height: fit-content; max-height: calc(88vh - 24px); overflow-y: auto; }
+    dialog.site-dialog::backdrop { background: transparent; }
+    .site-dialog .heading { margin: 0 0 8px; }
+    .site-dialog p { margin: 0 0 8px; }
+    .site-dialog .find-results { width: auto; height: 200px; margin: 8px 0; overflow-x: hidden; }
+    .site-dialog .find-results > li { padding: 0; }
+    .site-dialog .find-results a { display: block; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; text-decoration: none; }
+    .site-dialog input[type="search"] { flex: 1; min-width: 0; }
+    header.bar .menu-bar > li.side { margin-left: auto; }
+
+    .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 16px 0; font-size: 14px; }
+    .facts dt { font-weight: 600; }
+    .facts dd { margin: 0; }
+    .aliases { font-size: 14px; color: var(--doc-muted); }
+    table.evidence { width: 100%; margin: 8px 0 0; border-collapse: collapse; font-size: 13px; line-height: 1.45; }
+    table.evidence caption { text-align: left; color: var(--doc-muted); padding: 4px 0; }
+    table.evidence th, table.evidence td { padding: 6px 8px; border-top: 1px solid var(--doc-rule); text-align: left; vertical-align: top; }
+    table.evidence .upstream { color: var(--doc-muted); }
+    .status { display: inline-block; padding: 0 6px; font-weight: 600; white-space: nowrap; }
+    .status-measured { background: #dff3e4; color: #0f5223; }
+    .status-inferred { background: #fdf0d5; color: #6b4500; }
+    .status-adapted { background: #e3ecfb; color: #183f86; }
+    .status-third-party { background: #ececec; color: #333; }
+    .legal { padding: 8px 12px; border: 1px solid var(--clio-ink); background: var(--clio-pane-bg); font-family: var(--clio-font-text); }
+    .legal p { margin: 0; }
+
+    /* A phone or a narrow window: one column. The page's windows come first, Contents after them;
+       the menu bar stays at the top and holds the same links. */
+    @media (max-width: 819px) {
+      .desk, [data-era="nextstep"] .desk { grid-template-columns: minmax(0, 1fr); padding: 8px max(8px, env(safe-area-inset-right)) 32px max(8px, env(safe-area-inset-left)); gap: 8px; }
+      main { grid-column: 1; gap: 8px; }
+      .desk > .contents, [data-era="nextstep"] .desk > .contents { grid-column: 1; grid-row: 2; position: relative; top: auto; max-height: none; }
+      .doc { padding: 12px 12px 16px; }
+      .example { padding: 12px; }
+      .lede { font-size: 16px; }
+      .era { justify-content: flex-start; }
+      [data-era="nextstep"] header.bar { position: static; padding: 8px 8px 0; }
+      .facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .facts dt { margin-top: 8px; }
+      .compare-row { grid-template-columns: minmax(0, 1fr); }
+      table.evidence thead { display: none; }
+      table.evidence tr { display: block; padding: 6px 0; border-top: 1px solid var(--doc-rule); }
+      table.evidence td { display: block; padding: 2px 0; border: 0; }
+    }
+</style></head><body><a class="skip clio" href="#main" data-html32="skip">跳到正文</a><header class="bar" data-html32="skip"><ul class="menu-bar" role="menubar" aria-label="clio.css"><li role="none"><a role="menuitem" aria-haspopup="true" aria-expanded="false" href="index.html">clio.css</a><ul class="menu" role="menu" aria-label="clio.css"><li role="none"><a role="menuitem" href="index.html#about">关于 clio.css…</a></li><li role="separator"></li><li role="none"><a role="menuitem" href="index.html" class="checked" aria-current="page">首页</a></li><li role="none"><a role="menuitem" href="index.html#start">请先阅读</a></li><li role="none"><a role="menuitem" href="index.html#install">安装器</a></li><li role="none"><a role="menuitem" href="index.html#evidence-policy">证据规则</a></li><li role="none"><a role="menuitem" href="index.html#components" data-open="find-box">查找…</a></li><li role="none"><a role="menuitem" href="../retro/zh-hans/index.html">给 1990 年代的浏览器</a></li><li role="separator"></li><li role="none"><a role="menuitem" href="https://github.com/surfine/clio.css">GitHub</a></li><li role="none"><a role="menuitem" href="https://www.npmjs.com/package/clio.css">npm</a></li></ul></li><li role="none"><a role="menuitem" aria-haspopup="true" aria-expanded="false" href="index.html#windows">窗口</a><ul class="menu" role="menu" aria-label="窗口"><li role="none"><a role="menuitem" href="window.html">Window</a></li><li role="none"><a role="menuitem" href="dialog.html">Dialogs and alerts</a></li><li role="none"><a role="menuitem" href="rounded-window.html">Rounded-corner window</a></li><li role="none"><a role="menuitem" href="side-utility-window.html">Side-title utility window</a></li><li role="none"><a role="menuitem" href="menu.html">Menu bar and menus</a></li><li role="none"><a role="menuitem" href="desktop.html">Desktop and icons</a></li><li role="none"><a role="menuitem" href="control-strip.html">Control Strip</a></li><li role="none"><a role="menuitem" href="dock.html">Workspace dock (NeXTSTEP)</a></li><li role="none"><a role="menuitem" href="balloon.html">Help balloon</a></li><li role="none"><a role="menuitem" href="placard.html">Placard</a></li><li role="none"><a role="menuitem" href="split-bar.html">Split bar</a></li><li role="none"><a role="menuitem" href="scrollbar.html">Scroll bar</a></li></ul></li><li role="none"><a role="menuitem" aria-haspopup="true" aria-expanded="false" href="index.html#controls">控件</a><ul class="menu" role="menu" aria-label="控件"><li role="none"><a role="menuitem" href="button.html">Push button</a></li><li role="none"><a role="menuitem" href="bevel-button.html">Bevel button</a></li><li role="none"><a role="menuitem" href="help-button.html">Help button</a></li><li role="none"><a role="menuitem" href="checkbox.html">Check box</a></li><li role="none"><a role="menuitem" href="radio.html">Radio button</a></li><li role="none"><a role="menuitem" href="text-field.html">Text field</a></li><li role="none"><a role="menuitem" href="select.html">Pop-up menu</a></li><li role="none"><a role="menuitem" href="pull-down.html">Pull-down list (NeXTSTEP)</a></li><li role="none"><a role="menuitem" href="slider.html">Slider</a></li><li role="none"><a role="menuitem" href="little-arrows.html">Little arrows</a></li><li role="none"><a role="menuitem" href="disclosure.html">Disclosure triangle</a></li><li role="none"><a role="menuitem" href="tabs.html">Tabs</a></li><li role="none"><a role="menuitem" href="fieldset.html">Group box</a></li><li role="none"><a role="menuitem" href="progress.html">Progress bar</a></li><li role="none"><a role="menuitem" href="chasing-arrows.html">Chasing arrows</a></li><li role="none"><a role="menuitem" href="image-well.html">Image well</a></li></ul></li><li role="none"><a role="menuitem" aria-haspopup="true" aria-expanded="false" href="index.html#lists">列表</a><ul class="menu" role="menu" aria-label="列表"><li role="none"><a role="menuitem" href="listbox.html">List box</a></li><li role="none"><a role="menuitem" href="list-view.html">List view</a></li><li role="none"><a role="menuitem" href="browser.html">Browser (NeXTSTEP)</a></li><li role="none"><a role="menuitem" href="typography.html">Type and tokens</a></li></ul></li><li role="none" class="side"><a role="menuitem" aria-haspopup="true" aria-expanded="false" href="../zh-hans/index.html">简体中文</a><ul class="menu" role="menu" aria-label="简体中文"><li role="none"><a role="menuitem" href="../index.html" lang="en" hreflang="en">English</a></li><li role="none"><a role="menuitem" href="../zh-hans/index.html" class="checked" aria-current="page" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li role="none"><a role="menuitem" href="../zh-hant/index.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li></ul></li></ul></header><div class="desk"><main id="main"><section id="start" class="window" aria-labelledby="h-start"><div class="title-bar"><h1 class="title" id="h-start">clio.css 请先阅读</h1></div><div class="window-pane doc"><p class="lede">clio.css 在普通的 HTML 元素上画出 Classic Mac OS 和 NeXTSTEP 的窗口、菜单和控件。它有五个年代：<strong>System 6</strong>、<strong>System 7</strong>、Mac OS 8.5 里后来被撤下的 <strong>Drawing Board</strong> 主题、<strong>Mac OS 9 Platinum</strong> 和 <strong>NeXTSTEP 3.3</strong>。</p><div class="field-row era clio" data-html32="skip"><label for="era">年代：</label><select id="era" name="era" autocomplete="off"><option value="system6" selected>System 6</option><option value="system7">System 7</option><option value="drawingboard">Drawing Board</option><option value="platinum">Mac OS 9 Platinum</option><option value="nextstep">NeXTSTEP</option></select></div><div class="example" data-html32="picture" data-html32-alt="示例：window, dialog"><div style="width:300px;" class="window"><div class="title-bar"><button class="close" aria-label="Close"></button><h3 class="title">Macintosh HD</h3><button class="resize" aria-label="Zoom"></button></div><div class="details-bar"><span>12 items</span><span>232K in disk</span><span>167K available</span></div><div style="height:96px;" class="window-pane"><p>A window pane scrolls with the era's scroll bars.</p></div></div><div aria-labelledby="clio-alert-msg" style="width:340px;" class="alert-box" role="alertdialog"><span class="alert-icon caution" aria-hidden="true"></span><p id="clio-alert-msg">Save changes to the document “Untitled” before closing?</p><div class="dialog-buttons"><button>Don’t Save</button><button>Cancel</button><button class="default">Save</button></div></div></div><h2>包里有什么</h2><ul><li>32 个组件。每个组件有一页，上面有能操作的示例、它的标记、token 和证据。</li><li>348 个数值，每个都注明来源：255 个取自当年系统的真实像素，44 个是推断，45 个为网页做了调整，4 个来自第三方。</li><li>只用 CSS 和小幅 SVG。<code>clio.js</code> 可以不装；装了以后，按住控件、对话框里的 Return 和 Esc、滚动块大小固定的滚动条都会照当年的方式工作。</li><li>每条规则都用 <code>:where()</code> 或单个类名，所以你自己的 CSS 优先。每个数值都是一个 <code>--clio-*</code> 自定义属性。</li><li>不含截图、图标和 Apple 字体。MIT 许可。</li></ul><h2 id="eras">年代</h2><table class="evidence eras"><thead><tr><th scope="col">年代</th><th scope="col">data-era</th><th scope="col">测量自</th><th scope="col">年份</th></tr></thead><tbody><tr><th scope="row"><a href="?era=system6" data-era-link="system6">System 6</a></th><td><code>system6</code> (默认)</td><td>System 6.0.8</td><td>1991</td></tr><tr><th scope="row"><a href="?era=nextstep" data-era-link="nextstep">NeXTSTEP</a></th><td><code>clio.nextstep.css</code> (单独一个文件)</td><td>NeXTStep 3.0，用来还原 NeXTSTEP 3.3 的外观</td><td>1992</td></tr><tr><th scope="row"><a href="?era=system7" data-era-link="system7">System 7</a></th><td><code>system7</code> </td><td>System 7.5.3</td><td>1996</td></tr><tr><th scope="row"><a href="?era=drawingboard" data-era-link="drawingboard">Drawing Board</a></th><td><code>drawingboard</code> </td><td>装了 8.5b6 版 Drawing Board 主题的 Mac OS 8.5</td><td>1998</td></tr><tr><th scope="row"><a href="?era=platinum" data-era-link="platinum">Platinum</a></th><td><code>platinum</code> </td><td>Mac OS 9.0</td><td>1999</td></tr></tbody></table><p>把 <code>data-era</code> 写在 <code>&lt;html></code> 或任何元素上，它里面的内容就换成那个年代。NeXTSTEP 是单独的文件 <code>clio.nextstep.css</code>。</p><p>原来用 system.css？它的标记不用改：<code>.window</code>、带 <code>button.close</code> 和 <code>button.resize</code> 的 <code>.title-bar</code>、<code>.details-bar</code>、<code>.window-pane</code>、<code>.btn</code>、<code>.btn-default</code>、<code>.standard-dialog</code>、<code>.modal-dialog</code>、<code>.alert-box</code>、<code>.field-row</code>，以及 <code>role=&quot;menu-bar&quot;</code> 的菜单。</p><p id="for-agents">给 AI 代理：<a href="../llms.txt">llms.txt</a>（摘要和链接）、<a href="../llms-full.txt">llms-full.txt</a>（每个组件的标记和完整样式表）和 <a href="../components.json">components.json</a>（每个组件的选择器、token、标记和证据）。这三个文件是英文的。</p></div></section><section id="install" class="window inactive" aria-labelledby="h-install"><div class="title-bar"><h2 class="title" id="h-install">安装器</h2></div><div class="window-pane doc"><form class="installer clio" data-name="clio.css" data-version="2.0.4" data-html32="skip" hidden><div class="field-row"><label for="install-mode">安装：</label><select id="install-mode" autocomplete="off"><option value="easy" selected>简易安装</option><option value="custom">自定安装</option></select></div><fieldset id="install-options" hidden><legend>自定安装</legend><div class="field-row"><label for="install-use">用法：</label><select id="install-use" autocomplete="off"><option value="html" selected>样式表链接</option><option value="esm">ES 模块，配合打包工具</option><option value="preact">Preact 组件</option><option value="react">React 组件</option></select></div><div class="field-row"><label for="install-sheet">年代：</label><select id="install-sheet" autocomplete="off"><option value="all" selected>Mac OS 的四个年代</option><option value="system6">只要 System 6</option><option value="system7">只要 System 7</option><option value="drawingboard">只要 Drawing Board</option><option value="platinum">只要 Platinum</option><option value="nextstep">NeXTSTEP 3.3</option></select></div><div class="field-row"><label><input type="checkbox" id="install-js" autocomplete="off"> clio.js：按住控件、对话框里的 Return 和 Esc、滚动条</label></div></fieldset></form><div class="snippet install-snippet"><div class="snippet-bar clio" data-html32="skip"><button type="button" class="copy" data-copy="install-code" data-done="已拷贝">拷贝</button></div><pre id="install-code"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;https://unpkg.com/clio.css@2.0.4/dist/clio.css&quot;></code></pre></div><p>简易安装只有一行，放进页面的 <code>&lt;head></code>。不设 <code>data-era</code> 时，页面画的是 System 6。</p><p><code>clio.system6.css</code>、<code>clio.system7.css</code>、<code>clio.drawingboard.css</code> 和 <code>clio.platinum.css</code> 各自只含一个年代。字体和图片从样式表旁边的 <code>dist/fonts/</code> 和 <code>dist/art/</code> 加载，所以要把整个 <code>dist</code> 文件夹一起放上服务器。CDN 上已经是这样。</p></div></section><section id="components" class="window inactive" aria-labelledby="h-components"><div class="title-bar"><h2 class="title" id="h-components">组件</h2></div><div class="window-pane doc"><h3 id="windows">窗口与桌面</h3><dl class="overview"><dt><a href="window.html">Window</a></dt><dd>文稿窗口：边框、带关闭框和缩放框的标题栏（Platinum 还有 WindowShade 框）、可选的详情栏和可滚动的窗格。System 7 给边框和标题栏加了颜色。</dd><dt><a href="dialog.html">Dialogs and alerts</a></dt><dd>模态对话框的边框、带图标的警告框布局，以及带阴影的简单方框。</dd><dt><a href="rounded-window.html">Rounded-corner window</a></dt><dd>桌面附件的窗口（rDocProc）：圆角加黑色标题栏，Classic 各个年代的计算器都这样画。</dd><dt><a href="side-utility-window.html">Side-title utility window</a></dt><dd>标题栏竖在左侧的浮动窗口（kWindowFloatSide*）：关闭框在顶端，折叠框在底端。</dd><dt><a href="menu.html">Menu bar and menus</a></dt><dd>屏幕顶部的菜单栏和它的下拉菜单：菜单项、键盘快捷键、勾号、分隔线、停用的项目和子菜单。</dd><dt><a href="desktop.html">Desktop and icons</a></dt><dd>桌面图案和带名称标签的桌面图标。图标图片请自备，clio.css 不含 Apple 的图标。</dd><dt><a href="control-strip.html">Control Strip</a></dt><dd>System 7.5 到 Mac OS 9 的 Control Strip：带菜单三角的模块按钮、滚动箭头，以及把它收起来的拉柄。标记和 AI System 6 的一致。</dd><dt><a href="dock.html">Workspace dock (NeXTSTEP)</a></dt><dd>屏幕右边一列 64px 的应用程序方块；停在上面但没有运行的应用程序显示三个点。只有 NeXTSTEP 有。</dd><dt><a href="balloon.html">Help balloon</a></dt><dd>气球帮助：一个白色气球，尾巴指向它说明的东西。</dd><dt><a href="placard.html">Placard</a></dt><dd>窗口底部、水平滚动条旁边的一条带框小栏，用来显示状态或放一个小控件。</dd><dt><a href="split-bar.html">Split bar</a></dt><dd>垂直滚动条上方把窗口分成几个窗格的分割条，以及两个窗格之间的分割线。</dd><dt><a href="scrollbar.html">Scroll bar</a></dt><dd>那个年代的滚动条，画在 clio.css 管的每个滚动区域上，也可以用 .clio-scroll 加到任何元素上，或用 &lt;html class=&quot;clio-scrollbars&quot;> 加到整个页面上。</dd></dl><h3 id="controls">控件</h3><dl class="overview"><dt><a href="button.html">Push button</a></dt><dd>按钮、带外环的默认按钮、按下状态和停用状态。作用于 &lt;button>、.btn 和 input 按钮。</dd><dt><a href="bevel-button.html">Bevel button</a></dt><dd>方形的斜面按钮，放图标或短标签：可以是普通按钮、开关（aria-pressed）或菜单（menu 类）。</dd><dt><a href="help-button.html">Help button</a></dt><dd>对话框左下角带帮助图标的方形按钮。</dd><dt><a href="checkbox.html">Check box</a></dt><dd>画在原生 &lt;input type=checkbox> 上的复选框，不需要额外的 label 标记。</dd><dt><a href="radio.html">Radio button</a></dt><dd>画在原生 &lt;input type=radio> 上的单选按钮。</dd><dt><a href="text-field.html">Text field</a></dt><dd>单行输入框和 &lt;textarea>。</dd><dt><a href="select.html">Pop-up menu</a></dt><dd>把 &lt;select> 画成那个年代的弹出式菜单；&lt;select multiple> 或 size 大于 1 时画成列表框。</dd><dt><a href="pull-down.html">Pull-down list (NeXTSTEP)</a></dt><dd>打开一列命令的按钮，它的标题不变。只有 NeXTSTEP 有。</dd><dt><a href="slider.html">Slider</a></dt><dd>把 &lt;input type=range> 画成 Appearance 滑块，可以加刻度。</dd><dt><a href="little-arrows.html">Little arrows</a></dt><dd>数字或时钟栏旁边的一对上下箭头。</dd><dt><a href="disclosure.html">Disclosure triangle</a></dt><dd>显示或隐藏列表、对话框详情的三角。&lt;details> 的 summary 也会用它。</dd><dt><a href="tabs.html">Tabs</a></dt><dd>面板上方的一排标签页。Platinum 原本就有；System 6 没有标签页控件，这里是调整出来的。</dd><dt><a href="fieldset.html">Group box</a></dt><dd>带 &lt;legend> 的 &lt;fieldset>，用来给控件分组。</dd><dt><a href="progress.html">Progress bar</a></dt><dd>把原生 &lt;progress> 元素画成那个年代的进度条。</dd><dt><a href="chasing-arrows.html">Chasing arrows</a></dt><dd>不定时长的进度指示器：两个箭头绕着圆圈互相追逐。</dd><dt><a href="image-well.html">Image well</a></dt><dd>放图片或图标的凹槽。</dd></dl><h3 id="lists">列表与文字</h3><dl class="overview"><dt><a href="listbox.html">List box</a></dt><dd>可滚动的列表，可以选中一行或多行，和“打开”对话框里的一样。</dd><dt><a href="list-view.html">List view</a></dt><dd>Finder 的列表视图：栏标题（标出排序的那一栏），以及一行行的名称和详情。</dd><dt><a href="browser.html">Browser (NeXTSTEP)</a></dt><dd>NeXTSTEP 的分栏浏览器：几个列表并排，还能往下一层走的项目带箭头。只有 NeXTSTEP 有（clio.nextstep.css）。</dd><dt><a href="typography.html">Type and tokens</a></dt><dd>字体、调色板，以及每一个可以覆盖的 --clio-* 自定义属性。</dd></dl></div></section><section id="evidence-policy" class="window inactive" aria-labelledby="h-evidence-policy"><div class="title-bar"><h2 class="title" id="h-evidence-policy">证据规则</h2></div><div class="window-pane doc"><p>这些数值来自 <a href="https://github.com/surfine/AI-System-6">AI System 6</a>。它是一个写作桌面，重做了这几个年代的界面，并拿真实屏幕来核对：System 6.0.8、System 7.5.3 和 Mac OS 8.5（装了 8.5b6 版 Drawing Board 主题）在 Infinite Mac 模拟器里测量，Mac OS 9.0 在 Infinite Mac 里测量，并参照 GUIdebook 的截图。每个数值带四种标签之一：</p><ul><li><span class="status status-measured">实测</span> 从当年系统的真实像素读出。</li><li><span class="status status-inferred">推断</span> 根据文档或行为推出，还没有测量。</li><li><span class="status status-adapted">调整</span> 为网页特意做的改动：触控尺寸、键盘焦点、对比度。</li><li><span class="status status-third-party">第三方</span> 来自注明名称和许可的项目的图片或字体。</li></ul><p>clio.css 不含截图、图标、标志和 Apple 字体，截图只用作证据。System 7、Mac OS 9 和 Drawing Board 的小控件部件（方框、箭头、复选框、标签页两端）由脚本按实测像素或主题自带的资源逐像素重画，并在证据里注明；大幅纹理没有复制。完整的表在 <a href="https://github.com/surfine/clio.css/blob/main/EVIDENCE.md">EVIDENCE.md</a>（英文）。</p></div></section><section id="about" class="window inactive" aria-labelledby="h-about"><div class="title-bar"><h2 class="title" id="h-about">关于 clio.css</h2></div><div class="window-pane doc"><p>版本 2.0.4</p><p>MIT 许可。<a href="https://github.com/surfine/clio.css">源代码在 GitHub</a>。</p><p>字体：Clio Sans '84、Clio Text '84 和 Clio Sans '97 是按实测点阵新做的字体。ChicagoFLF 的作者是 Robin Casady（公有领域）。Asap 的作者是 Omnibus-Type，Clio Sans NX 取自 Liberation Sans 2，Clio Pixel 取自 TakWolf 的 Fusion Pixel Font，这三种都用 SIL Open Font License 1.1。详情见 <a href="https://github.com/surfine/clio.css/blob/main/THIRD-PARTY.md">THIRD-PARTY.md</a>（英文）。</p><p>本项目与 Apple Inc. 没有关联，也未获其认可。Macintosh、Mac OS 和 Chicago 是 Apple Inc. 的商标，这里提到它们只为说明所还原的年代。</p></div></section></main><nav class="window inactive contents" aria-labelledby="h-contents" data-html32="skip"><div class="title-bar"><h2 class="title" id="h-contents">目录</h2></div><div class="window-pane"><ul class="listbox"><li class="selected"><a href="index.html" aria-current="page">首页</a></li><li class="group">窗口与桌面</li><li><a href="window.html">Window</a></li><li><a href="dialog.html">Dialogs and alerts</a></li><li><a href="rounded-window.html">Rounded-corner window</a></li><li><a href="side-utility-window.html">Side-title utility window</a></li><li><a href="menu.html">Menu bar and menus</a></li><li><a href="desktop.html">Desktop and icons</a></li><li><a href="control-strip.html">Control Strip</a></li><li><a href="dock.html">Workspace dock (NeXTSTEP)</a></li><li><a href="balloon.html">Help balloon</a></li><li><a href="placard.html">Placard</a></li><li><a href="split-bar.html">Split bar</a></li><li><a href="scrollbar.html">Scroll bar</a></li><li class="group">控件</li><li><a href="button.html">Push button</a></li><li><a href="bevel-button.html">Bevel button</a></li><li><a href="help-button.html">Help button</a></li><li><a href="checkbox.html">Check box</a></li><li><a href="radio.html">Radio button</a></li><li><a href="text-field.html">Text field</a></li><li><a href="select.html">Pop-up menu</a></li><li><a href="pull-down.html">Pull-down list (NeXTSTEP)</a></li><li><a href="slider.html">Slider</a></li><li><a href="little-arrows.html">Little arrows</a></li><li><a href="disclosure.html">Disclosure triangle</a></li><li><a href="tabs.html">Tabs</a></li><li><a href="fieldset.html">Group box</a></li><li><a href="progress.html">Progress bar</a></li><li><a href="chasing-arrows.html">Chasing arrows</a></li><li><a href="image-well.html">Image well</a></li><li class="group">列表与文字</li><li><a href="listbox.html">List box</a></li><li><a href="list-view.html">List view</a></li><li><a href="browser.html">Browser (NeXTSTEP)</a></li><li><a href="typography.html">Type and tokens</a></li></ul></div></nav></div><dialog id="find-box" class="modal-dialog site-dialog" aria-labelledby="h-find-box" data-html32="skip" data-index="../components.json" data-none="没有找到。" data-failed="索引没有载入。" data-component="组件" data-token="Token" data-evidence="证据"><p class="heading" id="h-find-box">查找</p><div class="field-row"><label for="find-q">查找：</label><input type="search" id="find-q" autocomplete="off" spellcheck="false"></div><p class="find-hint" aria-live="polite">输入组件、选择器、token 或数值。索引是英文的，请用英文查找。</p><ul class="listbox find-results" hidden></ul><form method="dialog" class="dialog-buttons"><button type="submit" class="default">完成</button></form></dialog><script>
+(function() {
+	// packages/site/src/install.ts
+	function installCode(o) {
+		const file = o.sheet === "all" ? "clio.css" : `clio.${o.sheet}.css`;
+		const cdn = `https://unpkg.com/${o.name}@${o.version}/dist/`;
+		if (o.use === "html") return [`<link rel="stylesheet" href="${cdn}${file}">`, ...o.js ? [`<script src="${cdn}clio.js" defer><\/script>`] : []].join("\n");
+		const sheet = o.sheet === "all" ? o.name : o.sheet === "drawingboard" ? `${o.name}/dist/${file}` : `${o.name}/${o.sheet}`;
+		const lines = [
+			`npm install ${o.name}${o.use === "esm" ? "" : ` ${o.name}-${o.use} ${o.use}`}`,
+			"",
+			`import "${sheet}";`
+		];
+		if (o.use !== "esm") lines.push(`import { Window, Button } from "${o.name}-${o.use}";`);
+		if (o.js) lines.push(`import { install } from "${o.name}/js.esm";`, "install();");
+		return lines.join("\n");
+	}
+	// packages/site/src/client.ts
+	var root = document.documentElement;
+	var $ = (id) => document.getElementById(id);
+	var sheet = $("clio-sheet");
+	var popup = document.querySelector("select#era");
+	var tokens = document.querySelector("dd[data-tokens]");
+	function readTokens() {
+		const stage = document.querySelector(".example");
+		if (!tokens || !stage) return;
+		const places = [...stage.querySelectorAll("*"), stage].map((e) => getComputedStyle(e));
+		for (const cell of tokens.querySelectorAll("td[data-token]")) {
+			const name = cell.getAttribute("data-token");
+			const value = places.map((s) => s.getPropertyValue(name).trim()).find(Boolean) ?? "";
+			cell.textContent = value.length > 72 ? `${value.slice(0, 70)}…` : value || "—";
+			cell.title = value.length > 72 ? value : "";
+		}
+	}
+	if (tokens) {
+		const [name, value] = tokens.getAttribute("data-tokens").split("|");
+		const table = document.createElement("table");
+		table.className = "evidence tokens";
+		table.innerHTML = `<thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody></tbody>`;
+		const heads = table.querySelectorAll("th");
+		heads[0].textContent = name ?? "";
+		heads[1].textContent = value ?? "";
+		for (const code of tokens.querySelectorAll("code")) {
+			const row = table.tBodies[0].insertRow();
+			row.insertCell().append(code.cloneNode(true));
+			row.insertCell().setAttribute("data-token", code.textContent ?? "");
+		}
+		tokens.replaceChildren(table);
+		readTokens();
+	}
+	function set(era) {
+		root.setAttribute("data-era", [
+			"platinum",
+			"system7",
+			"drawingboard",
+			"nextstep"
+		].indexOf(era) >= 0 ? era : "system6");
+		const now = sheet?.getAttribute("href") ?? "";
+		const href = now.replace(/clio(\.nextstep)?\.css$/, era === "nextstep" ? "clio.nextstep.css" : "clio.css");
+		if (sheet && now !== href) {
+			sheet.addEventListener("load", readTokens, { once: true });
+			sheet.setAttribute("href", href);
+		}
+		if (popup) popup.value = root.getAttribute("data-era");
+		try {
+			localStorage.setItem("clio-era", era);
+		} catch {}
+		readTokens();
+	}
+	if (popup) {
+		popup.value = root.getAttribute("data-era") ?? "system6";
+		popup.addEventListener("change", () => set(popup.value));
+	}
+	for (const link of document.querySelectorAll("a[data-era-link]")) link.addEventListener("click", (e) => {
+		e.preventDefault();
+		set(link.getAttribute("data-era-link"));
+	});
+	document.querySelectorAll("button.copy").forEach((button) => {
+		const label = button.textContent;
+		button.addEventListener("click", () => {
+			const text = $(button.getAttribute("data-copy"))?.textContent ?? "";
+			const done = () => {
+				button.textContent = button.getAttribute("data-done");
+				setTimeout(() => {
+					button.textContent = label;
+				}, 1500);
+			};
+			if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {});
+		});
+	});
+	var installer = document.querySelector("form.installer");
+	if (installer) {
+		const mode = $("install-mode"), options = $("install-options");
+		const use = $("install-use"), which = $("install-sheet"), js = $("install-js");
+		const code = document.querySelector("#install-code code");
+		const write = () => {
+			if (!mode || !options || !use || !which || !js || !code) return;
+			const custom = mode.value === "custom";
+			options.hidden = !custom;
+			code.textContent = installCode({
+				use: custom ? use.value : "html",
+				sheet: custom ? which.value : "all",
+				js: custom && js.checked,
+				name: installer.getAttribute("data-name"),
+				version: installer.getAttribute("data-version")
+			});
+		};
+		installer.hidden = false;
+		installer.addEventListener("change", write);
+		installer.addEventListener("submit", (e) => e.preventDefault());
+		write();
+	}
+	for (const link of document.querySelectorAll("a[data-open]")) {
+		const box = $(link.getAttribute("data-open"));
+		if (!box?.showModal) continue;
+		link.addEventListener("click", (e) => {
+			e.preventDefault();
+			if (!box.open) box.showModal();
+			box.querySelector("input")?.select();
+		});
+	}
+	var find = $("find-box");
+	if (find) {
+		const q = $("find-q");
+		const hint = find.querySelector(".find-hint"), list = find.querySelector(".find-results");
+		const start = hint.textContent;
+		let index, loading;
+		const load = () => loading ??= fetch(find.getAttribute("data-index")).then((r) => r.json()).then((d) => {
+			index = [
+				...d.components.map((c) => ({
+					kind: "component",
+					text: `${c.name} ${c.summary} ${c.selectors.join(" ")}`,
+					where: c.name,
+					href: `${c.id}.html`
+				})),
+				...d.components.flatMap((c) => c.tokens.map((t) => ({
+					kind: "token",
+					text: t,
+					where: c.name,
+					href: `${c.id}.html#info`
+				}))),
+				...d.components.flatMap((c) => c.evidence.map((e) => ({
+					kind: "evidence",
+					text: e.claim,
+					where: c.name,
+					href: `${c.id}.html#info`
+				})))
+			];
+		});
+		const show = () => {
+			const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+			if (!words.length || !index) {
+				list.hidden = true;
+				hint.hidden = false;
+				hint.textContent = start;
+				return;
+			}
+			const hits = index.filter((e) => words.every((w) => e.text.toLowerCase().includes(w))).slice(0, 40);
+			list.replaceChildren(...hits.map((e) => {
+				const li = document.createElement("li"), a = document.createElement("a"), kind = document.createElement("span");
+				kind.className = "find-kind";
+				kind.textContent = `${find.getAttribute(`data-${e.kind}`)}: `;
+				a.href = e.href;
+				a.append(kind, e.kind === "component" ? e.where : `${e.text.length > 90 ? `${e.text.slice(0, 88)}…` : e.text} (${e.where})`);
+				li.append(a);
+				return li;
+			}));
+			list.hidden = !hits.length;
+			hint.hidden = !!hits.length;
+			hint.textContent = find.getAttribute("data-none");
+		};
+		q.addEventListener("focus", () => {
+			load().then(show, () => {
+				hint.textContent = find.getAttribute("data-failed");
+			});
+		});
+		q.addEventListener("input", show);
+		q.addEventListener("keydown", (e) => {
+			if (e.key !== "Enter") return;
+			e.preventDefault();
+			list.querySelector("a")?.click();
+		});
+	}
+})();
+  </script></body></html>

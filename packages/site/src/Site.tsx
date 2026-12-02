@@ -20,6 +20,9 @@ export type SiteProps = { pkg: PackageInfo; components: Component[]; examples: R
 /** The file a page is written to, which is also its link from any other page in the same language. */
 export const fileOf = (page: string): string => `${page}.html`;
 
+/** A passage in the page's language, or the English one behind the language's marker when it has no translation yet. */
+const said = (t: Text, own: string | undefined, english: string): string => own ?? (t.untranslated ? `${t.untranslated}${english}` : english);
+
 /** A meta description cut at a word, so the attribute as written stays within 200 characters. */
 function clip(text: string): string {
   const written = (t: string): number => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;").length;
@@ -112,7 +115,7 @@ function ComponentDoc({ t, c, mod }: { t: Text; c: Component; mod: ExampleModule
   const prose = t.prose?.[c.id];
   return (
     <>
-      <p>{prose?.summary ?? c.summary}</p>
+      <p>{said(t, prose?.summary, c.summary)}</p>
       <EraPopup t={t} />
       <Example t={t} id={c.id} html={c.html} live={mod.default()} reserve={c.reserveHeight} bare={c.bare} />
       {!c.eras && (
@@ -133,8 +136,8 @@ function ComponentDoc({ t, c, mod }: { t: Text; c: Component; mod: ExampleModule
         if (!render) throw new Error(`site: ${c.id} has no variant "${v.name}" in its example`);
         return (
           <>
-            <h2>{prose?.variants?.[i]?.name ?? v.name}</h2>
-            <p>{prose?.variants?.[i]?.note ?? v.note}</p>
+            <h2>{said(t, prose?.variants?.[i]?.name, v.name)}</h2>
+            <p>{said(t, prose?.variants?.[i]?.note, v.note)}</p>
             <Example t={t} id={`${c.id}-${i}`} html={v.html} live={render()} reserve={0} bare={c.bare} />
           </>
         );
@@ -159,7 +162,7 @@ function ComponentInfo({ t, c }: { t: Text; c: Component }) {
           <Codes items={c.tokens} />
         </dd>
         <dt>{t.info.accessibility}</dt>
-        <dd>{prose?.accessibility ?? c.accessibility}</dd>
+        <dd>{said(t, prose?.accessibility, c.accessibility)}</dd>
       </dl>
       {c.aliases && (
         <p class="aliases">
@@ -527,7 +530,7 @@ export function Site({ pkg, components, examples, script, page, lang }: SiteProp
                             <dt>
                               <a href={fileOf(c.id)}>{c.name}</a>
                             </dt>
-                            <dd>{t.prose?.[c.id]?.summary ?? c.summary}</dd>
+                            <dd>{said(t, t.prose?.[c.id]?.summary, c.summary)}</dd>
                           </>
                         ))}
                       </dl>

@@ -240,7 +240,7 @@ write("dist/contract.d.ts", `// clio.css ${pkg.version} host contract: dist/cont
 // Site and agent-facing files.
 setRetroAside(root);
 rmSync(join(root, "docs"), { recursive: true, force: true });
-const pages = await buildSite({ pkg, components });
+const { pages, langs } = await buildSite({ pkg, components });
 for (const [file, html] of Object.entries(pages)) write(`docs/${file}`, html);
 write("docs/components.json", json);
 const llms = renderLlms({ pkg, components });
@@ -265,7 +265,7 @@ for (const f of readdirSync(join(root, "dist"))) {
 for (const f of readdirSync(join(root, "dist/fonts"))) copyFileSync(join(root, "dist/fonts", f), join(root, "docs/dist/fonts", f));
 copyArt("docs/dist");
 if (existsSync(join(root, "assets/og.png"))) copyFileSync(join(root, "assets/og.png"), join(root, "docs/og.png"));
-await buildRetro({ root, pkg, components });
+await buildRetro({ root, pkg, components, langs });
 
 // Size report.
 for (const f of readdirSync(join(root, "dist")).filter((f) => f.endsWith(".css")).sort()) {

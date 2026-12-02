@@ -19,10 +19,10 @@
 
 ```html
 <!-- 1. 一个 CSS 文件：四个经典年代，默认 System 6 -->
-<link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.3/dist/clio.css">
-<!-- NeXTSTEP 是单独的文件：https://unpkg.com/clio.css@2.0.3/dist/clio.nextstep.css -->
+<link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">
+<!-- NeXTSTEP 是单独的文件：https://unpkg.com/clio.css@2.0.4/dist/clio.nextstep.css -->
 <!-- 可选的交互（菜单、滚动条、拖动窗口）： -->
-<script src="https://unpkg.com/clio.css@2.0.3/dist/clio.js" defer></script>
+<script src="https://unpkg.com/clio.css@2.0.4/dist/clio.js" defer></script>
 ```
 
 ```js
@@ -44,7 +44,7 @@ export const App = () => (
 );
 ```
 
-在 `<html>` 或任意元素上设置 `data-era`（`system6`、`system7`、`drawingboard`、`platinum`）。组件输出的 HTML 和网站文档里写的完全一样，外观全部来自样式表。jsDelivr 的地址用法相同（`https://cdn.jsdelivr.net/npm/clio.css@2.0.3/dist/clio.css`）。
+在 `<html>` 或任意元素上设置 `data-era`（`system6`、`system7`、`drawingboard`、`platinum`）。组件输出的 HTML 和网站文档里写的完全一样，外观全部来自样式表。jsDelivr 的地址用法相同（`https://cdn.jsdelivr.net/npm/clio.css@2.0.4/dist/clio.css`）。
 
 | 文件 | 画什么 | 压缩后 | gzip |
 | --- | --- | ---: | ---: |
@@ -61,7 +61,7 @@ export const App = () => (
 
 | 库 | 年代 | 技术 | 许可证 | 最近一次更新 | 数值有没有注明来源 |
 | --- | --- | --- | --- | --- | --- |
-| clio.css | System 6、System 7、Mac OS 8.5 Drawing Board、Mac OS 9 Platinum、NeXTSTEP 3.3 | CSS，可选 JS，Preact 和 React 组件 | MIT | 2.0.3，2026-12-03 | [EVIDENCE.md](EVIDENCE.md) 里每个数值一行；像素比对见 [FIDELITY.md](FIDELITY.md) |
+| clio.css | System 6、System 7、Mac OS 8.5 Drawing Board、Mac OS 9 Platinum、NeXTSTEP 3.3 | CSS，可选 JS，Preact 和 React 组件 | MIT | 2.0.4，2026-12-03 | [EVIDENCE.md](EVIDENCE.md) 里每个数值一行；像素比对见 [FIDELITY.md](FIDELITY.md) |
 | [system.css](https://github.com/sakofchit/system.css) | System 6 | CSS | MIT | 2023-03-18 | 未注明 |
 | [New Dawn](https://github.com/npjg/new-dawn)（classic.css） | Mac OS 8.1 | CSS | 未找到 | 2019-06-20 | 未注明 |
 | [Classicy](https://github.com/robbiebyrd/classicy) | Mac OS 8（另有 System 7 外观） | React | Unlicense | 2026-11-23 | 未注明 |
@@ -84,7 +84,7 @@ clio.css 用一个库覆盖从 System 6 到 Mac OS 9 的经典 Mac OS，以及 N
 <html lang="en" data-era="system7"> <!-- system6（默认）、system7、drawingboard 或 platinum -->
 <head>
   <meta charset="utf-8">
-  <link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.3/dist/clio.css">
+  <link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">
 </head>
 <body>
   <div class="window" style="width: 320px">
@@ -168,7 +168,7 @@ Drawing Board 用 128px 的图案画铅笔线。Mac OS 有时会根据窗口位�
 ## clio.js（可选）
 
 ```html
-<script src="https://unpkg.com/clio.css@2.0.3/dist/clio.js" defer></script>
+<script src="https://unpkg.com/clio.css@2.0.4/dist/clio.js" defer></script>
 ```
 
 没有依赖；72.4 kB，`dist/clio.min.js` 为 48.0 kB。不加载它，clio.css 也能用。作为模块使用：`import { install } from "clio.css/js.esm"; install();`（只 import 不会安装任何东西；`api` 和 `window.clio` 是同一个对象）。加载后：

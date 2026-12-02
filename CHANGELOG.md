@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.0.4 (2026-12-03)
+
+The docs site only; the CSS rules and clio.js behave as in 2.0.3.
+
+- **New address.** The site is at https://clio-css.aaronlau.me/; the package pages on npm and
+  the README link there.
+- **The home page is a Read Me and an Installer.** The Read Me lists what the package holds
+  and the system each era is measured from. The Installer writes the install lines for a
+  stylesheet link, ES modules, Preact or React, for all eras or one, with or without clio.js.
+- **Info for every component.** A second window on each component page holds its selectors,
+  tokens and evidence. Each token shows its value in the era you chose.
+- **Compare eras.** Each example can be opened in the four Mac OS eras side by side.
+- **Find** in the first menu searches components, tokens and evidence rows. **About clio.css**
+  there replaces the footer.
+- **Simplified and Traditional Chinese** at `/zh-hans/` and `/zh-hant/`, chosen from the menu
+  bar. The prose is translated; selectors, markup, token names and evidence rows stay in
+  English. The retro edition has both, in GB2312 and Big5.
+
+### clio.html32 0.2.1
+
+- Every `data-` attribute is removed from the pages it writes, not only its own.
+
 ## 2.0.3 (2026-12-03)
 
 The docs site only; the CSS rules and clio.js behave as in 2.0.2.

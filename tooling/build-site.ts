@@ -25,8 +25,10 @@ async function bundleClient(): Promise<string> {
   return `\n${chunk.code.trim()}\n  `;
 }
 
-/** The site's pages as HTML, keyed by file name (index.html and <component id>.html). */
-export async function buildSite({ pkg, components }: { pkg: PackageInfo; components: Component[] }): Promise<Record<string, string>> {
+export type RetroLang = { dir: string; menu: Record<"home" | "readMe" | "installer" | "evidence" | "about", string>; groups: Record<string, string> };
+
+/** The site's pages as HTML, keyed by file (index.html, <component id>.html, and the same under each language's folder), and each language's menu words for the retro edition. */
+export async function buildSite({ pkg, components }: { pkg: PackageInfo; components: Component[] }): Promise<{ pages: Record<string, string>; langs: RetroLang[] }> {
   const outDir = join(root, ".build/site");
   await build({
     ...shared,
@@ -34,9 +36,9 @@ export async function buildSite({ pkg, components }: { pkg: PackageInfo; compone
     resolve: { alias: { "clio-jsx": join(root, "packages/preact/src/jsx.ts") } },
     build: { ssr: join(site, "entry.tsx"), outDir, emptyOutDir: true, minify: false, target: "es2022", reportCompressedSize: false },
   });
-  const { renderPages } = (await import(pathToFileURL(join(outDir, "entry.js")).href)) as { renderPages: (props: { pkg: PackageInfo; components: Component[]; script: string }) => Record<string, string> };
+  const { renderPages, retroLangs } = (await import(pathToFileURL(join(outDir, "entry.js")).href)) as { renderPages: (props: { pkg: PackageInfo; components: Component[]; script: string }) => Record<string, string>; retroLangs: () => RetroLang[] };
   const pages = renderPages({ pkg, components, script: await bundleClient() });
   // preact-render-to-string closes void elements with "/>"; the page has always written them plain
   // (an attribute value may hold ">", so quoted strings are skipped whole)
-  return Object.fromEntries(Object.entries(pages).map(([page, html]) => [`${page}.html`, html.replace(/<(meta|link|input|br)\b((?:"[^"]*"|[^">])*?)\s?\/>/g, "<$1$2>")]));
+  return { langs: retroLangs(), pages: Object.fromEntries(Object.entries(pages).map(([page, html]) => [`${page}.html`, html.replace(/<(meta|link|input|br)\b((?:"[^"]*"|[^">])*?)\s?\/>/g, "<$1$2>")])) };
 }

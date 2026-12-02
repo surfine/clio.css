@@ -149,6 +149,27 @@ for (const [file, id] of [["index.html", ""], ...components.map((c) => [`${c.id}
     } catch { fail(`docs: ${file}: JSON-LD does not parse`); }
   }
 }
+// 8b. The translations (docs/zh-hans, docs/zh-hant) mirror the English pages: the same pages, the same
+// code, markup and evidence rows word for word, and the same numbers in the prose around them.
+{
+  const text = (html: string): string => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>/g, " ");
+  const codes = (html: string): string => JSON.stringify([...html.matchAll(/<(code|pre)\b[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => m[2]).sort());
+  const numbers = (html: string): string => (text(html).match(/\d+(?:\.\d+)*/g) ?? []).sort().join(" ");
+  const rows = (html: string): string => JSON.stringify([...html.matchAll(/<tr><td>[^<]*<\/td><td>([^<]*)<\/td>/g)].map((m) => m[1]));
+  for (const dir of ["zh-hans", "zh-hant"]) {
+    for (const file of ["index.html", ...components.map((c) => `${c.id}.html`)]) {
+      const en = read(`docs/${file}`), zh = existsSync(join(root, "docs", dir, file)) ? read(`docs/${dir}/${file}`) : "";
+      ok(zh, `docs/${dir}/${file} missing`);
+      if (!zh) continue;
+      ok(new RegExp(`<html lang="zh-Han[st]"`).test(zh) && zh.includes(`<link rel="canonical" href="${homepage}${dir}/${file === "index.html" ? "" : file}">`), `docs/${dir}/${file}: lang or canonical link wrong`);
+      ok(codes(zh) === codes(en), `docs/${dir}/${file}: code or markup differs from the English page`);
+      ok(rows(zh) === rows(en), `docs/${dir}/${file}: evidence rows differ from the English page`);
+      ok(numbers(zh) === numbers(en), `docs/${dir}/${file}: numbers differ from the English page: ${numbers(zh).slice(0, 80)} / ${numbers(en).slice(0, 80)}`);
+      ok(!/〔未翻[译譯]〕/.test(zh), `docs/${dir}/${file}: a passage is not translated`);
+      ok((zh.match(/<h1[\s>]/g) || []).length === 1, `docs/${dir}/${file}: exactly one h1 expected`);
+    }
+  }
+}
 ok(existsSync(join(root, "docs/dist/clio.css")), "docs: stylesheet not copied");
 ok(existsSync(join(root, "docs/og.png")), "docs: og.png missing (run the og capture)");
 
