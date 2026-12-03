@@ -2911,6 +2911,7 @@
   --sf-list-w: 218px;
   --sf-list-h: 146px;
   --sf-row: 16px;
+  --sf-li-pad: 22px;
   --sf-popup-gap: 4px;
   --sf-popup-pad: 22px;
   --sf-popup-right: 3px;
@@ -2918,6 +2919,7 @@
   --sf-side-gap: 6px;
   --sf-disk-top: 22px;
   --sf-disk-tracking: 0;
+  --sf-frame: var(--clio-art-frame-s6-button-18);
   --sf-button-w: 80px;
   --sf-button-h: 18px;
   --sf-button-in: 20px;
@@ -2926,6 +2928,7 @@
   --sf-rule: repeating-linear-gradient(90deg, var(--clio-ink) 0 1px, transparent 1px 2px);
   --sf-rule-w: 87px;
   --sf-rule-x: 16px;
+  --sf-rule-phase: 0px;
   --sf-rule-before: 13px;
   --sf-rule-after: 13px;
   /* System 6 puts the default button above Cancel and draws no ring round it. */
@@ -2992,7 +2995,7 @@
 .standard-file > .sf-browse > .listbox > li {
   position: relative;
   min-height: var(--sf-row);
-  padding-left: var(--sf-li-pad, 22px);
+  padding-left: var(--sf-li-pad);
   overflow: hidden;
   line-height: var(--sf-row);
   text-overflow: ellipsis;
@@ -3093,7 +3096,7 @@
 }
 
 .standard-file > .sf-side > button {
-  --clio-button-frame: var(--sf-frame, var(--clio-art-frame-s6-button-18));
+  --clio-button-frame: var(--sf-frame);
   width: var(--sf-button-w);
   min-width: 0;
   height: var(--sf-button-h);
@@ -3110,7 +3113,7 @@
   height: 1px;
   margin: var(--sf-rule-before) 0 var(--sf-rule-after) var(--sf-rule-x);
   border: 0;
-  background: var(--sf-rule) var(--sf-rule-phase, 0) 0;
+  background: var(--sf-rule) var(--sf-rule-phase) 0;
 }
 
 .standard-file > .sf-side > hr ~ button {

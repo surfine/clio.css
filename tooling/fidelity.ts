@@ -59,8 +59,8 @@ interface Metrics {
   size: number[];
   ink?: InkRow[];
   same: number;
-  /** Unmasked pixels that are not identical: same is rounded to 4 places, so a few can hide in 1. */
-  differ?: number;
+  /** Unmasked pixels that are not identical (same is rounded: a few can hide in 1). */
+  differ: number;
   exact: number;
   refBytes?: string;
   clioBytes?: string;
@@ -768,7 +768,7 @@ for (const s of specimens) {
   }
   // Only a specimen with no differing pixel gets a digest: the rounded share can read 1 with a few.
   if (DPR === 1 && ENGINE === "chromium" && metrics.differ === 0) digests[s.id] = { era: era0, size: metrics.size, mono: !!s.mono, digest: sha(metrics.refBytes!, metrics.size), ...(metrics.ink ? { ink: metrics.ink.map((k) => k.ref) } : {}) };
-  else if (DPR === 1 && ENGINE === "chromium") skippedHere[s.id] = `${(metrics.same * 100).toFixed(1)}% identical in the full run${metrics.same === 1 ? ` (${metrics.differ} px differ)` : ""}: a digest can only prove 100%`;
+  else if (DPR === 1 && ENGINE === "chromium") skippedHere[s.id] = `${(metrics.same * 100).toFixed(1)}% identical in the full run: a digest can only prove 100%`;
   delete metrics.refBytes; delete metrics.clioBytes;
   results.push({ ...metrics, era: s.group || s.era || "platinum", ...(s.viaJs ? { viaJs: true } : {}) });
 }
