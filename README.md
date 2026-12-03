@@ -5,7 +5,7 @@
 > **For AI Coding Agents / LLMs:** Feed [`llms-full.txt`](https://clio-css.aaronlau.me/llms-full.txt) (or [`llms.txt`](llms.txt) / [`components.json`](https://clio-css.aaronlau.me/components.json)) for one-shot accurate markup, `--clio-*` tokens, and anti-patterns.
 
 ```html
-<!-- Zero-dependency Classic Mac OS (37.4 kB gzip for all 4 eras) -->
+<!-- Zero-dependency Classic Mac OS (37.5 kB gzip for all 4 eras) -->
 <link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">
 <!-- NeXTSTEP 3.3 is its own file: https://unpkg.com/clio.css@2.0.4/dist/clio.nextstep.css -->
 ```
@@ -121,12 +121,12 @@ jsDelivr works identically (`https://cdn.jsdelivr.net/npm/clio.css@2.0.4/dist/cl
 
 | File | Draws | Minified | gzip |
 | --- | --- | ---: | ---: |
-| `dist/clio.css` | The four Classic eras; System 6 by default, `data-era` switches any subtree | 226 kB | 37.4 kB |
-| `dist/clio.system6.css` | System 6 only | 101 kB | 18.1 kB |
-| `dist/clio.system7.css` | System 7 (colour) as the page default | 115 kB | 20.5 kB |
-| `dist/clio.drawingboard.css` | Drawing Board as the page default | 194 kB | 33.8 kB |
-| `dist/clio.platinum.css` | Platinum as the page default | 155 kB | 27.7 kB |
-| `dist/clio.nextstep.css` | NeXTSTEP 3.3 (its own file, never in `clio.css`) | 159 kB | 26.9 kB |
+| `dist/clio.css` | The four Classic eras; System 6 by default, `data-era` switches any subtree | 226 kB | 37.5 kB |
+| `dist/clio.system6.css` | System 6 only | 101 kB | 18.2 kB |
+| `dist/clio.system7.css` | System 7 (colour) as the page default | 115 kB | 20.6 kB |
+| `dist/clio.drawingboard.css` | Drawing Board as the page default | 194 kB | 33.9 kB |
+| `dist/clio.platinum.css` | Platinum as the page default | 155 kB | 27.8 kB |
+| `dist/clio.nextstep.css` | NeXTSTEP 3.3 (its own file, never in `clio.css`) | 159 kB | 27.0 kB |
 
 Sizes are the `*.min.css` builds of this version (gzip level 9); fonts and art load
 separately, by relative URL from `dist/fonts/` and `dist/art/`, so serve the `dist` folder
@@ -382,7 +382,7 @@ Chinese Language Kits draw CJK at the Roman geometry. Override the stack with
 
 [![npm](https://img.shields.io/npm/v/clio.css)](https://www.npmjs.com/package/clio.css)
 [![licence](https://img.shields.io/npm/l/clio.css)](LICENSE)
-[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-37.4%20kB%20gzip-blue)](#install--bundles)
+[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-37.5%20kB%20gzip-blue)](#install--bundles)
 [![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
 
 <img src="assets/eras@2x.png" width="760" alt="The same window and alert drawn by clio.css in System 6, System 7, Drawing Board, Platinum and NeXTSTEP">

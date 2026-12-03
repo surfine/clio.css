@@ -504,7 +504,17 @@ async function capturePictures(srcPath, html) {
   for (const { alt, ...box } of boxes) {
     if (box.width < 1 || box.height < 1) { out.push(null); continue; }
     const clip = { ...box, width: Math.min(box.width, TW) };
-    const raw = rawOf(await live.screenshot({ clip, fullPage: true, animations: "disabled", caret: "hide" }));
+    // A big specimen far down the page can still be painting after the wait above: shoot until
+    // two shots agree, so the same page always gives the same GIF.
+    const shot = () => live.screenshot({ clip, fullPage: true, animations: "disabled", caret: "hide" });
+    let png = await shot();
+    for (let i = 0; i < 10; i++) {
+      await live.waitForTimeout(100);
+      const again = await shot();
+      if (again.equals(png)) break;
+      png = again;
+    }
+    const raw = rawOf(png);
     const url = store(DEPTH === "1bit" ? encodeGif(oneBit(raw, clip.width, clip.height), clip.width, clip.height) : gifOf(raw, clip.width, clip.height));
     out.push({ url, file: pathToFileURL(join(OUT, url.slice(BASE.length))).href, w: clip.width, h: clip.height, alt });
   }
