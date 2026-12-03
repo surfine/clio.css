@@ -5,7 +5,7 @@
 > **给 AI 编程助手 / LLM：** 喂给模型 [`llms-full.txt`](https://clio-css.aaronlau.me/llms-full.txt)（或 [`llms.txt`](llms.txt) / [`components.json`](https://clio-css.aaronlau.me/components.json)），即可一次生成零幻觉、带准确 `--clio-*` token 的复古界面代码。
 
 ```html
-<!-- 零依赖经典 Mac OS（四个年代合计 39.3 kB gzip） -->
+<!-- 零依赖经典 Mac OS（四个年代合计 39.2 kB gzip） -->
 <link rel="stylesheet" href="https://unpkg.com/clio.css@2.1.0/dist/clio.css">
 <!-- NeXTSTEP 3.3 是独立文件：https://unpkg.com/clio.css@2.1.0/dist/clio.nextstep.css -->
 ```
@@ -115,12 +115,12 @@ jsDelivr 的地址用法相同（`https://cdn.jsdelivr.net/npm/clio.css@2.1.0/di
 
 | 文件 | 画什么 | 压缩后 | gzip |
 | --- | --- | ---: | ---: |
-| `dist/clio.css` | 四个经典年代；默认 System 6，`data-era` 可切换任意子树 | 235 kB | 39.3 kB |
+| `dist/clio.css` | 四个经典年代；默认 System 6，`data-era` 可切换任意子树 | 234 kB | 39.2 kB |
 | `dist/clio.system6.css` | 只有 System 6 | 107 kB | 19.4 kB |
-| `dist/clio.system7.css` | 以 System 7（彩色）为页面默认 | 122 kB | 22.1 kB |
+| `dist/clio.system7.css` | 以 System 7（彩色）为页面默认 | 122 kB | 22.0 kB |
 | `dist/clio.drawingboard.css` | 以 Drawing Board 为页面默认 | 201 kB | 35.5 kB |
 | `dist/clio.platinum.css` | 以 Platinum 为页面默认 | 162 kB | 29.3 kB |
-| `dist/clio.nextstep.css` | NeXTSTEP 3.3（单独文件，不会进入 `clio.css`） | 165 kB | 28.3 kB |
+| `dist/clio.nextstep.css` | NeXTSTEP 3.3（单独文件，不会进入 `clio.css`） | 164 kB | 28.2 kB |
 
 大小按本版本的 `*.min.css` 计算（gzip 级别 9）。字体和图像另外加载，用相对地址指向 `dist/fonts/` 和 `dist/art/`，所以要把整个 `dist` 文件夹一起部署（CDN 就是这样做的）。`dist/components.json` 是给程序读的索引，列出每个组件的选择器、token、HTML 和证据。
 
@@ -206,7 +206,7 @@ Drawing Board 用 128px 的图案画铅笔线。Mac OS 有时会根据窗口位�
 <script src="https://unpkg.com/clio.css@2.1.0/dist/clio.js" defer></script>
 ```
 
-没有依赖；72.4 kB，`dist/clio.min.js` 为 48.0 kB。不加载它，clio.css 也能用。作为模块使用：`import { install } from "clio.css/js.esm"; install();`（只 import 不会安装任何东西；`api` 和 `window.clio` 是同一个对象）。加载后：
+没有依赖；71.9 kB，`dist/clio.min.js` 为 47.6 kB。不加载它，clio.css 也能用。作为模块使用：`import { install } from "clio.css/js.esm"; install();`（只 import 不会安装任何东西；`api` 和 `window.clio` 是同一个对象）。加载后：
 
 - 按钮、复选框、单选按钮和标题栏按钮像当年的 Mac 控件一样跟随指针；Return 键按下对话框的 `.default` 按钮，Esc 或 Cmd-. 按下取消按钮。
 - 菜单支持按住拖动、打开子菜单，并能像应用程序菜单栏一样用键盘操作。
@@ -291,7 +291,7 @@ token 声明在 `:root`（System 6）上，并在 `[data-era="system7"]`、`[dat
 
 [![npm](https://img.shields.io/npm/v/clio.css)](https://www.npmjs.com/package/clio.css)
 [![licence](https://img.shields.io/npm/l/clio.css)](LICENSE)
-[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-39.3%20kB%20gzip-blue)](#安装与产物)
+[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-39.2%20kB%20gzip-blue)](#安装与产物)
 [![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
 
 <img src="assets/eras@2x.png" width="760" alt="clio.css 在 System 6、System 7、Drawing Board、Platinum 和 NeXTSTEP 中画出的同一个窗口和警告框">

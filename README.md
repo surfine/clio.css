@@ -5,7 +5,7 @@
 > **For AI Coding Agents / LLMs:** Feed [`llms-full.txt`](https://clio-css.aaronlau.me/llms-full.txt) (or [`llms.txt`](llms.txt) / [`components.json`](https://clio-css.aaronlau.me/components.json)) for one-shot accurate markup, `--clio-*` tokens, and anti-patterns.
 
 ```html
-<!-- Zero-dependency Classic Mac OS (39.3 kB gzip for all 4 eras) -->
+<!-- Zero-dependency Classic Mac OS (39.2 kB gzip for all 4 eras) -->
 <link rel="stylesheet" href="https://unpkg.com/clio.css@2.1.0/dist/clio.css">
 <!-- NeXTSTEP 3.3 is its own file: https://unpkg.com/clio.css@2.1.0/dist/clio.nextstep.css -->
 ```
@@ -121,12 +121,12 @@ jsDelivr works identically (`https://cdn.jsdelivr.net/npm/clio.css@2.1.0/dist/cl
 
 | File | Draws | Minified | gzip |
 | --- | --- | ---: | ---: |
-| `dist/clio.css` | The four Classic eras; System 6 by default, `data-era` switches any subtree | 235 kB | 39.3 kB |
+| `dist/clio.css` | The four Classic eras; System 6 by default, `data-era` switches any subtree | 234 kB | 39.2 kB |
 | `dist/clio.system6.css` | System 6 only | 107 kB | 19.4 kB |
-| `dist/clio.system7.css` | System 7 (colour) as the page default | 122 kB | 22.1 kB |
+| `dist/clio.system7.css` | System 7 (colour) as the page default | 122 kB | 22.0 kB |
 | `dist/clio.drawingboard.css` | Drawing Board as the page default | 201 kB | 35.5 kB |
 | `dist/clio.platinum.css` | Platinum as the page default | 162 kB | 29.3 kB |
-| `dist/clio.nextstep.css` | NeXTSTEP 3.3 (its own file, never in `clio.css`) | 165 kB | 28.3 kB |
+| `dist/clio.nextstep.css` | NeXTSTEP 3.3 (its own file, never in `clio.css`) | 164 kB | 28.2 kB |
 
 Sizes are the `*.min.css` builds of this version (gzip level 9); fonts and art load
 separately, by relative URL from `dist/fonts/` and `dist/art/`, so serve the `dist` folder
@@ -237,7 +237,7 @@ unchanged: `.title-bar button.close`, `button.resize`, `.inactive-title-bar`,
 <script src="https://unpkg.com/clio.css@2.1.0/dist/clio.js" defer></script>
 ```
 
-No dependencies; 72.4 kB, or 48.0 kB as `dist/clio.min.js`. clio.css works without it.
+No dependencies; 71.9 kB, or 47.6 kB as `dist/clio.min.js`. clio.css works without it.
 As a module: `import { install } from "clio.css/js.esm"; install();` (importing alone
 installs nothing; `api` is the same object as `window.clio`).
 With it:
@@ -383,7 +383,7 @@ Chinese Language Kits draw CJK at the Roman geometry. Override the stack with
 
 [![npm](https://img.shields.io/npm/v/clio.css)](https://www.npmjs.com/package/clio.css)
 [![licence](https://img.shields.io/npm/l/clio.css)](LICENSE)
-[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-39.3%20kB%20gzip-blue)](#install--bundles)
+[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-39.2%20kB%20gzip-blue)](#install--bundles)
 [![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
 
 <img src="assets/eras@2x.png" width="760" alt="The same window and alert drawn by clio.css in System 6, System 7, Drawing Board, Platinum and NeXTSTEP">
