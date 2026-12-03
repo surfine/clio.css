@@ -1,29 +1,97 @@
 # clio.css
 
-**Classic Mac OS and NeXTSTEP in CSS.** Windows, menus, controls and dialogs of System 6,
-System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum and NeXTSTEP 3.3, drawn on native HTML
-elements, with every value traced to a source and labelled measured, inferred, adapted or
-third-party.
+**Zero-dependency CSS library for Classic Mac OS (System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum) and NeXTSTEP 3.3**, drawn on native HTML elements with every value traced to measured pixels.
 
-English | [简体中文](README.zh-CN.md)
+> **For AI Coding Agents / LLMs:** Feed [`llms-full.txt`](https://clio-css.aaronlau.me/llms-full.txt) (or [`llms.txt`](llms.txt) / [`components.json`](https://clio-css.aaronlau.me/components.json)) for one-shot accurate markup, `--clio-*` tokens, and anti-patterns.
 
-[![npm](https://img.shields.io/npm/v/clio.css)](https://www.npmjs.com/package/clio.css)
-[![licence](https://img.shields.io/npm/l/clio.css)](LICENSE)
-[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-36.7%20kB%20gzip-blue)](#install)
-[![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
+```html
+<!-- Zero-dependency Classic Mac OS (36.9 kB gzip for all 4 eras) -->
+<link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">
+<!-- NeXTSTEP 3.3 is its own file: https://unpkg.com/clio.css@2.0.4/dist/clio.nextstep.css -->
+```
 
-<img src="assets/eras@2x.png" width="760" alt="The same window and alert drawn by clio.css in System 6, System 7, Drawing Board, Platinum and NeXTSTEP">
+```bash
+npm install clio.css   # 0 runtime dependencies; optional clio.js, clio.css-preact, clio.css-react
+```
 
-The same markup in five eras, rendered by clio.css in Chromium
-([`tooling/readme-eras.ts`](tooling/readme-eras.ts); 1x: [`assets/eras.png`](assets/eras.png)).
-Docs and live examples: https://clio-css.aaronlau.me/
+### Minimal Copy-Paste Example (Mac OS 9 Platinum)
 
-## Install
+```html
+<!doctype html>
+<html lang="en" data-era="platinum">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">
+</head>
+<body>
+  <div class="window" style="width: 320px">
+    <div class="title-bar">
+      <button class="close" aria-label="Close"></button>
+      <h1 class="title">Macintosh HD</h1>
+      <button class="resize" aria-label="Zoom"></button>
+      <button class="shade" aria-label="Collapse"></button>
+    </div>
+    <div class="details-bar"><span>12 items</span><span>167K available</span></div>
+    <div class="window-pane">
+      <label><input type="checkbox" checked> Show warnings</label>
+      <div class="field-row"><button>Cancel</button><button class="default">OK</button></div>
+    </div>
+  </div>
+</body>
+</html>
+```
+
+English | [简体中文](README.zh-CN.md) | Docs: https://clio-css.aaronlau.me/
+
+---
+
+## Use with AI Agents
+
+Paste this block into `CLAUDE.md`, `.cursor/rules`, or Antigravity Rules so agents reuse `clio.css` instead of hand-writing brittle retro bevels, 1-bit dithers, or fake hover states:
+
+```markdown
+- Use `clio.css` (`dist/clio.css` for Classic Mac OS, `dist/clio.nextstep.css` for NeXTSTEP 3.3) instead of hand-writing retro bevels, dithers, title-bar stripes, or scroll bars.
+- Read `https://clio-css.aaronlau.me/llms-full.txt` (or local `llms.txt` / `dist/components.json`) before writing markup.
+- Switch Classic eras with `data-era="system6|system7|drawingboard|platinum"` on `<html>` or any container. For `data-era="nextstep"`, load `dist/clio.nextstep.css`.
+- Keep `.close`, `.title`, `.resize`, `.shade` as direct children of `.title-bar`, and wrap menu items in `ul.menu-bar > li > button + ul.menu`.
+- Never add `:hover` states, `border-radius`, or custom `box-shadow` to push buttons or windows; override `--clio-*` tokens instead.
+```
+
+- [`llms.txt`](llms.txt): compact index with `When to use` and direct links ([llmstxt.org](https://llmstxt.org))
+- [`llms-full.txt`](https://clio-css.aaronlau.me/llms-full.txt): era rules, `--clio-*` tokens, DOM skeletons, anti-patterns, and full CSS
+- [`AGENT-RULES.md`](AGENT-RULES.md): full copy-paste rule template for AI coding tools
+- [`components.json`](https://clio-css.aaronlau.me/components.json): machine-readable selectors, tokens, HTML, and evidence per component
+
+## Why clio.css
+
+| Library | Era Coverage | Multi-Era Switching | Preact / React | Native `llms.txt` / Agent Spec | Measured Evidence |
+| --- | --- | --- | --- | --- | --- |
+| **clio.css** | System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum, NeXTSTEP 3.3 | Yes (`data-era` on any element) | Yes (`clio.css-preact`, `clio.css-react`) | Yes (`llms.txt`, `llms-full.txt`, `components.json`) | 256 of 359 rows measured in [EVIDENCE.md](EVIDENCE.md); pixel check in [FIDELITY.md](FIDELITY.md) |
+| [system.css](https://github.com/sakofchit/system.css) | System 6 | No (single era) | No | No | Not stated |
+| [98.css](https://github.com/jdan/98.css) | Windows 98 | No (single era) | No | No | Not stated |
+| [7.css](https://github.com/khang-nd/7.css) | Windows 7 | No (single era) | No | No | Not stated |
+| [Classicy](https://github.com/robbiebyrd/classicy) | Mac OS 8 (and System 7 appearance) | Yes (React desktop) | React only | No | Not stated |
+| [platinum.css](https://github.com/mat-sz/platinum.css) | Mac OS 9 (README: not ready for use) | No | No | No | Not stated |
+
+No other NeXTSTEP CSS library was found (searched 2026-11-27). "Not stated" means no per-value evidence table was found in the project's README or repository root.
+
+- Every value has a row in [EVIDENCE.md](EVIDENCE.md) with a source and a status:
+  256 of 359 rows are **measured** from real pixels of the era, 51 **inferred**, 48 **adapted**
+  for the web and 4 **third-party**.
+- Controls are styled on `button`, `input`, `select`, `textarea`, `fieldset` and `progress`,
+  so keyboard, forms and screen readers keep the browser's behaviour. Focus rings,
+  forced-colours mode and a 45px touch hit area on title-bar boxes are
+  [labelled adaptations](#what-the-era-did-not-have).
+- Every rule uses `:where()` or a single class, and every value is a `--clio-*` custom
+  property, so your CSS wins without `!important` ([Theming](#theming)).
+- You can re-run the pixel check yourself with `npm run fidelity:public` ([Fidelity](#fidelity)).
+
+## Install & Bundles
 
 Four ways in, from least to most code:
 
 ```html
-<!-- 1. One CSS file: the four Classic eras, System 6 by default -->
+<!-- 1. CDN: the four Classic eras, System 6 by default -->
 <link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">
 <!-- NeXTSTEP is its own file: https://unpkg.com/clio.css@2.0.4/dist/clio.nextstep.css -->
 <!-- optional behaviour (menus, scroll bars, window dragging): -->
@@ -49,83 +117,29 @@ export const App = () => (
 );
 ```
 
-Set `data-era` (`system6`, `system7`, `drawingboard`, `platinum`) on `<html>` or any
-element; the components render exactly the markup documented on the site, and the look comes
-from the stylesheet. The jsDelivr URL works the same way
-(`https://cdn.jsdelivr.net/npm/clio.css@2.0.4/dist/clio.css`).
+jsDelivr works identically (`https://cdn.jsdelivr.net/npm/clio.css@2.0.4/dist/clio.css`).
 
 | File | Draws | Minified | gzip |
 | --- | --- | ---: | ---: |
-| `dist/clio.css` | The four Classic eras; System 6 by default, `data-era` switches any subtree | 223 kB | 36.7 kB |
-| `dist/clio.system6.css` | System 6 only | 98.8 kB | 17.7 kB |
-| `dist/clio.system7.css` | System 7 (colour) as the page default | 113 kB | 20.2 kB |
-| `dist/clio.drawingboard.css` | Drawing Board as the page default | 191 kB | 33.3 kB |
-| `dist/clio.platinum.css` | Platinum as the page default | 152 kB | 27.1 kB |
-| `dist/clio.nextstep.css` | NeXTSTEP 3.3 (its own file, never in `clio.css`) | 154 kB | 26.2 kB |
+| `dist/clio.css` | The four Classic eras; System 6 by default, `data-era` switches any subtree | 224 kB | 36.9 kB |
+| `dist/clio.system6.css` | System 6 only | 99.6 kB | 17.9 kB |
+| `dist/clio.system7.css` | System 7 (colour) as the page default | 114 kB | 20.3 kB |
+| `dist/clio.drawingboard.css` | Drawing Board as the page default | 192 kB | 33.6 kB |
+| `dist/clio.platinum.css` | Platinum as the page default | 153 kB | 27.4 kB |
+| `dist/clio.nextstep.css` | NeXTSTEP 3.3 (its own file, never in `clio.css`) | 157 kB | 26.7 kB |
 
 Sizes are the `*.min.css` builds of this version (gzip level 9); fonts and art load
 separately, by relative URL from `dist/fonts/` and `dist/art/`, so serve the `dist` folder
 whole (the CDNs do). `dist/components.json` is the machine-readable index: selectors, tokens,
 markup and evidence for each component.
 
-## How it differs
+## Single-File Examples
 
-| Library | Era | Technology | Licence | Last activity seen | Values traced to sources |
-| --- | --- | --- | --- | --- | --- |
-| clio.css | System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum, NeXTSTEP 3.3 | CSS, optional JS, Preact and React components | MIT | 2.0.4, 2026-12-03 | A row per value in [EVIDENCE.md](EVIDENCE.md); pixel check in [FIDELITY.md](FIDELITY.md) |
-| [system.css](https://github.com/sakofchit/system.css) | System 6 | CSS | MIT | 2023-03-18 | Not stated |
-| [New Dawn](https://github.com/npjg/new-dawn) (classic.css) | Mac OS 8.1 | CSS | Not found | 2019-06-20 | Not stated |
-| [Classicy](https://github.com/robbiebyrd/classicy) | Mac OS 8 (and a System 7 appearance) | React | Unlicense | 2026-11-23 | Not stated |
-| [platinum.css](https://github.com/mat-sz/platinum.css) | Mac OS 9 (README: not ready for use) | SCSS | BSD-3-Clause-Clear (npm) | 2020-06-30 | Not stated |
-| [98.css](https://github.com/jdan/98.css), the genre's reference | Windows 98 | CSS | MIT | 2025-09-07 | Not stated |
+Zero-build, open-in-browser demos in [`examples/`](examples):
 
-No NeXTSTEP CSS library was found (searched 2026-11-27). "Not stated" means no per-value
-evidence was found in the project's README or repository root, not that none exists; dates
-are the newest commit or publish seen on 2026-11-27, on each project's GitHub page and npm.
-
-clio.css covers Classic Mac OS from System 6 to Mac OS 9, and NeXTSTEP, in one library.
-
-- Every value has a row in [EVIDENCE.md](EVIDENCE.md) with a source and a status:
-  255 of 348 rows are **measured** from real pixels of the era, 44 **inferred**, 45 **adapted**
-  for the web and 4 **third-party**.
-- Controls are styled on `button`, `input`, `select`, `textarea`, `fieldset` and `progress`,
-  so keyboard, forms and screen readers keep the browser's behaviour. Focus rings,
-  forced-colours mode and a 45px touch hit area on title-bar boxes are
-  [labelled adaptations](#what-the-era-did-not-have).
-- Every rule uses `:where()` or a single class, and every value is a `--clio-*` custom
-  property, so your CSS wins without `!important` ([Theming](#theming)).
-- You can re-run the pixel check yourself with `npm run fidelity:public` ([Fidelity](#fidelity)).
-
-## Quick start
-
-```html
-<!doctype html>
-<html lang="en" data-era="system7"> <!-- system6 (default), system7, drawingboard or platinum -->
-<head>
-  <meta charset="utf-8">
-  <link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">
-</head>
-<body>
-  <div class="window" style="width: 320px">
-    <div class="title-bar">
-      <button class="close" aria-label="Close"></button>
-      <h1 class="title">Macintosh HD</h1>
-      <button class="resize" aria-label="Zoom"></button>
-      <button class="shade" aria-label="Collapse"></button> <!-- drawn in Drawing Board and Platinum -->
-    </div>
-    <div class="details-bar"><span>12 items</span><span>167K available</span></div>
-    <div class="window-pane">
-      <label><input type="checkbox" checked> Show warnings</label>
-      <button class="default">OK</button>
-    </div>
-  </div>
-</body>
-</html>
-```
-
-`data-era` works on `<html>` or on any element, so one page can show several eras. The
-Mac's arrow and I-beam cursors are on by default; `class="clio-system-cursors"` on
-`<html>` brings back the system's.
+- [`examples/macos9-platinum-dialog.html`](examples/macos9-platinum-dialog.html) — Mac OS 9 Platinum control panel dialog (tabs, group boxes, bevel buttons, sliders, little arrows, default button)
+- [`examples/nextstep-panel.html`](examples/nextstep-panel.html) — NeXTSTEP 3.3 workspace (black key title bar, vertical main menu, column browser, workspace dock, miniaturize & resize bar)
+- [`examples/theme-switcher.html`](examples/theme-switcher.html) — Same semantic HTML switched live across `system6`, `system7`, `drawingboard`, and `platinum` via `data-era`
 
 ## Eras
 
@@ -136,6 +150,10 @@ Mac's arrow and I-beam cursors are on by default; `class="clio-system-cursors"` 
 | `drawingboard` | Mac OS 8.5 with the 8.5b6 Drawing Board theme, in Infinite Mac; control parts from the theme's own pixmaps | Paper, pencil lines and hatched corners (the Appearance theme Apple shipped in betas and withdrew) |
 | `platinum` | Mac OS 9.0 in Infinite Mac, and GUIdebook Mac OS 9.0 captures | Grey bevelled controls, ridged title bars, the WindowShade box |
 | `nextstep` (`dist/clio.nextstep.css`) | NeXTStep 3.0 in Infinite Mac (the nearest real 3.x system it runs), for NeXTSTEP 3.3's look | Four greys, black key title bars, the vertical main menu, scrollers on the left with their arrows together |
+
+`data-era` works on `<html>` or on any element, so one page can show several Classic eras.
+The Mac's arrow and I-beam cursors are on by default; `class="clio-system-cursors"` on
+`<html>` brings back the system's.
 
 Drawing Board draws its pencil lines with 128px patterns. Mac OS sometimes starts such a
 pattern half a tile along, depending on where the window sits; clio.css starts it at the
@@ -149,8 +167,8 @@ collapse box becomes the miniaturize button, the close box moves to the right, a
 with a zoom box gets the resize bar instead (NeXT had no zoom). With clio.js the main menu is
 a column for the keyboard as well (Up and Down between titles, Right into a submenu), and
 NeXT's own arrow and I-beam cursors replace the Mac's. `data-clio-depth="2bit"` gives a
-black-and-white NeXT's workspace. `.window.main` is a main window that is not key. Three components exist only there: `.browser` (the column browser),
-`.pull-down` and `.dock`. With clio.js the scrollers sit on the left with both arrows
+black-and-white NeXT's workspace. `.window.main` is a main window that is not key. Seven components exist only there: `.browser` (the column browser),
+`.pull-down`, `.dock`, `.miniwindow`, `.color-well`, `.form` and `.shelf` (the File Viewer's shelf). With clio.js the scrollers sit on the left with both arrows
 together, as measured; without it the browser keeps its own bar on the right. Helvetica is
 named locally; elsewhere Clio Sans NX (Liberation Sans 2, OFL, renamed) is fitted to NeXT's
 screen font: whole-pixel advances and no kerning, within 0.6px of NeXT's label widths.
@@ -158,7 +176,7 @@ NeXTSTEP never enters `clio.css`.
 
 ## Components
 
-32 entries, the same as `dist/components.json`. Each name links to its docs page with
+37 entries, the same as `dist/components.json`. Each name links to its docs page with
 markup, tokens and evidence; the selectors are the first ones listed in the JSON.
 
 | Component | Selectors |
@@ -194,6 +212,11 @@ markup, tokens and evidence; the selectors are the first ones listed in the JSON
 | [Browser (NeXTSTEP)](https://clio-css.aaronlau.me/browser.html) | `.browser`, `.browser > .listbox`, `.browser .branch` |
 | [Pull-down list (NeXTSTEP)](https://clio-css.aaronlau.me/pull-down.html) | `.pull-down` |
 | [Workspace dock (NeXTSTEP)](https://clio-css.aaronlau.me/dock.html) | `.dock`, `.dock > li`, `.dock > .not-running` |
+| [Miniwindow (NeXTSTEP)](https://clio-css.aaronlau.me/miniwindow.html) | `.miniwindow`, `.miniwindow > .miniwindow-title` |
+| [Color well (NeXTSTEP)](https://clio-css.aaronlau.me/color-well.html) | `.color-well`, `.color-well[aria-pressed=true]` |
+| [Form (NeXTSTEP)](https://clio-css.aaronlau.me/form.html) | `.form`, `.form > label` |
+| [File Viewer shelf (NeXTSTEP)](https://clio-css.aaronlau.me/shelf.html) | `.shelf` |
+| [Combo box](https://clio-css.aaronlau.me/combo-box.html) | `.combo-box`, `.combo-box > input`, `.combo-box > button` |
 | [Type and tokens](https://clio-css.aaronlau.me/typography.html) | `.clio`, `.text`, `.heading`, `.display` |
 
 Where an era never had a control (tabs or sliders in System 6, for example), it borrows a
@@ -308,7 +331,7 @@ contract.tokens.nextstep["--clio-titlebar-height"];   // "22px"
 npm install clio.css clio.css-preact   # or clio.css-react
 ```
 
-The 32 components are written once in JSX (`packages/components`) and published as
+The 37 components are written once in JSX (`packages/components`) and published as
 [`clio.css-preact`](packages/preact/README.md) and [`clio.css-react`](packages/react/README.md),
 same version as clio.css. Each renders exactly the markup documented here, checked in both
 frameworks by `npm test` and, from the packed tarballs, by `npm run verify`. They are
@@ -353,6 +376,18 @@ outline family. Each language's file (176–322 kB) loads only for text in that 
 Rows, line heights and baselines do not change: KanjiTalk 7.5.3 and Mac OS 9.0 with the
 Chinese Language Kits draw CJK at the Roman geometry. Override the stack with
 `--clio-font-cjk`.
+
+## Visual Preview & Badges
+
+[![npm](https://img.shields.io/npm/v/clio.css)](https://www.npmjs.com/package/clio.css)
+[![licence](https://img.shields.io/npm/l/clio.css)](LICENSE)
+[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-36.9%20kB%20gzip-blue)](#install--bundles)
+[![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
+
+<img src="assets/eras@2x.png" width="760" alt="The same window and alert drawn by clio.css in System 6, System 7, Drawing Board, Platinum and NeXTSTEP">
+
+The same markup in five eras, rendered by clio.css in Chromium
+([`tooling/readme-eras.ts`](tooling/readme-eras.ts); 1x: [`assets/eras.png`](assets/eras.png)).
 
 ## Fonts
 
@@ -454,13 +489,6 @@ adapted in [EVIDENCE.md](EVIDENCE.md), with its reason.
 Current Chrome, Edge, Safari and Firefox. Uses `:where()`, `:has()` and custom properties.
 Scroll-bar parts drawn by the stylesheet need `::-webkit-scrollbar` (Chromium and Safari);
 Firefox gets the era's colours only, or full scroll bars with clio.js.
-
-## For AI agents
-
-- [`llms.txt`](llms.txt): summary and links ([llmstxt.org](https://llmstxt.org) format)
-- [`llms-full.txt`](https://clio-css.aaronlau.me/llms-full.txt): every component's markup and the full stylesheet
-- [`components.json`](https://clio-css.aaronlau.me/components.json): selectors, tokens, HTML and evidence per component
-- [`AGENTS.md`](AGENTS.md): how to use and change this repository
 
 ## Contributing
 

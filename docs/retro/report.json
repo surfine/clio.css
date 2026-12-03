@@ -48,6 +48,22 @@
   "imgs": 4
  },
  {
+  "page": "color-well.html",
+  "segs": 8,
+  "gifBytes": 996,
+  "html": 4849,
+  "total": 8845,
+  "imgs": 4
+ },
+ {
+  "page": "combo-box.html",
+  "segs": 8,
+  "gifBytes": 1162,
+  "html": 5731,
+  "total": 9893,
+  "imgs": 4
+ },
+ {
   "page": "control-strip.html",
   "segs": 12,
   "gifBytes": 2883,
@@ -96,6 +112,14 @@
   "imgs": 4
  },
  {
+  "page": "form.html",
+  "segs": 8,
+  "gifBytes": 1540,
+  "html": 4871,
+  "total": 9411,
+  "imgs": 4
+ },
+ {
   "page": "help-button.html",
   "segs": 8,
   "gifBytes": 1434,
@@ -115,8 +139,8 @@
   "page": "index.html",
   "segs": 30,
   "gifBytes": 5407,
-  "html": 15671,
-  "total": 24078,
+  "html": 16624,
+  "total": 25031,
   "imgs": 4
  },
  {
@@ -147,8 +171,16 @@
   "page": "menu.html",
   "segs": 9,
   "gifBytes": 2327,
-  "html": 21531,
-  "total": 26858,
+  "html": 21916,
+  "total": 27243,
+  "imgs": 4
+ },
+ {
+  "page": "miniwindow.html",
+  "segs": 8,
+  "gifBytes": 2271,
+  "html": 5149,
+  "total": 10420,
   "imgs": 4
  },
  {
@@ -171,8 +203,8 @@
   "page": "pull-down.html",
   "segs": 8,
   "gifBytes": 1099,
-  "html": 4684,
-  "total": 8783,
+  "html": 4996,
+  "total": 9095,
   "imgs": 4
  },
  {
@@ -208,6 +240,14 @@
   "imgs": 4
  },
  {
+  "page": "shelf.html",
+  "segs": 8,
+  "gifBytes": 1645,
+  "html": 5257,
+  "total": 9902,
+  "imgs": 4
+ },
+ {
   "page": "side-utility-window.html",
   "segs": 8,
   "gifBytes": 1941,
@@ -227,8 +267,8 @@
   "page": "split-bar.html",
   "segs": 8,
   "gifBytes": 2064,
-  "html": 6184,
-  "total": 11248,
+  "html": 6519,
+  "total": 11583,
   "imgs": 4
  },
  {

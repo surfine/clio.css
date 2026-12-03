@@ -1,5 +1,734 @@
 {
   "baseline": "1.1.1",
-  "note": "Intended differences between the published 1.1.1 dist/*.css and this tree's, compared with headers and comments stripped and white space collapsed (tooling/verify.ts). Each entry: file (or *), change (added, removed, order, new-file, removed-file), rule (the normalised text up to its closing brace, for added/removed), reason, and changelog (the CHANGELOG section that records it). An entry no difference needs fails verify too. Empty: 2.0.0's rules are 1.1.1's.",
-  "entries": []
+  "note": "Intended differences between the published 1.1.1 dist/*.css and this tree's, compared with headers and comments stripped and white space collapsed (tooling/verify.ts). Each entry: file (or *), change (added, removed, order, new-file, removed-file), rule (the normalised text up to its closing brace, for added/removed), reason, and changelog (the CHANGELOG section that records it).",
+  "entries": [
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": ":where(.combo-box) { position: relative; display: inline-flex; align-items: stretch;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": ":where(.combo-box) > :where(input) { flex: 1; min-width: 0;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": ":where(.combo-box) > :where(button) { flex: none; width: 20px; min-width: 20px; padding: 0;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": ":where(.combo-box)::after { content: \"\"; position: absolute; z-index: 1; top: 0; right: 0; bottom: 0; width: 20px; background-image: var(--clio-combo-arrow, url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h11v1H0zM1 1h9v1H1zM2 2h7v1H2zM3 3h5v1H3zM4 4h3v1H4zM5 5h1v1H5z'/%3E%3C/svg%3E\")); background-position: center; background-size: var(--clio-combo-arrow-size, 11px 6px); background-repeat: no-repeat; pointer-events: none;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": ":where(.combo-box):has(> button:is(:active:where(:not([data-clio-off])), .active))::after { filter: var(--clio-combo-arrow-held, invert(1));",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": ":is([data-era=\"platinum\"], [data-era=\"drawingboard\"]) .combo-box { --clio-combo-arrow: var(--clio-art-p-dropdown); --clio-combo-arrow-size: 7px 10px; --clio-combo-arrow-held: none;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": ":is([data-era=\"platinum\"], [data-era=\"drawingboard\"]) .combo-box > button { width: 20px; min-width: 20px; padding: 0;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] .combo-box { --clio-combo-arrow: var(--clio-art-db-popup-arrow); --clio-combo-arrow-size: 7px 9px;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":where(.combo-box) { position: relative; display: inline-flex; align-items: stretch;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":where(.combo-box) > :where(input) { flex: 1; min-width: 0;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":where(.combo-box) > :where(button) { flex: none; width: 20px; min-width: 20px; padding: 0;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":where(.combo-box)::after { content: \"\"; position: absolute; z-index: 1; top: 0; right: 0; bottom: 0; width: 20px; background-image: var(--clio-combo-arrow, url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h11v1H0zM1 1h9v1H1zM2 2h7v1H2zM3 3h5v1H3zM4 4h3v1H4zM5 5h1v1H5z'/%3E%3C/svg%3E\")); background-position: center; background-size: var(--clio-combo-arrow-size, 11px 6px); background-repeat: no-repeat; pointer-events: none;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":where(.combo-box):has(> button:is(:active:where(:not([data-clio-off])), .active))::after { filter: var(--clio-combo-arrow-held, invert(1));",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":root .combo-box { --clio-combo-arrow: var(--clio-art-p-dropdown); --clio-combo-arrow-size: 7px 10px; --clio-combo-arrow-held: none;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":root .combo-box > button { width: 20px; min-width: 20px; padding: 0;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":root .combo-box { --clio-combo-arrow: var(--clio-art-db-popup-arrow); --clio-combo-arrow-size: 7px 9px;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box){position:relative;display:inline-flex;align-items:stretch",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box)>:where(input){flex:1;min-width:0",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box)>:where(button){flex:none;width:20px;min-width:20px;padding:0",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box)::after{content:\"\";position:absolute;z-index:1;top:0;right:0;bottom:0;width:20px;background-image:var(--clio-combo-arrow,url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h11v1H0zM1 1h9v1H1zM2 2h7v1H2zM3 3h5v1H3zM4 4h3v1H4zM5 5h1v1H5z'/%3E%3C/svg%3E\"));background-position:center;background-size:var(--clio-combo-arrow-size,11px 6px);background-repeat:no-repeat;pointer-events:none",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box):has(>button:is(:active:where(:not([data-clio-off])),.active))::after{filter:var(--clio-combo-arrow-held,invert(1))",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":root .combo-box{--clio-combo-arrow:var(--clio-art-p-dropdown);--clio-combo-arrow-size:7px 10px;--clio-combo-arrow-held:none",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":root .combo-box>button{width:20px;min-width:20px;padding:0",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":root .combo-box{--clio-combo-arrow:var(--clio-art-db-popup-arrow);--clio-combo-arrow-size:7px 9px",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box){position:relative;display:inline-flex;align-items:stretch",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box)>:where(input){flex:1;min-width:0",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box)>:where(button){flex:none;width:20px;min-width:20px;padding:0",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box)::after{content:\"\";position:absolute;z-index:1;top:0;right:0;bottom:0;width:20px;background-image:var(--clio-combo-arrow,url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h11v1H0zM1 1h9v1H1zM2 2h7v1H2zM3 3h5v1H3zM4 4h3v1H4zM5 5h1v1H5z'/%3E%3C/svg%3E\"));background-position:center;background-size:var(--clio-combo-arrow-size,11px 6px);background-repeat:no-repeat;pointer-events:none",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box):has(>button:is(:active:where(:not([data-clio-off])),.active))::after{filter:var(--clio-combo-arrow-held,invert(1))",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": ":is([data-era=\"platinum\"],[data-era=\"drawingboard\"]) .combo-box{--clio-combo-arrow:var(--clio-art-p-dropdown);--clio-combo-arrow-size:7px 10px;--clio-combo-arrow-held:none",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": ":is([data-era=\"platinum\"],[data-era=\"drawingboard\"]) .combo-box>button{width:20px;min-width:20px;padding:0",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] .combo-box{--clio-combo-arrow:var(--clio-art-db-popup-arrow);--clio-combo-arrow-size:7px 9px",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":where(.combo-box) { position: relative; display: inline-flex; align-items: stretch;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":where(.combo-box) > :where(input) { flex: 1; min-width: 0;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":where(.combo-box) > :where(button) { flex: none; width: 20px; min-width: 20px; padding: 0;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":where(.combo-box)::after { content: \"\"; position: absolute; z-index: 1; top: 0; right: 0; bottom: 0; width: 20px; background-image: var(--clio-combo-arrow, url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h11v1H0zM1 1h9v1H1zM2 2h7v1H2zM3 3h5v1H3zM4 4h3v1H4zM5 5h1v1H5z'/%3E%3C/svg%3E\")); background-position: center; background-size: var(--clio-combo-arrow-size, 11px 6px); background-repeat: no-repeat; pointer-events: none;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":where(.combo-box):has(> button:is(:active:where(:not([data-clio-off])), .active))::after { filter: var(--clio-combo-arrow-held, invert(1));",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":root .miniwindow { display: inline-flex; flex-direction: column; align-items: center; justify-content: space-between; box-sizing: border-box; width: var(--clio-dock-tile); height: var(--clio-dock-tile); padding: 2px; border: 0; background: var(--clio-dock-tile-bg); box-shadow: inset 2px 2px 0 #ffffff, inset -1px -1px 0 #000000, inset -2px -2px 0 #555555; color: var(--clio-ink); font: 700 10px/12px var(--clio-font-chrome); text-align: center; user-select: none; -webkit-user-select: none;",
+      "reason": "New NeXTSTEP miniwindow component",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":root .miniwindow > .miniwindow-title { width: 100%; padding: 1px 2px; box-sizing: border-box; background: #000000; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;",
+      "reason": "New NeXTSTEP miniwindow component",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":root .miniwindow > :is(img, svg) { width: 40px; height: 40px; margin: auto; image-rendering: pixelated;",
+      "reason": "New NeXTSTEP miniwindow component",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":root .color-well { position: relative; display: inline-flex; align-items: stretch; box-sizing: border-box; min-width: 48px; height: var(--clio-control-height); padding: 4px; border: 0; background: var(--clio-button-bg); box-shadow: var(--clio-button-shadow);",
+      "reason": "New NeXTSTEP color well component",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":root .color-well::before { content: \"\"; flex: 1; background: var(--clio-color, #aaaaaa); box-shadow: inset 1px 1px 0 #555555, inset -1px -1px 0 #ffffff;",
+      "reason": "New NeXTSTEP color well component",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":root .color-well:is([aria-pressed=\"true\"], .active) { background: #ffffff; box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #000000, inset -2px -2px 0 #555555;",
+      "reason": "New NeXTSTEP color well component",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":root .form { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 8px; row-gap: 6px; align-items: center;",
+      "reason": "New NeXTSTEP form component",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":root .form > label { justify-self: end; font-weight: 700; text-align: right;",
+      "reason": "New NeXTSTEP form component",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":root .form > :is(input, select) { width: 100%; min-width: 0;",
+      "reason": "New NeXTSTEP form component",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":root :is(.menu, [role=\"menu\"]).torn-off:has(> .close)::after { content: none;",
+      "reason": "NeXTSTEP torn-off submenu may hold a real close button",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":root :is(.menu, [role=\"menu\"]).torn-off > .close { position: absolute; top: 3px; right: 3px; width: 15px; min-width: 15px; height: 15px; min-height: 15px; padding: 0; border: 0; background: var(--clio-art-nx-close) 0 0 / 15px 15px no-repeat; box-shadow: none;",
+      "reason": "NeXTSTEP torn-off submenu may hold a real close button",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":root .pull-down.pull-down:not(:disabled, .disabled):is(:active:where(:not([data-clio-off])), .active, [aria-expanded=\"true\"]) { background: var(--clio-art-nx-submenu) right 8px center / 7px 7px no-repeat, var(--clio-button-active-bg); box-shadow: var(--clio-button-active-shadow);",
+      "reason": "NeXTSTEP pull-down list held and open state keeps its arrow",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":root .shelf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 68px; padding: 6px 10px; border-top: 1px solid #555555; border-right: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #555555; background: #aaaaaa; box-shadow: inset 0 1px 0 #000000, inset 0 -1px 0 #555555;",
+      "reason": "New NeXTSTEP File Viewer shelf component (measured)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":root :is(.split-bar, .split-line) { height: 9px; background: var(--clio-art-nx-dimple) center / 6px 6px no-repeat, #aaaaaa; box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 #555555;",
+      "reason": "NeXTSTEP split view divider",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box){position:relative;display:inline-flex;align-items:stretch",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box)>:where(input){flex:1;min-width:0",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box)>:where(button){flex:none;width:20px;min-width:20px;padding:0",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box)::after{content:\"\";position:absolute;z-index:1;top:0;right:0;bottom:0;width:20px;background-image:var(--clio-combo-arrow,url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h11v1H0zM1 1h9v1H1zM2 2h7v1H2zM3 3h5v1H3zM4 4h3v1H4zM5 5h1v1H5z'/%3E%3C/svg%3E\"));background-position:center;background-size:var(--clio-combo-arrow-size,11px 6px);background-repeat:no-repeat;pointer-events:none",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box):has(>button:is(:active:where(:not([data-clio-off])),.active))::after{filter:var(--clio-combo-arrow-held,invert(1))",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":root .miniwindow{display:inline-flex;flex-direction:column;align-items:center;justify-content:space-between;box-sizing:border-box;width:var(--clio-dock-tile);height:var(--clio-dock-tile);padding:2px;border:0;background:var(--clio-dock-tile-bg);box-shadow:inset 2px 2px 0 #fff,inset -1px -1px 0 #000,inset -2px -2px 0 #555;color:var(--clio-ink);font:700 10px/12px var(--clio-font-chrome);text-align:center;user-select:none;-webkit-user-select:none",
+      "reason": "New NeXTSTEP miniwindow component",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":root .miniwindow>.miniwindow-title{width:100%;padding:1px 2px;box-sizing:border-box;background:#000;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis",
+      "reason": "New NeXTSTEP miniwindow component",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":root .miniwindow>:is(img,svg){width:40px;height:40px;margin:auto;image-rendering:pixelated",
+      "reason": "New NeXTSTEP miniwindow component",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":root .color-well{position:relative;display:inline-flex;align-items:stretch;box-sizing:border-box;min-width:48px;height:var(--clio-control-height);padding:4px;border:0;background:var(--clio-button-bg);box-shadow:var(--clio-button-shadow)",
+      "reason": "New NeXTSTEP color well component",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":root .color-well::before{content:\"\";flex:1;background:var(--clio-color,#aaa);box-shadow:inset 1px 1px 0 #555,inset -1px -1px 0 #fff",
+      "reason": "New NeXTSTEP color well component",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":root .color-well:is([aria-pressed=\"true\"],.active){background:#fff;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #000,inset -2px -2px 0 #555",
+      "reason": "New NeXTSTEP color well component",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":root .form{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:8px;row-gap:6px;align-items:center",
+      "reason": "New NeXTSTEP form component",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":root .form>label{justify-self:end;font-weight:700;text-align:right",
+      "reason": "New NeXTSTEP form component",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":root .form>:is(input,select){width:100%;min-width:0",
+      "reason": "New NeXTSTEP form component",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":root :is(.menu,[role=\"menu\"]).torn-off:has(>.close)::after{content:none",
+      "reason": "NeXTSTEP torn-off submenu may hold a real close button",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":root :is(.menu,[role=\"menu\"]).torn-off>.close{position:absolute;top:3px;right:3px;width:15px;min-width:15px;height:15px;min-height:15px;padding:0;border:0;background:var(--clio-art-nx-close) 0 0 / 15px 15px no-repeat;box-shadow:none",
+      "reason": "NeXTSTEP torn-off submenu may hold a real close button",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":root .pull-down.pull-down:not(:disabled,.disabled):is(:active:where(:not([data-clio-off])),.active,[aria-expanded=\"true\"]){background:var(--clio-art-nx-submenu) right 8px center / 7px 7px no-repeat,var(--clio-button-active-bg);box-shadow:var(--clio-button-active-shadow)",
+      "reason": "NeXTSTEP pull-down list held and open state keeps its arrow",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":root .shelf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:68px;padding:6px 10px;border-top:1px solid #555;border-right:1px solid #000;border-bottom:1px solid #000;border-left:1px solid #555;background:#aaa;box-shadow:inset 0 1px 0 #000,inset 0 -1px 0 #555",
+      "reason": "New NeXTSTEP File Viewer shelf component (measured)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":root :is(.split-bar,.split-line){height:9px;background:var(--clio-art-nx-dimple) center / 6px 6px no-repeat,#aaa;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #555",
+      "reason": "NeXTSTEP split view divider",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": ":where(.combo-box) { position: relative; display: inline-flex; align-items: stretch;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": ":where(.combo-box) > :where(input) { flex: 1; min-width: 0;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": ":where(.combo-box) > :where(button) { flex: none; width: 20px; min-width: 20px; padding: 0;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": ":where(.combo-box)::after { content: \"\"; position: absolute; z-index: 1; top: 0; right: 0; bottom: 0; width: 20px; background-image: var(--clio-combo-arrow, url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h11v1H0zM1 1h9v1H1zM2 2h7v1H2zM3 3h5v1H3zM4 4h3v1H4zM5 5h1v1H5z'/%3E%3C/svg%3E\")); background-position: center; background-size: var(--clio-combo-arrow-size, 11px 6px); background-repeat: no-repeat; pointer-events: none;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": ":where(.combo-box):has(> button:is(:active:where(:not([data-clio-off])), .active))::after { filter: var(--clio-combo-arrow-held, invert(1));",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": ":root .combo-box { --clio-combo-arrow: var(--clio-art-p-dropdown); --clio-combo-arrow-size: 7px 10px; --clio-combo-arrow-held: none;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": ":root .combo-box > button { width: 20px; min-width: 20px; padding: 0;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box){position:relative;display:inline-flex;align-items:stretch",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box)>:where(input){flex:1;min-width:0",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box)>:where(button){flex:none;width:20px;min-width:20px;padding:0",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box)::after{content:\"\";position:absolute;z-index:1;top:0;right:0;bottom:0;width:20px;background-image:var(--clio-combo-arrow,url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h11v1H0zM1 1h9v1H1zM2 2h7v1H2zM3 3h5v1H3zM4 4h3v1H4zM5 5h1v1H5z'/%3E%3C/svg%3E\"));background-position:center;background-size:var(--clio-combo-arrow-size,11px 6px);background-repeat:no-repeat;pointer-events:none",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box):has(>button:is(:active:where(:not([data-clio-off])),.active))::after{filter:var(--clio-combo-arrow-held,invert(1))",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": ":root .combo-box{--clio-combo-arrow:var(--clio-art-p-dropdown);--clio-combo-arrow-size:7px 10px;--clio-combo-arrow-held:none",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": ":root .combo-box>button{width:20px;min-width:20px;padding:0",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system6.css",
+      "change": "added",
+      "rule": ":where(.combo-box) { position: relative; display: inline-flex; align-items: stretch;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system6.css",
+      "change": "added",
+      "rule": ":where(.combo-box) > :where(input) { flex: 1; min-width: 0;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system6.css",
+      "change": "added",
+      "rule": ":where(.combo-box) > :where(button) { flex: none; width: 20px; min-width: 20px; padding: 0;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system6.css",
+      "change": "added",
+      "rule": ":where(.combo-box)::after { content: \"\"; position: absolute; z-index: 1; top: 0; right: 0; bottom: 0; width: 20px; background-image: var(--clio-combo-arrow, url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h11v1H0zM1 1h9v1H1zM2 2h7v1H2zM3 3h5v1H3zM4 4h3v1H4zM5 5h1v1H5z'/%3E%3C/svg%3E\")); background-position: center; background-size: var(--clio-combo-arrow-size, 11px 6px); background-repeat: no-repeat; pointer-events: none;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system6.css",
+      "change": "added",
+      "rule": ":where(.combo-box):has(> button:is(:active:where(:not([data-clio-off])), .active))::after { filter: var(--clio-combo-arrow-held, invert(1));",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system6.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box){position:relative;display:inline-flex;align-items:stretch",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system6.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box)>:where(input){flex:1;min-width:0",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system6.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box)>:where(button){flex:none;width:20px;min-width:20px;padding:0",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system6.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box)::after{content:\"\";position:absolute;z-index:1;top:0;right:0;bottom:0;width:20px;background-image:var(--clio-combo-arrow,url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h11v1H0zM1 1h9v1H1zM2 2h7v1H2zM3 3h5v1H3zM4 4h3v1H4zM5 5h1v1H5z'/%3E%3C/svg%3E\"));background-position:center;background-size:var(--clio-combo-arrow-size,11px 6px);background-repeat:no-repeat;pointer-events:none",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system6.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box):has(>button:is(:active:where(:not([data-clio-off])),.active))::after{filter:var(--clio-combo-arrow-held,invert(1))",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system7.css",
+      "change": "added",
+      "rule": ":where(.combo-box) { position: relative; display: inline-flex; align-items: stretch;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system7.css",
+      "change": "added",
+      "rule": ":where(.combo-box) > :where(input) { flex: 1; min-width: 0;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system7.css",
+      "change": "added",
+      "rule": ":where(.combo-box) > :where(button) { flex: none; width: 20px; min-width: 20px; padding: 0;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system7.css",
+      "change": "added",
+      "rule": ":where(.combo-box)::after { content: \"\"; position: absolute; z-index: 1; top: 0; right: 0; bottom: 0; width: 20px; background-image: var(--clio-combo-arrow, url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h11v1H0zM1 1h9v1H1zM2 2h7v1H2zM3 3h5v1H3zM4 4h3v1H4zM5 5h1v1H5z'/%3E%3C/svg%3E\")); background-position: center; background-size: var(--clio-combo-arrow-size, 11px 6px); background-repeat: no-repeat; pointer-events: none;",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system7.css",
+      "change": "added",
+      "rule": ":where(.combo-box):has(> button:is(:active:where(:not([data-clio-off])), .active))::after { filter: var(--clio-combo-arrow-held, invert(1));",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system7.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box){position:relative;display:inline-flex;align-items:stretch",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system7.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box)>:where(input){flex:1;min-width:0",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system7.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box)>:where(button){flex:none;width:20px;min-width:20px;padding:0",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system7.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box)::after{content:\"\";position:absolute;z-index:1;top:0;right:0;bottom:0;width:20px;background-image:var(--clio-combo-arrow,url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h11v1H0zM1 1h9v1H1zM2 2h7v1H2zM3 3h5v1H3zM4 4h3v1H4zM5 5h1v1H5z'/%3E%3C/svg%3E\"));background-position:center;background-size:var(--clio-combo-arrow-size,11px 6px);background-repeat:no-repeat;pointer-events:none",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.system7.min.css",
+      "change": "added",
+      "rule": ":where(.combo-box):has(>button:is(:active:where(:not([data-clio-off])),.active))::after{filter:var(--clio-combo-arrow-held,invert(1))",
+      "reason": "New combo box component (Appearance Manager editable pop-up)",
+      "changelog": "2.1.0"
+    }
+  ]
 }

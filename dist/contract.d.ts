@@ -540,6 +540,78 @@ declare const contract: {
       ]
     },
     {
+      "id": "miniwindow",
+      "selectors": [
+        ".miniwindow",
+        ".miniwindow > .miniwindow-title"
+      ],
+      "aliases": {},
+      "tokens": [
+        "--clio-dock-tile",
+        "--clio-dock-tile-bg"
+      ],
+      "eras": [
+        "nextstep"
+      ]
+    },
+    {
+      "id": "color-well",
+      "selectors": [
+        ".color-well",
+        ".color-well[aria-pressed=true]"
+      ],
+      "aliases": {},
+      "tokens": [
+        "--clio-button-bg",
+        "--clio-button-shadow"
+      ],
+      "eras": [
+        "nextstep"
+      ]
+    },
+    {
+      "id": "form",
+      "selectors": [
+        ".form",
+        ".form > label"
+      ],
+      "aliases": {},
+      "tokens": [
+        "--clio-pane-bg",
+        "--clio-field-height"
+      ],
+      "eras": [
+        "nextstep"
+      ]
+    },
+    {
+      "id": "shelf",
+      "selectors": [
+        ".shelf"
+      ],
+      "aliases": {},
+      "tokens": [
+        "--clio-pane-bg"
+      ],
+      "eras": [
+        "nextstep"
+      ]
+    },
+    {
+      "id": "combo-box",
+      "selectors": [
+        ".combo-box",
+        ".combo-box > input",
+        ".combo-box > button"
+      ],
+      "aliases": {},
+      "tokens": [
+        "--clio-combo-arrow",
+        "--clio-combo-arrow-size",
+        "--clio-combo-arrow-held"
+      ]
+    },
+    {
       "id": "typography",
       "selectors": [
         ".clio",

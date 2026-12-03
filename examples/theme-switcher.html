@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-era="system6">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Era Switcher — Classic Mac OS (clio.css)</title>
+  <!-- Zero-build local demo; for CDN use:
+       https://unpkg.com/clio.css@2.0.4/dist/clio.css -->
+  <link rel="stylesheet" href="../dist/clio.css">
+  <script src="../dist/clio.js" defer></script>
+  <style>
+    body { margin: 0; padding: 28px; min-height: 100vh; box-sizing: border-box; }
+    .switcher { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+  </style>
+</head>
+<body class="desktop">
+  <div class="window" style="width: 440px; margin: 0 auto;">
+    <div class="title-bar">
+      <button class="close" aria-label="Close"></button>
+      <h1 class="title">Era Switcher</h1>
+      <button class="resize" aria-label="Zoom"></button>
+      <button class="shade" aria-label="Collapse"></button>
+    </div>
+    <div class="details-bar">
+      <span>Active era: <strong id="era-label">system6</strong></span>
+      <span>1984–1999</span>
+    </div>
+    <div class="window-pane" style="padding: 14px;">
+      <div class="switcher" role="group" aria-label="Choose Classic Era">
+        <button type="button" data-pick="system6" class="default">System 6</button>
+        <button type="button" data-pick="system7">System 7</button>
+        <button type="button" data-pick="drawingboard">Drawing Board</button>
+        <button type="button" data-pick="platinum">Platinum</button>
+      </div>
+
+      <fieldset>
+        <legend>Sample Controls</legend>
+        <div class="field-row">
+          <label><input type="checkbox" checked> Grid alignment</label>
+          <label><input type="radio" name="mode" checked> Standard</label>
+          <label><input type="radio" name="mode"> Compact</label>
+        </div>
+        <div class="field-row" style="margin-top: 8px;">
+          <label for="sample-select">Volume:</label>
+          <select id="sample-select">
+            <option>Macintosh HD</option>
+            <option>System Folder</option>
+          </select>
+          <progress value="65" max="100" style="flex: 1;"></progress>
+        </div>
+      </fieldset>
+
+      <p class="text" style="margin: 10px 0 0;">
+        For NeXTSTEP 3.3, load <code>dist/clio.nextstep.css</code> with <code>data-era="nextstep"</code> (see <code>examples/nextstep-panel.html</code>).
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const label = document.getElementById("era-label");
+    const buttons = document.querySelectorAll("[data-pick]");
+    for (const btn of buttons) {
+      btn.addEventListener("click", () => {
+        const era = btn.getAttribute("data-pick");
+        root.setAttribute("data-era", era);
+        label.textContent = era;
+        for (const b of buttons) b.classList.toggle("default", b === btn);
+      });
+    }
+  </script>
+</body>
+</html>

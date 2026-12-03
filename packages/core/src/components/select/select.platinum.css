@@ -35,3 +35,15 @@
 :is([data-era="platinum"], [data-era="drawingboard"]) select {
   background-clip: padding-box;
 }
+
+:is([data-era="platinum"], [data-era="drawingboard"]) .combo-box {
+  --clio-combo-arrow: var(--clio-art-p-dropdown);
+  --clio-combo-arrow-size: 7px 10px;
+  --clio-combo-arrow-held: none;
+}
+
+:is([data-era="platinum"], [data-era="drawingboard"]) .combo-box > button {
+  width: 20px;
+  min-width: 20px;
+  padding: 0;
+}

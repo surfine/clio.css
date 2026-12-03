@@ -79,6 +79,54 @@ export function ScrollArea({ className, ...rest }: Attrs<"div">) {
   return <div {...rest} className={cx("clio", "clio-scroll", className as string)} />;
 }
 
+export type MiniwindowProps = Attrs<"div"> & { title: string };
+
+/** NeXTSTEP 64x64 minimized window tile. */
+export function Miniwindow({ title, className, children, ...rest }: MiniwindowProps) {
+  return (
+    <div {...rest} className={cx("miniwindow", className as string)}>
+      <div className="miniwindow-title">{title}</div>
+      {children}
+    </div>
+  );
+}
+
+export type ColorWellProps = Attrs<"button"> & { color?: string; pressed?: boolean };
+
+/** NeXTSTEP NSColorWell swatch button. */
+export function ColorWell({ color = "#aaaaaa", pressed, style, className, ...rest }: ColorWellProps) {
+  const merged = { ...(typeof style === "object" && style ? style : {}), "--clio-color": color } as Attrs<"button">["style"];
+  return <button {...rest} aria-pressed={pressed} style={merged} className={cx("color-well", className as string)} />;
+}
+
+/** NeXTSTEP NSForm aligned label/field matrix. */
+export function Form({ className, ...rest }: Attrs<"div">) {
+  return <div {...rest} className={cx("form", className as string)} />;
+}
+
+/** NeXTSTEP File Viewer top shelf. */
+export function Shelf({ className, ...rest }: Attrs<"div">) {
+  return <div {...rest} className={cx("shelf", className as string)} />;
+}
+
+export type ComboBoxProps = Attrs<"div"> & {
+  value?: string;
+  defaultValue?: string;
+  inputLabel?: string;
+  buttonLabel?: string;
+  onButtonClick?: () => void;
+};
+
+/** Mac OS 8/9 Appearance Manager combo box. */
+export function ComboBox({ value, defaultValue, inputLabel = "Font", buttonLabel = "Choose font", onButtonClick, className, ...rest }: ComboBoxProps) {
+  return (
+    <div {...rest} className={cx("combo-box", className as string)}>
+      <input type="text" value={value} defaultValue={defaultValue} aria-label={inputLabel} />
+      <button type="button" aria-label={buttonLabel} onClick={onButtonClick} />
+    </div>
+  );
+}
+
 export type TextProps = Attrs<"p"> & {
   variant: "heading" | "text" | "display";
   as?: "p" | "h1" | "h2" | "h3" | "h4" | "span" | "div";

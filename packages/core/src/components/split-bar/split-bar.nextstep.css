@@ -1,0 +1,8 @@
+/* NeXTSTEP NSSplitView divider: 9px channel with bevels and a centred 6x6 dimple. */
+[data-era="nextstep"] :is(.split-bar, .split-line) {
+  height: 9px;
+  background:
+    var(--clio-art-nx-dimple) center / 6px 6px no-repeat,
+    #aaaaaa;
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 #555555;
+}

@@ -19,6 +19,7 @@ const component: Component = {
     { era: "drawingboard", claim: "The same (the bar is the application's drawing, not the theme's)", status: "inferred", source: "clio.css", upstream: "BBEdit 5.1 not opened in Drawing Board" },
     { era: "system7", claim: "A control 5 pixels high by the width of the scroll bar at its top; the split line two lines with a one-pixel space", status: "inferred", source: "Macintosh Human Interface Guidelines (1992), ch. 5: Splitting a Window", upstream: "BBEdit 2.1.3 in System 7.5.3 has no split bar; no other application with one was found" },
     { era: "system6", claim: "The same as System 7", status: "inferred", source: "Macintosh Human Interface Guidelines (1992), ch. 5", upstream: "—" },
+    { era: "nextstep", claim: "NSSplitView divider: 9px #aaaaaa channel with white top and #555555 bottom bevels and a centred 6x6 dimple", status: "inferred", source: "NeXTSTEP User Interface Guidelines, Release 3, ch. 4 (split views)", upstream: "reuses --clio-art-nx-dimple; not captured in .fidelity/ns30" },
   ],
 };
 

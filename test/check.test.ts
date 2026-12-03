@@ -204,7 +204,7 @@ for (const [k, e] of Object.entries(pkg.exports)) for (const v of typeof e === "
 // 220 KB from the Classic close (2026-11-14): the all-eras file keeps the four Classic
 // eras, and Mac OS X eras ship as files of their own. 222 KB on 2026-11-18 for the
 // Drawing Board utility window's frame (17 placed pieces, ~1.5 KB of CSS).
-ok(statSync(join(root, "dist/clio.min.css")).size < 223000, "clio.min.css grew past 223 KB");
+ok(statSync(join(root, "dist/clio.min.css")).size < 224000, "clio.min.css grew past 224 KB");
 // NeXTSTEP's own file (D5, D14): the base files (about 99 KB minified, as clio.system6.min.css)
 // plus its layer. 160 KB (2026-11-26, D16) leaves the layer about 60 KB.
 ok(statSync(join(root, "dist/clio.nextstep.min.css")).size < 160000, "clio.nextstep.min.css grew past 160 KB");

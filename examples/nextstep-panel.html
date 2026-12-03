@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-era="nextstep">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeXTSTEP 3.3 — Workspace &amp; File Viewer (clio.css)</title>
+  <!-- NeXTSTEP 3.3 ships in its own stylesheet (never in dist/clio.css).
+       For CDN use: https://unpkg.com/clio.css@2.0.4/dist/clio.nextstep.css -->
+  <link rel="stylesheet" href="../dist/clio.nextstep.css">
+  <script src="../dist/clio.js" defer></script>
+  <style>
+    body { margin: 0; padding: 20px; min-height: 100vh; box-sizing: border-box; display: flex; gap: 20px; align-items: flex-start; }
+    .workspace-stage { flex: 1; display: flex; flex-direction: column; gap: 16px; max-width: 540px; }
+  </style>
+</head>
+<body class="desktop">
+  <ul class="menu-bar" role="menubar" aria-label="Workspace">
+    <li role="none">
+      <button role="menuitem" aria-haspopup="true" aria-expanded="false">Info</button>
+      <ul class="menu" role="menu">
+        <li role="none"><button role="menuitem">Info Panel…</button></li>
+        <li role="none"><button role="menuitem">Preferences…</button></li>
+      </ul>
+    </li>
+    <li role="none">
+      <button role="menuitem" aria-haspopup="true" aria-expanded="false">File</button>
+      <ul class="menu" role="menu">
+        <li role="none"><button role="menuitem">Open <kbd>⌘O</kbd></button></li>
+        <li role="none"><button role="menuitem">New Folder <kbd>⌘N</kbd></button></li>
+        <li role="none"><button role="menuitem" disabled>Empty Recycler</button></li>
+      </ul>
+    </li>
+    <li role="none">
+      <button role="menuitem" aria-haspopup="true" aria-expanded="false">Windows</button>
+      <ul class="menu" role="menu">
+        <li role="none"><button role="menuitem">Arrange in Front</button></li>
+        <li role="none"><button role="menuitem">Miniaturize <kbd>⌘M</kbd></button></li>
+      </ul>
+    </li>
+    <li role="none"><button role="menuitem">Hide <kbd>⌘H</kbd></button></li>
+    <li role="none"><button role="menuitem">Quit <kbd>⌘Q</kbd></button></li>
+  </ul>
+
+  <div class="workspace-stage">
+    <div class="window" style="width: 100%;">
+      <div class="title-bar">
+        <button class="shade" aria-label="Miniaturize"></button>
+        <h1 class="title">File Viewer — /LocalApps</h1>
+        <button class="close" aria-label="Close"></button>
+        <button class="resize" aria-label="Resize"></button>
+      </div>
+      <div class="window-pane" style="padding: 12px;">
+        <div class="shelf" aria-label="Shelf" style="margin-bottom: 10px;">
+          <figure class="icon"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" fill="#fff" stroke="#000"/></svg><figcaption>Home</figcaption></figure>
+          <figure class="icon"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" fill="#aaa" stroke="#000"/></svg><figcaption>LocalApps</figcaption></figure>
+        </div>
+        <div class="browser" style="width: 100%;">
+          <ul class="listbox" role="listbox" aria-label="Root" style="height: 112px;">
+            <li role="option" class="branch" aria-selected="true">LocalApps</li>
+            <li role="option" class="branch">NextApps</li>
+            <li role="option" class="branch">NextLibrary</li>
+            <li role="option">README.wn</li>
+          </ul>
+          <ul class="listbox" role="listbox" aria-label="LocalApps" style="height: 112px;">
+            <li role="option" aria-selected="true">Edit.app</li>
+            <li role="option">Mail.app</li>
+            <li role="option">Terminal.app</li>
+            <li role="option">Preferences.app</li>
+          </ul>
+        </div>
+
+        <fieldset style="margin-top: 12px;">
+          <legend>Inspector</legend>
+          <div class="form">
+            <label for="app-path">Path:</label>
+            <input id="app-path" type="text" value="/LocalApps/Edit.app">
+            <label>Highlight:</label>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <button class="color-well" aria-label="Highlight colour" style="--clio-color: #ffffff;"></button>
+              <button class="pull-down">View: Browser</button>
+            </div>
+          </div>
+          <div class="split-line" role="separator" style="margin: 10px 0;"></div>
+          <div class="field-row" style="justify-content: space-between;">
+            <label><input type="checkbox" checked> Group execute</label>
+            <button class="default">Open</button>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="miniwindow" aria-label="Mail.app minimized">
+      <div class="miniwindow-title">Mail.app</div>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="10" width="28" height="20" fill="#fff" stroke="#000"/><path d="M6 10l14 11L34 10" fill="none" stroke="#000"/></svg>
+    </div>
+  </div>
+
+  <ul class="dock" aria-label="Dock" style="margin-left: auto;">
+    <li><button class="icon" aria-label="Workspace (running)" style="width: 64px;"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" fill="#000"/></svg></button></li>
+    <li class="not-running"><button class="icon" aria-label="Edit (not running)" style="width: 64px;"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="8" width="24" height="32" fill="#fff" stroke="#000"/></svg></button></li>
+  </ul>
+</body>
+</html>

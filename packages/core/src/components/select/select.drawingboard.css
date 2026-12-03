@@ -77,3 +77,8 @@
     }
   }
 }
+
+[data-era="drawingboard"] .combo-box {
+  --clio-combo-arrow: var(--clio-art-db-popup-arrow);
+  --clio-combo-arrow-size: 7px 9px;
+}

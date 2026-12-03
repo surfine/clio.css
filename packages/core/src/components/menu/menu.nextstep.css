@@ -107,6 +107,24 @@
   background: var(--clio-art-nx-close) 0 0 / 15px 15px no-repeat;
 }
 
+[data-era="nextstep"] :is(.menu, [role="menu"]).torn-off:has(> .close)::after {
+  content: none;
+}
+
+[data-era="nextstep"] :is(.menu, [role="menu"]).torn-off > .close {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 15px;
+  min-width: 15px;
+  height: 15px;
+  min-height: 15px;
+  padding: 0;
+  border: 0;
+  background: var(--clio-art-nx-close) 0 0 / 15px 15px no-repeat;
+  box-shadow: none;
+}
+
 /* No check marks or dividers in NeXT menus; dimmed items are #555555. */
 [data-era="nextstep"] :is(.menu, [role="menu"]) > :is(li.separator, li[role="separator"], hr) {
   display: none;

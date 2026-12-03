@@ -97,6 +97,88 @@
 [data-era="nextstep"] .window-pane {
   background: var(--clio-pane-bg);
 }
+
+/* ---- Miniwindow, Color Well, and Form (NeXTSTEP 3.3 AppKit) --------------- */
+[data-era="nextstep"] .miniwindow {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: var(--clio-dock-tile);
+  height: var(--clio-dock-tile);
+  padding: 2px;
+  border: 0;
+  background: var(--clio-dock-tile-bg);
+  box-shadow: inset 2px 2px 0 #ffffff, inset -1px -1px 0 #000000, inset -2px -2px 0 #555555;
+  color: var(--clio-ink);
+  font: 700 10px/12px var(--clio-font-chrome);
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+[data-era="nextstep"] .miniwindow > .miniwindow-title {
+  width: 100%;
+  padding: 1px 2px;
+  box-sizing: border-box;
+  background: #000000;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-era="nextstep"] .miniwindow > :is(img, svg) {
+  width: 40px;
+  height: 40px;
+  margin: auto;
+  image-rendering: pixelated;
+}
+
+[data-era="nextstep"] .color-well {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  min-width: 48px;
+  height: var(--clio-control-height);
+  padding: 4px;
+  border: 0;
+  background: var(--clio-button-bg);
+  box-shadow: var(--clio-button-shadow);
+}
+
+[data-era="nextstep"] .color-well::before {
+  content: "";
+  flex: 1;
+  background: var(--clio-color, #aaaaaa);
+  box-shadow: inset 1px 1px 0 #555555, inset -1px -1px 0 #ffffff;
+}
+
+[data-era="nextstep"] .color-well:is([aria-pressed="true"], .active) {
+  background: #ffffff;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #000000, inset -2px -2px 0 #555555;
+}
+
+[data-era="nextstep"] .form {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 6px;
+  align-items: center;
+}
+
+[data-era="nextstep"] .form > label {
+  justify-self: end;
+  font-weight: 700;
+  text-align: right;
+}
+
+[data-era="nextstep"] .form > :is(input, select) {
+  width: 100%;
+  min-width: 0;
+}
 /* clio:segment */
 
 

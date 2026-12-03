@@ -881,6 +881,13 @@
         },
         {
           "era": "nextstep",
+          "claim": "A torn-off submenu may hold a real <button class=\"close\"> as a child: it takes the drawn close button's place, 3px from the top and right, and the drawn one is hidden",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "lets a page close the menu with a focusable button; same art and position as the measured close button"
+        },
+        {
+          "era": "nextstep",
           "claim": "clio.js: a clicked menu stays up; a press dragged through it chooses on release",
           "status": "inferred",
           "source": "NeXTSTEP User Interface Guidelines, Release 3, ch. 6",
@@ -2943,6 +2950,13 @@
           "status": "inferred",
           "source": "Macintosh Human Interface Guidelines (1992), ch. 5",
           "upstream": "—"
+        },
+        {
+          "era": "nextstep",
+          "claim": "NSSplitView divider: 9px #aaaaaa channel with white top and #555555 bottom bevels and a centred 6x6 dimple",
+          "status": "inferred",
+          "source": "NeXTSTEP User Interface Guidelines, Release 3, ch. 4 (split views)",
+          "upstream": "reuses --clio-art-nx-dimple; not captured in .fidelity/ns30"
         }
       ]
     },
@@ -3010,6 +3024,13 @@
           "status": "inferred",
           "source": "NeXTSTEP User Interface Guidelines, Release 3, ch. 7 (pop-up and pull-down lists)",
           "upstream": "not captured"
+        },
+        {
+          "era": "nextstep",
+          "claim": "A held or open pull-down list takes the push button's held state (white face, bevel reversed) and keeps its arrow",
+          "status": "inferred",
+          "source": "NeXTSTEP User Interface Guidelines, Release 3, ch. 7",
+          "upstream": "matches the measured push-button held state"
         }
       ]
     },
@@ -3052,6 +3073,159 @@
           "status": "measured",
           "source": "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame boot1 (the mail tile); tooling/nx-art.py check",
           "upstream": "NeXTSTEP User Interface Guidelines, Release 3 p.6"
+        }
+      ]
+    },
+    {
+      "id": "miniwindow",
+      "eras": [
+        "nextstep"
+      ],
+      "name": "Miniwindow (NeXTSTEP)",
+      "summary": "A 64x64 minimized window tile on the NeXTSTEP workspace, with a black title strip and icon. NeXTSTEP only.",
+      "selectors": [
+        ".miniwindow",
+        ".miniwindow > .miniwindow-title"
+      ],
+      "tokens": [
+        "--clio-dock-tile",
+        "--clio-dock-tile-bg"
+      ],
+      "accessibility": "Give the tile an aria-label naming the minimized document or window; make it a <button> or give it role=button if clicking restores it.",
+      "html": "<div class=\"miniwindow\" aria-label=\"Mail.app minimized\">\n  <div class=\"miniwindow-title\">Mail.app</div>\n  <svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><rect x=\"6\" y=\"10\" width=\"28\" height=\"20\" fill=\"#fff\" stroke=\"#000\"/><path d=\"M6 10l14 11L34 10\" fill=\"none\" stroke=\"#000\"/></svg>\n</div>",
+      "evidence": [
+        {
+          "era": "nextstep",
+          "claim": "64x64 #aaaaaa tile with 2px white top-left bevel, #555555 then black bottom-right bevel, and a black title strip",
+          "status": "inferred",
+          "source": "NeXTSTEP User Interface Guidelines, Release 3, ch. 4 (miniwindows)",
+          "upstream": "tile bevel matches measured 64x64 dock tiles (.fidelity/ns30/boot1)"
+        }
+      ]
+    },
+    {
+      "id": "color-well",
+      "eras": [
+        "nextstep"
+      ],
+      "name": "Color well (NeXTSTEP)",
+      "summary": "A bevelled swatch button that shows a chosen colour in a sunken well and opens the Colors panel. NeXTSTEP only.",
+      "selectors": [
+        ".color-well",
+        ".color-well[aria-pressed=true]"
+      ],
+      "tokens": [
+        "--clio-button-bg",
+        "--clio-button-shadow"
+      ],
+      "accessibility": "A real <button class=\"color-well\" aria-label=\"...\">; toggle aria-pressed=\"true\" while the well is active for colour picking.",
+      "html": "<button class=\"color-well\" aria-label=\"Highlight colour\" style=\"--clio-color: #ffffff\"></button>",
+      "evidence": [
+        {
+          "era": "nextstep",
+          "claim": "Raised button frame with a sunken colour swatch inside (--clio-color); active well turns white",
+          "status": "inferred",
+          "source": "NeXTSTEP User Interface Guidelines, Release 3, ch. 7 (color wells)",
+          "upstream": "not captured in .fidelity/ns30"
+        }
+      ]
+    },
+    {
+      "id": "form",
+      "eras": [
+        "nextstep"
+      ],
+      "name": "Form (NeXTSTEP)",
+      "summary": "NeXTSTEP's NSForm matrix: right-aligned bold labels paired with sunken text fields. NeXTSTEP only.",
+      "selectors": [
+        ".form",
+        ".form > label"
+      ],
+      "tokens": [
+        "--clio-pane-bg",
+        "--clio-field-height"
+      ],
+      "accessibility": "Pair every <label for=\"...\"> with its <input id=\"...\"> inside .form.",
+      "html": "<div class=\"form\" style=\"width: 260px\">\n  <label for=\"ns-host\">Host:</label>\n  <input id=\"ns-host\" type=\"text\" value=\"nextcube.local\">\n  <label for=\"ns-user\">User:</label>\n  <input id=\"ns-user\" type=\"text\" value=\"me\">\n</div>",
+      "evidence": [
+        {
+          "era": "nextstep",
+          "claim": "Two-column grid with right-aligned bold Helvetica labels beside sunken text fields",
+          "status": "inferred",
+          "source": "NeXTSTEP User Interface Guidelines, Release 3, ch. 7 (forms)",
+          "upstream": "not captured in .fidelity/ns30"
+        }
+      ]
+    },
+    {
+      "id": "shelf",
+      "eras": [
+        "nextstep"
+      ],
+      "name": "File Viewer shelf (NeXTSTEP)",
+      "summary": "The sunken tray at the top of a NeXTSTEP File Viewer window holding pinned folder and disk icons. NeXTSTEP only.",
+      "selectors": [
+        ".shelf"
+      ],
+      "tokens": [
+        "--clio-pane-bg"
+      ],
+      "accessibility": "Give the shelf an aria-label (such as \"Shelf\") and use <button class=\"icon\"> or <figure class=\"icon\"> items inside it.",
+      "html": "<div class=\"shelf\" aria-label=\"Shelf\" style=\"width: 280px\">\n  <figure class=\"icon\"><svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"24\" height=\"24\" fill=\"#fff\" stroke=\"#000\"/></svg><figcaption>Home</figcaption></figure>\n  <figure class=\"icon\"><svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"4\" y=\"6\" width=\"24\" height=\"20\" fill=\"#aaa\" stroke=\"#000\"/></svg><figcaption>LocalApps</figcaption></figure>\n</div>",
+      "evidence": [
+        {
+          "era": "nextstep",
+          "claim": "#aaaaaa tray framed by #555555/#000000 at top and bottom (y=33..122)",
+          "status": "measured",
+          "source": "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame boot1",
+          "upstream": "File Viewer top shelf above the column browser"
+        }
+      ]
+    },
+    {
+      "id": "combo-box",
+      "name": "Combo box",
+      "summary": "An editable text field paired with an attached pop-up arrow button (Mac OS 8/9 Appearance Manager).",
+      "selectors": [
+        ".combo-box",
+        ".combo-box > input",
+        ".combo-box > button"
+      ],
+      "tokens": [
+        "--clio-combo-arrow",
+        "--clio-combo-arrow-size",
+        "--clio-combo-arrow-held"
+      ],
+      "accessibility": "Use role=\"combobox\" or label the <input> and give the arrow <button> aria-label and aria-expanded.",
+      "html": "<div class=\"combo-box\" style=\"width: 180px\">\n  <input type=\"text\" value=\"Charcoal\" aria-label=\"Font\">\n  <button type=\"button\" aria-label=\"Choose font\"></button>\n</div>",
+      "evidence": [
+        {
+          "era": "platinum",
+          "claim": "Editable text field joined to a 20px push button carrying the pop-up menu's 7x10 arrow",
+          "status": "inferred",
+          "source": "Mac OS 8/9 Appearance Manager Human Interface Guidelines",
+          "upstream": "reuses the measured pop-up arrow (--clio-art-p-dropdown); no combo box captured"
+        },
+        {
+          "era": "drawingboard",
+          "claim": "The same, with Drawing Board's own 7x9 pop-up arrow",
+          "status": "inferred",
+          "source": "clio.css",
+          "upstream": "reuses --clio-art-db-popup-arrow; no combo box captured"
+        },
+        {
+          "era": "system7",
+          "claim": "The era's text field and a 20px push button with the pop-up menu's 11x6 triangle, white while held (System 7 had no combo box)",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the triangle is System 7's measured pop-up mark; keeps the markup working in every Classic era"
+        },
+        {
+          "era": "system6",
+          "claim": "The same as System 7 (System 6 had no combo box)",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "keeps the markup working in every Classic era"
         }
       ]
     },

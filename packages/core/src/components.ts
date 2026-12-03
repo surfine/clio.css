@@ -42,6 +42,11 @@ import splitBar from "./components/split-bar/split-bar.data.ts";
 import browser from "./components/browser/browser.data.ts";
 import pullDown from "./components/pull-down/pull-down.data.ts";
 import dock from "./components/dock/dock.data.ts";
+import miniwindow from "./components/miniwindow/miniwindow.data.ts";
+import colorWell from "./components/color-well/color-well.data.ts";
+import form from "./components/form/form.data.ts";
+import shelf from "./components/shelf/shelf.data.ts";
+import comboBox from "./components/combo-box/combo-box.data.ts";
 import typography from "./components/typography/typography.data.ts";
 
 export const AIS6 = "AI System 6 @b75cd4ed";
@@ -78,5 +83,10 @@ export const components: Component[] = [
   browser,
   pullDown,
   dock,
+  miniwindow,
+  colorWell,
+  form,
+  shelf,
+  comboBox,
   typography,
 ];

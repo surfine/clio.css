@@ -7,3 +7,10 @@
   padding-right: 26px;
   background: var(--clio-art-nx-submenu) right 8px center / 7px 7px no-repeat, var(--clio-button-bg);
 }
+
+/* Held or open: the push button's held state, keeping the arrow (the button rule's
+   background shorthand would drop it). */
+[data-era="nextstep"] .pull-down.pull-down:not(:disabled, .disabled):is(:active:where(:not([data-clio-off])), .active, [aria-expanded="true"]) {
+  background: var(--clio-art-nx-submenu) right 8px center / 7px 7px no-repeat, var(--clio-button-active-bg);
+  box-shadow: var(--clio-button-active-shadow);
+}

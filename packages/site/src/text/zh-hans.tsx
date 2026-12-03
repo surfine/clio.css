@@ -292,6 +292,26 @@ export const zhHans: Text = {
       summary: "屏幕右边一列 64px 的应用程序方块；停在上面但没有运行的应用程序显示三个点。只有 NeXTSTEP 有。",
       accessibility: "一列按钮，标签是应用程序的名称；在标签里说明它是否在运行。",
     },
+    miniwindow: {
+      summary: "NeXTSTEP 桌面上 64x64 的最小化窗口方块，带有黑色标题条和图标。只有 NeXTSTEP 有。",
+      accessibility: "用 aria-label 标出最小化的文稿或窗口名称；如果点击可恢复窗口，请使用 <button> 或 role=button。",
+    },
+    "color-well": {
+      summary: "带斜面边框的颜色井按钮，在凹槽中显示所选颜色并打开颜色面板。只有 NeXTSTEP 有。",
+      accessibility: "真正的 <button class=\"color-well\" aria-label=\"...\">；处于取色激活状态时切换 aria-pressed=\"true\"。",
+    },
+    form: {
+      summary: "NeXTSTEP 的 NSForm 表单矩阵：右对齐加粗标签搭配凹陷文本输入框。只有 NeXTSTEP 有。",
+      accessibility: "在 .form 中用 <label for=\"...\"> 与对应的 <input id=\"...\"> 配对。",
+    },
+    shelf: {
+      summary: "NeXTSTEP File Viewer 窗口顶部的凹陷托盘，用来固定常用文件夹和磁盘图标。只有 NeXTSTEP 有。",
+      accessibility: "给托盘加上 aria-label（如 \"Shelf\"），内部使用 <button class=\"icon\"> 或 <figure class=\"icon\">。",
+    },
+    "combo-box": {
+      summary: "Mac OS 8/9 Appearance Manager 的可编辑组合框：文本输入框右侧附带弹出箭头按钮。",
+      accessibility: "使用 role=\"combobox\" 或为 <input> 加标签，并为右侧箭头 <button> 加上 aria-label 和 aria-expanded。",
+    },
     typography: {
       summary: "字体、调色板，以及每一个可以覆盖的 --clio-* 自定义属性。",
       accessibility: "文字颜色和底色的对比度至少 4.5:1；停用的文字至少 3:1。",

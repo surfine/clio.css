@@ -20,6 +20,7 @@ export {
 } from "./Lists.tsx";
 export { MenuBar, type MenuBarProps, MenuBarItem, type MenuBarItemProps, MenuItem, type MenuItemProps, MenuSeparator } from "./Menu.tsx";
 export {
-  Balloon, BevelButton, type BevelButtonProps, ChasingArrows, ClioScope, Disclosure, type DisclosureProps, HelpButton,
-  ImageWell, LittleArrows, type LittleArrowsProps, Placard, PullDown, type PullDownProps, ScrollArea, Text, type TextProps,
+  Balloon, BevelButton, type BevelButtonProps, ChasingArrows, ClioScope, ColorWell, type ColorWellProps, ComboBox, type ComboBoxProps,
+  Disclosure, type DisclosureProps, Form, HelpButton, ImageWell, LittleArrows, type LittleArrowsProps, Miniwindow, type MiniwindowProps,
+  Placard, PullDown, type PullDownProps, ScrollArea, Shelf, Text, type TextProps,
 } from "./Misc.tsx";

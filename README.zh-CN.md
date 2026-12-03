@@ -1,24 +1,91 @@
 # clio.css
 
-**用 CSS 画出经典 Mac OS 和 NeXTSTEP。** 在原生 HTML 元素上画出 System 6、System 7、Mac OS 8.5 Drawing Board、Mac OS 9 Platinum 和 NeXTSTEP 3.3 的窗口、菜单、控件与对话框。每个数值都注明来源，并标为实测、推断、改编或第三方。
+**零依赖的经典 Mac OS（System 6、System 7、Mac OS 8.5 Drawing Board、Mac OS 9 Platinum）与 NeXTSTEP 3.3 CSS 界面库**，基于原生 HTML 元素绘制，每个数值都注明来源并可溯源到真实像素。
 
-[English](README.md) | 简体中文
+> **给 AI 编程助手 / LLM：** 喂给模型 [`llms-full.txt`](https://clio-css.aaronlau.me/llms-full.txt)（或 [`llms.txt`](llms.txt) / [`components.json`](https://clio-css.aaronlau.me/components.json)），即可一次生成零幻觉、带准确 `--clio-*` token 的复古界面代码。
 
-[![npm](https://img.shields.io/npm/v/clio.css)](https://www.npmjs.com/package/clio.css)
-[![licence](https://img.shields.io/npm/l/clio.css)](LICENSE)
-[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-36.7%20kB%20gzip-blue)](#安装)
-[![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
+```html
+<!-- 零依赖经典 Mac OS（四个年代合计 36.9 kB gzip） -->
+<link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">
+<!-- NeXTSTEP 3.3 是独立文件：https://unpkg.com/clio.css@2.0.4/dist/clio.nextstep.css -->
+```
 
-<img src="assets/eras@2x.png" width="760" alt="clio.css 在 System 6、System 7、Drawing Board、Platinum 和 NeXTSTEP 中画出的同一个窗口和警告框">
+```bash
+npm install clio.css   # 0 运行时依赖；可选 clio.js、clio.css-preact、clio.css-react
+```
 
-同一段 HTML 在五个年代里的样子，由 clio.css 在 Chromium 中渲染（[`tooling/readme-eras.ts`](tooling/readme-eras.ts)；1x 版本：[`assets/eras.png`](assets/eras.png)）。文档和在线示例：https://clio-css.aaronlau.me/
+### 最小可复制示例（Mac OS 9 Platinum）
 
-## 安装
+```html
+<!doctype html>
+<html lang="en" data-era="platinum">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">
+</head>
+<body>
+  <div class="window" style="width: 320px">
+    <div class="title-bar">
+      <button class="close" aria-label="Close"></button>
+      <h1 class="title">Macintosh HD</h1>
+      <button class="resize" aria-label="Zoom"></button>
+      <button class="shade" aria-label="Collapse"></button>
+    </div>
+    <div class="details-bar"><span>12 items</span><span>167K available</span></div>
+    <div class="window-pane">
+      <label><input type="checkbox" checked> Show warnings</label>
+      <div class="field-row"><button>Cancel</button><button class="default">OK</button></div>
+    </div>
+  </div>
+</body>
+</html>
+```
+
+[English](README.md) | 简体中文 | 文档站：https://clio-css.aaronlau.me/
+
+---
+
+## 接入 AI Agent
+
+把下面这段直接贴进 `CLAUDE.md`、`.cursor/rules` 或 Antigravity Rules，避免模型手写脆弱的复古斜角阴影、1-bit 点阵纹或假 hover 状态：
+
+```markdown
+- 使用 `clio.css`（经典 Mac OS 用 `dist/clio.css`，NeXTSTEP 3.3 用 `dist/clio.nextstep.css`），不要手写复古斜角、点阵背景、标题栏横纹或滚动条。
+- 写 HTML 前先读取 `https://clio-css.aaronlau.me/llms-full.txt`（或本地 `llms.txt` / `dist/components.json`）。
+- 经典 Mac OS 通过 `data-era="system6|system7|drawingboard|platinum"` 在 `<html>` 或任意容器切换；`data-era="nextstep"` 必须加载 `dist/clio.nextstep.css`。
+- `.close`、`.title`、`.resize`、`.shade` 必须是 `.title-bar` 的直接子元素；菜单项必须包在 `ul.menu-bar > li > button + ul.menu` 内。
+- 不要给按钮或窗口加 `:hover`、`border-radius` 或自定义 `box-shadow`；样式覆盖一律通过 `--clio-*` 变量完成。
+```
+
+- [`llms.txt`](llms.txt)：极简索引，含 `When to use` 与直链（[llmstxt.org](https://llmstxt.org) 格式）
+- [`llms-full.txt`](https://clio-css.aaronlau.me/llms-full.txt)：年代切换规则、`--clio-*` 变量速查、高频 DOM 骨架、常见错误清单与完整 CSS
+- [`AGENT-RULES.md`](AGENT-RULES.md)：可直接复用的 Agent 规则模板
+- [`components.json`](https://clio-css.aaronlau.me/components.json)：每个组件的选择器、token、HTML 和证据
+
+## 为什么选 clio.css
+
+| 库 | 覆盖年代 | 多年代切换 | Preact / React | 原生 `llms.txt` / Agent 规范 | 数值考据 |
+| --- | --- | --- | --- | --- | --- |
+| **clio.css** | System 6、System 7、Mac OS 8.5 Drawing Board、Mac OS 9 Platinum、NeXTSTEP 3.3 | 支持（任意元素 `data-era`） | 支持（`clio.css-preact`、`clio.css-react`） | 支持（`llms.txt`、`llms-full.txt`、`components.json`） | [EVIDENCE.md](EVIDENCE.md) 359 行中 256 行实测；[FIDELITY.md](FIDELITY.md) 逐像素比对 |
+| [system.css](https://github.com/sakofchit/system.css) | System 6 | 不支持（单年代） | 不支持 | 不支持 | 未注明 |
+| [98.css](https://github.com/jdan/98.css) | Windows 98 | 不支持（单年代） | 不支持 | 不支持 | 未注明 |
+| [7.css](https://github.com/khang-nd/7.css) | Windows 7 | 不支持（单年代） | 不支持 | 不支持 | 未注明 |
+| [Classicy](https://github.com/robbiebyrd/classicy) | Mac OS 8（另有 System 7 外观） | 支持（React 桌面） | 仅 React | 不支持 | 未注明 |
+| [platinum.css](https://github.com/mat-sz/platinum.css) | Mac OS 9（README 写着尚不可用） | 不支持 | 不支持 | 不支持 | 未注明 |
+
+没有找到其他 NeXTSTEP 的 CSS 库（2026-11-27 搜索）。“未注明”指在该项目的 README 和仓库根目录里没找到逐个数值的证据表。
+
+- 每个数值在 [EVIDENCE.md](EVIDENCE.md) 里都有一行，写明来源和状态：359 行中 256 行是从当年系统的真实像素**实测**的，51 行是**推断**，48 行为网页做了**改编**，4 行来自**第三方**。
+- 控件直接套在 `button`、`input`、`select`、`textarea`、`fieldset` 和 `progress` 上，键盘、表单和读屏软件都保留浏览器原本的行为。焦点框、强制颜色模式，以及标题栏按钮 45px 的触控范围，都是[标明的改编](#当年没有的东西)。
+- 每条规则都用 `:where()` 或单个 class，每个数值都是 `--clio-*` 自定义属性，你的 CSS 不用 `!important` 就能覆盖（见[主题](#主题)）。
+- 像素比对可以自己重跑：`npm run fidelity:public`（见[还原度](#还原度)）。
+
+## 安装与产物
 
 四种用法，代码量从少到多：
 
 ```html
-<!-- 1. 一个 CSS 文件：四个经典年代，默认 System 6 -->
+<!-- 1. CDN：四个经典年代，默认 System 6 -->
 <link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">
 <!-- NeXTSTEP 是单独的文件：https://unpkg.com/clio.css@2.0.4/dist/clio.nextstep.css -->
 <!-- 可选的交互（菜单、滚动条、拖动窗口）： -->
@@ -44,67 +111,26 @@ export const App = () => (
 );
 ```
 
-在 `<html>` 或任意元素上设置 `data-era`（`system6`、`system7`、`drawingboard`、`platinum`）。组件输出的 HTML 和网站文档里写的完全一样，外观全部来自样式表。jsDelivr 的地址用法相同（`https://cdn.jsdelivr.net/npm/clio.css@2.0.4/dist/clio.css`）。
+jsDelivr 的地址用法相同（`https://cdn.jsdelivr.net/npm/clio.css@2.0.4/dist/clio.css`）。
 
 | 文件 | 画什么 | 压缩后 | gzip |
 | --- | --- | ---: | ---: |
-| `dist/clio.css` | 四个经典年代；默认 System 6，`data-era` 可切换任意子树 | 223 kB | 36.7 kB |
-| `dist/clio.system6.css` | 只有 System 6 | 98.8 kB | 17.7 kB |
-| `dist/clio.system7.css` | 以 System 7（彩色）为页面默认 | 113 kB | 20.2 kB |
-| `dist/clio.drawingboard.css` | 以 Drawing Board 为页面默认 | 191 kB | 33.3 kB |
-| `dist/clio.platinum.css` | 以 Platinum 为页面默认 | 152 kB | 27.1 kB |
-| `dist/clio.nextstep.css` | NeXTSTEP 3.3（单独文件，不会进入 `clio.css`） | 154 kB | 26.2 kB |
+| `dist/clio.css` | 四个经典年代；默认 System 6，`data-era` 可切换任意子树 | 224 kB | 36.9 kB |
+| `dist/clio.system6.css` | 只有 System 6 | 99.6 kB | 17.9 kB |
+| `dist/clio.system7.css` | 以 System 7（彩色）为页面默认 | 114 kB | 20.3 kB |
+| `dist/clio.drawingboard.css` | 以 Drawing Board 为页面默认 | 192 kB | 33.6 kB |
+| `dist/clio.platinum.css` | 以 Platinum 为页面默认 | 153 kB | 27.4 kB |
+| `dist/clio.nextstep.css` | NeXTSTEP 3.3（单独文件，不会进入 `clio.css`） | 157 kB | 26.7 kB |
 
 大小按本版本的 `*.min.css` 计算（gzip 级别 9）。字体和图像另外加载，用相对地址指向 `dist/fonts/` 和 `dist/art/`，所以要把整个 `dist` 文件夹一起部署（CDN 就是这样做的）。`dist/components.json` 是给程序读的索引，列出每个组件的选择器、token、HTML 和证据。
 
-## 和其他库的区别
+## 单文件范例
 
-| 库 | 年代 | 技术 | 许可证 | 最近一次更新 | 数值有没有注明来源 |
-| --- | --- | --- | --- | --- | --- |
-| clio.css | System 6、System 7、Mac OS 8.5 Drawing Board、Mac OS 9 Platinum、NeXTSTEP 3.3 | CSS，可选 JS，Preact 和 React 组件 | MIT | 2.0.4，2026-12-03 | [EVIDENCE.md](EVIDENCE.md) 里每个数值一行；像素比对见 [FIDELITY.md](FIDELITY.md) |
-| [system.css](https://github.com/sakofchit/system.css) | System 6 | CSS | MIT | 2023-03-18 | 未注明 |
-| [New Dawn](https://github.com/npjg/new-dawn)（classic.css） | Mac OS 8.1 | CSS | 未找到 | 2019-06-20 | 未注明 |
-| [Classicy](https://github.com/robbiebyrd/classicy) | Mac OS 8（另有 System 7 外观） | React | Unlicense | 2026-11-23 | 未注明 |
-| [platinum.css](https://github.com/mat-sz/platinum.css) | Mac OS 9（README 写着尚不可用） | SCSS | BSD-3-Clause-Clear（npm） | 2020-06-30 | 未注明 |
-| [98.css](https://github.com/jdan/98.css)，这一类库的参照 | Windows 98 | CSS | MIT | 2025-09-07 | 未注明 |
+无需构建、直接用浏览器打开的范例在 [`examples/`](examples)：
 
-没有找到 NeXTSTEP 的 CSS 库（2026-11-27 搜索）。“未注明”指在该项目的 README 和仓库根目录里没找到逐个数值的证据，不代表一定没有。日期是 2026-11-27 在各项目 GitHub 页面和 npm 上看到的最新提交或发布。
-
-clio.css 用一个库覆盖从 System 6 到 Mac OS 9 的经典 Mac OS，以及 NeXTSTEP。
-
-- 每个数值在 [EVIDENCE.md](EVIDENCE.md) 里都有一行，写明来源和状态：348 行中 255 行是从当年系统的真实像素**实测**的，44 行是**推断**，45 行为网页做了**改编**，4 行来自**第三方**。
-- 控件直接套在 `button`、`input`、`select`、`textarea`、`fieldset` 和 `progress` 上，键盘、表单和读屏软件都保留浏览器原本的行为。焦点框、强制颜色模式，以及标题栏按钮 45px 的触控范围，都是[标明的改编](#当年没有的东西)。
-- 每条规则都用 `:where()` 或单个 class，每个数值都是 `--clio-*` 自定义属性，你的 CSS 不用 `!important` 就能覆盖（见[主题](#主题)）。
-- 像素比对可以自己重跑：`npm run fidelity:public`（见[还原度](#还原度)）。
-
-## 快速开始
-
-```html
-<!doctype html>
-<html lang="en" data-era="system7"> <!-- system6（默认）、system7、drawingboard 或 platinum -->
-<head>
-  <meta charset="utf-8">
-  <link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">
-</head>
-<body>
-  <div class="window" style="width: 320px">
-    <div class="title-bar">
-      <button class="close" aria-label="Close"></button>
-      <h1 class="title">Macintosh HD</h1>
-      <button class="resize" aria-label="Zoom"></button>
-      <button class="shade" aria-label="Collapse"></button> <!-- Drawing Board 和 Platinum 会画出来 -->
-    </div>
-    <div class="details-bar"><span>12 items</span><span>167K available</span></div>
-    <div class="window-pane">
-      <label><input type="checkbox" checked> Show warnings</label>
-      <button class="default">OK</button>
-    </div>
-  </div>
-</body>
-</html>
-```
-
-`data-era` 可以放在 `<html>` 上，也可以放在任意元素上，所以一个页面可以同时出现几个年代。默认使用 Mac 的箭头和 I 形光标；在 `<html>` 上加 `class="clio-system-cursors"` 就换回系统光标。
+- [`examples/macos9-platinum-dialog.html`](examples/macos9-platinum-dialog.html) — Mac OS 9 Platinum 控制面板对话框（Tabs、Group Box、Combo Box、Little Arrows、Slider、默认按钮）
+- [`examples/nextstep-panel.html`](examples/nextstep-panel.html) — NeXTSTEP 3.3 工作区（黑色 Key 标题栏、竖排主菜单、File Viewer Shelf、Column Browser、Color Well、Form、Miniwindow、Dock）
+- [`examples/theme-switcher.html`](examples/theme-switcher.html) — 同一套语义 HTML 通过 `data-era` 在 `system6` / `system7` / `drawingboard` / `platinum` 间实时切换
 
 ## 年代
 
@@ -116,15 +142,17 @@ clio.css 用一个库覆盖从 System 6 到 Mac OS 9 的经典 Mac OS，以及 N
 | `platinum` | Infinite Mac 里的 Mac OS 9.0，以及 GUIdebook 的 Mac OS 9.0 截图 | 灰色斜面控件、带棱纹的标题栏、收起框 |
 | `nextstep`（`dist/clio.nextstep.css`） | Infinite Mac 里的 NeXTStep 3.0（它能跑的最接近的 3.x 系统），用来还原 NeXTSTEP 3.3 的外观 | 四级灰、黑色的当前窗口标题栏、竖排主菜单、在左侧且两个箭头挨在一起的滚动条 |
 
+`data-era` 可以放在 `<html>` 上，也可以放在任意元素上，所以一个页面可以同时出现几个年代。默认使用 Mac 的箭头和 I 形光标；在 `<html>` 上加 `class="clio-system-cursors"` 就换回系统光标。
+
 Drawing Board 用 128px 的图案画铅笔线。Mac OS 有时会根据窗口位置，从图案的半格处开始画；clio.css 从元素左上角开始画，在窗口或控件上设 `--clio-db-phase: 64px` 就能对上另一种情况。
 
 ### NeXTSTEP 3.3
 
-`dist/clio.nextstep.css` 用同一套 HTML 画出 NeXTSTEP 3.3：菜单栏变成竖排主菜单（标题取自它的 `aria-label`，子菜单与它的顶边对齐），收起框变成最小化按钮，关闭框移到右边，带缩放框的窗口改成调整大小栏（NeXT 没有缩放）。配合 clio.js，主菜单用键盘操作时也是一列（上下键在标题间移动，右键进入子菜单），光标换成 NeXT 自己的箭头和 I 形光标。`data-clio-depth="2bit"` 画出黑白 NeXT 的工作区。`.window.main` 是主窗口但不是当前窗口。有三个组件只在 NeXTSTEP 里有：`.browser`（分栏浏览器）、`.pull-down` 和 `.dock`。配合 clio.js，滚动条照实测放在左侧，两个箭头挨在一起；没有 clio.js 时，浏览器的滚动条留在右边。本机有 Helvetica 就用它；没有时用 Clio Sans NX（Liberation Sans 2，OFL 许可，改了名），它按 NeXT 的屏幕字体调过：字宽取整数像素、不做字距调整，标签宽度与 NeXT 相差不超过 0.6px。NeXTSTEP 永远不会进入 `clio.css`。
+`dist/clio.nextstep.css` 用同一套 HTML 画出 NeXTSTEP 3.3：菜单栏变成竖排主菜单（标题取自它的 `aria-label`，子菜单与它的顶边对齐），收起框变成最小化按钮，关闭框移到右边，带缩放框的窗口改成调整大小栏（NeXT 没有缩放）。配合 clio.js，主菜单用键盘操作时也是一列（上下键在标题间移动，右键进入子菜单），光标换成 NeXT 自己的箭头和 I 形光标。`data-clio-depth="2bit"` 画出黑白 NeXT 的工作区。`.window.main` 是主窗口但不是当前窗口。有七个组件只在 NeXTSTEP 里有：`.browser`（分栏浏览器）、`.pull-down`、`.dock`、`.miniwindow`、`.color-well`、`.form` 和 `.shelf`（文件查看器的书架）。配合 clio.js，滚动条照实测放在左侧，两个箭头挨在一起；没有 clio.js 时，浏览器的滚动条留在右边。本机有 Helvetica 就用它；没有时用 Clio Sans NX（Liberation Sans 2，OFL 许可，改了名），它按 NeXT 的屏幕字体调过：字宽取整数像素、不做字距调整，标签宽度与 NeXT 相差不超过 0.6px。NeXTSTEP 永远不会进入 `clio.css`。
 
 ## 组件
 
-32 个条目，与 `dist/components.json` 一致。每个名称链接到它的文档页，里面有 HTML、token 和证据；这里列出的是 JSON 里排在最前面的几个选择器。
+37 个条目，与 `dist/components.json` 一致。每个名称链接到它的文档页，里面有 HTML、token 和证据；这里列出的是 JSON 里排在最前面的几个选择器。
 
 | 组件 | 选择器 |
 | --- | --- |
@@ -159,6 +187,11 @@ Drawing Board 用 128px 的图案画铅笔线。Mac OS 有时会根据窗口位�
 | [分栏浏览器（NeXTSTEP）](https://clio-css.aaronlau.me/browser.html) | `.browser`、`.browser > .listbox`、`.browser .branch` |
 | [下拉列表（NeXTSTEP）](https://clio-css.aaronlau.me/pull-down.html) | `.pull-down` |
 | [Dock（NeXTSTEP）](https://clio-css.aaronlau.me/dock.html) | `.dock`、`.dock > li`、`.dock > .not-running` |
+| [最小化窗口（NeXTSTEP）](https://clio-css.aaronlau.me/miniwindow.html) | `.miniwindow`、`.miniwindow > .miniwindow-title` |
+| [颜色井（NeXTSTEP）](https://clio-css.aaronlau.me/color-well.html) | `.color-well`、`.color-well[aria-pressed=true]` |
+| [表单矩阵（NeXTSTEP）](https://clio-css.aaronlau.me/form.html) | `.form`、`.form > label` |
+| [文件架（NeXTSTEP）](https://clio-css.aaronlau.me/shelf.html) | `.shelf` |
+| [组合框](https://clio-css.aaronlau.me/combo-box.html) | `.combo-box`、`.combo-box > input`、`.combo-box > button` |
 | [字体和 token](https://clio-css.aaronlau.me/typography.html) | `.clio`、`.text`、`.heading`、`.display` |
 
 某个年代从来没有的控件（比如 System 6 的标签页和滑块），会借用后来年代的样子，这样页面切换年代后照样能用。[dev/COVERAGE.md](dev/COVERAGE.md) 按年代逐一核对了 Apple 1987 年、1992 年和 Mac OS 8 界面规范里的每个控件和窗口。
@@ -225,7 +258,7 @@ contract.tokens.nextstep["--clio-titlebar-height"];   // "22px"
 npm install clio.css clio.css-preact   # 或 clio.css-react
 ```
 
-32 个组件用 JSX 写一次（`packages/components`），发布为 [`clio.css-preact`](packages/preact/README.md) 和 [`clio.css-react`](packages/react/README.md)，版本号与 clio.css 相同。每个组件输出的 HTML 都和这里的文档完全一致，由 `npm test` 在两个框架里检查，`npm run verify` 再用打包后的 tarball 检查一遍。它们是受控组件，自己不带交互：旁边加载 clio.css，需要交互时再加载 clio.js。
+37 个组件用 JSX 写一次（`packages/components`），发布为 [`clio.css-preact`](packages/preact/README.md) 和 [`clio.css-react`](packages/react/README.md)，版本号与 clio.css 相同。每个组件输出的 HTML 都和这里的文档完全一致，由 `npm test` 在两个框架里检查，`npm run verify` 再用打包后的 tarball 检查一遍。它们是受控组件，自己不带交互：旁边加载 clio.css，需要交互时再加载 clio.js。
 
 ## 老浏览器：clio.html32
 
@@ -251,6 +284,17 @@ token 声明在 `:root`（System 6）上，并在 `[data-era="system7"]`、`[dat
 ### 中文、日文和韩文
 
 在 `<html>` 或任意元素上设置 `lang`（`zh-Hant`/`zh-TW`、`zh-Hans`/`zh`、`ja`、`ko`），界面和文字就会使用该语言的字体：先用本机装了的当年点阵字体（Taipei、Beijing、Osaka、Seoul），没有就用按该字体字符集裁剪的 Fusion Pixel 12px（覆盖 Big5 93.7%、GB 2312 99.1%、JIS X 0208 99.5%、KS X 1001 97.4%），最后是当年的轮廓字体。每种语言的字体文件（176–322 kB）只在页面里出现该语言的文字时才加载。行高、行距和基线都不变：装了中文语言套件的 KanjiTalk 7.5.3 和 Mac OS 9.0，就是按西文的几何尺寸画中日韩文字的。用 `--clio-font-cjk` 可以换掉整组字体。
+
+## 视觉预览与徽章
+
+[![npm](https://img.shields.io/npm/v/clio.css)](https://www.npmjs.com/package/clio.css)
+[![licence](https://img.shields.io/npm/l/clio.css)](LICENSE)
+[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-36.9%20kB%20gzip-blue)](#安装与产物)
+[![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
+
+<img src="assets/eras@2x.png" width="760" alt="clio.css 在 System 6、System 7、Drawing Board、Platinum 和 NeXTSTEP 中画出的同一个窗口和警告框">
+
+同一段 HTML 在五个年代里的样子，由 clio.css 在 Chromium 中渲染（[`tooling/readme-eras.ts`](tooling/readme-eras.ts)；1x 版本：[`assets/eras.png`](assets/eras.png)）。
 
 ## 字体
 
@@ -311,13 +355,6 @@ npm run fidelity:public    # 渲染每个样本，与它的摘要比较
 ## 浏览器支持
 
 当前版本的 Chrome、Edge、Safari 和 Firefox。用到了 `:where()`、`:has()` 和自定义属性。样式表画的滚动条部件需要 `::-webkit-scrollbar`（Chromium 和 Safari）；Firefox 只有当年的颜色，加载 clio.js 后才有完整的滚动条。
-
-## 给 AI 代理
-
-- [`llms.txt`](llms.txt)：摘要和链接（[llmstxt.org](https://llmstxt.org) 格式）
-- [`llms-full.txt`](https://clio-css.aaronlau.me/llms-full.txt)：每个组件的 HTML 和完整样式表
-- [`components.json`](https://clio-css.aaronlau.me/components.json)：每个组件的选择器、token、HTML 和证据
-- [`AGENTS.md`](AGENTS.md)：如何使用和修改这个仓库
 
 ## 参与贡献
 

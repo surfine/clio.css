@@ -56,6 +56,22 @@
   "imgs": 8
  },
  {
+  "page": "color-well.html",
+  "segs": 8,
+  "gifBytes": 7480,
+  "html": 4397,
+  "total": 14877,
+  "imgs": 6
+ },
+ {
+  "page": "combo-box.html",
+  "segs": 8,
+  "gifBytes": 13547,
+  "html": 4622,
+  "total": 21169,
+  "imgs": 7
+ },
+ {
   "page": "control-strip.html",
   "segs": 12,
   "gifBytes": 29518,
@@ -112,6 +128,14 @@
   "imgs": 8
  },
  {
+  "page": "form.html",
+  "segs": 8,
+  "gifBytes": 7458,
+  "html": 4538,
+  "total": 14996,
+  "imgs": 6
+ },
+ {
   "page": "help-button.html",
   "segs": 8,
   "gifBytes": 12002,
@@ -130,17 +154,17 @@
  {
   "page": "index.html",
   "segs": 17,
-  "gifBytes": 37744,
-  "html": 8824,
-  "total": 49568,
+  "gifBytes": 39768,
+  "html": 9079,
+  "total": 51847,
   "imgs": 13
  },
  {
   "page": "index_2.html",
   "segs": 13,
-  "gifBytes": 27613,
-  "html": 8019,
-  "total": 38632,
+  "gifBytes": 30557,
+  "html": 8359,
+  "total": 41916,
   "imgs": 8
  },
  {
@@ -178,10 +202,18 @@
  {
   "page": "menu_2.html",
   "segs": 1,
-  "gifBytes": 112993,
-  "html": 5476,
-  "total": 121469,
-  "imgs": 14
+  "gifBytes": 115851,
+  "html": 5644,
+  "total": 124495,
+  "imgs": 15
+ },
+ {
+  "page": "miniwindow.html",
+  "segs": 8,
+  "gifBytes": 9360,
+  "html": 4635,
+  "total": 16995,
+  "imgs": 6
  },
  {
   "page": "placard.html",
@@ -202,10 +234,10 @@
  {
   "page": "pull-down.html",
   "segs": 8,
-  "gifBytes": 6864,
-  "html": 4367,
-  "total": 14231,
-  "imgs": 6
+  "gifBytes": 9373,
+  "html": 4521,
+  "total": 16894,
+  "imgs": 7
  },
  {
   "page": "radio.html",
@@ -256,6 +288,14 @@
   "imgs": 8
  },
  {
+  "page": "shelf.html",
+  "segs": 8,
+  "gifBytes": 7966,
+  "html": 4888,
+  "total": 15854,
+  "imgs": 6
+ },
+ {
   "page": "side-utility-window.html",
   "segs": 8,
   "gifBytes": 29752,
@@ -274,9 +314,9 @@
  {
   "page": "split-bar.html",
   "segs": 8,
-  "gifBytes": 16575,
+  "gifBytes": 18959,
   "html": 4794,
-  "total": 24369,
+  "total": 26753,
   "imgs": 7
  },
  {

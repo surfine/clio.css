@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.1.0 (unreleased)
+
+New components for NeXTSTEP 3.3 and the Mac OS 8–9 eras, and a guide for AI coding tools.
+
+- **NeXTSTEP: five new parts.** `.miniwindow` (the 64×64 tile a miniaturized window leaves on
+  the workspace), `.color-well`, `.form` (right-aligned bold labels beside text fields),
+  `.shelf` (the File Viewer's tray above the browser, measured) and the split view divider
+  (`.split-line`). Load `dist/clio.nextstep.css` as before.
+- **Combo box** (`.combo-box`): a text field with an attached arrow button. Platinum and
+  Drawing Board use their pop-up arrow; System 6 and 7, which had no combo box, use System 7's
+  pop-up triangle. The arrow can be changed with `--clio-combo-arrow`.
+- **NeXTSTEP pull-down lists** show the held state while pressed or open and keep their arrow.
+- **Torn-off NeXTSTEP submenus** accept a real `<button class="close">`, drawn like the
+  drawn close button, so a page can offer a close button that takes keyboard focus.
+- **All five components are in clio.css-preact and clio.css-react**, in `components.json`
+  and on the docs site in English and Chinese.
+- **For AI coding tools:** `llms.txt` says when to use clio.css, `llms-full.txt` adds era
+  switching rules, core tokens, full markup for windows, menus and dialogs, and common
+  mistakes. `AGENT-RULES.md` is a rule block to paste into an agent's instructions.
+- **`examples/`** holds three single-file pages that open without a build: a Mac OS 9 control
+  panel, a NeXTSTEP workspace and a page that switches eras.
+
 ## 2.0.4 (2026-12-03)
 
 The docs site only; the CSS rules and clio.js behave as in 2.0.3.

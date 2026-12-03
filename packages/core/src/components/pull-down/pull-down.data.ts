@@ -12,6 +12,7 @@ const component: Component = {
   html: "<button class=\"pull-down\" aria-haspopup=\"menu\" aria-expanded=\"false\">Operations</button>",
   evidence: [
     { era: "nextstep", claim: "A push button with the menu's arrow at its right, title at the left", status: "inferred", source: "NeXTSTEP User Interface Guidelines, Release 3, ch. 7 (pop-up and pull-down lists)", upstream: "not captured" },
+    { era: "nextstep", claim: "A held or open pull-down list takes the push button's held state (white face, bevel reversed) and keeps its arrow", status: "inferred", source: "NeXTSTEP User Interface Guidelines, Release 3, ch. 7", upstream: "matches the measured push-button held state" },
   ],
 };
 

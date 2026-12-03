@@ -257,6 +257,8 @@ write("docs/CNAME", `${new URL(pkg.homepage).host}\n`);
 copyFileSync(join(root, "test/touch.html"), join(root, "docs/touch.html"));
 // the sound panel's demo (test/sounds-panel.html; ?base= points it at a pack, none ship)
 copyFileSync(join(root, "test/sounds-panel.html"), join(root, "docs/sounds-panel.html"));
+// reusable AI agent rules template
+copyFileSync(join(root, "AGENT-RULES.md"), join(root, "docs/agent-rules.md"));
 write("EVIDENCE.md", renderEvidence({ pkg, components }));
 mkdirSync(join(root, "docs/dist/fonts"), { recursive: true });
 for (const f of readdirSync(join(root, "dist"))) {
