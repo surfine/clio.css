@@ -11,8 +11,8 @@ const component: Component = {
     "system.css": [".modal-dialog", ".alert-box", ".standard-dialog", ".outer-border", ".inner-border", ".modal-contents"],
   },
   tokens: ["--clio-dialog-bg", "--clio-modal-border", "--clio-modal-frame", "--clio-plain-dialog-shadow"],
-  accessibility: "Put the classes on a native <dialog> opened with showModal() to get focus trapping and Escape; label it with aria-labelledby.",
-  html: `<div class="alert-box" role="alertdialog" aria-labelledby="clio-alert-msg" style="width: 340px">
+  accessibility: "Put the classes on a native <dialog> opened with showModal() to get focus trapping and Escape; label it with aria-labelledby. NeXTSTEP shows an alert's aria-label as the panel's title (screen readers still read the aria-labelledby text).",
+  html: `<div class="alert-box" role="alertdialog" aria-labelledby="clio-alert-msg" aria-label="Save" style="width: 340px">
   <span class="alert-icon caution" aria-hidden="true"></span>
   <p id="clio-alert-msg">Save changes to the document “Untitled” before closing?</p>
   <div class="dialog-buttons">

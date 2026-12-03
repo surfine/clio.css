@@ -4844,7 +4844,7 @@
     var(--clio-dialog-bg);
 }
 
-:root .alert-box::before {
+:root .alert-box.alert-box::before {
   content: "";
 }
 

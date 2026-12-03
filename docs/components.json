@@ -1814,8 +1814,8 @@
         "--clio-modal-frame",
         "--clio-plain-dialog-shadow"
       ],
-      "accessibility": "Put the classes on a native <dialog> opened with showModal() to get focus trapping and Escape; label it with aria-labelledby.",
-      "html": "<div class=\"alert-box\" role=\"alertdialog\" aria-labelledby=\"clio-alert-msg\" style=\"width: 340px\">\n  <span class=\"alert-icon caution\" aria-hidden=\"true\"></span>\n  <p id=\"clio-alert-msg\">Save changes to the document “Untitled” before closing?</p>\n  <div class=\"dialog-buttons\">\n    <button>Don’t Save</button>\n    <button>Cancel</button>\n    <button class=\"default\">Save</button>\n  </div>\n</div>",
+      "accessibility": "Put the classes on a native <dialog> opened with showModal() to get focus trapping and Escape; label it with aria-labelledby. NeXTSTEP shows an alert's aria-label as the panel's title (screen readers still read the aria-labelledby text).",
+      "html": "<div class=\"alert-box\" role=\"alertdialog\" aria-labelledby=\"clio-alert-msg\" aria-label=\"Save\" style=\"width: 340px\">\n  <span class=\"alert-icon caution\" aria-hidden=\"true\"></span>\n  <p id=\"clio-alert-msg\">Save changes to the document “Untitled” before closing?</p>\n  <div class=\"dialog-buttons\">\n    <button>Don’t Save</button>\n    <button>Cancel</button>\n    <button class=\"default\">Save</button>\n  </div>\n</div>",
       "variants": [
         {
           "name": "Plain box",

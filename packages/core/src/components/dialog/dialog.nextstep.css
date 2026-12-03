@@ -40,7 +40,7 @@
     var(--clio-dialog-bg);
 }
 
-[data-era="nextstep"] .alert-box::before {
+[data-era="nextstep"] .alert-box.alert-box::before {
   content: "";
 }
 

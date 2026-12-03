@@ -7491,6 +7491,34 @@
       "rule": ".clio-outline{--e:var(--clio-drag-outline-extra);--k:var(--clio-drag-outline-shadow-inset);--w:var(--clio-drag-outline-width);position:fixed;z-index:2147483000;box-sizing:border-box;margin:0;background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0 / 2px 2px;mix-blend-mode:difference;mask:linear-gradient(#000 0 0) left 0 bottom 0 / var(--k) var(--e) no-repeat border-box exclude,linear-gradient(#000 0 0) right 0 top 0 / var(--e) var(--k) no-repeat border-box exclude,linear-gradient(#000 0 0) left var(--w) bottom var(--w) / var(--k) var(--e) no-repeat border-box exclude,linear-gradient(#000 0 0) right var(--w) top var(--w) / var(--e) var(--k) no-repeat border-box exclude,linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0) border-box;pointer-events:none;image-rendering:pixelated",
       "reason": "Drops var() fallbacks whose token every era declares; the rule draws the same",
       "changelog": "2.1.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "removed",
+      "rule": ":root .alert-box::before { content: \"\";",
+      "reason": "NeXTSTEP: an attention panel's title bar stays empty when the panel has an aria-label (the label was drawn there too)",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":root .alert-box.alert-box::before { content: \"\";",
+      "reason": "NeXTSTEP: an attention panel's title bar stays empty when the panel has an aria-label (the label was drawn there too)",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "removed",
+      "rule": ":root .alert-box::before{content:\"\"",
+      "reason": "NeXTSTEP: an attention panel's title bar stays empty when the panel has an aria-label (the label was drawn there too)",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":root .alert-box.alert-box::before{content:\"\"",
+      "reason": "NeXTSTEP: an attention panel's title bar stays empty when the panel has an aria-label (the label was drawn there too)",
+      "changelog": "2.1.1"
     }
   ]
 }

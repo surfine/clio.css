@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.1 (unreleased)
+
+- **NeXTSTEP attention panels with an `aria-label`** keep their title bar empty, as NeXTSTEP
+  drew it. The label showed twice: in the title bar and as the panel's large title.
+- **The alert example** now has `aria-label="Save"`, so in NeXTSTEP it shows its title. Without
+  a label, the space above the groove stayed blank.
+- **Docs site in NeXTSTEP:** the language menu (English) lines up with the other menus.
+
 ## 2.1.0 (2026-12-04)
 
 New components for NeXTSTEP 3.3, System 6 and 7, and the Mac OS 8–9 eras, and a guide for AI coding tools.

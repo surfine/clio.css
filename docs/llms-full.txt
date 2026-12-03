@@ -287,10 +287,10 @@ The modal dialog frame, the alert layout with an icon, and the plain shadowed bo
 
 Selectors: .modal-dialog, .alert-box, .standard-dialog, .modeless-dialog, .alert-icon, .dialog-buttons
 Tokens: --clio-dialog-bg, --clio-modal-border, --clio-modal-frame, --clio-plain-dialog-shadow
-Accessibility: Put the classes on a native <dialog> opened with showModal() to get focus trapping and Escape; label it with aria-labelledby.
+Accessibility: Put the classes on a native <dialog> opened with showModal() to get focus trapping and Escape; label it with aria-labelledby. NeXTSTEP shows an alert's aria-label as the panel's title (screen readers still read the aria-labelledby text).
 
 ```html
-<div class="alert-box" role="alertdialog" aria-labelledby="clio-alert-msg" style="width: 340px">
+<div class="alert-box" role="alertdialog" aria-labelledby="clio-alert-msg" aria-label="Save" style="width: 340px">
   <span class="alert-icon caution" aria-hidden="true"></span>
   <p id="clio-alert-msg">Save changes to the document “Untitled” before closing?</p>
   <div class="dialog-buttons">
