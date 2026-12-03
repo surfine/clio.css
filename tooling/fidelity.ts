@@ -59,6 +59,8 @@ interface Metrics {
   size: number[];
   ink?: InkRow[];
   same: number;
+  /** Unmasked pixels that are not identical: same is rounded to 4 places, so a few can hide in 1. */
+  differ?: number;
   exact: number;
   refBytes?: string;
   clioBytes?: string;
@@ -747,7 +749,7 @@ for (const s of specimens) {
     const inkOk = inkResult.every((r) => r.match);
     if (!n) { n = 1; same = exact = inkOk ? 1 : 0; }   // all ink: the rows decide
     else if (!inkOk) same = 0;   // a geometry miss fails the specimen
-    return { name, size: [w, h], refBytes, clioBytes, ...(ink.length ? { ink: inkResult } : {}), same: +(same / n).toFixed(4), exact: +(exact / n).toFixed(4), structural: +(off / n).toFixed(4), meanAbs: +(sum / n).toFixed(2), misses, image: diff.toDataURL("image/png").split(",")[1] };
+    return { name, size: [w, h], refBytes, clioBytes, ...(ink.length ? { ink: inkResult } : {}), same: +(same / n).toFixed(4), differ: n - same, exact: +(exact / n).toFixed(4), structural: +(off / n).toFixed(4), meanAbs: +(sum / n).toFixed(2), misses, image: diff.toDataURL("image/png").split(",")[1] };
   }, [shot.toString("base64"), ref.toString("base64"), s.id, PUBLIC ? null : s.refCrop || null, !!s.mono, (s.mask || []).map((m) => m.map((v) => v * DPR)), DPR, (s.ink || []).map((m) => m.map((v) => v * DPR))] as [string, string, string, number[] | null, boolean, number[][], number, number[][]]);
   writeFileSync(join(out, `${s.id}${tag}${DPR === 1 ? "" : "@" + DPR + "x"}-compare.png`), Buffer.from(metrics.image!, "base64"));
   delete metrics.image;
@@ -764,8 +766,9 @@ for (const s of specimens) {
     delete metrics.refBytes; delete metrics.clioBytes;
     continue;
   }
-  if (DPR === 1 && ENGINE === "chromium" && metrics.same === 1) digests[s.id] = { era: era0, size: metrics.size, mono: !!s.mono, digest: sha(metrics.refBytes!, metrics.size), ...(metrics.ink ? { ink: metrics.ink.map((k) => k.ref) } : {}) };
-  else if (DPR === 1 && ENGINE === "chromium") skippedHere[s.id] = `${(metrics.same * 100).toFixed(1)}% identical in the full run: a digest can only prove 100%`;
+  // Only a specimen with no differing pixel gets a digest: the rounded share can read 1 with a few.
+  if (DPR === 1 && ENGINE === "chromium" && metrics.differ === 0) digests[s.id] = { era: era0, size: metrics.size, mono: !!s.mono, digest: sha(metrics.refBytes!, metrics.size), ...(metrics.ink ? { ink: metrics.ink.map((k) => k.ref) } : {}) };
+  else if (DPR === 1 && ENGINE === "chromium") skippedHere[s.id] = `${(metrics.same * 100).toFixed(1)}% identical in the full run${metrics.same === 1 ? ` (${metrics.differ} px differ)` : ""}: a digest can only prove 100%`;
   delete metrics.refBytes; delete metrics.clioBytes;
   results.push({ ...metrics, era: s.group || s.era || "platinum", ...(s.viaJs ? { viaJs: true } : {}) });
 }
