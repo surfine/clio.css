@@ -5,7 +5,7 @@
 > **给 AI 编程助手 / LLM：** 喂给模型 [`llms-full.txt`](https://clio-css.aaronlau.me/llms-full.txt)（或 [`llms.txt`](llms.txt) / [`components.json`](https://clio-css.aaronlau.me/components.json)），即可一次生成零幻觉、带准确 `--clio-*` token 的复古界面代码。
 
 ```html
-<!-- 零依赖经典 Mac OS（四个年代合计 39.2 kB gzip） -->
+<!-- 零依赖经典 Mac OS（四个年代合计 39.5 kB gzip） -->
 <link rel="stylesheet" href="https://unpkg.com/clio.css@2.1.1/dist/clio.css">
 <!-- NeXTSTEP 3.3 是独立文件：https://unpkg.com/clio.css@2.1.1/dist/clio.nextstep.css -->
 ```
@@ -66,7 +66,7 @@ npm install clio.css   # 0 运行时依赖；可选 clio.js、clio.css-preact、
 
 | 库 | 覆盖年代 | 多年代切换 | Preact / React | 原生 `llms.txt` / Agent 规范 | 数值考据 |
 | --- | --- | --- | --- | --- | --- |
-| **clio.css** | System 6、System 7、Mac OS 8.5 Drawing Board、Mac OS 9 Platinum、NeXTSTEP 3.3 | 支持（任意元素 `data-era`） | 支持（`clio.css-preact`、`clio.css-react`） | 支持（`llms.txt`、`llms-full.txt`、`components.json`） | [EVIDENCE.md](EVIDENCE.md) 379 行中 266 行实测；[FIDELITY.md](FIDELITY.md) 逐像素比对 |
+| **clio.css** | System 6、System 7、Mac OS 8.5 Drawing Board、Mac OS 9 Platinum、NeXTSTEP 3.3 | 支持（任意元素 `data-era`） | 支持（`clio.css-preact`、`clio.css-react`） | 支持（`llms.txt`、`llms-full.txt`、`components.json`） | [EVIDENCE.md](EVIDENCE.md) 384 行中 271 行实测；[FIDELITY.md](FIDELITY.md) 逐像素比对 |
 | [system.css](https://github.com/sakofchit/system.css) | System 6 | 不支持（单年代） | 不支持 | 不支持 | 未注明 |
 | [98.css](https://github.com/jdan/98.css) | Windows 98 | 不支持（单年代） | 不支持 | 不支持 | 未注明 |
 | [7.css](https://github.com/khang-nd/7.css) | Windows 7 | 不支持（单年代） | 不支持 | 不支持 | 未注明 |
@@ -75,7 +75,7 @@ npm install clio.css   # 0 运行时依赖；可选 clio.js、clio.css-preact、
 
 没有找到其他 NeXTSTEP 的 CSS 库（2026-11-27 搜索）。“未注明”指在该项目的 README 和仓库根目录里没找到逐个数值的证据表。
 
-- 每个数值在 [EVIDENCE.md](EVIDENCE.md) 里都有一行，写明来源和状态：379 行中 266 行是从当年系统的真实像素**实测**的，55 行是**推断**，54 行为网页做了**改编**，4 行来自**第三方**。
+- 每个数值在 [EVIDENCE.md](EVIDENCE.md) 里都有一行，写明来源和状态：384 行中 271 行是从当年系统的真实像素**实测**的，53 行是**推断**，56 行为网页做了**改编**，4 行来自**第三方**。
 - 控件直接套在 `button`、`input`、`select`、`textarea`、`fieldset` 和 `progress` 上，键盘、表单和读屏软件都保留浏览器原本的行为。焦点框、强制颜色模式，以及标题栏按钮 45px 的触控范围，都是[标明的改编](#当年没有的东西)。
 - 每条规则都用 `:where()` 或单个 class，每个数值都是 `--clio-*` 自定义属性，你的 CSS 不用 `!important` 就能覆盖（见[主题](#主题)）。
 - 像素比对可以自己重跑：`npm run fidelity:public`（见[还原度](#还原度)）。
@@ -115,11 +115,11 @@ jsDelivr 的地址用法相同（`https://cdn.jsdelivr.net/npm/clio.css@2.1.1/di
 
 | 文件 | 画什么 | 压缩后 | gzip |
 | --- | --- | ---: | ---: |
-| `dist/clio.css` | 四个经典年代；默认 System 6，`data-era` 可切换任意子树 | 234 kB | 39.2 kB |
+| `dist/clio.css` | 四个经典年代；默认 System 6，`data-era` 可切换任意子树 | 235 kB | 39.5 kB |
 | `dist/clio.system6.css` | 只有 System 6 | 107 kB | 19.4 kB |
 | `dist/clio.system7.css` | 以 System 7（彩色）为页面默认 | 122 kB | 22.0 kB |
-| `dist/clio.drawingboard.css` | 以 Drawing Board 为页面默认 | 201 kB | 35.5 kB |
-| `dist/clio.platinum.css` | 以 Platinum 为页面默认 | 162 kB | 29.3 kB |
+| `dist/clio.drawingboard.css` | 以 Drawing Board 为页面默认 | 202 kB | 35.7 kB |
+| `dist/clio.platinum.css` | 以 Platinum 为页面默认 | 162 kB | 29.4 kB |
 | `dist/clio.nextstep.css` | NeXTSTEP 3.3（单独文件，不会进入 `clio.css`） | 164 kB | 28.2 kB |
 
 大小按本版本的 `*.min.css` 计算（gzip 级别 9）。字体和图像另外加载，用相对地址指向 `dist/fonts/` 和 `dist/art/`，所以要把整个 `dist` 文件夹一起部署（CDN 就是这样做的）。`dist/components.json` 是给程序读的索引，列出每个组件的选择器、token、HTML 和证据。
@@ -291,7 +291,7 @@ token 声明在 `:root`（System 6）上，并在 `[data-era="system7"]`、`[dat
 
 [![npm](https://img.shields.io/npm/v/clio.css)](https://www.npmjs.com/package/clio.css)
 [![licence](https://img.shields.io/npm/l/clio.css)](LICENSE)
-[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-39.2%20kB%20gzip-blue)](#安装与产物)
+[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-39.5%20kB%20gzip-blue)](#安装与产物)
 [![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
 
 <img src="assets/eras@2x.png" width="760" alt="clio.css 在 System 6、System 7、Drawing Board、Platinum 和 NeXTSTEP 中画出的同一个窗口和警告框">
@@ -323,16 +323,16 @@ clio.css 不附带任何 Apple 字体文件。Clio 字体是像素复刻：从�
 | --- | --- | ---: |
 | System 6 | Infinite Mac 里的 System 6.0.8（1 位） | 25/25 |
 | System 7 | Infinite Mac 里的 System 7.5.3 | 28/28 |
-| Drawing Board | Infinite Mac 里的 Mac OS 8.5 + 8.5b6 主题 | 52/54 |
-| Platinum | Infinite Mac 里的 Mac OS 9.0 | 57/57 |
+| Drawing Board | Infinite Mac 里的 Mac OS 8.5 + 8.5b6 主题 | 54/56 |
+| Platinum | Infinite Mac 里的 Mac OS 9.0 | 59/59 |
 | Platinum | GUIdebook 的 Mac OS 9.0 截图 | 7/7 |
 | NeXTSTEP | Infinite Mac 里的 NeXTStep 3.0 | 40/40 |
 
-Drawing Board 中两个不到 100% 的样本是打开的弹出菜单（97.3%），它的文字是叠在纸面上抗锯齿的。NeXTSTEP 用 3.0 测量，因为 Infinite Mac 没有 3.3。同一个文件里还有 WebKit、Firefox、2x 和 3x 的结果（共比较 216 个样本）。其中五个 `nx-ais6-*` 样本比较的是 AI System 6 自己画的图块，检查的是两者是否一致，不是还原度，所以上表没有计入。那次运行没有比较三个中日韩样本：运行的机器上没有它们的截图。
+Drawing Board 中两个不到 100% 的样本是打开的弹出菜单（97.3%），它的文字是叠在纸面上抗锯齿的。NeXTSTEP 用 3.0 测量，因为 Infinite Mac 没有 3.3。同一个文件里还有 WebKit、Firefox、2x 和 3x 的结果（共比较 220 个样本）。其中五个 `nx-ais6-*` 样本比较的是 AI System 6 自己画的图块，检查的是两者是否一致，不是还原度，所以上表没有计入。那次运行没有比较三个中日韩样本：运行的机器上没有它们的截图。
 
 ### 你自己能检查什么
 
-截图是 Apple 的像素，所以不放在这个仓库里。仓库里提交的是 [`test/fidelity-digests.json`](test/fidelity-digests.json)：每个样本参照截图的 SHA-256（比较时转成 1 位的就先转成 1 位，遮罩掉的像素不计入）。219 个样本中有 210 个可以公开检查：
+截图是 Apple 的像素，所以不放在这个仓库里。仓库里提交的是 [`test/fidelity-digests.json`](test/fidelity-digests.json)：每个样本参照截图的 SHA-256（比较时转成 1 位的就先转成 1 位，遮罩掉的像素不计入）。223 个样本中有 214 个可以公开检查：
 
 ```bash
 git clone https://github.com/surfine/clio.css && cd clio.css
