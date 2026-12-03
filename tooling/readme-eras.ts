@@ -74,7 +74,6 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <body><div id="shot">${eras.map(([id, name]) => (id === "nextstep" ? frame : cell)(id, name)).join("\n")}</div></body></html>`;
 
 mkdirSync(join(root, ".fidelity"), { recursive: true });
-mkdirSync(join(root, "assets"), { recursive: true });
 const file = join(root, ".fidelity/readme-eras.html");
 writeFileSync(file, html);
 

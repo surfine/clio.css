@@ -109,7 +109,7 @@ if (installer) {
 /* ---- About and Find: a menu item with data-open opens the box of that id ---- */
 for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-open]")) {
   const box = $<HTMLDialogElement>(link.getAttribute("data-open") as string);
-  if (!box?.showModal) continue;
+  if (!box) continue;
   link.addEventListener("click", (e) => {
     e.preventDefault();
     if (!box.open) box.showModal();

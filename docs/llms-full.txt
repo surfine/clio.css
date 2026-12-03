@@ -2583,7 +2583,7 @@ Accessibility: Text colours keep at least 4.5:1 on their grounds; disabled text 
 }
 
 :where(input, textarea):focus-visible {
-  outline: var(--clio-field-focus-outline, var(--clio-focus-outline));
+  outline: var(--clio-field-focus-outline);
   outline-offset: var(--clio-focus-offset);
   box-shadow: var(--clio-field-focus-shadow);
 }
@@ -2605,7 +2605,7 @@ Accessibility: Text colours keep at least 4.5:1 on their grounds; disabled text 
 /* ---- Pop-up menus (select) ------------------------------------------------ */
 :where(select) {
   box-sizing: border-box;
-  min-height: var(--clio-popup-height, var(--clio-control-height));
+  min-height: var(--clio-popup-height);
   margin: 0;
   padding: var(--clio-popup-padding);
   border: var(--clio-popup-border);
@@ -2635,9 +2635,9 @@ Accessibility: Text colours keep at least 4.5:1 on their grounds; disabled text 
 }
 
 :where(select):disabled {
-  color: var(--clio-popup-disabled-fg, var(--clio-disabled));
+  color: var(--clio-popup-disabled-fg);
   opacity: 1;   /* Chrome fades a disabled select it draws itself; the Mac did not */
-  mask: var(--clio-popup-disabled-mask, none);
+  mask: var(--clio-popup-disabled-mask);
   mask-clip: no-clip;   /* the shadow outside the frame is dimmed too */
 }
 
@@ -2677,7 +2677,7 @@ Accessibility: Text colours keep at least 4.5:1 on their grounds; disabled text 
       padding: 0;
       translate: 0 var(--clio-picker-shift, 0px);
       border: var(--clio-menu-border);
-      border-top-width: var(--clio-menu-border-top-width, 1px);
+      border-top-width: var(--clio-menu-border-top-width);
       border-radius: 0;   /* Safari rounds its picker */
       background: var(--clio-menu-bg);
       box-shadow: var(--clio-menu-shadow);
@@ -2691,7 +2691,7 @@ Accessibility: Text colours keep at least 4.5:1 on their grounds; disabled text 
       min-height: var(--clio-menu-item-height);
       padding: var(--clio-menu-item-padding);
       font: inherit;
-      font-weight: var(--clio-menu-item-weight, inherit);
+      font-weight: var(--clio-menu-item-weight);
       line-height: var(--clio-menu-item-height);
       white-space: nowrap;
       outline: none;
@@ -3178,15 +3178,15 @@ Accessibility: Text colours keep at least 4.5:1 on their grounds; disabled text 
 }
 
 :where(.little-arrows):has(> .up:active:where(:not([data-clio-off]))) {
-  background-image: var(--clio-art-little-arrows-up, var(--clio-art-little-arrows));
+  background-image: var(--clio-art-little-arrows-up);
 }
 
 :where(.little-arrows):has(> .down:active:where(:not([data-clio-off]))) {
-  background-image: var(--clio-art-little-arrows-down, var(--clio-art-little-arrows));
+  background-image: var(--clio-art-little-arrows-down);
 }
 
 :where(.little-arrows):is([aria-disabled="true"], :has(> button:disabled)) {
-  background-image: var(--clio-art-little-arrows-disabled, var(--clio-art-little-arrows));
+  background-image: var(--clio-art-little-arrows-disabled);
 }
 
 /* ---- Bevel button ------------------------------------------------------------
@@ -3351,7 +3351,7 @@ Accessibility: Text colours keep at least 4.5:1 on their grounds; disabled text 
 }
 
 :where(.window.utility) > :where(.title-bar) > :is(.title, h1, h2, h3) {
-  font-size: var(--clio-utility-title-size, var(--clio-title-font-size));
+  font-size: var(--clio-utility-title-size);
 }
 
 /* ---- Help balloon ------------------------------------------------------------------
@@ -3525,7 +3525,7 @@ Accessibility: Text colours keep at least 4.5:1 on their grounds; disabled text 
   box-shadow: none;
   color: var(--clio-ink);
   font-family: var(--clio-font-small);
-  font-size: var(--clio-font-size-small, 9px);
+  font-size: var(--clio-font-size-small);
   line-height: 12px;
   white-space: nowrap;
 }
@@ -4303,11 +4303,11 @@ Accessibility: Text colours keep at least 4.5:1 on their grounds; disabled text 
 .clio-sb-anchor > .clio-sb-v > .clio-sb-dec { top: 0; left: 0; }
 .clio-sb-anchor > .clio-sb-v > .clio-sb-inc { bottom: 0; left: 0; }
 .clio-sb-anchor > .clio-sb-v > .clio-sb-track { top: var(--clio-scrollbar-size); bottom: var(--clio-scrollbar-size); left: 0; right: 0; }
-.clio-sb-anchor > .clio-sb-v > .clio-sb-thumb { top: var(--clio-scrollbar-size); left: var(--clio-scrollbar-thumb-inset, 0px); right: 0; min-width: 0; }   /* the bar's min-width is the box's length */
+.clio-sb-anchor > .clio-sb-v > .clio-sb-thumb { top: var(--clio-scrollbar-size); left: var(--clio-scrollbar-thumb-inset); right: 0; min-width: 0; }   /* the bar's min-width is the box's length */
 .clio-sb-anchor > .clio-sb-h > .clio-sb-dec { left: 0; top: 0; }
 .clio-sb-anchor > .clio-sb-h > .clio-sb-inc { right: 0; top: 0; }
 .clio-sb-anchor > .clio-sb-h > .clio-sb-track { left: var(--clio-scrollbar-size); right: var(--clio-scrollbar-size); top: 0; bottom: 0; }
-.clio-sb-anchor > .clio-sb-h > .clio-sb-thumb { left: var(--clio-scrollbar-size); top: var(--clio-scrollbar-thumb-inset, 0px); bottom: 0; min-height: 0; }
+.clio-sb-anchor > .clio-sb-h > .clio-sb-thumb { left: var(--clio-scrollbar-size); top: var(--clio-scrollbar-thumb-inset); bottom: 0; min-height: 0; }
 
 /* Smart Scrolling (Mac OS 8/9, Appearance > Options): both arrows at the far
    end, the up or left arrow first. */
@@ -4334,7 +4334,7 @@ Accessibility: Text colours keep at least 4.5:1 on their grounds; disabled text 
 .clio-sb-anchor > .clio-sb > .clio-sb-thumb::after {
   content: "";
   position: absolute;
-  background: var(--clio-scrollbar-thumb-after, none);
+  background: var(--clio-scrollbar-thumb-after);
 }
 
 .clio-sb-anchor > .clio-sb-v > .clio-sb-thumb::after { top: calc(100% + 1px); left: 0; right: 0; height: 2px; }   /* past the box's end line */
@@ -4350,9 +4350,9 @@ Accessibility: Text colours keep at least 4.5:1 on their grounds; disabled text 
 .clio-sb-anchor > .clio-sb > .clio-sb-ghost {
   z-index: 1;
   padding: 1px;
-  background: var(--clio-scrollbar-ghost, #000000);
+  background: var(--clio-scrollbar-ghost);
   background-position: calc(var(--clio-sb-px, 0px) + var(--clio-sb-gx, 0px)) calc(var(--clio-sb-py, 0px) + var(--clio-sb-gy, 0px));   /* in step with the lane's pattern */
-  mix-blend-mode: var(--clio-scrollbar-ghost-blend, normal);
+  mix-blend-mode: var(--clio-scrollbar-ghost-blend);
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   pointer-events: none;
 }
@@ -4364,9 +4364,9 @@ Accessibility: Text colours keep at least 4.5:1 on their grounds; disabled text 
      InsetRgn, rows and columns apart): the frame and its 1px shadow, which starts
      --clio-drag-outline-shadow-inset in from the top-right and bottom-left corners,
      so the region and the band step in there (all measured). e, k, w below. */
-  --e: var(--clio-drag-outline-extra, 0px);
-  --k: var(--clio-drag-outline-shadow-inset, 1px);
-  --w: var(--clio-drag-outline-width, 1px);
+  --e: var(--clio-drag-outline-extra);
+  --k: var(--clio-drag-outline-shadow-inset);
+  --w: var(--clio-drag-outline-width);
   position: fixed;
   z-index: 2147483000;
   box-sizing: border-box;

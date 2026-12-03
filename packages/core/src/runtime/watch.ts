@@ -35,5 +35,5 @@ export function install(): void {
     if (on && !timer) { if (!frames) frames = build(); if (!frames) return; timer = setInterval(step, 4 * TICK); }
     else if (!on) { stop(); for (const el of document.querySelectorAll<HTMLElement>("[style*='--clio-cursor-wait']")) el.style.removeProperty("--clio-cursor-wait"); }
   };
-  if (typeof MutationObserver !== "undefined") new MutationObserver(kick).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["aria-busy"] });
+  new MutationObserver(kick).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["aria-busy"] });
 }

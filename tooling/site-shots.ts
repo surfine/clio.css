@@ -26,12 +26,10 @@ const docs = resolve(opt("docs", join(root, "docs")));
 const eras = opt("eras", ERAS.join(",")).split(",");
 const allPages = (): string[] => readdirSync(docs).filter((f) => f.endsWith(".html") && !["touch.html", "sounds-panel.html"].includes(f)).map((f) => f.slice(0, -5)).sort();
 const urlOf = (page: string, era: string): string => `${pathToFileURL(join(docs, `${page}.html`)).href}?era=${era}`;
-// the site before it was split into pages: every component is a section of index.html
-const single = !existsSync(join(docs, "window.html"));
 
 if (mode === "capture" && a) {
   mkdirSync(a, { recursive: true });
-  const pages = single ? ["index"] : opt("pages", "index,window,menu,select,typography").split(",");
+  const pages = opt("pages", "index,window,menu,select,typography").split(",");
   const engines = opt("engines", Object.keys(ENGINES).join(",")).split(",") as (keyof typeof ENGINES)[];
   const viewports = opt("viewports", "1200x900").split(",").map((v) => v.split("x").map(Number) as [number, number]);
   for (const name of engines) {
@@ -49,7 +47,7 @@ if (mode === "capture" && a) {
         await page.waitForTimeout(400);   // clio.js lays out scroll bars and centred labels on the next frames
         const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         if (wide > 0) console.log(`OVERFLOW ${name} ${era} ${p} ${width}x${height}: the page is ${wide}px wider than the screen`);
-        await page.screenshot({ path: join(a, `${name}-${era}${single ? "" : `-${p}`}${size}.png`), fullPage: true, animations: "disabled", caret: "hide" });
+        await page.screenshot({ path: join(a, `${name}-${era}-${p}${size}.png`), fullPage: true, animations: "disabled", caret: "hide" });
         await context.close();
         n++;
       }
@@ -60,7 +58,7 @@ if (mode === "capture" && a) {
 } else if (mode === "specimens" && a) {
   // Each .example, named by the snippet that follows it (code-<id>), which is the same before and after a restructure.
   mkdirSync(a, { recursive: true });
-  const pages = single ? ["index"] : opt("pages", allPages().join(",")).split(",");
+  const pages = opt("pages", allPages().join(",")).split(",");
   const browser = await chromium.launch();
   let n = 0;
   for (const era of eras) for (const p of pages) {

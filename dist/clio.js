@@ -47,10 +47,7 @@
 		alert: {}
 	};
 	const legacy = {};
-	const eraOf = (el) => {
-		const h = el instanceof Element ? el.closest("[data-era]") : document.documentElement.closest("[data-era]");
-		return h && h.getAttribute("data-era") || "system6";
-	};
+	const eraOf = (el) => (el ?? document.documentElement).closest("[data-era]")?.getAttribute("data-era") || "system6";
 	function classesOn() {
 		const v = document.documentElement.getAttribute("data-clio-sounds");
 		if (v == null || !v.trim()) return 15;
@@ -61,9 +58,7 @@
 	const silent = () => snd.muted || document.hidden;
 	function audio() {
 		if (snd.ctx) return snd.ctx;
-		const AC = window.AudioContext || window.webkitAudioContext;
-		if (!AC) return null;
-		snd.ctx = new AC();
+		snd.ctx = new AudioContext();
 		snd.out = snd.ctx.createGain();
 		snd.out.gain.value = snd.volume;
 		snd.out.connect(snd.ctx.destination);
@@ -113,7 +108,6 @@
 	}
 	async function use(url, opts = {}) {
 		const ctx = audio();
-		if (!ctx) return null;
 		const base = new URL(url, document.baseURI);
 		const man = await (await fetch(base)).json();
 		const files = /* @__PURE__ */ new Map();
@@ -192,9 +186,7 @@
 	function play(code, el) {
 		if (typeof legacy[code] === "string") {
 			if (!document.documentElement.hasAttribute("data-clio-sounds") || silent()) return;
-			try {
-				new Audio(legacy[code]).play().catch(() => {});
-			} catch {}
+			new Audio(legacy[code]).play().catch(() => {});
 			return;
 		}
 		if (!snd.ctx || silent()) return;
@@ -240,12 +232,7 @@
 	function loopMode(mode) {
 		const d = snd.drag;
 		if (!d || d.mode === mode) return;
-		if (d.node) {
-			try {
-				d.node.src.stop();
-			} catch {}
-			d.node = null;
-		}
+		d.node?.src.stop();
 		d.mode = mode;
 		d.node = startSound(d.set, d.roles[mode], { loop: true });
 	}
@@ -261,9 +248,7 @@
 		if (!d) return;
 		snd.drag = null;
 		clearTimeout(d.timer);
-		if (d.node) try {
-			d.node.src.stop();
-		} catch {}
+		d.node?.src.stop();
 		if (!quiet) startSound(d.set, d.roles.release);
 		announceSound(d.code, "loop-stop", d.era, d.el);
 	}
@@ -678,7 +663,7 @@
 		for (const c of b.querySelectorAll(`:is(${MENU}) > li > :is(a, button)`)) if (!c.hasAttribute("tabindex")) c.tabIndex = -1;
 	};
 	const claimBars = (root) => {
-		for (const b of root.querySelectorAll ? root.querySelectorAll(BAR) : []) claimBar(b);
+		for (const b of root.querySelectorAll(BAR)) claimBar(b);
 		if (root instanceof Element && root.matches(BAR)) claimBar(root);
 	};
 	function install$7() {
@@ -995,7 +980,7 @@
 		});
 	}
 	function install$6() {
-		baseSelect = !!(window.CSS && CSS.supports && CSS.supports("appearance", "base-select")) && matchMedia("(pointer: fine)").matches;
+		baseSelect = CSS.supports("appearance", "base-select") && matchMedia("(pointer: fine)").matches;
 		if (baseSelect) document.documentElement.setAttribute("data-clio-popups", "");
 		document.addEventListener("pointerdown", (e) => {
 			if (e.button !== 0 || !(e.target instanceof Element)) return;
@@ -1371,7 +1356,7 @@
 	function scrollbars(root = document) {
 		const found = [];
 		const list = root instanceof Element && root.matches(HOSTS) ? [root] : [];
-		list.push(...root.querySelectorAll ? root.querySelectorAll(HOSTS) : []);
+		list.push(...root.querySelectorAll(HOSTS));
 		for (const el of list) {
 			if (hosts.has(el) || optedOut(el) || el.closest("[data-clio-scrollbars=native]")) continue;
 			const cs = getComputedStyle(el);
@@ -1936,7 +1921,7 @@
 		}
 	};
 	function install$2() {
-		if (document.fonts) document.fonts.ready.then(queueCentre);
+		document.fonts.ready.then(queueCentre);
 		addEventListener("resize", queueCentre);
 		new MutationObserver((records) => {
 			for (const r of records) for (const n of r.addedNodes) if (n.nodeType === 3 || n instanceof Element && !n.closest(".clio-sb-anchor, .clio-outline, .clio-popup-menu, .clio-live")) return queueCentre();
@@ -1991,7 +1976,7 @@
 				for (const el of document.querySelectorAll("[style*='--clio-cursor-wait']")) el.style.removeProperty("--clio-cursor-wait");
 			}
 		};
-		if (typeof MutationObserver !== "undefined") new MutationObserver(kick).observe(document.documentElement, {
+		new MutationObserver(kick).observe(document.documentElement, {
 			subtree: true,
 			childList: true,
 			attributes: true,

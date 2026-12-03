@@ -15,11 +15,7 @@
 //  AudioContext's rate, as the emulator handed it to Web Audio) | ainfo (contexts, rates and nodes seen)
 //  (downloads: anything the page downloads, e.g. a file put in The Outside World > Uploads, lands in <dir>)
 //  quit
-import { readFileSync, writeFileSync, appendFileSync, existsSync } from "node:fs";
-import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
-// Playwright from this repo.
-const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
+import { readFileSync, writeFileSync, appendFileSync, mkdirSync } from "node:fs";
 interface Tap { on: boolean; chunks: Float32Array[][]; ctxs: AudioContext[]; seen: string[] }
 declare global { interface Window { __clioTap: Tap } }
 import pw from "playwright";
@@ -122,13 +118,13 @@ for (;;) {
         if (act[0] === "up") { await page.waitForTimeout(30); await page.mouse.up(); }
         if (act[0] === "down") { await page.waitForTimeout(30); await page.mouse.down(); }
         if (act[0] === "dbl") { await page.waitForTimeout(30); await page.mouse.move(...await at(act[1], act[2]), { steps: 2 }); for (let i = 0; i < 2; i++) { await page.mouse.down(); await page.waitForTimeout(60); await page.mouse.up(); await page.waitForTimeout(60); } }
-        const frames = await p; const fs = await import("node:fs"); fs.mkdirSync(`${dir}/film`, { recursive: true });
-        frames.forEach(([t, url], i) => fs.writeFileSync(`${dir}/film/${String(i).padStart(3, "0")}-${t}.png`, Buffer.from(url.split(",")[1], "base64")));
+        const frames = await p; mkdirSync(`${dir}/film`, { recursive: true });
+        frames.forEach(([t, url], i) => writeFileSync(`${dir}/film/${String(i).padStart(3, "0")}-${t}.png`, Buffer.from(url.split(",")[1], "base64")));
       }
       else if (c === "pageshot") await page.screenshot({ path: `${dir}/${a[0]}.png` });
       else if (c === "pclick") await page.mouse.click(+a[0], +a[1]);
       else if (c === "ptext") await page.getByText(a.join(" "), { exact: true }).first().click();
-      else if (c === "arec") await page.evaluate(() => { const t = window.__clioTap; t.chunks = []; t.on = true; for (const x of t.ctxs) x.resume && x.resume(); });
+      else if (c === "arec") await page.evaluate(() => { const t = window.__clioTap; t.chunks = []; t.on = true; for (const x of t.ctxs) x.resume(); });
       else if (c === "ainfo") log("audio " + JSON.stringify(await page.evaluate(() => { const t = window.__clioTap; return { contexts: t.ctxs.map((x) => [x.sampleRate, x.state, x.baseLatency]), nodes: t.seen, chunks: t.chunks.length }; })));
       else if (c === "astop") {
         const { rate, l, r } = await page.evaluate(() => {

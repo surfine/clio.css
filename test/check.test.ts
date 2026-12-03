@@ -17,7 +17,6 @@ const fail = (m: string): void => { current.failures.push(m); };
 const ok = (cond: unknown, m: string): void => { current.checks++; if (!cond) fail(m); };
 
 section("1. Outputs exist.");
-// 1. Outputs exist.
 const outputs = ["clio.css", "clio.min.css", "clio.system6.css", "clio.system6.min.css", "clio.system7.css", "clio.system7.min.css", "clio.platinum.css", "clio.platinum.min.css", "clio.drawingboard.css", "clio.drawingboard.min.css", "clio.nextstep.css", "clio.nextstep.min.css", "fonts/ClioSansNX.woff2", "fonts/ClioSansNX-Bold.woff2", "fonts/OFL-Liberation.txt", "components.json", "fonts/ChicagoFLF.woff2", "fonts/Asap-Variable.woff2", "fonts/OFL-Asap.txt"];
 for (const f of outputs) ok(existsSync(join(root, "dist", f)), `missing dist/${f}`);
 
@@ -28,7 +27,6 @@ const db = read("dist/clio.drawingboard.css");
 const nx = read("dist/clio.nextstep.css");
 
 section("2. Braces balance (outside strings) in every build.");
-// 2. Braces balance (outside strings) in every build.
 for (const [name, text] of [["clio.css", css], ["clio.system6.css", s6], ["clio.platinum.css", pt], ["clio.drawingboard.css", db], ["clio.nextstep.css", nx], ["clio.min.css", read("dist/clio.min.css")], ["clio.nextstep.min.css", read("dist/clio.nextstep.min.css")]]) {
   const stripped = text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/"(?:[^"\\]|\\.)*"/g, '""');
   let depth = 0, bad = false;
@@ -37,7 +35,6 @@ for (const [name, text] of [["clio.css", css], ["clio.system6.css", s6], ["clio.
 }
 
 section("3. Every custom property that is read is declared somewhere.");
-// 3. Every custom property that is read is declared somewhere.
 const noComments = css.replace(/\/\*[\s\S]*?\*\//g, "");
 const declared = new Set([...noComments.matchAll(/(--clio-[\w-]+)\s*:/g)].map((m) => m[1]));
 const used = new Set([...noComments.matchAll(/var\((--clio-[\w-]+)/g)].map((m) => m[1]));
@@ -54,7 +51,6 @@ const nxDeclared = new Set([...nxNoComments.matchAll(/(--clio-[\w-]+)\s*:/g)].ma
 for (const m of nxNoComments.matchAll(/var\((--clio-[\w-]+)\s*\)/g)) ok(nxDeclared.has(m[1]) || optional.has(m[1]) || fromJs(m[1]), `clio.nextstep.css reads but never declares ${m[1]}`);
 
 section("4. System 6 build has no Platinum; Platinum build has no data-era scope left.");
-// 4. System 6 build has no Platinum; Platinum build has no data-era scope left.
 const strip = (t: string): string => t.replace(/\/\*[\s\S]*?\*\//g, "");
 ok(!strip(s6).includes('data-era="platinum"') && !strip(s6).includes('data-era="system7"'), "clio.system6.css contains other eras' rules");
 ok(!strip(pt).includes('[data-era="platinum"]'), "clio.platinum.css still scoped to data-era");
@@ -65,7 +61,6 @@ for (const [name, text] of [["clio.css", css], ["clio.system6.css", s6], ["clio.
 ok(!strip(nx).includes('[data-era="nextstep"]') && !/data-era="(platinum|drawingboard)"|--clio-art-db-/.test(strip(nx)), "clio.nextstep.css still scoped to data-era or carries another era's layer");
 
 section("5. No external assets: url() is a data: URI, a bundled font, or Drawing Board");
-// 5. No external assets: url() is a data: URI, a bundled font, or Drawing Board
 //    theme art shipped beside the stylesheet (dist/art/drawingboard/, written by
 //    tooling/db-art.py and tooling/db-pens.py). PNG data URIs are allowed only for
 //    Mac OS 9 and frame art (--clio-art-p9-*, --clio-art-frame-*) and inside the
@@ -81,7 +76,6 @@ for (const [text, m] of [noComments, nxNoComments].flatMap((t) => [...t.matchAll
 }
 
 section("6. Component index: every component is documented, evidenced and styled.");
-// 6. Component index: every component is documented, evidenced and styled.
 const allowed = new Set(["measured", "inferred", "adapted", "third-party"]);
 const eras = new Set(["system6", "system7", "drawingboard", "platinum", "nextstep", "both"]);
 const ids = new Set<string>();
@@ -117,7 +111,6 @@ for (const c of components) {
 }
 
 section("7. components.json mirrors the source.");
-// 7. components.json mirrors the source.
 const json = JSON.parse(read("dist/components.json"));
 ok(json.components.length === components.length, "components.json out of date");
 ok(read("docs/components.json") === read("dist/components.json"), "docs/components.json differs from dist");
@@ -174,7 +167,6 @@ ok(existsSync(join(root, "docs/dist/clio.css")), "docs: stylesheet not copied");
 ok(existsSync(join(root, "docs/og.png")), "docs: og.png missing (run the og capture)");
 
 section("9. llms.txt follows the llmstxt.org shape.");
-// 9. llms.txt follows the llmstxt.org shape.
 const llms = read("llms.txt");
 ok(/^# clio\.css\n\n> .+/m.test(llms), "llms.txt: needs an H1 and a blockquote summary");
 ok(/^## /m.test(llms), "llms.txt: needs H2 link sections");
@@ -197,7 +189,6 @@ ok(read("docs/llms-full.txt").includes("```css"), "llms-full.txt: stylesheet mis
 }
 
 section("10. Package.");
-// 10. Package.
 const pkg: { exports: Record<string, string | Record<string, string>> } = JSON.parse(read("package.json"));
 for (const [k, e] of Object.entries(pkg.exports)) for (const v of typeof e === "string" ? [e] : Object.values(e)) if (!v.includes("*")) ok(existsSync(join(root, v)), `exports ${k} -> ${v} missing`);   // a conditional export ({ types, default }) names each file
 // 200 KB since 0.10.0, which added every control the classic guidelines define (dev/COVERAGE.md);

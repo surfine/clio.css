@@ -48,7 +48,7 @@ export async function buildRetro({ root, pkg, components, langs }: { root: strin
         { label: l.menu.about, href: "index.html#about" },
         { sep: true },
         // the other languages, named in ASCII: an English page has no Chinese font to draw their own names with
-        ...langs.filter((o) => o.dir !== l.dir).map((o) => ({ label: NAMES[o.dir] ?? o.dir, href: `${pkg.homepage}retro/${o.dir}index.html` })),
+        ...langs.filter((o) => o.dir !== l.dir).map((o) => ({ label: NAMES[o.dir], href: `${pkg.homepage}retro/${o.dir}index.html` })),
         { sep: true },
         { label: "GitHub", href: repo },
         { label: "npm", href: `https://www.npmjs.com/package/${pkg.name}` },
@@ -65,7 +65,7 @@ export async function buildRetro({ root, pkg, components, langs }: { root: strin
   const hash = createHash("sha256").update(JSON.stringify(configs));
   const inputs = [
     ...walk(docs).filter((f) => !f.endsWith("sitemap.xml")),
-    ...["src", "bin", "assets"].flatMap((d) => (existsSync(join(tool, d)) ? walk(join(tool, d)) : [])),
+    ...["src", "bin"].flatMap((d) => walk(join(tool, d))),
     join(root, "node_modules/playwright-core/package.json"),
   ];
   for (const f of inputs) hash.update(relative(root, f)).update(readFileSync(f));

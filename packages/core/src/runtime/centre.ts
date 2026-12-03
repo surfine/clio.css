@@ -37,7 +37,7 @@ export function centre() {
 export const queueCentre = () => { if (!centreQueued) { centreQueued = true; requestAnimationFrame(centre); } };
 
 export function install(): void {
-  if (document.fonts) document.fonts.ready.then(queueCentre);
+  document.fonts.ready.then(queueCentre);
   addEventListener("resize", queueCentre);
   new MutationObserver((records) => {
     for (const r of records) for (const n of r.addedNodes) if (n.nodeType === 3 || (n instanceof Element && !n.closest(".clio-sb-anchor, .clio-outline, .clio-popup-menu, .clio-live"))) return queueCentre();

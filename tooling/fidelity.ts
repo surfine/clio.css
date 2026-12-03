@@ -643,7 +643,7 @@ const results: Result[] = [];
 // them on half pixels at 2x (s6-progress-fill 78.5%, s7-progress-fill 89.4%, s7-progress-track
 // 86.4%). Firefox does not render those three at 2x either way, so nothing is lost there.
 for (const id of ["s6-progress-fill", "s7-progress-fill", "s7-progress-track"]) {
-  const s = specimens.find((x) => x.id === id); if (s) s.noMetrics = true;
+  specimens.find((x) => x.id === id)!.noMetrics = true;
 }
 const ONLY = process.env.FIDELITY_ONLY ? new RegExp(process.env.FIDELITY_ONLY) : null;   // a quick look; writes no report
 const sha = (b64: string, size: number[]): string => createHash("sha256").update(`${size.join("x")}:`).update(Buffer.from(b64, "base64")).digest("hex");
@@ -743,7 +743,7 @@ for (const s of specimens) {
       if (m <= 8) exact++;
       if (m === 0) same++;
       if (m > 48) off++;
-      d.data[i] = m > 48 ? 255 : m > 8 ? 255 : 255; d.data[i + 1] = m > 48 ? 0 : m > 8 ? 200 : 255; d.data[i + 2] = m > 48 ? 0 : m > 8 ? 0 : 255; d.data[i + 3] = 255;
+      d.data[i] = 255; d.data[i + 1] = m > 48 ? 0 : m > 8 ? 200 : 255; d.data[i + 2] = m > 48 ? 0 : m > 8 ? 0 : 255; d.data[i + 3] = 255;
     }
     g.putImageData(d, w * 2, 0);
     const inkOk = inkResult.every((r) => r.match);
@@ -770,7 +770,7 @@ for (const s of specimens) {
   if (DPR === 1 && ENGINE === "chromium" && metrics.differ === 0) digests[s.id] = { era: era0, size: metrics.size, mono: !!s.mono, digest: sha(metrics.refBytes!, metrics.size), ...(metrics.ink ? { ink: metrics.ink.map((k) => k.ref) } : {}) };
   else if (DPR === 1 && ENGINE === "chromium") skippedHere[s.id] = `${(metrics.same * 100).toFixed(1)}% identical in the full run: a digest can only prove 100%`;
   delete metrics.refBytes; delete metrics.clioBytes;
-  results.push({ ...metrics, era: s.group || s.era || "platinum", ...(s.viaJs ? { viaJs: true } : {}) });
+  results.push({ ...metrics, era: era0, ...(s.viaJs ? { viaJs: true } : {}) });
 }
 await browser.close();
 if (PUBLIC) {

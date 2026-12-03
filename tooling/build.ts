@@ -266,7 +266,7 @@ for (const f of readdirSync(join(root, "dist"))) {
 }
 for (const f of readdirSync(join(root, "dist/fonts"))) copyFileSync(join(root, "dist/fonts", f), join(root, "docs/dist/fonts", f));
 copyArt("docs/dist");
-if (existsSync(join(root, "assets/og.png"))) copyFileSync(join(root, "assets/og.png"), join(root, "docs/og.png"));
+copyFileSync(join(root, "assets/og.png"), join(root, "docs/og.png"));
 await buildRetro({ root, pkg, components, langs });
 
 // Size report.

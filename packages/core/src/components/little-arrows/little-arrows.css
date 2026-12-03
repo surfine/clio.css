@@ -36,13 +36,13 @@
 }
 
 :where(.little-arrows):has(> .up:active:where(:not([data-clio-off]))) {
-  background-image: var(--clio-art-little-arrows-up, var(--clio-art-little-arrows));
+  background-image: var(--clio-art-little-arrows-up);
 }
 
 :where(.little-arrows):has(> .down:active:where(:not([data-clio-off]))) {
-  background-image: var(--clio-art-little-arrows-down, var(--clio-art-little-arrows));
+  background-image: var(--clio-art-little-arrows-down);
 }
 
 :where(.little-arrows):is([aria-disabled="true"], :has(> button:disabled)) {
-  background-image: var(--clio-art-little-arrows-disabled, var(--clio-art-little-arrows));
+  background-image: var(--clio-art-little-arrows-disabled);
 }

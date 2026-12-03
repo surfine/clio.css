@@ -166,7 +166,7 @@ const claimBar = (b: Element) => {
   if (cur) rove(b, cur);   // one Tab stop for the whole bar
   for (const c of b.querySelectorAll<HTMLElement>(`:is(${MENU}) > li > :is(a, button)`)) if (!c.hasAttribute("tabindex")) c.tabIndex = -1;   // items are reached with the arrows
 };
-export const claimBars = (root: Document | Element) => { for (const b of (root.querySelectorAll ? root.querySelectorAll(BAR) : [])) claimBar(b); if (root instanceof Element && root.matches(BAR)) claimBar(root); };
+export const claimBars = (root: Document | Element) => { for (const b of root.querySelectorAll(BAR)) claimBar(b); if (root instanceof Element && root.matches(BAR)) claimBar(root); };
 
 export function install(): void {
   document.addEventListener("pointerdown", (e) => {

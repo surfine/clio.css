@@ -221,7 +221,7 @@
 
 
 :where(.window.utility) > :where(.title-bar) > :is(.title, h1, h2, h3) {
-  font-size: var(--clio-utility-title-size, var(--clio-title-font-size));
+  font-size: var(--clio-utility-title-size);
 }
 /* clio:segment */
 
@@ -248,9 +248,9 @@
      InsetRgn, rows and columns apart): the frame and its 1px shadow, which starts
      --clio-drag-outline-shadow-inset in from the top-right and bottom-left corners,
      so the region and the band step in there (all measured). e, k, w below. */
-  --e: var(--clio-drag-outline-extra, 0px);
-  --k: var(--clio-drag-outline-shadow-inset, 1px);
-  --w: var(--clio-drag-outline-width, 1px);
+  --e: var(--clio-drag-outline-extra);
+  --k: var(--clio-drag-outline-shadow-inset);
+  --w: var(--clio-drag-outline-width);
   position: fixed;
   z-index: 2147483000;
   box-sizing: border-box;

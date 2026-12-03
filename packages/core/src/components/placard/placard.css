@@ -17,7 +17,7 @@
   box-shadow: none;
   color: var(--clio-ink);
   font-family: var(--clio-font-small);
-  font-size: var(--clio-font-size-small, 9px);
+  font-size: var(--clio-font-size-small);
   line-height: 12px;
   white-space: nowrap;
 }

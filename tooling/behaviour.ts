@@ -2,7 +2,8 @@
 // held controls, default and cancel keys, and the scroll bars it draws.
 //   npm run behaviour      (needs Playwright, installed here)
 //   CLIO_ENGINE=webkit|firefox npm run behaviour   (default chromium)
-import { writeFileSync, mkdirSync } from "node:fs";
+import { createServer } from "node:http";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -410,7 +411,7 @@ await load("platinum", win("static"));
   ok(!(await page.$(".clio-outline")), "a window in the page's flow is not dragged"); await page.mouse.up(); }
 // moving a window without dragging: the move button, its keys and its menu
 await load("platinum", win() + win("static").replace('id="w"', 'id="w2"').replace('id="title"', 'id="title2"').replace('id="pane"', 'id="pane2"'));
-const mv = await page.evaluate(() => { const h = document.querySelector("#w .clio-move")!; return { has: !!h, name: h && h.getAttribute("aria-label"), role: h && h.tagName, staticHas: !!document.querySelector("#w2 .clio-move")!, live: document.querySelector(".clio-live")!?.getAttribute("aria-live") }; });
+const mv = await page.evaluate(() => { const h = document.querySelector("#w .clio-move")!; return { has: !!h, name: h && h.getAttribute("aria-label"), role: h && h.tagName, staticHas: !!document.querySelector("#w2 .clio-move")!, live: document.querySelector(".clio-live")?.getAttribute("aria-live") }; });
 ok(mv.has && mv.role === "BUTTON" && /Untitled/.test(mv.name ?? "") && /Arrow keys/.test(mv.name ?? "") && !mv.staticHas && mv.live === "polite", `move button: a named button on movable windows only, and a polite live region from the start (${JSON.stringify(mv)})`);
 await page.focus("#w .clio-move");
 ok(await page.evaluate(() => getComputedStyle(document.querySelector("#w .title-bar")!).outlineStyle) !== "none", "move button: with keyboard focus the title bar shows the ring");
@@ -559,8 +560,6 @@ ok(still, "insertion point: lit and still under reduced motion");
 // needed), served over HTTP. Every event clio.js tracks plays its sound once (clio:sound),
 // each drag loop starts and stops, and only one runs at a time.
 {
-  const { createServer } = await import("node:http");
-  const { readFileSync: rd, existsSync: ex } = await import("node:fs");
   const sdir = join(dir, "sounds"); mkdirSync(join(sdir, "set"), { recursive: true }); mkdirSync(join(sdir, "alerts"), { recursive: true });
   const wav = (n: number, rate = 22050) => { const h = Buffer.alloc(44); h.write("RIFF", 0); h.writeUInt32LE(36 + n, 4); h.write("WAVE", 8); h.write("fmt ", 12); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(rate, 24); h.writeUInt32LE(rate, 28); h.writeUInt16LE(1, 32); h.writeUInt16LE(8, 34); h.write("data", 36); h.writeUInt32LE(n, 40); return Buffer.concat([h, Buffer.from(Array.from({ length: n }, (_, i) => 128 + Math.round(60 * Math.sin(i / 3))))]); };
   writeFileSync(join(sdir, "set", "1.wav"), wav(200, 11127)); writeFileSync(join(sdir, "alerts", "beep.wav"), wav(300));
@@ -575,9 +574,9 @@ ok(still, "insertion point: lit and still under reduced motion");
   writeFileSync(join(sdir, "index.json"), JSON.stringify({ sets: [{ slug: "set", name: "Test Tones", manifest: "set/manifest.json" }], alerts: { platinum: { manifest: "alerts/manifest.json", eras: ["platinum"] } }, defaults: { platinum: "set" } }));
   const server = createServer((q, s) => {
     const f = join(root, decodeURIComponent(new URL(q.url ?? "/", "http://x").pathname));
-    if (!f.startsWith(root) || !ex(f)) { s.writeHead(404); return s.end(); }
+    if (!f.startsWith(root) || !existsSync(f)) { s.writeHead(404); return s.end(); }
     s.writeHead(200, { "content-type": f.endsWith(".json") ? "application/json" : f.endsWith(".wav") ? "audio/wav" : f.endsWith(".css") ? "text/css" : f.endsWith(".js") ? "text/javascript" : "text/html" });
-    s.end(rd(f));
+    s.end(readFileSync(f));
   });
   await new Promise<void>((r) => { server.listen(0, "127.0.0.1", () => r()); });
   const addr = server.address();
@@ -621,7 +620,7 @@ ok(still, "insertion point: lit and still under reduced motion");
   ok(await heard() === "chkp chkr radp radr bevp bevr dscp dscr tabp tabr", "sounds: check box, radio button, bevel button, disclosure triangle and tab");
   await press("#lu"); await press("#ld"); ok(await heard() === "laup laur ladp ladr", "sounds: little arrows, up and down apart");
   {
-    const [x, y, b] = await center("#sl");
+    const [x, y] = await center("#sl");
     await page.mouse.move(x, y); await page.mouse.down();
     for (let i = 1; i <= 12; i++) await page.mouse.move(x + i * 8, y);
     await page.mouse.up();
@@ -725,7 +724,7 @@ ok(still, "insertion point: lit and still under reduced motion");
     writeFileSync(file, `<!doctype html><html data-era="platinum"><head><meta charset="utf-8"><link rel="stylesheet" href="/dist/clio.css"></head><body style="margin:20px"><div class="clio"><div id="panel"></div><button id="pb">OK</button></div><script src="/dist/clio.js"></script><script src="/dist/clio-sounds-panel.js"></script><script>window.panel = clioSoundsPanel(document.querySelector("#panel"), { base: "${rel(sdir)}/" }); window.heard = []; document.addEventListener("clio:sound", (e) => window.heard.push(e.detail.code));</script></body></html>`);
     const fetched: string[] = []; const onReq = (r: Request) => { if (/manifest\.json|\.wav/.test(r.url())) fetched.push(r.url()); };
     await page.goto(http + rel(file));
-    await page.evaluate(() => { try { localStorage.clear(); } catch {} });
+    await page.evaluate(() => localStorage.clear());
     page.on("request", onReq);
     await page.reload();
     await page.waitForFunction(() => document.querySelectorAll("#panel select option").length >= 2);
@@ -748,7 +747,7 @@ ok(still, "insertion point: lit and still under reduced motion");
     await press("#pb");
     ok(await page.evaluate(() => clio.sounds.muted && window.heard.length === 0), "panel: None again mutes the page");
     await page.evaluate(() => window.panel.destroy());
-    ok(await page.evaluate(() => !document.querySelector("#panel select")!), "panel: destroy() removes it");
+    ok(await page.evaluate(() => !document.querySelector("#panel select")), "panel: destroy() removes it");
     page.off("request", onReq);
   }
   server.close();

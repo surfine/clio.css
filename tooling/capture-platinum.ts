@@ -23,7 +23,7 @@ const t0 = Date.now();
 for (;;) {
   await page.waitForTimeout(3000);
   const ok = await page.evaluate(() => {
-    const c = document.querySelector("canvas")!; if (!c) return false;
+    const c = document.querySelector("canvas"); if (!c) return false;
     const d = c.getContext("2d")!.getImageData(0, 0, c.width, 22).data;
     let w = 0, b = 0;
     for (let x = 0; x < c.width; x++) { if (d[(5 * c.width + x) * 4] > 200) w++; if (d[(19 * c.width + x) * 4] < 50) b++; }

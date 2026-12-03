@@ -127,7 +127,7 @@ function finish(): never {
   const skips = steps.filter((s) => s.status === "skipped");
   const verdict = fails.length ? "FAIL" : skips.length ? "PASS with skipped steps" : "PASS";
   const date = new Date().toISOString().replace(/\.\d+Z$/, "Z");
-  const summary = `npm run verify — ${verdict}\n\nCommit ${head}${dirty ? " (uncommitted changes in the checkout were not checked)" : ""}, clio.css ${steps.length ? (JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version) : "?"}, ${date}, Node ${process.version}, ${process.platform}.\n\n| Step | Result | Detail |\n| --- | --- | --- |\n${steps.map((s) => `| ${s.name} | ${s.status} | ${s.detail.split("\n")[0]!.replace(/\|/g, "\\|")} |`).join("\n")}\n`;
+  const summary = `npm run verify — ${verdict}\n\nCommit ${head}${dirty ? " (uncommitted changes in the checkout were not checked)" : ""}, clio.css ${JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version}, ${date}, Node ${process.version}, ${process.platform}.\n\n| Step | Result | Detail |\n| --- | --- | --- |\n${steps.map((s) => `| ${s.name} | ${s.status} | ${s.detail.split("\n")[0]!.replace(/\|/g, "\\|")} |`).join("\n")}\n`;
   writeFileSync(join(outDir, "summary.md"), summary);
   writeFileSync(join(outDir, "stamp.json"), JSON.stringify({ head, dirty: !!dirty, verdict, pass: !fails.length, skipped: skips.map((s) => s.name), date }, null, 2));
   console.log(`\n${verdict}: ${steps.length - fails.length - skips.length} passed, ${fails.length} failed, ${skips.length} skipped. Summary: .verify/summary.md; logs: .verify/logs/`);

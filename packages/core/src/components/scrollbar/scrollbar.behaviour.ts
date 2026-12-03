@@ -236,7 +236,7 @@ const blockish = new Set(["block", "flow-root", "list-item"]);
 export function scrollbars(root: Document | Element = document) {
   const found: Element[] = [];
   const list: HTMLElement[] = root instanceof Element && root.matches(HOSTS) ? [root as HTMLElement] : [];
-  list.push(...(root.querySelectorAll ? root.querySelectorAll<HTMLElement>(HOSTS) : []));
+  list.push(...root.querySelectorAll<HTMLElement>(HOSTS));
   for (const el of list) {
     if (hosts.has(el) || optedOut(el) || el.closest("[data-clio-scrollbars=native]")) continue;
     const cs = getComputedStyle(el);

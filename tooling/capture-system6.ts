@@ -27,7 +27,7 @@ const t0 = Date.now();
 for (;;) {
   await page.waitForTimeout(3000);
   const ok = await page.evaluate(() => {
-    const c = document.querySelector("canvas")!; if (!c) return false;
+    const c = document.querySelector("canvas"); if (!c) return false;
     const d = c.getContext("2d")!.getImageData(0, 0, c.width, 22).data;
     let w = 0, b = 0;
     for (let x = 0; x < c.width; x++) { if (d[(5 * c.width + x) * 4] > 200) w++; if (d[(19 * c.width + x) * 4] < 50) b++; }
@@ -43,7 +43,7 @@ const at = (x: number, y: number): [number, number] => [box.x + x + 0.5, box.y +
 const wait = (ms: number) => page.waitForTimeout(ms);
 const move = async (x: number, y: number) => { await page.mouse.move(...at(x, y), { steps: 4 }); await wait(150); };
 const click = async (x: number, y: number) => { await move(x, y); await page.mouse.down(); await wait(120); await page.mouse.up(); await wait(400); };
-const cmd = async (k: string, _ignoredMs?: number) => { await page.keyboard.down("Meta"); await wait(150); await page.keyboard.press(k); await wait(150); await page.keyboard.up("Meta"); await wait(3000); };
+const cmd = async (k: string) => { await page.keyboard.down("Meta"); await wait(150); await page.keyboard.press(k); await wait(150); await page.keyboard.up("Meta"); await wait(3000); };
 const dump = async (name: string) => {
   const b64 = await page.evaluate(() => document.querySelector("canvas")!.toDataURL("image/png").split(",")[1]);
   writeFileSync(join(out, `${name}.png`), Buffer.from(b64, "base64"));
@@ -80,13 +80,13 @@ await wait(12000);
 await click(67, 95); await cmd("o"); await dump("system-folder");         // active scroll bar and grow box
 await selectWelcome(); await cmd("i"); await dump("get-info");             // Locked check box
 await click(229, 57); await away(); await wait(600); await dump("get-info-checked");
-await cmd("w", 1500);
+await cmd("w");
 await move(11, 9); await page.mouse.down(); await wait(1200);
 await move(40, 100); await move(40, 140); await wait(800);
 await page.mouse.up(); await wait(6000); await dump("control-panel");      // radio buttons, edit text
 
 // TeachText: the locked document raises an alert with OK and Cancel.
-await selectWelcome(); await cmd("o", 6000); await dump("locked-alert");
+await selectWelcome(); await cmd("o"); await dump("locked-alert");
 await move(193, 167); await wait(800); await dump("button-hover");
 await page.mouse.down(); await wait(900); await dump("button-pressed");
 await away(); await page.mouse.up(); await wait(600);
@@ -105,6 +105,6 @@ await cmd("w"); await wait(2000); await click(148, 219); await wait(2500);
 await move(53, 9); await page.mouse.down(); await wait(1200);
 await move(60, 30); await move(60, 43); await wait(800);
 await page.mouse.up(); await wait(4000); await dump("open-dialog");
-await click(386, 272); await wait(1500); await cmd("q", 4000);             // Cancel, quit TeachText
+await click(386, 272); await wait(1500); await cmd("q");                   // Cancel, quit TeachText
 
 await browser.close();

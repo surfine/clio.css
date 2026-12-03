@@ -83,7 +83,7 @@ function choosePopup(li: HTMLElement) {
 }
 
 export function install(): void {
-  baseSelect = !!(window.CSS && CSS.supports && CSS.supports("appearance", "base-select")) && matchMedia("(pointer: fine)").matches;   // as the stylesheet: touch keeps the system picker
+  baseSelect = CSS.supports("appearance", "base-select") && matchMedia("(pointer: fine)").matches;   // as the stylesheet: touch keeps the system picker
   // Drawing Board's menus need their pencil shade and corner pixels, which the
   // browser's picker cannot carry: with clio.js there, the stylesheet hands those
   // pop-ups back (data-clio-popups) and clio.js draws them as it does elsewhere.

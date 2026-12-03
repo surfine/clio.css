@@ -1,4 +1,4 @@
-// Written by tooling/split-css.ts (P2), then kept by hand: which fragment segments make up each
+// Kept by hand: which fragment segments make up each
 // single-file layer, in cascade order. A new rule goes into an existing segment; a new segment
 // (a rule placed between two others of different fragments) is a new entry here.
 export const order: Record<string, [string, number][]> = {

@@ -27,7 +27,7 @@ const t0 = Date.now();
 for (;;) {
   await page.waitForTimeout(3000);
   const ok = await page.evaluate(() => {
-    const c = document.querySelector("canvas")!; if (!c) return false;
+    const c = document.querySelector("canvas"); if (!c) return false;
     const d = c.getContext("2d")!.getImageData(0, 0, c.width, 22).data;
     let w = 0, b = 0;
     for (let x = 0; x < c.width; x++) { if (d[(5 * c.width + x) * 4] > 200) w++; if (d[(19 * c.width + x) * 4] < 50) b++; }
@@ -43,7 +43,7 @@ const at = (x: number, y: number): [number, number] => [box.x + x + 0.5, box.y +
 const wait = (ms: number) => page.waitForTimeout(ms);
 const move = async (x: number, y: number) => { await page.mouse.move(...at(x, y), { steps: 4 }); await wait(150); };
 const click = async (x: number, y: number) => { await move(x, y); await page.mouse.down(); await wait(120); await page.mouse.up(); await wait(400); };
-const cmd = async (k: string, _ignoredMs?: number) => { await page.keyboard.down("Meta"); await wait(150); await page.keyboard.press(k); await wait(150); await page.keyboard.up("Meta"); await wait(3000); };
+const cmd = async (k: string) => { await page.keyboard.down("Meta"); await wait(150); await page.keyboard.press(k); await wait(150); await page.keyboard.up("Meta"); await wait(3000); };
 const dump = async (name: string) => {
   const b64 = await page.evaluate(() => document.querySelector("canvas")!.toDataURL("image/png").split(",")[1]);
   writeFileSync(join(out, `${name}.png`), Buffer.from(b64, "base64"));
@@ -77,14 +77,14 @@ const controlPanel = async (y: number, name: string) => {
   await move(18, 9); await page.mouse.down(); await wait(1200); await move(60, 100); await move(60, 150); await wait(1200);
   await move(150, 150); await move(230, 151); await wait(400); await move(230, y); await wait(700);
   await page.mouse.up(); await wait(20000); await dump(name);
-  await cmd("w", 2000);
+  await cmd("w");
 };
 await controlPanel(243, "general-controls");    // check boxes, radio buttons, group boxes
 await controlPanel(387, "numbers");             // pop-up menu, edit text, group boxes
 await click(250, 64); await wait(1000);
 // Control Panels & Extensions: active scroll bars over the inactive Infinite HD window.
-await click(100, 125); await wait(600); await cmd("o", 4000); await dump("folder-window");
-await cmd("w", 2000);
+await click(100, 125); await wait(600); await cmd("o"); await dump("folder-window");
+await cmd("w");
 // Finder copy progress: duplicate Graphics; keep the first frame with a filled bar.
 await click(100, 185); await page.keyboard.down("Meta"); await page.keyboard.press("d"); await page.keyboard.up("Meta");
 for (let i = 0; i < 80; i++) {

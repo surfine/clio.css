@@ -12,7 +12,6 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 import playwright from "playwright";
 type Engine = "chromium" | "webkit" | "firefox";
-type Box = { x: number; y: number };
 const ENGINE = (process.env.CLIO_ENGINE || "chromium") as Engine;
 
 // era, frames, the window's frame rect on the screen (left, top, width, pane height), the
@@ -53,7 +52,7 @@ for (const c of cases) {
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       if (skip(x, y)) continue;
       const i = (y * W + x) * 4, ref = A[i] !== B[i] || A[i + 1] !== B[i + 1] || A[i + 2] !== B[i + 2];
-      const j = ((y + off) * SW + x + off) * 4, clio = x + off >= 0 && S[j] > 128;
+      const j = ((y + off) * SW + x + off) * 4, clio = S[j] > 128;
       if (ref && clio) both++; else if (ref || clio) { if (ref) onlyRef++; else onlyClio++; if (odd.length < 6) odd.push(`${ref ? "mac" : "clio"} ${x},${y}`); }
     }
     return { both, onlyRef, onlyClio, odd };

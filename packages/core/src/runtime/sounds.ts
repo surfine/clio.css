@@ -27,7 +27,7 @@ const CLASS_BITS: Record<string, number> = { windows: 1, menus: 2, controls: 4, 
 const APPEARANCE_ERAS = ["drawingboard", "platinum"];
 const snd: { ctx: AudioContext | null; out: GainNode | null; sets: SoundSet[]; alerts: SoundSet[]; drag: Drag | null; muted: boolean; volume: number; alert: Record<string, string> } = { ctx: null, out: null, sets: [], alerts: [], drag: null, muted: false, volume: 1, alert: {} };
 const legacy: Record<string | symbol, unknown> = {};   // clio.sounds.alert = "beep.wav": the 0.11 interface, still honoured
-const eraOf = (el?: Element | null) => { const h = el instanceof Element ? el.closest("[data-era]") : document.documentElement.closest("[data-era]"); return (h && h.getAttribute("data-era")) || "system6"; };
+const eraOf = (el?: Element | null) => (el ?? document.documentElement).closest("[data-era]")?.getAttribute("data-era") || "system6";
 function classesOn() {
   const v = document.documentElement.getAttribute("data-clio-sounds");
   if (v == null || !v.trim()) return 15;
@@ -37,9 +37,7 @@ function classesOn() {
 const silent = () => snd.muted || document.hidden;
 function audio() {
   if (snd.ctx) return snd.ctx;
-  const AC = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!AC) return null;
-  snd.ctx = new AC();
+  snd.ctx = new AudioContext();
   snd.out = snd.ctx.createGain(); snd.out.gain.value = snd.volume; snd.out.connect(snd.ctx.destination);
   // A context made before any gesture starts suspended (autoplay policy): the first
   // press or key wakes it; the sounds that press makes then play.
@@ -75,7 +73,6 @@ function wavBuffer(ctx: AudioContext, data: ArrayBuffer, rate: number | undefine
 }
 async function use(url: string, opts: ClioSoundsUseOptions = {}) {
   const ctx = audio();
-  if (!ctx) return null;
   const base = new URL(url, document.baseURI);
   const man: Manifest = await (await fetch(base)).json();
   const files = new Map<string, AudioBuffer>();
@@ -116,7 +113,7 @@ const announceSound = (code: string, kind: string, era: string, el?: Element | n
 export function play(code: string, el?: Element | null) {
   if (typeof legacy[code] === "string") {   // the 0.11 interface: a URL per name
     if (!document.documentElement.hasAttribute("data-clio-sounds") || silent()) return;
-    try { const a = new Audio(legacy[code] as string); a.play().catch(() => {}); } catch {}
+    new Audio(legacy[code] as string).play().catch(() => {});
     return;
   }
   if (!snd.ctx || silent()) return;
@@ -149,7 +146,7 @@ export function beginDrag(code: string, el?: Element | null) {
 }
 function loopMode(mode: string) {
   const d = snd.drag; if (!d || d.mode === mode) return;
-  if (d.node) { try { d.node.src.stop(); } catch {} d.node = null; }
+  d.node?.src.stop();
   d.mode = mode; d.node = startSound(d.set, d.roles[mode], { loop: true });
 }
 export function dragMove() {
@@ -160,7 +157,7 @@ export function dragMove() {
 export function endDrag(quiet?: boolean) {
   const d = snd.drag; if (!d) return;
   snd.drag = null; clearTimeout(d.timer);
-  if (d.node) { try { d.node.src.stop(); } catch {} }
+  d.node?.src.stop();
   if (!quiet) startSound(d.set, d.roles.release);
   announceSound(d.code, "loop-stop", d.era, d.el);
 }
