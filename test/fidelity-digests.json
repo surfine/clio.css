@@ -1181,6 +1181,60 @@
       "mono": false,
       "digest": "507e142fd5d64c9aaea11de3c4e90e58054453aab6e7d761ab3eb1bf4e464ead"
     },
+    "p9-standard-file-open": {
+      "era": "platinum9",
+      "size": [
+        357,
+        179
+      ],
+      "mono": false,
+      "digest": "c984b13e588edb7c58a995ff41245e902822976c1153676167d243b296d66f1b",
+      "ink": [
+        "1,2,3,4,5,6,7,8,9",
+        "1,2,3,4,5,6,7,8,9,10,11"
+      ]
+    },
+    "p9-standard-file-save": {
+      "era": "platinum9",
+      "size": [
+        357,
+        224
+      ],
+      "mono": false,
+      "digest": "4aa2e093a009bbf316e89fb7b68052452e492552f320974a8bca1bd8080ed7cf",
+      "ink": [
+        "1,2,3,4,5,6,7,8,9",
+        "1,2,3,4,5,6,7,8,9,10,11",
+        "1,2,3,4,5,6,7,8,9",
+        "2,3,4,5,6,7,8,9,10,11,12"
+      ]
+    },
+    "db-standard-file-open": {
+      "era": "drawingboard",
+      "size": [
+        360,
+        182
+      ],
+      "mono": false,
+      "digest": "3b8b35129f7c9cc95ac3c480217fa8a963dc23727f1bab21318b1f5071ad73b1",
+      "ink": [
+        "1,2,3,4,5,6,7,8,9"
+      ]
+    },
+    "db-standard-file-save": {
+      "era": "drawingboard",
+      "size": [
+        360,
+        227
+      ],
+      "mono": false,
+      "digest": "301b366df868c2ec7a9e279681dbadffac5c31c3bdfc33f20a98e5060f73872e",
+      "ink": [
+        "1,2,3,4,5,6,7,8,9",
+        "1,2,3,4,5,6,7,8,9",
+        "2,3,4,5,6,7,8,9,10,11,12"
+      ]
+    },
     "s7-js-scroll-top": {
       "era": "system7",
       "size": [

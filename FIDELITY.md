@@ -128,6 +128,8 @@ the 800×600 colour canvas read 1:1 (`npm run capture:drawingboard`), compared i
 | db-menu-corner | 24×23 | 100.0% | 100.0% | 0.0% | 0 |
 | db-menu-corner-left | 24×23 | 100.0% | 100.0% | 0.0% | 0 |
 | db-menu-corner-top | 24×12 | 100.0% | 100.0% | 0.0% | 0 |
+| db-standard-file-open | 360×182 | 100.0% | 100.0% | 0.0% | 0 |
+| db-standard-file-save | 360×227 | 100.0% | 100.0% | 0.0% | 0 |
 | db-rdoc-title | 106×19 | 100.0% | 100.0% | 0.0% | 0 |
 | db-side-bar | 18×101 | 100.0% | 100.0% | 0.0% | 0 |
 | db-side-top | 244×9 | 100.0% | 100.0% | 0.0% | 0 |
@@ -186,6 +188,8 @@ Reference: Mac OS 9.0 running in Infinite Mac, the 800×600 colour canvas read 1
 | p9-strip-start | 29×24 | 100.0% | 100.0% | 0.0% | 0 |
 | p9-strip-handle | 18×24 | 100.0% | 100.0% | 0.0% | 0 |
 | p9-strip-collapsed | 18×24 | 100.0% | 100.0% | 0.0% | 0 |
+| p9-standard-file-open | 357×179 | 100.0% | 100.0% | 0.0% | 0 |
+| p9-standard-file-save | 357×224 | 100.0% | 100.0% | 0.0% | 0 |
 | p9-js-scroll-fixed | 15×122 | 100.0% | 100.0% | 0.0% | 0 |
 | p9-js-scroll-off-h | 359×15 | 100.0% | 100.0% | 0.0% | 0 |
 | p9-js-scroll-smart | 15×122 | 100.0% | 100.0% | 0.0% | 0 |

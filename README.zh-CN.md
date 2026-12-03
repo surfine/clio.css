@@ -6,8 +6,8 @@
 
 ```html
 <!-- 零依赖经典 Mac OS（四个年代合计 39.2 kB gzip） -->
-<link rel="stylesheet" href="https://unpkg.com/clio.css@2.1.0/dist/clio.css">
-<!-- NeXTSTEP 3.3 是独立文件：https://unpkg.com/clio.css@2.1.0/dist/clio.nextstep.css -->
+<link rel="stylesheet" href="https://unpkg.com/clio.css@2.1.1/dist/clio.css">
+<!-- NeXTSTEP 3.3 是独立文件：https://unpkg.com/clio.css@2.1.1/dist/clio.nextstep.css -->
 ```
 
 ```bash
@@ -21,7 +21,7 @@ npm install clio.css   # 0 运行时依赖；可选 clio.js、clio.css-preact、
 <html lang="en" data-era="platinum">
 <head>
   <meta charset="utf-8">
-  <link rel="stylesheet" href="https://unpkg.com/clio.css@2.1.0/dist/clio.css">
+  <link rel="stylesheet" href="https://unpkg.com/clio.css@2.1.1/dist/clio.css">
 </head>
 <body>
   <div class="window" style="width: 320px">
@@ -86,10 +86,10 @@ npm install clio.css   # 0 运行时依赖；可选 clio.js、clio.css-preact、
 
 ```html
 <!-- 1. CDN：四个经典年代，默认 System 6 -->
-<link rel="stylesheet" href="https://unpkg.com/clio.css@2.1.0/dist/clio.css">
-<!-- NeXTSTEP 是单独的文件：https://unpkg.com/clio.css@2.1.0/dist/clio.nextstep.css -->
+<link rel="stylesheet" href="https://unpkg.com/clio.css@2.1.1/dist/clio.css">
+<!-- NeXTSTEP 是单独的文件：https://unpkg.com/clio.css@2.1.1/dist/clio.nextstep.css -->
 <!-- 可选的交互（菜单、滚动条、拖动窗口）： -->
-<script src="https://unpkg.com/clio.css@2.1.0/dist/clio.js" defer></script>
+<script src="https://unpkg.com/clio.css@2.1.1/dist/clio.js" defer></script>
 ```
 
 ```js
@@ -111,7 +111,7 @@ export const App = () => (
 );
 ```
 
-jsDelivr 的地址用法相同（`https://cdn.jsdelivr.net/npm/clio.css@2.1.0/dist/clio.css`）。
+jsDelivr 的地址用法相同（`https://cdn.jsdelivr.net/npm/clio.css@2.1.1/dist/clio.css`）。
 
 | 文件 | 画什么 | 压缩后 | gzip |
 | --- | --- | ---: | ---: |
@@ -203,7 +203,7 @@ Drawing Board 用 128px 的图案画铅笔线。Mac OS 有时会根据窗口位�
 ## clio.js（可选）
 
 ```html
-<script src="https://unpkg.com/clio.css@2.1.0/dist/clio.js" defer></script>
+<script src="https://unpkg.com/clio.css@2.1.1/dist/clio.js" defer></script>
 ```
 
 没有依赖；71.9 kB，`dist/clio.min.js` 为 47.6 kB。不加载它，clio.css 也能用。作为模块使用：`import { install } from "clio.css/js.esm"; install();`（只 import 不会安装任何东西；`api` 和 `window.clio` 是同一个对象）。加载后：

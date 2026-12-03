@@ -2,13 +2,13 @@
 
 Generated from `packages/core/src/components/*/*.data.ts` by `npm run build`; edit there.
 
-Every value in clio.css 2.1.0 has a row here. Sources are paths in the AI System 6 development tree at commit `b75cd4ed` (public mirror: https://github.com/surfine/AI-System-6; some evidence folders such as `internal/` are private). The images measurements were taken from are evidence only; clio.css never ships them.
+Every value in clio.css 2.1.1 has a row here. Sources are paths in the AI System 6 development tree at commit `b75cd4ed` (public mirror: https://github.com/surfine/AI-System-6; some evidence folders such as `internal/` are private). The images measurements were taken from are evidence only; clio.css never ships them.
 
 | Status | Meaning | Rows |
 | --- | --- | ---: |
-| Measured | read from real pixels of the era | 266 |
-| Inferred | reasoned from documentation or behaviour, not measured | 55 |
-| Adapted | a deliberate departure for the web (touch, focus, contrast) | 54 |
+| Measured | read from real pixels of the era | 271 |
+| Inferred | reasoned from documentation or behaviour, not measured | 53 |
+| Adapted | a deliberate departure for the web (touch, focus, contrast) | 56 |
 | Third-party | art or font from a named, licensed project | 4 |
 
 Pixel check: `npm run fidelity` renders specimens of all five eras and compares them with captures of each era (FIDELITY.md; it needs the author's AI System 6 checkout). `npm run fidelity:public` needs no private files: it compares the renders with the reference digests in test/fidelity-digests.json.
@@ -370,8 +370,13 @@ Pixel check: `npm run fidelity` renders specimens of all five eras and compares 
 | Standard File dialog | Classic eras | The folder, document and disk icons | Adapted | `clio.css` — drawn here at the measured sizes and places (12x9, 9x12, 16x6); not Apple's icons |
 | Standard File dialog | Classic eras | The pop-up's width follows its label and is centred by the browser, where the Mac rounded down: it can sit 1px apart | Adapted | `clio.css` — the frames' pop-ups against the rendered ones |
 | Standard File dialog | Classic eras | The dialog grows when its markup holds more than the Mac's (New and the option in System 6) | Adapted | `clio.css` — min-height in place of the fixed size |
-| Standard File dialog | Platinum | System 7's layout in Platinum's controls, with a plain grey rule | Inferred | `clio.css` — Mac OS 8 and 9 still drew Standard File for older programs; not captured |
-| Standard File dialog | Drawing Board | The same as Platinum | Inferred | `clio.css` — not captured |
+| Standard File dialog | Classic eras | The disk's name keeps 1px on its right, so negative tracking does not clip the last letter | Adapted | `clio.css` — Charcoal's D reaches its advance's edge; overflow: hidden would cut it |
+| Standard File dialog | Platinum | Open dialog 356x178, Save 356x223: System 7's layout to the pixel (content coordinates as above) in a frame 2px thinner, so the content starts 6px inside the outline | Measured | `clio.css capture, Mac OS 9.0 in Infinite Mac (tooling/capture-platinum.ts), frames sf-open and sf-save (Stickies' Import Text and Export Text, which still call Standard File in Mac OS 9)` — positions read from the frames' pixels; masked compare 0 px (p9-standard-file-open, -save); text on white compared by rows, as clio.css blends Charcoal one level lighter there |
+| Standard File dialog | Platinum | The frame: a 1px black outline, a #bbbbbb top and left line and a #555555 bottom and right line inside it, a #999999 bottom and right line inside that, white within, and a 1px black shadow that starts 2px from the far corners | Measured | `clio.css capture, Mac OS 9.0 in Infinite Mac (tooling/capture-platinum.ts), frames sf-open and sf-save` — the bevel's two far corner pixels (#bbbbbb past each #999999 line) are not drawn |
+| Standard File dialog | Platinum | The rule alternates #7d7d7d and #808080; the list, the name field and the 19px pop-up are framed by Standard File itself (1px of black, no bevel); the disk's name is condensed (letter-spacing -1px); New's label starts 15px inside its button | Measured | `clio.css capture, Mac OS 9.0 in Infinite Mac (tooling/capture-platinum.ts), frames sf-open and sf-save` — colours and positions read from the frames' pixels |
+| Standard File dialog | Drawing Board | Open dialog 352x174, Save 352x219: System 7's layout to the pixel inside the modal frame's outline, 4px from it, on white; the pop-up, the buttons and the check box are the theme's, the list, the field and their text Standard File's own (black, framed in 1px of black) | Measured | `clio.css capture, Mac OS 8.5 with the 8.5b6 Drawing Board theme in Infinite Mac (tooling/capture-drawingboard.ts), frames sf-open and sf-save (Stickies' Import Text and Export Text)` — positions and colours read from the frames' pixels; masked compare 0 px (db-standard-file-open, -save) |
+| Standard File dialog | Drawing Board | The rule alternates #7d7d7d and #808080 as in Platinum; the 14x11 check box sits 1px higher than Platinum's and its label 3px after it; New's label starts 15px inside its button | Measured | `clio.css capture, Mac OS 8.5 with the 8.5b6 Drawing Board theme in Infinite Mac (tooling/capture-drawingboard.ts), frame sf-save` — colours and positions read from the frame's pixels |
+| Standard File dialog | Drawing Board | New has no folder icon beside its label | Adapted | `clio.css` — Drawing Board's button frames take both pseudo-elements; Mac OS 8.5 draws a folder after the label |
 | Type and tokens | System 7 | System 7 keeps System 6's fonts: Clio Sans '84 for chrome, Clio Text '84 for text | Measured | `clio.css capture, System 7.5.3 in Infinite Mac (npm run capture:system7), title bar text` — the title Infinite HD matches pixel for pixel |
 | Type and tokens | System 6 | Chrome text is Clio Sans '84: Chicago 12 rebuilt pixel for pixel (104 Key Caps characters, space, \|, ⌘ and ✓), ascent 11, descent 3, drawn without antialiasing | Measured | `clio.css capture, System 6.0.8 Key Caps (npm run capture:keycaps → tooling/extract-glyphs.py → fonts-src/clio-sans-84.txt)` — title bar 100% and default OK button 99.7% identical to the real screen |
 | Type and tokens | System 6 | Application text is Clio Text '84 (Geneva 12) and small text Clio Text '84 9 (Geneva 9: info line, icon names, status), rebuilt the same way and drawn without antialiasing | Measured | `clio.css capture, System 6.0.8 Key Caps (Geneva 12) and Get Info comments (Geneva 9) → fonts-src/clio-text-84.txt, clio-text-84-9.txt` — TeachText's first line and the Finder info line are 100% identical to the real screen |

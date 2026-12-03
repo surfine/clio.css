@@ -1,26 +1,30 @@
-/* Standard File under the Appearance Manager (Mac OS 8 and 9 still drew it for older
-   programs): System 7's layout in the era's own controls, not captured. */
+/* Standard File under the Appearance Manager (Stickies' Import and Export Text in Mac OS 9.0,
+   frames platinum9/sf-open and sf-save; Mac OS 8.5 in Drawing Board, frames drawingboard/
+   sf-open and sf-save): System 7's layout in the era's own controls, on white, in a frame
+   2px thinner than System 7's (Drawing Board's: 4px), so the dialog is 4px (8px) smaller and
+   its content sits that much nearer the outline. */
 :is([data-era="platinum"], [data-era="drawingboard"]) .standard-file {
-  --sf-w: 360px;
-  --sf-h: 182px;
-  --sf-pad: 13px 0 8px 19px;
+  --sf-w: 356px;
+  --sf-h: 178px;
+  --sf-pad: 11px 0 8px 17px;
   --sf-list-w: 218px;
   --sf-list-h: 128px;
   --sf-row: 18px;
   --sf-li-pad: 21px;
-  --sf-popup-gap: 5px;
+  --sf-popup-gap: 4px;
   --sf-popup-pad: 23px;
   --sf-popup-right: 28px;
   --sf-popup-icon: var(--sf-folder) 4px 3px / 12px 9px no-repeat;
   --sf-side-gap: 5px;
   --sf-disk-top: 2px;
+  --sf-disk-tracking: -1px;
   --sf-frame: var(--clio-button-frame);
   --sf-button-w: 80px;
   --sf-button-h: 20px;
   --sf-button-in: 17px;
   --sf-first: 8px;
   --sf-step: 8px;
-  --sf-rule: linear-gradient(#888888, #888888);
+  --sf-rule: repeating-linear-gradient(90deg, #7d7d7d 0 1px, #808080 1px 2px);
   --sf-rule-w: 82px;
   --sf-rule-x: 16px;
   --sf-rule-before: 11px;
@@ -31,13 +35,30 @@
   --sf-cancel-gap: 0px;
   --sf-ring: visible;
   --sf-prompt-x: 4px;
+  --sf-new-pad: 13px;
+  --clio-dialog-bg: #ffffff;
+  /* Standard File draws its own list, field and pop-up: a plain 1px frame, a 19px pop-up. */
+  --clio-popup-height: 19px;
+  --clio-list-border: 1px solid #000000;
+  --clio-list-shadow: none;
+  --clio-field-border: 1px solid #000000;
+  --clio-field-shadow: none;
+  /* Platinum's frame: the outline, a 2px bevel and a shadow that leaves the far corners. */
+  --clio-modal-frame:
+    inset 1px 1px 0 #bbbbbb,
+    inset -1px -1px 0 #555555,
+    inset -2px -2px 0 #999999,
+    1px 2px 0 -1px #000000,
+    2px 1px 0 -1px #000000,
+    2px 2px 0 -1px #000000;
 }
 
 :is([data-era="platinum"], [data-era="drawingboard"]) .standard-file:has(> .sf-browse > input[type="text"]) {
-  --sf-h: 227px;
+  --sf-h: 223px;
   --sf-list-h: 92px;
   --sf-rule-w: 84px;
   --sf-rule-x: 15px;
+  --sf-rule-phase: 1px;
   --sf-rule-after: 10px;
   --sf-prompt-top: 15px;
   --sf-field-top: 2px;

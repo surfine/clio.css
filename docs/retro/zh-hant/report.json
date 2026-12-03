@@ -154,17 +154,17 @@
  {
   "page": "index.html",
   "segs": 17,
-  "gifBytes": 43408,
+  "gifBytes": 43402,
   "html": 9203,
-  "total": 55611,
+  "total": 55605,
   "imgs": 13
  },
  {
   "page": "index_2.html",
   "segs": 13,
-  "gifBytes": 30551,
+  "gifBytes": 30559,
   "html": 8359,
-  "total": 41910,
+  "total": 41918,
   "imgs": 8
  },
  {
@@ -330,18 +330,18 @@
  {
   "page": "standard-file.html",
   "segs": 11,
-  "gifBytes": 18293,
+  "gifBytes": 18290,
   "html": 7385,
-  "total": 28678,
+  "total": 28675,
   "imgs": 8
  },
  {
   "page": "standard-file_2.html",
   "segs": 1,
-  "gifBytes": 32893,
-  "html": 4315,
-  "total": 40208,
-  "imgs": 7
+  "gifBytes": 54843,
+  "html": 4652,
+  "total": 62495,
+  "imgs": 9
  },
  {
   "page": "tabs.html",

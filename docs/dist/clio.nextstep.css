@@ -1,4 +1,4 @@
-/*! clio.css 2.1.0 (NeXTSTEP) | MIT | https://clio-css.aaronlau.me/
+/*! clio.css 2.1.1 (NeXTSTEP) | MIT | https://clio-css.aaronlau.me/
  * clio.css draws five eras: System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum and NeXTSTEP 3.3.
  * This file: NeXTSTEP 3.3 only: windows, menus, controls, scrollers, browser and dock.
  * Every value is measured, inferred or adapted; see EVIDENCE.md.
@@ -2941,6 +2941,7 @@
   --sf-prompt-x: 1px;
   --sf-field-top: 2px;
   --sf-option-top: 13px;
+  --sf-new-pad: 12px;
   --sf-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E");
   --sf-document: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E");
   --sf-drive: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E");
@@ -3079,7 +3080,8 @@
   box-sizing: border-box;
   max-width: 100%;
   margin-top: var(--sf-disk-top);
-  padding-left: 19px;
+  /* 1px on the right keeps the last letter's ink, which the tracking pulls past its advance. */
+  padding: 0 1px 0 19px;
   overflow: hidden;
   letter-spacing: var(--sf-disk-tracking);
   line-height: 16px;
@@ -3135,7 +3137,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  padding-left: 12px;
+  padding-left: var(--sf-new-pad);
 }
 
 :where(.standard-file) > :where(.sf-side) > :where(.sf-new-folder)::after {

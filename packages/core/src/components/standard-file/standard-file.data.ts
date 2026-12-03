@@ -12,6 +12,8 @@ const side = (extra: string, action: string) => `<div class="sf-side">
 
 const S6 = "clio.css capture, System 6.0.8 in Infinite Mac (tooling/capture-system6.ts)";
 const S7 = "clio.css capture, System 7.5.3 in Infinite Mac (tooling/capture-system7.ts)";
+const P9 = "clio.css capture, Mac OS 9.0 in Infinite Mac (tooling/capture-platinum.ts)";
+const DB = "clio.css capture, Mac OS 8.5 with the 8.5b6 Drawing Board theme in Infinite Mac (tooling/capture-drawingboard.ts)";
 
 const component: Component = {
   id: "standard-file",
@@ -63,8 +65,13 @@ const component: Component = {
     { era: "both", claim: "The folder, document and disk icons", status: "adapted", source: "clio.css", upstream: "drawn here at the measured sizes and places (12x9, 9x12, 16x6); not Apple's icons" },
     { era: "both", claim: "The pop-up's width follows its label and is centred by the browser, where the Mac rounded down: it can sit 1px apart", status: "adapted", source: "clio.css", upstream: "the frames' pop-ups against the rendered ones" },
     { era: "both", claim: "The dialog grows when its markup holds more than the Mac's (New and the option in System 6)", status: "adapted", source: "clio.css", upstream: "min-height in place of the fixed size" },
-    { era: "platinum", claim: "System 7's layout in Platinum's controls, with a plain grey rule", status: "inferred", source: "clio.css", upstream: "Mac OS 8 and 9 still drew Standard File for older programs; not captured" },
-    { era: "drawingboard", claim: "The same as Platinum", status: "inferred", source: "clio.css", upstream: "not captured" },
+    { era: "both", claim: "The disk's name keeps 1px on its right, so negative tracking does not clip the last letter", status: "adapted", source: "clio.css", upstream: "Charcoal's D reaches its advance's edge; overflow: hidden would cut it" },
+    { era: "platinum", claim: "Open dialog 356x178, Save 356x223: System 7's layout to the pixel (content coordinates as above) in a frame 2px thinner, so the content starts 6px inside the outline", status: "measured", source: `${P9}, frames sf-open and sf-save (Stickies' Import Text and Export Text, which still call Standard File in Mac OS 9)`, upstream: "positions read from the frames' pixels; masked compare 0 px (p9-standard-file-open, -save); text on white compared by rows, as clio.css blends Charcoal one level lighter there" },
+    { era: "platinum", claim: "The frame: a 1px black outline, a #bbbbbb top and left line and a #555555 bottom and right line inside it, a #999999 bottom and right line inside that, white within, and a 1px black shadow that starts 2px from the far corners", status: "measured", source: `${P9}, frames sf-open and sf-save`, upstream: "the bevel's two far corner pixels (#bbbbbb past each #999999 line) are not drawn" },
+    { era: "platinum", claim: "The rule alternates #7d7d7d and #808080; the list, the name field and the 19px pop-up are framed by Standard File itself (1px of black, no bevel); the disk's name is condensed (letter-spacing -1px); New's label starts 15px inside its button", status: "measured", source: `${P9}, frames sf-open and sf-save`, upstream: "colours and positions read from the frames' pixels" },
+    { era: "drawingboard", claim: "Open dialog 352x174, Save 352x219: System 7's layout to the pixel inside the modal frame's outline, 4px from it, on white; the pop-up, the buttons and the check box are the theme's, the list, the field and their text Standard File's own (black, framed in 1px of black)", status: "measured", source: `${DB}, frames sf-open and sf-save (Stickies' Import Text and Export Text)`, upstream: "positions and colours read from the frames' pixels; masked compare 0 px (db-standard-file-open, -save)" },
+    { era: "drawingboard", claim: "The rule alternates #7d7d7d and #808080 as in Platinum; the 14x11 check box sits 1px higher than Platinum's and its label 3px after it; New's label starts 15px inside its button", status: "measured", source: `${DB}, frame sf-save`, upstream: "colours and positions read from the frame's pixels" },
+    { era: "drawingboard", claim: "New has no folder icon beside its label", status: "adapted", source: "clio.css", upstream: "Drawing Board's button frames take both pseudo-elements; Mac OS 8.5 draws a folder after the label" },
   ],
 };
 

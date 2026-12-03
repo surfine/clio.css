@@ -1,9 +1,44 @@
-/* Drawing Board draws its button frames in ::after: New keeps its label alone. */
-[data-era="drawingboard"] .standard-file > .sf-side > .sf-new-folder {
-  justify-content: center;
-  padding-left: 0;
+/* Drawing Board (frames drawingboard/sf-open and sf-save): the modal frame's outline is the
+   dialog's edge, 4px nearer the content than System 7's, on white rather than the paper. */
+[data-era="drawingboard"] .standard-file {
+  --sf-w: 352px;
+  --sf-h: 174px;
+  --sf-pad: 9px 0 8px 15px;
+  --clio-modal-frame: none;
 }
 
+[data-era="drawingboard"] .standard-file:has(> .sf-browse > input[type="text"]) {
+  --sf-h: 219px;
+}
+
+/* Over the modal frame's paper (its rule names dialog.modal, one element more): white, and
+   Standard File's own text (the list, the disk's name, the field) in black, not the theme's
+   pencil. The list and the field are Standard File's own, framed in 1px of black. */
+[data-era="drawingboard"] .modal-dialog.standard-file {
+  background: #ffffff;
+  color: #000000;
+}
+
+[data-era="drawingboard"] .standard-file > .sf-browse > .listbox {
+  padding: 0;
+}
+
+[data-era="drawingboard"] .standard-file > .sf-browse > input[type="text"] {
+  border-image: none;
+  background: #ffffff;
+  color: #000000;
+}
+
+/* The check box's picture is 14x11: it sits 1px higher, its label 1px nearer. */
+[data-era="drawingboard"] .standard-file > .sf-browse > .sf-option {
+  gap: 3px;
+}
+
+[data-era="drawingboard"] .standard-file > .sf-browse > .sf-option > input {
+  margin-top: -1px;
+}
+
+/* Drawing Board draws its button frames in ::after: New keeps its label alone. */
 [data-era="drawingboard"] .standard-file > .sf-side > .sf-new-folder::after {
   width: auto;
   height: auto;

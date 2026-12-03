@@ -408,6 +408,45 @@ specimens.push(
   P9("p9-strip-collapsed", `<div style="padding:12px;background:#9999cc">${strip(" is-collapsed", "strip")}</div>`, [0, 0, 18, 24], "strip-collapsed", [0, 576, 18, 24]),
 );
 
+// Standard File under the Appearance Manager (Stickies' Import and Export Text): Mac OS 9.0,
+// frames platinum9/sf-open and sf-save, and Mac OS 8.5 in Drawing Board, frames
+// drawingboard/sf-open and sf-save. Masked as in System 7: the pop-up, the icons (drawn by
+// clio.css), the list (aliases' italic names, the scroll bar the Mac leaves empty or sizes
+// to its own count), the selected name, what lies behind the frame's corners; in Platinum,
+// the bevel's two far corner pixels (one #bbbbbb pixel past each #999999 line); in Drawing
+// Board, the dimmed Eject (its pens do not dim in clio.css), the default ring's right end
+// and the pixel where Desktop's "p" meets the hatch. Text on white is in ink boxes: clio.css
+// blends Charcoal's levels one step lighter there. Rows are [class, name, dimmed?]; the
+// first Open row is chosen.
+const sf = (id: string, action: string, rows: [string, string, boolean?][], save = ""): string => `<div class="modal-dialog standard-file" id="s" role="dialog" aria-label="${action}">
+  <div class="sf-browse">
+    <select aria-label="Folder"><option>Apple Menu Items</option></select>
+    <ul class="listbox clio-scroll" role="listbox" aria-label="Files">
+${rows.map(([cls, name, dim], i) => `      <li role="option" class="sf-${cls}"${dim ? ' aria-disabled="true"' : ""}${!save && i === 0 ? ' aria-selected="true"' : ""}>${name}</li>`).join("\n")}
+    </ul>${save && `
+    <label for="${id}-name">Save the text of this note as:</label>
+    <input type="text" id="${id}-name" value="${save}">
+    <label class="sf-option"><input type="checkbox"> Save As Stationery</label>`}
+  </div>
+  <div class="sf-side">
+    <span class="sf-disk">Macintosh HD</span>
+    <button disabled>Eject</button>
+    <button>Desktop</button>${save && `
+    <button class="sf-new-folder">New</button>`}
+    <hr class="separator">
+    <button>Cancel</button>
+    <button class="default">${action}</button>
+  </div>
+</div>`;
+const p9Save: [string, string, boolean?][] = [["document", "Apple System Profiler", true], ["document", "Calculator", true], ["document", "Chooser", true], ["folder", "Control Panels"], ["folder", "Favorites"]];
+const dbSave: [string, string, boolean?][] = [["document", "Apple FM Radio", true], ["document", "Apple System Profiler", true], ["document", "Apple Video Player", true], ["document", "AppleCD Audio Player", true], ["folder", "Automated Tasks"]];
+specimens.push(
+  { ...P9("p9-standard-file-open", sf("p9o", "Open", [["folder", "Control Panels"], ["folder", "Favorites"], ["folder", "Recent Applications"]]), [0, 0, 357, 179], "sf-open", [221, 100, 357, 179]), mask: [[42, 12, 170, 19], [19, 36, 15, 128], [34, 36, 185, 128], [220, 35, 15, 129], [241, 18, 16, 8], [353, 2, 1, 1], [2, 175, 1, 1], [356, 0, 1, 2], [0, 178, 2, 1]], ink: [[258, 16, 78, 11], [286, 42, 30, 14]] },
+  { ...P9("p9-standard-file-save", sf("p9s", "Save", p9Save, "Welcome to Infinite Macintosh!"), [0, 0, 357, 224], "sf-save", [221, 95, 357, 224]), mask: [[42, 12, 170, 19], [19, 36, 216, 90], [241, 18, 16, 8], [303, 96, 22, 16], [21, 163, 212, 16], [353, 2, 1, 1], [2, 220, 1, 1], [356, 0, 1, 2], [0, 223, 2, 1]], ink: [[258, 16, 78, 11], [286, 42, 30, 14], [22, 144, 180, 12], [38, 196, 122, 14]] },
+  { ...DB("db-standard-file-open", sf("dbo", "Open", [["folder", "Automated Tasks"], ["folder", "Control Panels"], ["folder", "Favorites"], ["folder", "Internet Access"], ["folder", "Recent Applications"], ["folder", "Recent Documents"]]), [-1, 0, 360, 182], "sf-open", [221, 107, 360, 182]), mask: [[41, 9, 172, 20], [18, 34, 15, 128], [33, 34, 185, 128], [218, 32, 17, 131], [239, 15, 18, 9], [255, 34, 86, 27], [317, 77, 1, 2], [335, 135, 7, 30], [0, 174, 8, 8], [353, 0, 7, 7]], ink: [[257, 14, 80, 12]] },
+  { ...DB("db-standard-file-save", sf("dbs", "Save", dbSave, "# CHANGELOG"), [-1, 0, 360, 227], "sf-save", [221, 102, 360, 227]), mask: [[41, 9, 172, 20], [18, 33, 217, 92], [239, 15, 18, 9], [255, 34, 86, 27], [300, 94, 22, 17], [317, 77, 1, 2], [20, 160, 212, 17], [335, 160, 7, 30], [0, 219, 8, 8], [353, 0, 7, 7]], ink: [[257, 14, 80, 12], [20, 142, 180, 12], [38, 194, 122, 14]] },
+);
+
 // clio.js scroll bars (fixed-size scroll box, Smart Scrolling): Finder windows in
 // System 7.5.3 and Mac OS 9.0, frames hig/*/finder-scroll*.
 const jsScroll = (h: number, extra = ""): string => `<div class="clio-scroll" id="s" ${extra} style="width:200px;height:${h}px;overflow-x:hidden;overflow-y:scroll;background:#fff"><div style="height:4000px"></div></div>`;

@@ -1,6 +1,6 @@
 // Captures Mac OS 9.0 (Platinum) from Infinite Mac: Finder windows and menus,
-// the Control Strip in all its states, and the Appearance, Date & Time,
-// General Controls and Energy Saver control panels. The 800x600 canvas is read
+// the Control Strip in all its states, the Appearance, Date & Time, General
+// Controls and Energy Saver control panels, and Standard File (Stickies). The 800x600 canvas is read
 // pixel for pixel.
 //
 //   npm run capture:platinum   -> .fidelity/platinum9/*.png (git-ignored)
@@ -80,4 +80,14 @@ await panel(211); await away(); await dump("energy-saver");
 await page.keyboard.press("Enter"); await wait(1500); await cmd("q");
 await click(356, 110); await wait(600); await page.keyboard.down("Meta"); await page.keyboard.press("d"); await page.keyboard.up("Meta");
 for (let i = 0; i < 6; i++) { await wait(500); await dump(`copy-progress-${i}`); }
+await wait(10000);
+// 3. Standard File: Stickies (Apple menu, y=230) still calls it in Mac OS 9 for File >
+// Import Text… and Export Text…, where most programs draw Navigation Services; Esc cancels each.
+await click(18, 9); await wait(1500); await click(72, 230); await wait(8000);
+const fileItem = async (y: number, name: string) => {
+  await click(52, 9); await wait(1200); await click(98, y); await wait(5000); await away(); await wait(500); await dump(name);
+  await page.keyboard.press("Escape"); await wait(2500);
+};
+await fileItem(87, "sf-open");
+await fileItem(103, "sf-save");
 await browser.close();

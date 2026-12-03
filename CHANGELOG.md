@@ -1,12 +1,22 @@
 # Changelog
 
-## 2.1.1 (unreleased)
+## 2.1.1 (2026-12-04)
 
 - **NeXTSTEP attention panels with an `aria-label`** keep their title bar empty, as NeXTSTEP
   drew it. The label showed twice: in the title bar and as the panel's large title.
 - **The alert example** now has `aria-label="Save"`, so in NeXTSTEP it shows its title. Without
   a label, the space above the groove stayed blank.
 - **Docs site in NeXTSTEP:** the language menu (English) lines up with the other menus.
+- **Standard File dialog in Platinum and Drawing Board** (`.standard-file`) is now measured
+  from Mac OS 9.0 and Mac OS 8.5, where Stickies still opens it, instead of copying System 7.
+  Both eras draw the dialog on white in a thinner frame, so it is 4px smaller in Platinum
+  (356×178, Save 356×223) and 8px smaller in Drawing Board (352×174, Save 352×219). The pop-up
+  is 19px tall, the list and the name field have a plain 1px black frame, and the rule
+  between the buttons is an even mid grey. In Drawing Board the list, the name field and the
+  disk's name are black on white, not on the theme's paper. Drawing Board's New button still
+  shows no folder icon.
+- **Standard File's disk name** no longer loses the right edge of its last letter when the
+  name is condensed.
 
 ## 2.1.0 (2026-12-04)
 

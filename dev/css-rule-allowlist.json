@@ -2364,13 +2364,6 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ":where(.standard-file) { --sf-w: 364px; --sf-h: 216px; --sf-pad: 24px 0 8px 19px; --sf-list-w: 218px; --sf-list-h: 146px; --sf-row: 16px; --sf-li-pad: 22px; --sf-popup-gap: 4px; --sf-popup-pad: 22px; --sf-popup-right: 3px; --sf-popup-icon: var(--sf-drive) 4px 5px / 16px 6px no-repeat; --sf-side-gap: 6px; --sf-disk-top: 22px; --sf-disk-tracking: 0; --sf-frame: var(--clio-art-frame-s6-button-18); --sf-button-w: 80px; --sf-button-h: 18px; --sf-button-in: 20px; --sf-first: 13px; --sf-step: 7px; --sf-rule: repeating-linear-gradient(90deg, var(--clio-ink) 0 1px, transparent 1px 2px); --sf-rule-w: 87px; --sf-rule-x: 16px; --sf-rule-phase: 0px; --sf-rule-before: 13px; --sf-rule-after: 13px; --sf-default-order: 1; --sf-default-gap: 0px; --sf-cancel-order: 2; --sf-cancel-gap: var(--sf-step); --sf-ring: hidden; --sf-prompt-top: 9px; --sf-prompt-x: 1px; --sf-field-top: 2px; --sf-option-top: 13px; --sf-folder: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\"); --sf-document: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\"); --sf-drive: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\"); display: flex; align-items: flex-start; box-sizing: border-box; width: var(--sf-w); min-height: var(--sf-h); padding: var(--sf-pad); font-family: var(--clio-font-chrome);",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.css",
-      "change": "added",
       "rule": ":where(.standard-file:has(> .sf-browse > input[type=\"text\"])) { --sf-w: 320px; --sf-h: 200px; --sf-pad: 14px 8px 8px 21px; --sf-list-w: 183px; --sf-list-h: 98px; --sf-side-gap: 1px; --sf-button-w: 70px; --sf-first: 11px; --sf-step: 8px; --sf-rule: none; --sf-rule-before: 15px; --sf-rule-after: 16px;",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -2476,13 +2469,6 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-disk) { display: block; position: relative; box-sizing: border-box; max-width: 100%; margin-top: var(--sf-disk-top); padding-left: 19px; overflow: hidden; letter-spacing: var(--sf-disk-tracking); line-height: 16px; white-space: nowrap; text-overflow: ellipsis;",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.css",
-      "change": "added",
       "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-disk)::before { --sf-icon: var(--sf-drive); top: 5px; left: 0; width: 16px; height: 6px;",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -2532,13 +2518,6 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ".standard-file > .sf-side > .sf-new-folder { display: inline-flex; align-items: center; justify-content: flex-start; padding-left: 12px;",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.css",
-      "change": "added",
       "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-new-folder)::after { --sf-icon: var(--sf-folder); position: static; width: 12px; height: 9px; margin-left: 10px;",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -2554,27 +2533,6 @@
       "file": "clio.css",
       "change": "added",
       "rule": "[data-era=\"system7\"] .standard-file:has(> .sf-browse > input[type=\"text\"]) { --sf-h: 227px; --sf-list-h: 92px; --sf-rule-w: 84px; --sf-rule-x: 15px; --sf-rule-phase: 1px; --sf-rule-after: 10px; --sf-prompt-top: 15px; --sf-field-top: 2px; --sf-option-top: 13px;",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.css",
-      "change": "added",
-      "rule": ":is([data-era=\"platinum\"], [data-era=\"drawingboard\"]) .standard-file { --sf-w: 360px; --sf-h: 182px; --sf-pad: 13px 0 8px 19px; --sf-list-w: 218px; --sf-list-h: 128px; --sf-row: 18px; --sf-li-pad: 21px; --sf-popup-gap: 5px; --sf-popup-pad: 23px; --sf-popup-right: 28px; --sf-popup-icon: var(--sf-folder) 4px 3px / 12px 9px no-repeat; --sf-side-gap: 5px; --sf-disk-top: 2px; --sf-frame: var(--clio-button-frame); --sf-button-w: 80px; --sf-button-h: 20px; --sf-button-in: 17px; --sf-first: 8px; --sf-step: 8px; --sf-rule: linear-gradient(#888888, #888888); --sf-rule-w: 82px; --sf-rule-x: 16px; --sf-rule-before: 11px; --sf-rule-after: 12px; --sf-default-order: 0; --sf-default-gap: 11px; --sf-cancel-order: 0; --sf-cancel-gap: 0px; --sf-ring: visible; --sf-prompt-x: 4px;",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.css",
-      "change": "added",
-      "rule": ":is([data-era=\"platinum\"], [data-era=\"drawingboard\"]) .standard-file:has(> .sf-browse > input[type=\"text\"]) { --sf-h: 227px; --sf-list-h: 92px; --sf-rule-w: 84px; --sf-rule-x: 15px; --sf-rule-after: 10px; --sf-prompt-top: 15px; --sf-field-top: 2px; --sf-option-top: 13px;",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.css",
-      "change": "added",
-      "rule": "[data-era=\"drawingboard\"] .standard-file > .sf-side > .sf-new-folder { justify-content: center; padding-left: 0;",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
     },
@@ -2609,13 +2567,6 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ":where(.standard-file) { --sf-w: 364px; --sf-h: 216px; --sf-pad: 24px 0 8px 19px; --sf-list-w: 218px; --sf-list-h: 146px; --sf-row: 16px; --sf-li-pad: 22px; --sf-popup-gap: 4px; --sf-popup-pad: 22px; --sf-popup-right: 3px; --sf-popup-icon: var(--sf-drive) 4px 5px / 16px 6px no-repeat; --sf-side-gap: 6px; --sf-disk-top: 22px; --sf-disk-tracking: 0; --sf-frame: var(--clio-art-frame-s6-button-18); --sf-button-w: 80px; --sf-button-h: 18px; --sf-button-in: 20px; --sf-first: 13px; --sf-step: 7px; --sf-rule: repeating-linear-gradient(90deg, var(--clio-ink) 0 1px, transparent 1px 2px); --sf-rule-w: 87px; --sf-rule-x: 16px; --sf-rule-phase: 0px; --sf-rule-before: 13px; --sf-rule-after: 13px; --sf-default-order: 1; --sf-default-gap: 0px; --sf-cancel-order: 2; --sf-cancel-gap: var(--sf-step); --sf-ring: hidden; --sf-prompt-top: 9px; --sf-prompt-x: 1px; --sf-field-top: 2px; --sf-option-top: 13px; --sf-folder: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\"); --sf-document: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\"); --sf-drive: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\"); display: flex; align-items: flex-start; box-sizing: border-box; width: var(--sf-w); min-height: var(--sf-h); padding: var(--sf-pad); font-family: var(--clio-font-chrome);",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.drawingboard.css",
-      "change": "added",
       "rule": ":where(.standard-file:has(> .sf-browse > input[type=\"text\"])) { --sf-w: 320px; --sf-h: 200px; --sf-pad: 14px 8px 8px 21px; --sf-list-w: 183px; --sf-list-h: 98px; --sf-side-gap: 1px; --sf-button-w: 70px; --sf-first: 11px; --sf-step: 8px; --sf-rule: none; --sf-rule-before: 15px; --sf-rule-after: 16px;",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -2721,13 +2672,6 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-disk) { display: block; position: relative; box-sizing: border-box; max-width: 100%; margin-top: var(--sf-disk-top); padding-left: 19px; overflow: hidden; letter-spacing: var(--sf-disk-tracking); line-height: 16px; white-space: nowrap; text-overflow: ellipsis;",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.drawingboard.css",
-      "change": "added",
       "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-disk)::before { --sf-icon: var(--sf-drive); top: 5px; left: 0; width: 16px; height: 6px;",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -2777,36 +2721,8 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ".standard-file > .sf-side > .sf-new-folder { display: inline-flex; align-items: center; justify-content: flex-start; padding-left: 12px;",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.drawingboard.css",
-      "change": "added",
       "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-new-folder)::after { --sf-icon: var(--sf-folder); position: static; width: 12px; height: 9px; margin-left: 10px;",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.drawingboard.css",
-      "change": "added",
-      "rule": ":root .standard-file { --sf-w: 360px; --sf-h: 182px; --sf-pad: 13px 0 8px 19px; --sf-list-w: 218px; --sf-list-h: 128px; --sf-row: 18px; --sf-li-pad: 21px; --sf-popup-gap: 5px; --sf-popup-pad: 23px; --sf-popup-right: 28px; --sf-popup-icon: var(--sf-folder) 4px 3px / 12px 9px no-repeat; --sf-side-gap: 5px; --sf-disk-top: 2px; --sf-frame: var(--clio-button-frame); --sf-button-w: 80px; --sf-button-h: 20px; --sf-button-in: 17px; --sf-first: 8px; --sf-step: 8px; --sf-rule: linear-gradient(#888888, #888888); --sf-rule-w: 82px; --sf-rule-x: 16px; --sf-rule-before: 11px; --sf-rule-after: 12px; --sf-default-order: 0; --sf-default-gap: 11px; --sf-cancel-order: 0; --sf-cancel-gap: 0px; --sf-ring: visible; --sf-prompt-x: 4px;",
-      "reason": "Bevel button menu arrow re-measured as 5x3, 4px from the right, with its dimmed art (art and tokens); 2.1.0: --clio-art-frame-s6-button-18, the 18px System 6 button frame (Standard File)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.drawingboard.css",
-      "change": "added",
-      "rule": ":root .standard-file:has(> .sf-browse > input[type=\"text\"]) { --sf-h: 227px; --sf-list-h: 92px; --sf-rule-w: 84px; --sf-rule-x: 15px; --sf-rule-after: 10px; --sf-prompt-top: 15px; --sf-field-top: 2px; --sf-option-top: 13px;",
-      "reason": "Bevel button menu arrow re-measured as 5x3, 4px from the right, with its dimmed art (art and tokens); 2.1.0: --clio-art-frame-s6-button-18, the 18px System 6 button frame (Standard File)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.drawingboard.css",
-      "change": "added",
-      "rule": ":root .standard-file > .sf-side > .sf-new-folder { justify-content: center; padding-left: 0;",
-      "reason": "Bevel button menu arrow re-measured as 5x3, 4px from the right, with its dimmed art (art and tokens); 2.1.0: --clio-art-frame-s6-button-18, the 18px System 6 button frame (Standard File)",
       "changelog": "2.1.0"
     },
     {
@@ -2840,13 +2756,6 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ":where(.standard-file){--sf-w:364px;--sf-h:216px;--sf-pad:24px 0 8px 19px;--sf-list-w:218px;--sf-list-h:146px;--sf-row:16px;--sf-li-pad:22px;--sf-popup-gap:4px;--sf-popup-pad:22px;--sf-popup-right:3px;--sf-popup-icon:var(--sf-drive) 4px 5px / 16px 6px no-repeat;--sf-side-gap:6px;--sf-disk-top:22px;--sf-disk-tracking:0;--sf-frame:var(--clio-art-frame-s6-button-18);--sf-button-w:80px;--sf-button-h:18px;--sf-button-in:20px;--sf-first:13px;--sf-step:7px;--sf-rule:repeating-linear-gradient(90deg,var(--clio-ink) 0 1px,transparent 1px 2px);--sf-rule-w:87px;--sf-rule-x:16px;--sf-rule-phase:0px;--sf-rule-before:13px;--sf-rule-after:13px;--sf-default-order:1;--sf-default-gap:0px;--sf-cancel-order:2;--sf-cancel-gap:var(--sf-step);--sf-ring:hidden;--sf-prompt-top:9px;--sf-prompt-x:1px;--sf-field-top:2px;--sf-option-top:13px;--sf-folder:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\");--sf-document:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\");--sf-drive:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\");display:flex;align-items:flex-start;box-sizing:border-box;width:var(--sf-w);min-height:var(--sf-h);padding:var(--sf-pad);font-family:var(--clio-font-chrome)",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.drawingboard.min.css",
-      "change": "added",
       "rule": ":where(.standard-file:has(>.sf-browse>input[type=\"text\"])){--sf-w:320px;--sf-h:200px;--sf-pad:14px 8px 8px 21px;--sf-list-w:183px;--sf-list-h:98px;--sf-side-gap:1px;--sf-button-w:70px;--sf-first:11px;--sf-step:8px;--sf-rule:none;--sf-rule-before:15px;--sf-rule-after:16px",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -2952,13 +2861,6 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-disk){display:block;position:relative;box-sizing:border-box;max-width:100%;margin-top:var(--sf-disk-top);padding-left:19px;overflow:hidden;letter-spacing:var(--sf-disk-tracking);line-height:16px;white-space:nowrap;text-overflow:ellipsis",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.drawingboard.min.css",
-      "change": "added",
       "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-disk)::before{--sf-icon:var(--sf-drive);top:5px;left:0;width:16px;height:6px",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -3008,36 +2910,8 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ".standard-file>.sf-side>.sf-new-folder{display:inline-flex;align-items:center;justify-content:flex-start;padding-left:12px",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.drawingboard.min.css",
-      "change": "added",
       "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-new-folder)::after{--sf-icon:var(--sf-folder);position:static;width:12px;height:9px;margin-left:10px",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.drawingboard.min.css",
-      "change": "added",
-      "rule": ":root .standard-file{--sf-w:360px;--sf-h:182px;--sf-pad:13px 0 8px 19px;--sf-list-w:218px;--sf-list-h:128px;--sf-row:18px;--sf-li-pad:21px;--sf-popup-gap:5px;--sf-popup-pad:23px;--sf-popup-right:28px;--sf-popup-icon:var(--sf-folder) 4px 3px / 12px 9px no-repeat;--sf-side-gap:5px;--sf-disk-top:2px;--sf-frame:var(--clio-button-frame);--sf-button-w:80px;--sf-button-h:20px;--sf-button-in:17px;--sf-first:8px;--sf-step:8px;--sf-rule:linear-gradient(#888,#888);--sf-rule-w:82px;--sf-rule-x:16px;--sf-rule-before:11px;--sf-rule-after:12px;--sf-default-order:0;--sf-default-gap:11px;--sf-cancel-order:0;--sf-cancel-gap:0px;--sf-ring:visible;--sf-prompt-x:4px",
-      "reason": "Bevel button menu arrow re-measured as 5x3, 4px from the right, with its dimmed art (art and tokens); 2.1.0: --clio-art-frame-s6-button-18, the 18px System 6 button frame (Standard File)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.drawingboard.min.css",
-      "change": "added",
-      "rule": ":root .standard-file:has(>.sf-browse>input[type=\"text\"]){--sf-h:227px;--sf-list-h:92px;--sf-rule-w:84px;--sf-rule-x:15px;--sf-rule-after:10px;--sf-prompt-top:15px;--sf-field-top:2px;--sf-option-top:13px",
-      "reason": "Bevel button menu arrow re-measured as 5x3, 4px from the right, with its dimmed art (art and tokens); 2.1.0: --clio-art-frame-s6-button-18, the 18px System 6 button frame (Standard File)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.drawingboard.min.css",
-      "change": "added",
-      "rule": ":root .standard-file>.sf-side>.sf-new-folder{justify-content:center;padding-left:0",
-      "reason": "Bevel button menu arrow re-measured as 5x3, 4px from the right, with its dimmed art (art and tokens); 2.1.0: --clio-art-frame-s6-button-18, the 18px System 6 button frame (Standard File)",
       "changelog": "2.1.0"
     },
     {
@@ -3071,13 +2945,6 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ":where(.standard-file){--sf-w:364px;--sf-h:216px;--sf-pad:24px 0 8px 19px;--sf-list-w:218px;--sf-list-h:146px;--sf-row:16px;--sf-li-pad:22px;--sf-popup-gap:4px;--sf-popup-pad:22px;--sf-popup-right:3px;--sf-popup-icon:var(--sf-drive) 4px 5px / 16px 6px no-repeat;--sf-side-gap:6px;--sf-disk-top:22px;--sf-disk-tracking:0;--sf-frame:var(--clio-art-frame-s6-button-18);--sf-button-w:80px;--sf-button-h:18px;--sf-button-in:20px;--sf-first:13px;--sf-step:7px;--sf-rule:repeating-linear-gradient(90deg,var(--clio-ink) 0 1px,transparent 1px 2px);--sf-rule-w:87px;--sf-rule-x:16px;--sf-rule-phase:0px;--sf-rule-before:13px;--sf-rule-after:13px;--sf-default-order:1;--sf-default-gap:0px;--sf-cancel-order:2;--sf-cancel-gap:var(--sf-step);--sf-ring:hidden;--sf-prompt-top:9px;--sf-prompt-x:1px;--sf-field-top:2px;--sf-option-top:13px;--sf-folder:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\");--sf-document:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\");--sf-drive:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\");display:flex;align-items:flex-start;box-sizing:border-box;width:var(--sf-w);min-height:var(--sf-h);padding:var(--sf-pad);font-family:var(--clio-font-chrome)",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.min.css",
-      "change": "added",
       "rule": ":where(.standard-file:has(>.sf-browse>input[type=\"text\"])){--sf-w:320px;--sf-h:200px;--sf-pad:14px 8px 8px 21px;--sf-list-w:183px;--sf-list-h:98px;--sf-side-gap:1px;--sf-button-w:70px;--sf-first:11px;--sf-step:8px;--sf-rule:none;--sf-rule-before:15px;--sf-rule-after:16px",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -3183,13 +3050,6 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-disk){display:block;position:relative;box-sizing:border-box;max-width:100%;margin-top:var(--sf-disk-top);padding-left:19px;overflow:hidden;letter-spacing:var(--sf-disk-tracking);line-height:16px;white-space:nowrap;text-overflow:ellipsis",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.min.css",
-      "change": "added",
       "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-disk)::before{--sf-icon:var(--sf-drive);top:5px;left:0;width:16px;height:6px",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -3239,13 +3099,6 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ".standard-file>.sf-side>.sf-new-folder{display:inline-flex;align-items:center;justify-content:flex-start;padding-left:12px",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.min.css",
-      "change": "added",
       "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-new-folder)::after{--sf-icon:var(--sf-folder);position:static;width:12px;height:9px;margin-left:10px",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -3261,27 +3114,6 @@
       "file": "clio.min.css",
       "change": "added",
       "rule": "[data-era=\"system7\"] .standard-file:has(>.sf-browse>input[type=\"text\"]){--sf-h:227px;--sf-list-h:92px;--sf-rule-w:84px;--sf-rule-x:15px;--sf-rule-phase:1px;--sf-rule-after:10px;--sf-prompt-top:15px;--sf-field-top:2px;--sf-option-top:13px",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.min.css",
-      "change": "added",
-      "rule": ":is([data-era=\"platinum\"],[data-era=\"drawingboard\"]) .standard-file{--sf-w:360px;--sf-h:182px;--sf-pad:13px 0 8px 19px;--sf-list-w:218px;--sf-list-h:128px;--sf-row:18px;--sf-li-pad:21px;--sf-popup-gap:5px;--sf-popup-pad:23px;--sf-popup-right:28px;--sf-popup-icon:var(--sf-folder) 4px 3px / 12px 9px no-repeat;--sf-side-gap:5px;--sf-disk-top:2px;--sf-frame:var(--clio-button-frame);--sf-button-w:80px;--sf-button-h:20px;--sf-button-in:17px;--sf-first:8px;--sf-step:8px;--sf-rule:linear-gradient(#888,#888);--sf-rule-w:82px;--sf-rule-x:16px;--sf-rule-before:11px;--sf-rule-after:12px;--sf-default-order:0;--sf-default-gap:11px;--sf-cancel-order:0;--sf-cancel-gap:0px;--sf-ring:visible;--sf-prompt-x:4px",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.min.css",
-      "change": "added",
-      "rule": ":is([data-era=\"platinum\"],[data-era=\"drawingboard\"]) .standard-file:has(>.sf-browse>input[type=\"text\"]){--sf-h:227px;--sf-list-h:92px;--sf-rule-w:84px;--sf-rule-x:15px;--sf-rule-after:10px;--sf-prompt-top:15px;--sf-field-top:2px;--sf-option-top:13px",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.min.css",
-      "change": "added",
-      "rule": "[data-era=\"drawingboard\"] .standard-file>.sf-side>.sf-new-folder{justify-content:center;padding-left:0",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
     },
@@ -3316,13 +3148,6 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ":where(.standard-file) { --sf-w: 364px; --sf-h: 216px; --sf-pad: 24px 0 8px 19px; --sf-list-w: 218px; --sf-list-h: 146px; --sf-row: 16px; --sf-li-pad: 22px; --sf-popup-gap: 4px; --sf-popup-pad: 22px; --sf-popup-right: 3px; --sf-popup-icon: var(--sf-drive) 4px 5px / 16px 6px no-repeat; --sf-side-gap: 6px; --sf-disk-top: 22px; --sf-disk-tracking: 0; --sf-frame: var(--clio-art-frame-s6-button-18); --sf-button-w: 80px; --sf-button-h: 18px; --sf-button-in: 20px; --sf-first: 13px; --sf-step: 7px; --sf-rule: repeating-linear-gradient(90deg, var(--clio-ink) 0 1px, transparent 1px 2px); --sf-rule-w: 87px; --sf-rule-x: 16px; --sf-rule-phase: 0px; --sf-rule-before: 13px; --sf-rule-after: 13px; --sf-default-order: 1; --sf-default-gap: 0px; --sf-cancel-order: 2; --sf-cancel-gap: var(--sf-step); --sf-ring: hidden; --sf-prompt-top: 9px; --sf-prompt-x: 1px; --sf-field-top: 2px; --sf-option-top: 13px; --sf-folder: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\"); --sf-document: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\"); --sf-drive: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\"); display: flex; align-items: flex-start; box-sizing: border-box; width: var(--sf-w); min-height: var(--sf-h); padding: var(--sf-pad); font-family: var(--clio-font-chrome);",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.nextstep.css",
-      "change": "added",
       "rule": ":where(.standard-file:has(> .sf-browse > input[type=\"text\"])) { --sf-w: 320px; --sf-h: 200px; --sf-pad: 14px 8px 8px 21px; --sf-list-w: 183px; --sf-list-h: 98px; --sf-side-gap: 1px; --sf-button-w: 70px; --sf-first: 11px; --sf-step: 8px; --sf-rule: none; --sf-rule-before: 15px; --sf-rule-after: 16px;",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -3428,13 +3253,6 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-disk) { display: block; position: relative; box-sizing: border-box; max-width: 100%; margin-top: var(--sf-disk-top); padding-left: 19px; overflow: hidden; letter-spacing: var(--sf-disk-tracking); line-height: 16px; white-space: nowrap; text-overflow: ellipsis;",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.nextstep.css",
-      "change": "added",
       "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-disk)::before { --sf-icon: var(--sf-drive); top: 5px; left: 0; width: 16px; height: 6px;",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -3484,13 +3302,6 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ".standard-file > .sf-side > .sf-new-folder { display: inline-flex; align-items: center; justify-content: flex-start; padding-left: 12px;",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.nextstep.css",
-      "change": "added",
       "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-new-folder)::after { --sf-icon: var(--sf-folder); position: static; width: 12px; height: 9px; margin-left: 10px;",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -3514,13 +3325,6 @@
       "change": "added",
       "rule": ":where(button,.btn,.btn-default,.standard-button,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):is(:disabled,.disabled){border:var(--clio-button-disabled-border);color:var(--clio-button-disabled-fg);background-image:var(--clio-disabled-dither),linear-gradient(var(--clio-button-bg),var(--clio-button-bg));background-size:2px 2px,auto;background-attachment:fixed,scroll;-webkit-background-clip:text,border-box;background-clip:text,border-box;-webkit-text-fill-color:var(--clio-disabled-fill);border-image-source:var(--clio-button-frame-disabled,var(--clio-button-frame));border-image-slice:var(--clio-button-frame-slice);border-image-width:calc(var(--clio-button-frame-slice) * 1px)",
       "reason": "A dimmed push button keeps its frame's corner size (System 6 drew no frame before)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.nextstep.min.css",
-      "change": "added",
-      "rule": ":where(.standard-file){--sf-w:364px;--sf-h:216px;--sf-pad:24px 0 8px 19px;--sf-list-w:218px;--sf-list-h:146px;--sf-row:16px;--sf-li-pad:22px;--sf-popup-gap:4px;--sf-popup-pad:22px;--sf-popup-right:3px;--sf-popup-icon:var(--sf-drive) 4px 5px / 16px 6px no-repeat;--sf-side-gap:6px;--sf-disk-top:22px;--sf-disk-tracking:0;--sf-frame:var(--clio-art-frame-s6-button-18);--sf-button-w:80px;--sf-button-h:18px;--sf-button-in:20px;--sf-first:13px;--sf-step:7px;--sf-rule:repeating-linear-gradient(90deg,var(--clio-ink) 0 1px,transparent 1px 2px);--sf-rule-w:87px;--sf-rule-x:16px;--sf-rule-phase:0px;--sf-rule-before:13px;--sf-rule-after:13px;--sf-default-order:1;--sf-default-gap:0px;--sf-cancel-order:2;--sf-cancel-gap:var(--sf-step);--sf-ring:hidden;--sf-prompt-top:9px;--sf-prompt-x:1px;--sf-field-top:2px;--sf-option-top:13px;--sf-folder:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\");--sf-document:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\");--sf-drive:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\");display:flex;align-items:flex-start;box-sizing:border-box;width:var(--sf-w);min-height:var(--sf-h);padding:var(--sf-pad);font-family:var(--clio-font-chrome)",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
     },
     {
@@ -3631,13 +3435,6 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-disk){display:block;position:relative;box-sizing:border-box;max-width:100%;margin-top:var(--sf-disk-top);padding-left:19px;overflow:hidden;letter-spacing:var(--sf-disk-tracking);line-height:16px;white-space:nowrap;text-overflow:ellipsis",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.nextstep.min.css",
-      "change": "added",
       "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-disk)::before{--sf-icon:var(--sf-drive);top:5px;left:0;width:16px;height:6px",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -3687,13 +3484,6 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ".standard-file>.sf-side>.sf-new-folder{display:inline-flex;align-items:center;justify-content:flex-start;padding-left:12px",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.nextstep.min.css",
-      "change": "added",
       "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-new-folder)::after{--sf-icon:var(--sf-folder);position:static;width:12px;height:9px;margin-left:10px",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -3717,13 +3507,6 @@
       "change": "added",
       "rule": ":where(button, .btn, .btn-default, .standard-button, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):is(:disabled, .disabled) { border: var(--clio-button-disabled-border); color: var(--clio-button-disabled-fg); background-image: var(--clio-disabled-dither), linear-gradient(var(--clio-button-bg), var(--clio-button-bg)); background-size: 2px 2px, auto; background-attachment: fixed, scroll; -webkit-background-clip: text, border-box; background-clip: text, border-box; -webkit-text-fill-color: var(--clio-disabled-fill); border-image-source: var(--clio-button-frame-disabled, var(--clio-button-frame)); border-image-slice: var(--clio-button-frame-slice); border-image-width: calc(var(--clio-button-frame-slice) * 1px);",
       "reason": "A dimmed push button keeps its frame's corner size (System 6 drew no frame before)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.platinum.css",
-      "change": "added",
-      "rule": ":where(.standard-file) { --sf-w: 364px; --sf-h: 216px; --sf-pad: 24px 0 8px 19px; --sf-list-w: 218px; --sf-list-h: 146px; --sf-row: 16px; --sf-li-pad: 22px; --sf-popup-gap: 4px; --sf-popup-pad: 22px; --sf-popup-right: 3px; --sf-popup-icon: var(--sf-drive) 4px 5px / 16px 6px no-repeat; --sf-side-gap: 6px; --sf-disk-top: 22px; --sf-disk-tracking: 0; --sf-frame: var(--clio-art-frame-s6-button-18); --sf-button-w: 80px; --sf-button-h: 18px; --sf-button-in: 20px; --sf-first: 13px; --sf-step: 7px; --sf-rule: repeating-linear-gradient(90deg, var(--clio-ink) 0 1px, transparent 1px 2px); --sf-rule-w: 87px; --sf-rule-x: 16px; --sf-rule-phase: 0px; --sf-rule-before: 13px; --sf-rule-after: 13px; --sf-default-order: 1; --sf-default-gap: 0px; --sf-cancel-order: 2; --sf-cancel-gap: var(--sf-step); --sf-ring: hidden; --sf-prompt-top: 9px; --sf-prompt-x: 1px; --sf-field-top: 2px; --sf-option-top: 13px; --sf-folder: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\"); --sf-document: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\"); --sf-drive: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\"); display: flex; align-items: flex-start; box-sizing: border-box; width: var(--sf-w); min-height: var(--sf-h); padding: var(--sf-pad); font-family: var(--clio-font-chrome);",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
     },
     {
@@ -3834,13 +3617,6 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-disk) { display: block; position: relative; box-sizing: border-box; max-width: 100%; margin-top: var(--sf-disk-top); padding-left: 19px; overflow: hidden; letter-spacing: var(--sf-disk-tracking); line-height: 16px; white-space: nowrap; text-overflow: ellipsis;",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.platinum.css",
-      "change": "added",
       "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-disk)::before { --sf-icon: var(--sf-drive); top: 5px; left: 0; width: 16px; height: 6px;",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -3890,29 +3666,8 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ".standard-file > .sf-side > .sf-new-folder { display: inline-flex; align-items: center; justify-content: flex-start; padding-left: 12px;",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.platinum.css",
-      "change": "added",
       "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-new-folder)::after { --sf-icon: var(--sf-folder); position: static; width: 12px; height: 9px; margin-left: 10px;",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.platinum.css",
-      "change": "added",
-      "rule": ":root .standard-file { --sf-w: 360px; --sf-h: 182px; --sf-pad: 13px 0 8px 19px; --sf-list-w: 218px; --sf-list-h: 128px; --sf-row: 18px; --sf-li-pad: 21px; --sf-popup-gap: 5px; --sf-popup-pad: 23px; --sf-popup-right: 28px; --sf-popup-icon: var(--sf-folder) 4px 3px / 12px 9px no-repeat; --sf-side-gap: 5px; --sf-disk-top: 2px; --sf-frame: var(--clio-button-frame); --sf-button-w: 80px; --sf-button-h: 20px; --sf-button-in: 17px; --sf-first: 8px; --sf-step: 8px; --sf-rule: linear-gradient(#888888, #888888); --sf-rule-w: 82px; --sf-rule-x: 16px; --sf-rule-before: 11px; --sf-rule-after: 12px; --sf-default-order: 0; --sf-default-gap: 11px; --sf-cancel-order: 0; --sf-cancel-gap: 0px; --sf-ring: visible; --sf-prompt-x: 4px;",
-      "reason": "Bevel button menu arrow re-measured as 5x3, 4px from the right, with its dimmed art (art and tokens); 2.1.0: --clio-art-frame-s6-button-18, the 18px System 6 button frame (Standard File)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.platinum.css",
-      "change": "added",
-      "rule": ":root .standard-file:has(> .sf-browse > input[type=\"text\"]) { --sf-h: 227px; --sf-list-h: 92px; --sf-rule-w: 84px; --sf-rule-x: 15px; --sf-rule-after: 10px; --sf-prompt-top: 15px; --sf-field-top: 2px; --sf-option-top: 13px;",
-      "reason": "Bevel button menu arrow re-measured as 5x3, 4px from the right, with its dimmed art (art and tokens); 2.1.0: --clio-art-frame-s6-button-18, the 18px System 6 button frame (Standard File)",
       "changelog": "2.1.0"
     },
     {
@@ -3934,13 +3689,6 @@
       "change": "added",
       "rule": ":where(button,.btn,.btn-default,.standard-button,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):is(:disabled,.disabled){border:var(--clio-button-disabled-border);color:var(--clio-button-disabled-fg);background-image:var(--clio-disabled-dither),linear-gradient(var(--clio-button-bg),var(--clio-button-bg));background-size:2px 2px,auto;background-attachment:fixed,scroll;-webkit-background-clip:text,border-box;background-clip:text,border-box;-webkit-text-fill-color:var(--clio-disabled-fill);border-image-source:var(--clio-button-frame-disabled,var(--clio-button-frame));border-image-slice:var(--clio-button-frame-slice);border-image-width:calc(var(--clio-button-frame-slice) * 1px)",
       "reason": "A dimmed push button keeps its frame's corner size (System 6 drew no frame before)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.platinum.min.css",
-      "change": "added",
-      "rule": ":where(.standard-file){--sf-w:364px;--sf-h:216px;--sf-pad:24px 0 8px 19px;--sf-list-w:218px;--sf-list-h:146px;--sf-row:16px;--sf-li-pad:22px;--sf-popup-gap:4px;--sf-popup-pad:22px;--sf-popup-right:3px;--sf-popup-icon:var(--sf-drive) 4px 5px / 16px 6px no-repeat;--sf-side-gap:6px;--sf-disk-top:22px;--sf-disk-tracking:0;--sf-frame:var(--clio-art-frame-s6-button-18);--sf-button-w:80px;--sf-button-h:18px;--sf-button-in:20px;--sf-first:13px;--sf-step:7px;--sf-rule:repeating-linear-gradient(90deg,var(--clio-ink) 0 1px,transparent 1px 2px);--sf-rule-w:87px;--sf-rule-x:16px;--sf-rule-phase:0px;--sf-rule-before:13px;--sf-rule-after:13px;--sf-default-order:1;--sf-default-gap:0px;--sf-cancel-order:2;--sf-cancel-gap:var(--sf-step);--sf-ring:hidden;--sf-prompt-top:9px;--sf-prompt-x:1px;--sf-field-top:2px;--sf-option-top:13px;--sf-folder:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\");--sf-document:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\");--sf-drive:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\");display:flex;align-items:flex-start;box-sizing:border-box;width:var(--sf-w);min-height:var(--sf-h);padding:var(--sf-pad);font-family:var(--clio-font-chrome)",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
     },
     {
@@ -4051,13 +3799,6 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-disk){display:block;position:relative;box-sizing:border-box;max-width:100%;margin-top:var(--sf-disk-top);padding-left:19px;overflow:hidden;letter-spacing:var(--sf-disk-tracking);line-height:16px;white-space:nowrap;text-overflow:ellipsis",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.platinum.min.css",
-      "change": "added",
       "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-disk)::before{--sf-icon:var(--sf-drive);top:5px;left:0;width:16px;height:6px",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -4107,29 +3848,8 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ".standard-file>.sf-side>.sf-new-folder{display:inline-flex;align-items:center;justify-content:flex-start;padding-left:12px",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.platinum.min.css",
-      "change": "added",
       "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-new-folder)::after{--sf-icon:var(--sf-folder);position:static;width:12px;height:9px;margin-left:10px",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.platinum.min.css",
-      "change": "added",
-      "rule": ":root .standard-file{--sf-w:360px;--sf-h:182px;--sf-pad:13px 0 8px 19px;--sf-list-w:218px;--sf-list-h:128px;--sf-row:18px;--sf-li-pad:21px;--sf-popup-gap:5px;--sf-popup-pad:23px;--sf-popup-right:28px;--sf-popup-icon:var(--sf-folder) 4px 3px / 12px 9px no-repeat;--sf-side-gap:5px;--sf-disk-top:2px;--sf-frame:var(--clio-button-frame);--sf-button-w:80px;--sf-button-h:20px;--sf-button-in:17px;--sf-first:8px;--sf-step:8px;--sf-rule:linear-gradient(#888,#888);--sf-rule-w:82px;--sf-rule-x:16px;--sf-rule-before:11px;--sf-rule-after:12px;--sf-default-order:0;--sf-default-gap:11px;--sf-cancel-order:0;--sf-cancel-gap:0px;--sf-ring:visible;--sf-prompt-x:4px",
-      "reason": "Bevel button menu arrow re-measured as 5x3, 4px from the right, with its dimmed art (art and tokens); 2.1.0: --clio-art-frame-s6-button-18, the 18px System 6 button frame (Standard File)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.platinum.min.css",
-      "change": "added",
-      "rule": ":root .standard-file:has(>.sf-browse>input[type=\"text\"]){--sf-h:227px;--sf-list-h:92px;--sf-rule-w:84px;--sf-rule-x:15px;--sf-rule-after:10px;--sf-prompt-top:15px;--sf-field-top:2px;--sf-option-top:13px",
-      "reason": "Bevel button menu arrow re-measured as 5x3, 4px from the right, with its dimmed art (art and tokens); 2.1.0: --clio-art-frame-s6-button-18, the 18px System 6 button frame (Standard File)",
       "changelog": "2.1.0"
     },
     {
@@ -4151,13 +3871,6 @@
       "change": "added",
       "rule": ":where(button, .btn, .btn-default, .standard-button, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):is(:disabled, .disabled) { border: var(--clio-button-disabled-border); color: var(--clio-button-disabled-fg); background-image: var(--clio-disabled-dither), linear-gradient(var(--clio-button-bg), var(--clio-button-bg)); background-size: 2px 2px, auto; background-attachment: fixed, scroll; -webkit-background-clip: text, border-box; background-clip: text, border-box; -webkit-text-fill-color: var(--clio-disabled-fill); border-image-source: var(--clio-button-frame-disabled, var(--clio-button-frame)); border-image-slice: var(--clio-button-frame-slice); border-image-width: calc(var(--clio-button-frame-slice) * 1px);",
       "reason": "A dimmed push button keeps its frame's corner size (System 6 drew no frame before)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.system6.css",
-      "change": "added",
-      "rule": ":where(.standard-file) { --sf-w: 364px; --sf-h: 216px; --sf-pad: 24px 0 8px 19px; --sf-list-w: 218px; --sf-list-h: 146px; --sf-row: 16px; --sf-li-pad: 22px; --sf-popup-gap: 4px; --sf-popup-pad: 22px; --sf-popup-right: 3px; --sf-popup-icon: var(--sf-drive) 4px 5px / 16px 6px no-repeat; --sf-side-gap: 6px; --sf-disk-top: 22px; --sf-disk-tracking: 0; --sf-frame: var(--clio-art-frame-s6-button-18); --sf-button-w: 80px; --sf-button-h: 18px; --sf-button-in: 20px; --sf-first: 13px; --sf-step: 7px; --sf-rule: repeating-linear-gradient(90deg, var(--clio-ink) 0 1px, transparent 1px 2px); --sf-rule-w: 87px; --sf-rule-x: 16px; --sf-rule-phase: 0px; --sf-rule-before: 13px; --sf-rule-after: 13px; --sf-default-order: 1; --sf-default-gap: 0px; --sf-cancel-order: 2; --sf-cancel-gap: var(--sf-step); --sf-ring: hidden; --sf-prompt-top: 9px; --sf-prompt-x: 1px; --sf-field-top: 2px; --sf-option-top: 13px; --sf-folder: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\"); --sf-document: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\"); --sf-drive: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\"); display: flex; align-items: flex-start; box-sizing: border-box; width: var(--sf-w); min-height: var(--sf-h); padding: var(--sf-pad); font-family: var(--clio-font-chrome);",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
     },
     {
@@ -4268,13 +3981,6 @@
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-disk) { display: block; position: relative; box-sizing: border-box; max-width: 100%; margin-top: var(--sf-disk-top); padding-left: 19px; overflow: hidden; letter-spacing: var(--sf-disk-tracking); line-height: 16px; white-space: nowrap; text-overflow: ellipsis;",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.system6.css",
-      "change": "added",
       "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-disk)::before { --sf-icon: var(--sf-drive); top: 5px; left: 0; width: 16px; height: 6px;",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -4324,13 +4030,6 @@
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ".standard-file > .sf-side > .sf-new-folder { display: inline-flex; align-items: center; justify-content: flex-start; padding-left: 12px;",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.system6.css",
-      "change": "added",
       "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-new-folder)::after { --sf-icon: var(--sf-folder); position: static; width: 12px; height: 9px; margin-left: 10px;",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -4354,13 +4053,6 @@
       "change": "added",
       "rule": ":where(button,.btn,.btn-default,.standard-button,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):is(:disabled,.disabled){border:var(--clio-button-disabled-border);color:var(--clio-button-disabled-fg);background-image:var(--clio-disabled-dither),linear-gradient(var(--clio-button-bg),var(--clio-button-bg));background-size:2px 2px,auto;background-attachment:fixed,scroll;-webkit-background-clip:text,border-box;background-clip:text,border-box;-webkit-text-fill-color:var(--clio-disabled-fill);border-image-source:var(--clio-button-frame-disabled,var(--clio-button-frame));border-image-slice:var(--clio-button-frame-slice);border-image-width:calc(var(--clio-button-frame-slice) * 1px)",
       "reason": "A dimmed push button keeps its frame's corner size (System 6 drew no frame before)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.system6.min.css",
-      "change": "added",
-      "rule": ":where(.standard-file){--sf-w:364px;--sf-h:216px;--sf-pad:24px 0 8px 19px;--sf-list-w:218px;--sf-list-h:146px;--sf-row:16px;--sf-li-pad:22px;--sf-popup-gap:4px;--sf-popup-pad:22px;--sf-popup-right:3px;--sf-popup-icon:var(--sf-drive) 4px 5px / 16px 6px no-repeat;--sf-side-gap:6px;--sf-disk-top:22px;--sf-disk-tracking:0;--sf-frame:var(--clio-art-frame-s6-button-18);--sf-button-w:80px;--sf-button-h:18px;--sf-button-in:20px;--sf-first:13px;--sf-step:7px;--sf-rule:repeating-linear-gradient(90deg,var(--clio-ink) 0 1px,transparent 1px 2px);--sf-rule-w:87px;--sf-rule-x:16px;--sf-rule-phase:0px;--sf-rule-before:13px;--sf-rule-after:13px;--sf-default-order:1;--sf-default-gap:0px;--sf-cancel-order:2;--sf-cancel-gap:var(--sf-step);--sf-ring:hidden;--sf-prompt-top:9px;--sf-prompt-x:1px;--sf-field-top:2px;--sf-option-top:13px;--sf-folder:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\");--sf-document:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\");--sf-drive:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\");display:flex;align-items:flex-start;box-sizing:border-box;width:var(--sf-w);min-height:var(--sf-h);padding:var(--sf-pad);font-family:var(--clio-font-chrome)",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
     },
     {
@@ -4471,13 +4163,6 @@
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-disk){display:block;position:relative;box-sizing:border-box;max-width:100%;margin-top:var(--sf-disk-top);padding-left:19px;overflow:hidden;letter-spacing:var(--sf-disk-tracking);line-height:16px;white-space:nowrap;text-overflow:ellipsis",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.system6.min.css",
-      "change": "added",
       "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-disk)::before{--sf-icon:var(--sf-drive);top:5px;left:0;width:16px;height:6px",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -4527,13 +4212,6 @@
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ".standard-file>.sf-side>.sf-new-folder{display:inline-flex;align-items:center;justify-content:flex-start;padding-left:12px",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.system6.min.css",
-      "change": "added",
       "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-new-folder)::after{--sf-icon:var(--sf-folder);position:static;width:12px;height:9px;margin-left:10px",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -4557,13 +4235,6 @@
       "change": "added",
       "rule": ":where(button, .btn, .btn-default, .standard-button, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):is(:disabled, .disabled) { border: var(--clio-button-disabled-border); color: var(--clio-button-disabled-fg); background-image: var(--clio-disabled-dither), linear-gradient(var(--clio-button-bg), var(--clio-button-bg)); background-size: 2px 2px, auto; background-attachment: fixed, scroll; -webkit-background-clip: text, border-box; background-clip: text, border-box; -webkit-text-fill-color: var(--clio-disabled-fill); border-image-source: var(--clio-button-frame-disabled, var(--clio-button-frame)); border-image-slice: var(--clio-button-frame-slice); border-image-width: calc(var(--clio-button-frame-slice) * 1px);",
       "reason": "A dimmed push button keeps its frame's corner size (System 6 drew no frame before)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.system7.css",
-      "change": "added",
-      "rule": ":where(.standard-file) { --sf-w: 364px; --sf-h: 216px; --sf-pad: 24px 0 8px 19px; --sf-list-w: 218px; --sf-list-h: 146px; --sf-row: 16px; --sf-li-pad: 22px; --sf-popup-gap: 4px; --sf-popup-pad: 22px; --sf-popup-right: 3px; --sf-popup-icon: var(--sf-drive) 4px 5px / 16px 6px no-repeat; --sf-side-gap: 6px; --sf-disk-top: 22px; --sf-disk-tracking: 0; --sf-frame: var(--clio-art-frame-s6-button-18); --sf-button-w: 80px; --sf-button-h: 18px; --sf-button-in: 20px; --sf-first: 13px; --sf-step: 7px; --sf-rule: repeating-linear-gradient(90deg, var(--clio-ink) 0 1px, transparent 1px 2px); --sf-rule-w: 87px; --sf-rule-x: 16px; --sf-rule-phase: 0px; --sf-rule-before: 13px; --sf-rule-after: 13px; --sf-default-order: 1; --sf-default-gap: 0px; --sf-cancel-order: 2; --sf-cancel-gap: var(--sf-step); --sf-ring: hidden; --sf-prompt-top: 9px; --sf-prompt-x: 1px; --sf-field-top: 2px; --sf-option-top: 13px; --sf-folder: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\"); --sf-document: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\"); --sf-drive: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\"); display: flex; align-items: flex-start; box-sizing: border-box; width: var(--sf-w); min-height: var(--sf-h); padding: var(--sf-pad); font-family: var(--clio-font-chrome);",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
     },
     {
@@ -4674,13 +4345,6 @@
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-disk) { display: block; position: relative; box-sizing: border-box; max-width: 100%; margin-top: var(--sf-disk-top); padding-left: 19px; overflow: hidden; letter-spacing: var(--sf-disk-tracking); line-height: 16px; white-space: nowrap; text-overflow: ellipsis;",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.system7.css",
-      "change": "added",
       "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-disk)::before { --sf-icon: var(--sf-drive); top: 5px; left: 0; width: 16px; height: 6px;",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -4724,13 +4388,6 @@
       "file": "clio.system7.css",
       "change": "added",
       "rule": ".standard-file > .sf-side > .default::before { visibility: var(--sf-ring);",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.system7.css",
-      "change": "added",
-      "rule": ".standard-file > .sf-side > .sf-new-folder { display: inline-flex; align-items: center; justify-content: flex-start; padding-left: 12px;",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
     },
@@ -4779,13 +4436,6 @@
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ":where(.standard-file){--sf-w:364px;--sf-h:216px;--sf-pad:24px 0 8px 19px;--sf-list-w:218px;--sf-list-h:146px;--sf-row:16px;--sf-li-pad:22px;--sf-popup-gap:4px;--sf-popup-pad:22px;--sf-popup-right:3px;--sf-popup-icon:var(--sf-drive) 4px 5px / 16px 6px no-repeat;--sf-side-gap:6px;--sf-disk-top:22px;--sf-disk-tracking:0;--sf-frame:var(--clio-art-frame-s6-button-18);--sf-button-w:80px;--sf-button-h:18px;--sf-button-in:20px;--sf-first:13px;--sf-step:7px;--sf-rule:repeating-linear-gradient(90deg,var(--clio-ink) 0 1px,transparent 1px 2px);--sf-rule-w:87px;--sf-rule-x:16px;--sf-rule-phase:0px;--sf-rule-before:13px;--sf-rule-after:13px;--sf-default-order:1;--sf-default-gap:0px;--sf-cancel-order:2;--sf-cancel-gap:var(--sf-step);--sf-ring:hidden;--sf-prompt-top:9px;--sf-prompt-x:1px;--sf-field-top:2px;--sf-option-top:13px;--sf-folder:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\");--sf-document:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\");--sf-drive:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\");display:flex;align-items:flex-start;box-sizing:border-box;width:var(--sf-w);min-height:var(--sf-h);padding:var(--sf-pad);font-family:var(--clio-font-chrome)",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.system7.min.css",
-      "change": "added",
       "rule": ":where(.standard-file:has(>.sf-browse>input[type=\"text\"])){--sf-w:320px;--sf-h:200px;--sf-pad:14px 8px 8px 21px;--sf-list-w:183px;--sf-list-h:98px;--sf-side-gap:1px;--sf-button-w:70px;--sf-first:11px;--sf-step:8px;--sf-rule:none;--sf-rule-before:15px;--sf-rule-after:16px",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -4891,13 +4541,6 @@
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-disk){display:block;position:relative;box-sizing:border-box;max-width:100%;margin-top:var(--sf-disk-top);padding-left:19px;overflow:hidden;letter-spacing:var(--sf-disk-tracking);line-height:16px;white-space:nowrap;text-overflow:ellipsis",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.system7.min.css",
-      "change": "added",
       "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-disk)::before{--sf-icon:var(--sf-drive);top:5px;left:0;width:16px;height:6px",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
@@ -4941,13 +4584,6 @@
       "file": "clio.system7.min.css",
       "change": "added",
       "rule": ".standard-file>.sf-side>.default::before{visibility:var(--sf-ring)",
-      "reason": "Standard File dialog (System 6 and 7 Open and Save)",
-      "changelog": "2.1.0"
-    },
-    {
-      "file": "clio.system7.min.css",
-      "change": "added",
-      "rule": ".standard-file>.sf-side>.sf-new-folder{display:inline-flex;align-items:center;justify-content:flex-start;padding-left:12px",
       "reason": "Standard File dialog (System 6 and 7 Open and Save)",
       "changelog": "2.1.0"
     },
@@ -7518,6 +7154,538 @@
       "change": "added",
       "rule": ":root .alert-box.alert-box::before{content:\"\"",
       "reason": "NeXTSTEP: an attention panel's title bar stays empty when the panel has an aria-label (the label was drawn there too)",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": ":where(.standard-file) { --sf-w: 364px; --sf-h: 216px; --sf-pad: 24px 0 8px 19px; --sf-list-w: 218px; --sf-list-h: 146px; --sf-row: 16px; --sf-li-pad: 22px; --sf-popup-gap: 4px; --sf-popup-pad: 22px; --sf-popup-right: 3px; --sf-popup-icon: var(--sf-drive) 4px 5px / 16px 6px no-repeat; --sf-side-gap: 6px; --sf-disk-top: 22px; --sf-disk-tracking: 0; --sf-frame: var(--clio-art-frame-s6-button-18); --sf-button-w: 80px; --sf-button-h: 18px; --sf-button-in: 20px; --sf-first: 13px; --sf-step: 7px; --sf-rule: repeating-linear-gradient(90deg, var(--clio-ink) 0 1px, transparent 1px 2px); --sf-rule-w: 87px; --sf-rule-x: 16px; --sf-rule-phase: 0px; --sf-rule-before: 13px; --sf-rule-after: 13px; --sf-default-order: 1; --sf-default-gap: 0px; --sf-cancel-order: 2; --sf-cancel-gap: var(--sf-step); --sf-ring: hidden; --sf-prompt-top: 9px; --sf-prompt-x: 1px; --sf-field-top: 2px; --sf-option-top: 13px; --sf-new-pad: 12px; --sf-folder: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\"); --sf-document: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\"); --sf-drive: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\"); display: flex; align-items: flex-start; box-sizing: border-box; width: var(--sf-w); min-height: var(--sf-h); padding: var(--sf-pad); font-family: var(--clio-font-chrome);",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-disk) { display: block; position: relative; box-sizing: border-box; max-width: 100%; margin-top: var(--sf-disk-top); padding: 0 1px 0 19px; overflow: hidden; letter-spacing: var(--sf-disk-tracking); line-height: 16px; white-space: nowrap; text-overflow: ellipsis;",
+      "reason": "Standard File: the disk's name keeps 1px on its right, so condensed text no longer loses the edge of its last letter",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": ".standard-file > .sf-side > .sf-new-folder { display: inline-flex; align-items: center; justify-content: flex-start; padding-left: var(--sf-new-pad);",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": ":is([data-era=\"platinum\"], [data-era=\"drawingboard\"]) .standard-file { --sf-w: 356px; --sf-h: 178px; --sf-pad: 11px 0 8px 17px; --sf-list-w: 218px; --sf-list-h: 128px; --sf-row: 18px; --sf-li-pad: 21px; --sf-popup-gap: 4px; --sf-popup-pad: 23px; --sf-popup-right: 28px; --sf-popup-icon: var(--sf-folder) 4px 3px / 12px 9px no-repeat; --sf-side-gap: 5px; --sf-disk-top: 2px; --sf-disk-tracking: -1px; --sf-frame: var(--clio-button-frame); --sf-button-w: 80px; --sf-button-h: 20px; --sf-button-in: 17px; --sf-first: 8px; --sf-step: 8px; --sf-rule: repeating-linear-gradient(90deg, #7d7d7d 0 1px, #808080 1px 2px); --sf-rule-w: 82px; --sf-rule-x: 16px; --sf-rule-before: 11px; --sf-rule-after: 12px; --sf-default-order: 0; --sf-default-gap: 11px; --sf-cancel-order: 0; --sf-cancel-gap: 0px; --sf-ring: visible; --sf-prompt-x: 4px; --sf-new-pad: 13px; --clio-dialog-bg: #ffffff; --clio-popup-height: 19px; --clio-list-border: 1px solid #000000; --clio-list-shadow: none; --clio-field-border: 1px solid #000000; --clio-field-shadow: none; --clio-modal-frame: inset 1px 1px 0 #bbbbbb, inset -1px -1px 0 #555555, inset -2px -2px 0 #999999, 1px 2px 0 -1px #000000, 2px 1px 0 -1px #000000, 2px 2px 0 -1px #000000;",
+      "reason": "Standard File in Platinum and Drawing Board, measured in Mac OS 9.0 (Stickies): a frame 2px thinner than System 7's on white, a 19px pop-up, the list and field in 1px of black, a #7d7d7d/#808080 rule",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": ":is([data-era=\"platinum\"], [data-era=\"drawingboard\"]) .standard-file:has(> .sf-browse > input[type=\"text\"]) { --sf-h: 223px; --sf-list-h: 92px; --sf-rule-w: 84px; --sf-rule-x: 15px; --sf-rule-phase: 1px; --sf-rule-after: 10px; --sf-prompt-top: 15px; --sf-field-top: 2px; --sf-option-top: 13px;",
+      "reason": "Standard File in Platinum and Drawing Board, measured in Mac OS 9.0 (Stickies): a frame 2px thinner than System 7's on white, a 19px pop-up, the list and field in 1px of black, a #7d7d7d/#808080 rule",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] .standard-file { --sf-w: 352px; --sf-h: 174px; --sf-pad: 9px 0 8px 15px; --clio-modal-frame: none;",
+      "reason": "Standard File in Drawing Board, measured in Mac OS 8.5 (Stickies): the dialog is 352x174 (Save 352x219), its content 4px inside the theme frame's outline",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] .standard-file:has(> .sf-browse > input[type=\"text\"]) { --sf-h: 219px;",
+      "reason": "Standard File in Drawing Board, measured in Mac OS 8.5 (Stickies): the dialog is 352x174 (Save 352x219), its content 4px inside the theme frame's outline",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] .modal-dialog.standard-file { background: #ffffff; color: #000000;",
+      "reason": "Standard File in Drawing Board: white, with black text, as Mac OS 8.5 draws it, not on the theme's paper",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] .standard-file > .sf-browse > .listbox { padding: 0;",
+      "reason": "Standard File in Drawing Board: the list and the name field framed in 1px of black, as Mac OS 8.5 draws them",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] .standard-file > .sf-browse > input[type=\"text\"] { border-image: none; background: #ffffff; color: #000000;",
+      "reason": "Standard File in Drawing Board: the list and the name field framed in 1px of black, as Mac OS 8.5 draws them",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] .standard-file > .sf-browse > .sf-option { gap: 3px;",
+      "reason": "Standard File in Drawing Board: the Save As Stationery check box 1px higher and its label 1px nearer, as Mac OS 8.5 draws them",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] .standard-file > .sf-browse > .sf-option > input { margin-top: -1px;",
+      "reason": "Standard File in Drawing Board: the Save As Stationery check box 1px higher and its label 1px nearer, as Mac OS 8.5 draws them",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":where(.standard-file) { --sf-w: 364px; --sf-h: 216px; --sf-pad: 24px 0 8px 19px; --sf-list-w: 218px; --sf-list-h: 146px; --sf-row: 16px; --sf-li-pad: 22px; --sf-popup-gap: 4px; --sf-popup-pad: 22px; --sf-popup-right: 3px; --sf-popup-icon: var(--sf-drive) 4px 5px / 16px 6px no-repeat; --sf-side-gap: 6px; --sf-disk-top: 22px; --sf-disk-tracking: 0; --sf-frame: var(--clio-art-frame-s6-button-18); --sf-button-w: 80px; --sf-button-h: 18px; --sf-button-in: 20px; --sf-first: 13px; --sf-step: 7px; --sf-rule: repeating-linear-gradient(90deg, var(--clio-ink) 0 1px, transparent 1px 2px); --sf-rule-w: 87px; --sf-rule-x: 16px; --sf-rule-phase: 0px; --sf-rule-before: 13px; --sf-rule-after: 13px; --sf-default-order: 1; --sf-default-gap: 0px; --sf-cancel-order: 2; --sf-cancel-gap: var(--sf-step); --sf-ring: hidden; --sf-prompt-top: 9px; --sf-prompt-x: 1px; --sf-field-top: 2px; --sf-option-top: 13px; --sf-new-pad: 12px; --sf-folder: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\"); --sf-document: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\"); --sf-drive: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\"); display: flex; align-items: flex-start; box-sizing: border-box; width: var(--sf-w); min-height: var(--sf-h); padding: var(--sf-pad); font-family: var(--clio-font-chrome);",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-disk) { display: block; position: relative; box-sizing: border-box; max-width: 100%; margin-top: var(--sf-disk-top); padding: 0 1px 0 19px; overflow: hidden; letter-spacing: var(--sf-disk-tracking); line-height: 16px; white-space: nowrap; text-overflow: ellipsis;",
+      "reason": "Standard File: the disk's name keeps 1px on its right, so condensed text no longer loses the edge of its last letter",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ".standard-file > .sf-side > .sf-new-folder { display: inline-flex; align-items: center; justify-content: flex-start; padding-left: var(--sf-new-pad);",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":root .standard-file { --sf-w: 356px; --sf-h: 178px; --sf-pad: 11px 0 8px 17px; --sf-list-w: 218px; --sf-list-h: 128px; --sf-row: 18px; --sf-li-pad: 21px; --sf-popup-gap: 4px; --sf-popup-pad: 23px; --sf-popup-right: 28px; --sf-popup-icon: var(--sf-folder) 4px 3px / 12px 9px no-repeat; --sf-side-gap: 5px; --sf-disk-top: 2px; --sf-disk-tracking: -1px; --sf-frame: var(--clio-button-frame); --sf-button-w: 80px; --sf-button-h: 20px; --sf-button-in: 17px; --sf-first: 8px; --sf-step: 8px; --sf-rule: repeating-linear-gradient(90deg, #7d7d7d 0 1px, #808080 1px 2px); --sf-rule-w: 82px; --sf-rule-x: 16px; --sf-rule-before: 11px; --sf-rule-after: 12px; --sf-default-order: 0; --sf-default-gap: 11px; --sf-cancel-order: 0; --sf-cancel-gap: 0px; --sf-ring: visible; --sf-prompt-x: 4px; --sf-new-pad: 13px; --clio-dialog-bg: #ffffff; --clio-popup-height: 19px; --clio-list-border: 1px solid #000000; --clio-list-shadow: none; --clio-field-border: 1px solid #000000; --clio-field-shadow: none; --clio-modal-frame: inset 1px 1px 0 #bbbbbb, inset -1px -1px 0 #555555, inset -2px -2px 0 #999999, 1px 2px 0 -1px #000000, 2px 1px 0 -1px #000000, 2px 2px 0 -1px #000000;",
+      "reason": "Standard File in Platinum and Drawing Board, measured in Mac OS 9.0 (Stickies): a frame 2px thinner than System 7's on white, a 19px pop-up, the list and field in 1px of black, a #7d7d7d/#808080 rule",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":root .standard-file:has(> .sf-browse > input[type=\"text\"]) { --sf-h: 223px; --sf-list-h: 92px; --sf-rule-w: 84px; --sf-rule-x: 15px; --sf-rule-phase: 1px; --sf-rule-after: 10px; --sf-prompt-top: 15px; --sf-field-top: 2px; --sf-option-top: 13px;",
+      "reason": "Standard File in Platinum and Drawing Board, measured in Mac OS 9.0 (Stickies): a frame 2px thinner than System 7's on white, a 19px pop-up, the list and field in 1px of black, a #7d7d7d/#808080 rule",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":root .standard-file { --sf-w: 352px; --sf-h: 174px; --sf-pad: 9px 0 8px 15px; --clio-modal-frame: none;",
+      "reason": "Standard File in Drawing Board, measured in Mac OS 8.5 (Stickies): the dialog is 352x174 (Save 352x219), its content 4px inside the theme frame's outline",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":root .standard-file:has(> .sf-browse > input[type=\"text\"]) { --sf-h: 219px;",
+      "reason": "Standard File in Drawing Board, measured in Mac OS 8.5 (Stickies): the dialog is 352x174 (Save 352x219), its content 4px inside the theme frame's outline",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":root .modal-dialog.standard-file { background: #ffffff; color: #000000;",
+      "reason": "Standard File in Drawing Board: white, with black text, as Mac OS 8.5 draws it, not on the theme's paper",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":root .standard-file > .sf-browse > .listbox { padding: 0;",
+      "reason": "Standard File in Drawing Board: the list and the name field framed in 1px of black, as Mac OS 8.5 draws them",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":root .standard-file > .sf-browse > input[type=\"text\"] { border-image: none; background: #ffffff; color: #000000;",
+      "reason": "Standard File in Drawing Board: the list and the name field framed in 1px of black, as Mac OS 8.5 draws them",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":root .standard-file > .sf-browse > .sf-option { gap: 3px;",
+      "reason": "Standard File in Drawing Board: the Save As Stationery check box 1px higher and its label 1px nearer, as Mac OS 8.5 draws them",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":root .standard-file > .sf-browse > .sf-option > input { margin-top: -1px;",
+      "reason": "Standard File in Drawing Board: the Save As Stationery check box 1px higher and its label 1px nearer, as Mac OS 8.5 draws them",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":where(.standard-file){--sf-w:364px;--sf-h:216px;--sf-pad:24px 0 8px 19px;--sf-list-w:218px;--sf-list-h:146px;--sf-row:16px;--sf-li-pad:22px;--sf-popup-gap:4px;--sf-popup-pad:22px;--sf-popup-right:3px;--sf-popup-icon:var(--sf-drive) 4px 5px / 16px 6px no-repeat;--sf-side-gap:6px;--sf-disk-top:22px;--sf-disk-tracking:0;--sf-frame:var(--clio-art-frame-s6-button-18);--sf-button-w:80px;--sf-button-h:18px;--sf-button-in:20px;--sf-first:13px;--sf-step:7px;--sf-rule:repeating-linear-gradient(90deg,var(--clio-ink) 0 1px,transparent 1px 2px);--sf-rule-w:87px;--sf-rule-x:16px;--sf-rule-phase:0px;--sf-rule-before:13px;--sf-rule-after:13px;--sf-default-order:1;--sf-default-gap:0px;--sf-cancel-order:2;--sf-cancel-gap:var(--sf-step);--sf-ring:hidden;--sf-prompt-top:9px;--sf-prompt-x:1px;--sf-field-top:2px;--sf-option-top:13px;--sf-new-pad:12px;--sf-folder:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\");--sf-document:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\");--sf-drive:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\");display:flex;align-items:flex-start;box-sizing:border-box;width:var(--sf-w);min-height:var(--sf-h);padding:var(--sf-pad);font-family:var(--clio-font-chrome)",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-disk){display:block;position:relative;box-sizing:border-box;max-width:100%;margin-top:var(--sf-disk-top);padding:0 1px 0 19px;overflow:hidden;letter-spacing:var(--sf-disk-tracking);line-height:16px;white-space:nowrap;text-overflow:ellipsis",
+      "reason": "Standard File: the disk's name keeps 1px on its right, so condensed text no longer loses the edge of its last letter",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ".standard-file>.sf-side>.sf-new-folder{display:inline-flex;align-items:center;justify-content:flex-start;padding-left:var(--sf-new-pad)",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":root .standard-file{--sf-w:356px;--sf-h:178px;--sf-pad:11px 0 8px 17px;--sf-list-w:218px;--sf-list-h:128px;--sf-row:18px;--sf-li-pad:21px;--sf-popup-gap:4px;--sf-popup-pad:23px;--sf-popup-right:28px;--sf-popup-icon:var(--sf-folder) 4px 3px / 12px 9px no-repeat;--sf-side-gap:5px;--sf-disk-top:2px;--sf-disk-tracking:-1px;--sf-frame:var(--clio-button-frame);--sf-button-w:80px;--sf-button-h:20px;--sf-button-in:17px;--sf-first:8px;--sf-step:8px;--sf-rule:repeating-linear-gradient(90deg,#7d7d7d 0 1px,#808080 1px 2px);--sf-rule-w:82px;--sf-rule-x:16px;--sf-rule-before:11px;--sf-rule-after:12px;--sf-default-order:0;--sf-default-gap:11px;--sf-cancel-order:0;--sf-cancel-gap:0px;--sf-ring:visible;--sf-prompt-x:4px;--sf-new-pad:13px;--clio-dialog-bg:#fff;--clio-popup-height:19px;--clio-list-border:1px solid #000;--clio-list-shadow:none;--clio-field-border:1px solid #000;--clio-field-shadow:none;--clio-modal-frame:inset 1px 1px 0 #bbb,inset -1px -1px 0 #555,inset -2px -2px 0 #999,1px 2px 0 -1px #000,2px 1px 0 -1px #000,2px 2px 0 -1px #000",
+      "reason": "Standard File in Platinum and Drawing Board, measured in Mac OS 9.0 (Stickies): a frame 2px thinner than System 7's on white, a 19px pop-up, the list and field in 1px of black, a #7d7d7d/#808080 rule",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":root .standard-file:has(>.sf-browse>input[type=\"text\"]){--sf-h:223px;--sf-list-h:92px;--sf-rule-w:84px;--sf-rule-x:15px;--sf-rule-phase:1px;--sf-rule-after:10px;--sf-prompt-top:15px;--sf-field-top:2px;--sf-option-top:13px",
+      "reason": "Standard File in Platinum and Drawing Board, measured in Mac OS 9.0 (Stickies): a frame 2px thinner than System 7's on white, a 19px pop-up, the list and field in 1px of black, a #7d7d7d/#808080 rule",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":root .standard-file{--sf-w:352px;--sf-h:174px;--sf-pad:9px 0 8px 15px;--clio-modal-frame:none",
+      "reason": "Standard File in Drawing Board, measured in Mac OS 8.5 (Stickies): the dialog is 352x174 (Save 352x219), its content 4px inside the theme frame's outline",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":root .standard-file:has(>.sf-browse>input[type=\"text\"]){--sf-h:219px",
+      "reason": "Standard File in Drawing Board, measured in Mac OS 8.5 (Stickies): the dialog is 352x174 (Save 352x219), its content 4px inside the theme frame's outline",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":root .modal-dialog.standard-file{background:#fff;color:#000",
+      "reason": "Standard File in Drawing Board: white, with black text, as Mac OS 8.5 draws it, not on the theme's paper",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":root .standard-file>.sf-browse>.listbox{padding:0",
+      "reason": "Standard File in Drawing Board: the list and the name field framed in 1px of black, as Mac OS 8.5 draws them",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":root .standard-file>.sf-browse>input[type=\"text\"]{border-image:none;background:#fff;color:#000",
+      "reason": "Standard File in Drawing Board: the list and the name field framed in 1px of black, as Mac OS 8.5 draws them",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":root .standard-file>.sf-browse>.sf-option{gap:3px",
+      "reason": "Standard File in Drawing Board: the Save As Stationery check box 1px higher and its label 1px nearer, as Mac OS 8.5 draws them",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":root .standard-file>.sf-browse>.sf-option>input{margin-top:-1px",
+      "reason": "Standard File in Drawing Board: the Save As Stationery check box 1px higher and its label 1px nearer, as Mac OS 8.5 draws them",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": ":where(.standard-file){--sf-w:364px;--sf-h:216px;--sf-pad:24px 0 8px 19px;--sf-list-w:218px;--sf-list-h:146px;--sf-row:16px;--sf-li-pad:22px;--sf-popup-gap:4px;--sf-popup-pad:22px;--sf-popup-right:3px;--sf-popup-icon:var(--sf-drive) 4px 5px / 16px 6px no-repeat;--sf-side-gap:6px;--sf-disk-top:22px;--sf-disk-tracking:0;--sf-frame:var(--clio-art-frame-s6-button-18);--sf-button-w:80px;--sf-button-h:18px;--sf-button-in:20px;--sf-first:13px;--sf-step:7px;--sf-rule:repeating-linear-gradient(90deg,var(--clio-ink) 0 1px,transparent 1px 2px);--sf-rule-w:87px;--sf-rule-x:16px;--sf-rule-phase:0px;--sf-rule-before:13px;--sf-rule-after:13px;--sf-default-order:1;--sf-default-gap:0px;--sf-cancel-order:2;--sf-cancel-gap:var(--sf-step);--sf-ring:hidden;--sf-prompt-top:9px;--sf-prompt-x:1px;--sf-field-top:2px;--sf-option-top:13px;--sf-new-pad:12px;--sf-folder:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\");--sf-document:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\");--sf-drive:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\");display:flex;align-items:flex-start;box-sizing:border-box;width:var(--sf-w);min-height:var(--sf-h);padding:var(--sf-pad);font-family:var(--clio-font-chrome)",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-disk){display:block;position:relative;box-sizing:border-box;max-width:100%;margin-top:var(--sf-disk-top);padding:0 1px 0 19px;overflow:hidden;letter-spacing:var(--sf-disk-tracking);line-height:16px;white-space:nowrap;text-overflow:ellipsis",
+      "reason": "Standard File: the disk's name keeps 1px on its right, so condensed text no longer loses the edge of its last letter",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": ".standard-file>.sf-side>.sf-new-folder{display:inline-flex;align-items:center;justify-content:flex-start;padding-left:var(--sf-new-pad)",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": ":is([data-era=\"platinum\"],[data-era=\"drawingboard\"]) .standard-file{--sf-w:356px;--sf-h:178px;--sf-pad:11px 0 8px 17px;--sf-list-w:218px;--sf-list-h:128px;--sf-row:18px;--sf-li-pad:21px;--sf-popup-gap:4px;--sf-popup-pad:23px;--sf-popup-right:28px;--sf-popup-icon:var(--sf-folder) 4px 3px / 12px 9px no-repeat;--sf-side-gap:5px;--sf-disk-top:2px;--sf-disk-tracking:-1px;--sf-frame:var(--clio-button-frame);--sf-button-w:80px;--sf-button-h:20px;--sf-button-in:17px;--sf-first:8px;--sf-step:8px;--sf-rule:repeating-linear-gradient(90deg,#7d7d7d 0 1px,#808080 1px 2px);--sf-rule-w:82px;--sf-rule-x:16px;--sf-rule-before:11px;--sf-rule-after:12px;--sf-default-order:0;--sf-default-gap:11px;--sf-cancel-order:0;--sf-cancel-gap:0px;--sf-ring:visible;--sf-prompt-x:4px;--sf-new-pad:13px;--clio-dialog-bg:#fff;--clio-popup-height:19px;--clio-list-border:1px solid #000;--clio-list-shadow:none;--clio-field-border:1px solid #000;--clio-field-shadow:none;--clio-modal-frame:inset 1px 1px 0 #bbb,inset -1px -1px 0 #555,inset -2px -2px 0 #999,1px 2px 0 -1px #000,2px 1px 0 -1px #000,2px 2px 0 -1px #000",
+      "reason": "Standard File in Platinum and Drawing Board, measured in Mac OS 9.0 (Stickies): a frame 2px thinner than System 7's on white, a 19px pop-up, the list and field in 1px of black, a #7d7d7d/#808080 rule",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": ":is([data-era=\"platinum\"],[data-era=\"drawingboard\"]) .standard-file:has(>.sf-browse>input[type=\"text\"]){--sf-h:223px;--sf-list-h:92px;--sf-rule-w:84px;--sf-rule-x:15px;--sf-rule-phase:1px;--sf-rule-after:10px;--sf-prompt-top:15px;--sf-field-top:2px;--sf-option-top:13px",
+      "reason": "Standard File in Platinum and Drawing Board, measured in Mac OS 9.0 (Stickies): a frame 2px thinner than System 7's on white, a 19px pop-up, the list and field in 1px of black, a #7d7d7d/#808080 rule",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] .standard-file{--sf-w:352px;--sf-h:174px;--sf-pad:9px 0 8px 15px;--clio-modal-frame:none",
+      "reason": "Standard File in Drawing Board, measured in Mac OS 8.5 (Stickies): the dialog is 352x174 (Save 352x219), its content 4px inside the theme frame's outline",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] .standard-file:has(>.sf-browse>input[type=\"text\"]){--sf-h:219px",
+      "reason": "Standard File in Drawing Board, measured in Mac OS 8.5 (Stickies): the dialog is 352x174 (Save 352x219), its content 4px inside the theme frame's outline",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] .modal-dialog.standard-file{background:#fff;color:#000",
+      "reason": "Standard File in Drawing Board: white, with black text, as Mac OS 8.5 draws it, not on the theme's paper",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] .standard-file>.sf-browse>.listbox{padding:0",
+      "reason": "Standard File in Drawing Board: the list and the name field framed in 1px of black, as Mac OS 8.5 draws them",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] .standard-file>.sf-browse>input[type=\"text\"]{border-image:none;background:#fff;color:#000",
+      "reason": "Standard File in Drawing Board: the list and the name field framed in 1px of black, as Mac OS 8.5 draws them",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] .standard-file>.sf-browse>.sf-option{gap:3px",
+      "reason": "Standard File in Drawing Board: the Save As Stationery check box 1px higher and its label 1px nearer, as Mac OS 8.5 draws them",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] .standard-file>.sf-browse>.sf-option>input{margin-top:-1px",
+      "reason": "Standard File in Drawing Board: the Save As Stationery check box 1px higher and its label 1px nearer, as Mac OS 8.5 draws them",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":where(.standard-file) { --sf-w: 364px; --sf-h: 216px; --sf-pad: 24px 0 8px 19px; --sf-list-w: 218px; --sf-list-h: 146px; --sf-row: 16px; --sf-li-pad: 22px; --sf-popup-gap: 4px; --sf-popup-pad: 22px; --sf-popup-right: 3px; --sf-popup-icon: var(--sf-drive) 4px 5px / 16px 6px no-repeat; --sf-side-gap: 6px; --sf-disk-top: 22px; --sf-disk-tracking: 0; --sf-frame: var(--clio-art-frame-s6-button-18); --sf-button-w: 80px; --sf-button-h: 18px; --sf-button-in: 20px; --sf-first: 13px; --sf-step: 7px; --sf-rule: repeating-linear-gradient(90deg, var(--clio-ink) 0 1px, transparent 1px 2px); --sf-rule-w: 87px; --sf-rule-x: 16px; --sf-rule-phase: 0px; --sf-rule-before: 13px; --sf-rule-after: 13px; --sf-default-order: 1; --sf-default-gap: 0px; --sf-cancel-order: 2; --sf-cancel-gap: var(--sf-step); --sf-ring: hidden; --sf-prompt-top: 9px; --sf-prompt-x: 1px; --sf-field-top: 2px; --sf-option-top: 13px; --sf-new-pad: 12px; --sf-folder: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\"); --sf-document: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\"); --sf-drive: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\"); display: flex; align-items: flex-start; box-sizing: border-box; width: var(--sf-w); min-height: var(--sf-h); padding: var(--sf-pad); font-family: var(--clio-font-chrome);",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-disk) { display: block; position: relative; box-sizing: border-box; max-width: 100%; margin-top: var(--sf-disk-top); padding: 0 1px 0 19px; overflow: hidden; letter-spacing: var(--sf-disk-tracking); line-height: 16px; white-space: nowrap; text-overflow: ellipsis;",
+      "reason": "Standard File: the disk's name keeps 1px on its right, so condensed text no longer loses the edge of its last letter",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ".standard-file > .sf-side > .sf-new-folder { display: inline-flex; align-items: center; justify-content: flex-start; padding-left: var(--sf-new-pad);",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":where(.standard-file){--sf-w:364px;--sf-h:216px;--sf-pad:24px 0 8px 19px;--sf-list-w:218px;--sf-list-h:146px;--sf-row:16px;--sf-li-pad:22px;--sf-popup-gap:4px;--sf-popup-pad:22px;--sf-popup-right:3px;--sf-popup-icon:var(--sf-drive) 4px 5px / 16px 6px no-repeat;--sf-side-gap:6px;--sf-disk-top:22px;--sf-disk-tracking:0;--sf-frame:var(--clio-art-frame-s6-button-18);--sf-button-w:80px;--sf-button-h:18px;--sf-button-in:20px;--sf-first:13px;--sf-step:7px;--sf-rule:repeating-linear-gradient(90deg,var(--clio-ink) 0 1px,transparent 1px 2px);--sf-rule-w:87px;--sf-rule-x:16px;--sf-rule-phase:0px;--sf-rule-before:13px;--sf-rule-after:13px;--sf-default-order:1;--sf-default-gap:0px;--sf-cancel-order:2;--sf-cancel-gap:var(--sf-step);--sf-ring:hidden;--sf-prompt-top:9px;--sf-prompt-x:1px;--sf-field-top:2px;--sf-option-top:13px;--sf-new-pad:12px;--sf-folder:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\");--sf-document:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\");--sf-drive:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\");display:flex;align-items:flex-start;box-sizing:border-box;width:var(--sf-w);min-height:var(--sf-h);padding:var(--sf-pad);font-family:var(--clio-font-chrome)",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-disk){display:block;position:relative;box-sizing:border-box;max-width:100%;margin-top:var(--sf-disk-top);padding:0 1px 0 19px;overflow:hidden;letter-spacing:var(--sf-disk-tracking);line-height:16px;white-space:nowrap;text-overflow:ellipsis",
+      "reason": "Standard File: the disk's name keeps 1px on its right, so condensed text no longer loses the edge of its last letter",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ".standard-file>.sf-side>.sf-new-folder{display:inline-flex;align-items:center;justify-content:flex-start;padding-left:var(--sf-new-pad)",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": ":where(.standard-file) { --sf-w: 364px; --sf-h: 216px; --sf-pad: 24px 0 8px 19px; --sf-list-w: 218px; --sf-list-h: 146px; --sf-row: 16px; --sf-li-pad: 22px; --sf-popup-gap: 4px; --sf-popup-pad: 22px; --sf-popup-right: 3px; --sf-popup-icon: var(--sf-drive) 4px 5px / 16px 6px no-repeat; --sf-side-gap: 6px; --sf-disk-top: 22px; --sf-disk-tracking: 0; --sf-frame: var(--clio-art-frame-s6-button-18); --sf-button-w: 80px; --sf-button-h: 18px; --sf-button-in: 20px; --sf-first: 13px; --sf-step: 7px; --sf-rule: repeating-linear-gradient(90deg, var(--clio-ink) 0 1px, transparent 1px 2px); --sf-rule-w: 87px; --sf-rule-x: 16px; --sf-rule-phase: 0px; --sf-rule-before: 13px; --sf-rule-after: 13px; --sf-default-order: 1; --sf-default-gap: 0px; --sf-cancel-order: 2; --sf-cancel-gap: var(--sf-step); --sf-ring: hidden; --sf-prompt-top: 9px; --sf-prompt-x: 1px; --sf-field-top: 2px; --sf-option-top: 13px; --sf-new-pad: 12px; --sf-folder: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\"); --sf-document: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\"); --sf-drive: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\"); display: flex; align-items: flex-start; box-sizing: border-box; width: var(--sf-w); min-height: var(--sf-h); padding: var(--sf-pad); font-family: var(--clio-font-chrome);",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-disk) { display: block; position: relative; box-sizing: border-box; max-width: 100%; margin-top: var(--sf-disk-top); padding: 0 1px 0 19px; overflow: hidden; letter-spacing: var(--sf-disk-tracking); line-height: 16px; white-space: nowrap; text-overflow: ellipsis;",
+      "reason": "Standard File: the disk's name keeps 1px on its right, so condensed text no longer loses the edge of its last letter",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": ".standard-file > .sf-side > .sf-new-folder { display: inline-flex; align-items: center; justify-content: flex-start; padding-left: var(--sf-new-pad);",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": ":root .standard-file { --sf-w: 356px; --sf-h: 178px; --sf-pad: 11px 0 8px 17px; --sf-list-w: 218px; --sf-list-h: 128px; --sf-row: 18px; --sf-li-pad: 21px; --sf-popup-gap: 4px; --sf-popup-pad: 23px; --sf-popup-right: 28px; --sf-popup-icon: var(--sf-folder) 4px 3px / 12px 9px no-repeat; --sf-side-gap: 5px; --sf-disk-top: 2px; --sf-disk-tracking: -1px; --sf-frame: var(--clio-button-frame); --sf-button-w: 80px; --sf-button-h: 20px; --sf-button-in: 17px; --sf-first: 8px; --sf-step: 8px; --sf-rule: repeating-linear-gradient(90deg, #7d7d7d 0 1px, #808080 1px 2px); --sf-rule-w: 82px; --sf-rule-x: 16px; --sf-rule-before: 11px; --sf-rule-after: 12px; --sf-default-order: 0; --sf-default-gap: 11px; --sf-cancel-order: 0; --sf-cancel-gap: 0px; --sf-ring: visible; --sf-prompt-x: 4px; --sf-new-pad: 13px; --clio-dialog-bg: #ffffff; --clio-popup-height: 19px; --clio-list-border: 1px solid #000000; --clio-list-shadow: none; --clio-field-border: 1px solid #000000; --clio-field-shadow: none; --clio-modal-frame: inset 1px 1px 0 #bbbbbb, inset -1px -1px 0 #555555, inset -2px -2px 0 #999999, 1px 2px 0 -1px #000000, 2px 1px 0 -1px #000000, 2px 2px 0 -1px #000000;",
+      "reason": "Standard File in Platinum and Drawing Board, measured in Mac OS 9.0 (Stickies): a frame 2px thinner than System 7's on white, a 19px pop-up, the list and field in 1px of black, a #7d7d7d/#808080 rule",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": ":root .standard-file:has(> .sf-browse > input[type=\"text\"]) { --sf-h: 223px; --sf-list-h: 92px; --sf-rule-w: 84px; --sf-rule-x: 15px; --sf-rule-phase: 1px; --sf-rule-after: 10px; --sf-prompt-top: 15px; --sf-field-top: 2px; --sf-option-top: 13px;",
+      "reason": "Standard File in Platinum and Drawing Board, measured in Mac OS 9.0 (Stickies): a frame 2px thinner than System 7's on white, a 19px pop-up, the list and field in 1px of black, a #7d7d7d/#808080 rule",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": ":where(.standard-file){--sf-w:364px;--sf-h:216px;--sf-pad:24px 0 8px 19px;--sf-list-w:218px;--sf-list-h:146px;--sf-row:16px;--sf-li-pad:22px;--sf-popup-gap:4px;--sf-popup-pad:22px;--sf-popup-right:3px;--sf-popup-icon:var(--sf-drive) 4px 5px / 16px 6px no-repeat;--sf-side-gap:6px;--sf-disk-top:22px;--sf-disk-tracking:0;--sf-frame:var(--clio-art-frame-s6-button-18);--sf-button-w:80px;--sf-button-h:18px;--sf-button-in:20px;--sf-first:13px;--sf-step:7px;--sf-rule:repeating-linear-gradient(90deg,var(--clio-ink) 0 1px,transparent 1px 2px);--sf-rule-w:87px;--sf-rule-x:16px;--sf-rule-phase:0px;--sf-rule-before:13px;--sf-rule-after:13px;--sf-default-order:1;--sf-default-gap:0px;--sf-cancel-order:2;--sf-cancel-gap:var(--sf-step);--sf-ring:hidden;--sf-prompt-top:9px;--sf-prompt-x:1px;--sf-field-top:2px;--sf-option-top:13px;--sf-new-pad:12px;--sf-folder:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\");--sf-document:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\");--sf-drive:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\");display:flex;align-items:flex-start;box-sizing:border-box;width:var(--sf-w);min-height:var(--sf-h);padding:var(--sf-pad);font-family:var(--clio-font-chrome)",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-disk){display:block;position:relative;box-sizing:border-box;max-width:100%;margin-top:var(--sf-disk-top);padding:0 1px 0 19px;overflow:hidden;letter-spacing:var(--sf-disk-tracking);line-height:16px;white-space:nowrap;text-overflow:ellipsis",
+      "reason": "Standard File: the disk's name keeps 1px on its right, so condensed text no longer loses the edge of its last letter",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": ".standard-file>.sf-side>.sf-new-folder{display:inline-flex;align-items:center;justify-content:flex-start;padding-left:var(--sf-new-pad)",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": ":root .standard-file{--sf-w:356px;--sf-h:178px;--sf-pad:11px 0 8px 17px;--sf-list-w:218px;--sf-list-h:128px;--sf-row:18px;--sf-li-pad:21px;--sf-popup-gap:4px;--sf-popup-pad:23px;--sf-popup-right:28px;--sf-popup-icon:var(--sf-folder) 4px 3px / 12px 9px no-repeat;--sf-side-gap:5px;--sf-disk-top:2px;--sf-disk-tracking:-1px;--sf-frame:var(--clio-button-frame);--sf-button-w:80px;--sf-button-h:20px;--sf-button-in:17px;--sf-first:8px;--sf-step:8px;--sf-rule:repeating-linear-gradient(90deg,#7d7d7d 0 1px,#808080 1px 2px);--sf-rule-w:82px;--sf-rule-x:16px;--sf-rule-before:11px;--sf-rule-after:12px;--sf-default-order:0;--sf-default-gap:11px;--sf-cancel-order:0;--sf-cancel-gap:0px;--sf-ring:visible;--sf-prompt-x:4px;--sf-new-pad:13px;--clio-dialog-bg:#fff;--clio-popup-height:19px;--clio-list-border:1px solid #000;--clio-list-shadow:none;--clio-field-border:1px solid #000;--clio-field-shadow:none;--clio-modal-frame:inset 1px 1px 0 #bbb,inset -1px -1px 0 #555,inset -2px -2px 0 #999,1px 2px 0 -1px #000,2px 1px 0 -1px #000,2px 2px 0 -1px #000",
+      "reason": "Standard File in Platinum and Drawing Board, measured in Mac OS 9.0 (Stickies): a frame 2px thinner than System 7's on white, a 19px pop-up, the list and field in 1px of black, a #7d7d7d/#808080 rule",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": ":root .standard-file:has(>.sf-browse>input[type=\"text\"]){--sf-h:223px;--sf-list-h:92px;--sf-rule-w:84px;--sf-rule-x:15px;--sf-rule-phase:1px;--sf-rule-after:10px;--sf-prompt-top:15px;--sf-field-top:2px;--sf-option-top:13px",
+      "reason": "Standard File in Platinum and Drawing Board, measured in Mac OS 9.0 (Stickies): a frame 2px thinner than System 7's on white, a 19px pop-up, the list and field in 1px of black, a #7d7d7d/#808080 rule",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.system6.css",
+      "change": "added",
+      "rule": ":where(.standard-file) { --sf-w: 364px; --sf-h: 216px; --sf-pad: 24px 0 8px 19px; --sf-list-w: 218px; --sf-list-h: 146px; --sf-row: 16px; --sf-li-pad: 22px; --sf-popup-gap: 4px; --sf-popup-pad: 22px; --sf-popup-right: 3px; --sf-popup-icon: var(--sf-drive) 4px 5px / 16px 6px no-repeat; --sf-side-gap: 6px; --sf-disk-top: 22px; --sf-disk-tracking: 0; --sf-frame: var(--clio-art-frame-s6-button-18); --sf-button-w: 80px; --sf-button-h: 18px; --sf-button-in: 20px; --sf-first: 13px; --sf-step: 7px; --sf-rule: repeating-linear-gradient(90deg, var(--clio-ink) 0 1px, transparent 1px 2px); --sf-rule-w: 87px; --sf-rule-x: 16px; --sf-rule-phase: 0px; --sf-rule-before: 13px; --sf-rule-after: 13px; --sf-default-order: 1; --sf-default-gap: 0px; --sf-cancel-order: 2; --sf-cancel-gap: var(--sf-step); --sf-ring: hidden; --sf-prompt-top: 9px; --sf-prompt-x: 1px; --sf-field-top: 2px; --sf-option-top: 13px; --sf-new-pad: 12px; --sf-folder: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\"); --sf-document: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\"); --sf-drive: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\"); display: flex; align-items: flex-start; box-sizing: border-box; width: var(--sf-w); min-height: var(--sf-h); padding: var(--sf-pad); font-family: var(--clio-font-chrome);",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.system6.css",
+      "change": "added",
+      "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-disk) { display: block; position: relative; box-sizing: border-box; max-width: 100%; margin-top: var(--sf-disk-top); padding: 0 1px 0 19px; overflow: hidden; letter-spacing: var(--sf-disk-tracking); line-height: 16px; white-space: nowrap; text-overflow: ellipsis;",
+      "reason": "Standard File: the disk's name keeps 1px on its right, so condensed text no longer loses the edge of its last letter",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.system6.css",
+      "change": "added",
+      "rule": ".standard-file > .sf-side > .sf-new-folder { display: inline-flex; align-items: center; justify-content: flex-start; padding-left: var(--sf-new-pad);",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.system6.min.css",
+      "change": "added",
+      "rule": ":where(.standard-file){--sf-w:364px;--sf-h:216px;--sf-pad:24px 0 8px 19px;--sf-list-w:218px;--sf-list-h:146px;--sf-row:16px;--sf-li-pad:22px;--sf-popup-gap:4px;--sf-popup-pad:22px;--sf-popup-right:3px;--sf-popup-icon:var(--sf-drive) 4px 5px / 16px 6px no-repeat;--sf-side-gap:6px;--sf-disk-top:22px;--sf-disk-tracking:0;--sf-frame:var(--clio-art-frame-s6-button-18);--sf-button-w:80px;--sf-button-h:18px;--sf-button-in:20px;--sf-first:13px;--sf-step:7px;--sf-rule:repeating-linear-gradient(90deg,var(--clio-ink) 0 1px,transparent 1px 2px);--sf-rule-w:87px;--sf-rule-x:16px;--sf-rule-phase:0px;--sf-rule-before:13px;--sf-rule-after:13px;--sf-default-order:1;--sf-default-gap:0px;--sf-cancel-order:2;--sf-cancel-gap:var(--sf-step);--sf-ring:hidden;--sf-prompt-top:9px;--sf-prompt-x:1px;--sf-field-top:2px;--sf-option-top:13px;--sf-new-pad:12px;--sf-folder:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\");--sf-document:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\");--sf-drive:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\");display:flex;align-items:flex-start;box-sizing:border-box;width:var(--sf-w);min-height:var(--sf-h);padding:var(--sf-pad);font-family:var(--clio-font-chrome)",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.system6.min.css",
+      "change": "added",
+      "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-disk){display:block;position:relative;box-sizing:border-box;max-width:100%;margin-top:var(--sf-disk-top);padding:0 1px 0 19px;overflow:hidden;letter-spacing:var(--sf-disk-tracking);line-height:16px;white-space:nowrap;text-overflow:ellipsis",
+      "reason": "Standard File: the disk's name keeps 1px on its right, so condensed text no longer loses the edge of its last letter",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.system6.min.css",
+      "change": "added",
+      "rule": ".standard-file>.sf-side>.sf-new-folder{display:inline-flex;align-items:center;justify-content:flex-start;padding-left:var(--sf-new-pad)",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.system7.css",
+      "change": "added",
+      "rule": ":where(.standard-file) { --sf-w: 364px; --sf-h: 216px; --sf-pad: 24px 0 8px 19px; --sf-list-w: 218px; --sf-list-h: 146px; --sf-row: 16px; --sf-li-pad: 22px; --sf-popup-gap: 4px; --sf-popup-pad: 22px; --sf-popup-right: 3px; --sf-popup-icon: var(--sf-drive) 4px 5px / 16px 6px no-repeat; --sf-side-gap: 6px; --sf-disk-top: 22px; --sf-disk-tracking: 0; --sf-frame: var(--clio-art-frame-s6-button-18); --sf-button-w: 80px; --sf-button-h: 18px; --sf-button-in: 20px; --sf-first: 13px; --sf-step: 7px; --sf-rule: repeating-linear-gradient(90deg, var(--clio-ink) 0 1px, transparent 1px 2px); --sf-rule-w: 87px; --sf-rule-x: 16px; --sf-rule-phase: 0px; --sf-rule-before: 13px; --sf-rule-after: 13px; --sf-default-order: 1; --sf-default-gap: 0px; --sf-cancel-order: 2; --sf-cancel-gap: var(--sf-step); --sf-ring: hidden; --sf-prompt-top: 9px; --sf-prompt-x: 1px; --sf-field-top: 2px; --sf-option-top: 13px; --sf-new-pad: 12px; --sf-folder: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\"); --sf-document: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\"); --sf-drive: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\"); display: flex; align-items: flex-start; box-sizing: border-box; width: var(--sf-w); min-height: var(--sf-h); padding: var(--sf-pad); font-family: var(--clio-font-chrome);",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.system7.css",
+      "change": "added",
+      "rule": ":where(.standard-file) > :where(.sf-side) > :where(.sf-disk) { display: block; position: relative; box-sizing: border-box; max-width: 100%; margin-top: var(--sf-disk-top); padding: 0 1px 0 19px; overflow: hidden; letter-spacing: var(--sf-disk-tracking); line-height: 16px; white-space: nowrap; text-overflow: ellipsis;",
+      "reason": "Standard File: the disk's name keeps 1px on its right, so condensed text no longer loses the edge of its last letter",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.system7.css",
+      "change": "added",
+      "rule": ".standard-file > .sf-side > .sf-new-folder { display: inline-flex; align-items: center; justify-content: flex-start; padding-left: var(--sf-new-pad);",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.system7.min.css",
+      "change": "added",
+      "rule": ":where(.standard-file){--sf-w:364px;--sf-h:216px;--sf-pad:24px 0 8px 19px;--sf-list-w:218px;--sf-list-h:146px;--sf-row:16px;--sf-li-pad:22px;--sf-popup-gap:4px;--sf-popup-pad:22px;--sf-popup-right:3px;--sf-popup-icon:var(--sf-drive) 4px 5px / 16px 6px no-repeat;--sf-side-gap:6px;--sf-disk-top:22px;--sf-disk-tracking:0;--sf-frame:var(--clio-art-frame-s6-button-18);--sf-button-w:80px;--sf-button-h:18px;--sf-button-in:20px;--sf-first:13px;--sf-step:7px;--sf-rule:repeating-linear-gradient(90deg,var(--clio-ink) 0 1px,transparent 1px 2px);--sf-rule-w:87px;--sf-rule-x:16px;--sf-rule-phase:0px;--sf-rule-before:13px;--sf-rule-after:13px;--sf-default-order:1;--sf-default-gap:0px;--sf-cancel-order:2;--sf-cancel-gap:var(--sf-step);--sf-ring:hidden;--sf-prompt-top:9px;--sf-prompt-x:1px;--sf-field-top:2px;--sf-option-top:13px;--sf-new-pad:12px;--sf-folder:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E\");--sf-document:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E\");--sf-drive:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E\");display:flex;align-items:flex-start;box-sizing:border-box;width:var(--sf-w);min-height:var(--sf-h);padding:var(--sf-pad);font-family:var(--clio-font-chrome)",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.system7.min.css",
+      "change": "added",
+      "rule": ":where(.standard-file)>:where(.sf-side)>:where(.sf-disk){display:block;position:relative;box-sizing:border-box;max-width:100%;margin-top:var(--sf-disk-top);padding:0 1px 0 19px;overflow:hidden;letter-spacing:var(--sf-disk-tracking);line-height:16px;white-space:nowrap;text-overflow:ellipsis",
+      "reason": "Standard File: the disk's name keeps 1px on its right, so condensed text no longer loses the edge of its last letter",
+      "changelog": "2.1.1"
+    },
+    {
+      "file": "clio.system7.min.css",
+      "change": "added",
+      "rule": ".standard-file>.sf-side>.sf-new-folder{display:inline-flex;align-items:center;justify-content:flex-start;padding-left:var(--sf-new-pad)",
+      "reason": "Standard File: the inset of New's label becomes one knob (--sf-new-pad), which Platinum and Drawing Board set to where Mac OS 9.0 and 8.5 draw it",
       "changelog": "2.1.1"
     }
   ]

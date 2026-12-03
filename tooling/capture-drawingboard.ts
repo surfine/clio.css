@@ -133,5 +133,14 @@ await away(); await dump("finder-prefs"); await page.keyboard.press("Escape"); a
 await click(356, 120); await wait(600); await cmd("d", 200);
 for (let i = 0; i < 6; i++) { await wait(500); await dump(`copy-progress-${i}`); }
 await wait(10000);
+// 7. Standard File: Stickies (Apple menu, y=474 in Drawing Board's 20px rows) still calls it
+// for File > Import Text… and Export Text…; Esc cancels each.
+await click(18, 9); await wait(2000); await click(70, 474); await wait(10000);
+const fileItem = async (y: number, name: string) => {
+  await click(52, 9); await wait(1500); await click(95, y); await wait(5000); await away(); await dump(name);
+  await page.keyboard.press("Escape"); await wait(2500);
+};
+await fileItem(95, "sf-open");
+await fileItem(113, "sf-save");
 await browser.close();
 rmSync(work, { recursive: true, force: true });
