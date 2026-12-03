@@ -7,7 +7,7 @@ import type { Component } from "../../core/src/types.ts";
 export type Group = { id: string; menu: string; title: string; components: Component[] };
 
 const GROUPS: [id: string, menu: string, title: string, ids: string[]][] = [
-  ["windows", "Windows", "Windows and desktop", ["window", "dialog", "rounded-window", "side-utility-window", "menu", "desktop", "control-strip", "dock", "miniwindow", "shelf", "balloon", "placard", "split-bar", "scrollbar"]],
+  ["windows", "Windows", "Windows and desktop", ["window", "dialog", "nav-dialog", "rounded-window", "side-utility-window", "menu", "desktop", "control-strip", "dock", "miniwindow", "shelf", "balloon", "placard", "split-bar", "scrollbar"]],
   ["controls", "Controls", "Controls", ["button", "bevel-button", "help-button", "checkbox", "radio", "text-field", "select", "combo-box", "pull-down", "color-well", "form", "slider", "little-arrows", "disclosure", "tabs", "fieldset", "progress", "chasing-arrows", "image-well"]],
   ["lists", "Lists", "Lists and type", ["listbox", "list-view", "browser", "typography"]],
 ];

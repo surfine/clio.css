@@ -225,13 +225,16 @@
 /* ---- Movable modal window (Navigation Services "Open", Mac OS 9.0) --------------
    A title bar with no close box over a dialog body: no frame band, the black
    rule under the title bar runs the whole width, and the body has the modal
-   dialog's white light and #999/#555 shade inside the outline. */
+   dialog's white light and #999/#555 shade inside the outline, right and below. */
 :is([data-era="platinum"], [data-era="drawingboard"]) .window.movable-modal {
   padding: 2px 0 0;
   background:
+    linear-gradient(#555555, #555555) left 1px bottom 0 / calc(100% - 1px) 1px no-repeat,
+    linear-gradient(#999999, #999999) left 2px bottom 1px / calc(100% - 3px) 1px no-repeat,
     linear-gradient(#ffffff, #ffffff) 1px 22px / calc(100% - 3px) 1px no-repeat,
-    linear-gradient(#ffffff, #ffffff) 1px 22px / 1px calc(100% - 23px) no-repeat,
-    linear-gradient(#999999, #999999) right 0 top 1px / 1px calc(100% - 2px) no-repeat,
+    linear-gradient(#ffffff, #ffffff) 1px 22px / 1px calc(100% - 24px) no-repeat,
+    linear-gradient(#999999, #999999) right 0 top 1px / 1px 20px no-repeat,
+    linear-gradient(#999999, #999999) right 1px top 23px / 1px calc(100% - 24px) no-repeat,
     linear-gradient(#555555, #555555) 100% 22px / 1px calc(100% - 22px) no-repeat,
     linear-gradient(#ffffff, #ffffff) 0 0 / 100% 1px no-repeat,
     linear-gradient(#ffffff, #ffffff) 0 0 / 1px 19px no-repeat,

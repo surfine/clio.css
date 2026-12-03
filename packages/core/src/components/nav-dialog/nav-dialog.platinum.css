@@ -1,0 +1,6 @@
+/* Navigation Services' file list (frame hig/platinum9/nav): 20px rows, each closed by a
+   white line, on the list view's column colours. */
+:is([data-era="platinum"], [data-era="drawingboard"]) .nav-dialog .nav-files > .list-view > tbody > tr > td {
+  height: 19px;
+  border-bottom: 1px solid #ffffff;
+}

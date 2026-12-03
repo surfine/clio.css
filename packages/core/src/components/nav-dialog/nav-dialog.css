@@ -1,0 +1,105 @@
+/* ---- Navigation Services dialog (Mac OS 8.5-9 Open and Save) ---------------------
+   <div class="window movable-modal nav-dialog"> laid out as Navigation Services draws
+   its Open dialog (Mac OS 9.0, frame hig/platinum9/nav; the window 429x287): a
+   location pop-up and three 36x27 bevel buttons, a framed file list, an options row,
+   an etched separator and the help button left of Cancel and Open. Every part is
+   the era's own control; this fragment only places them. */
+:where(.nav-dialog) {
+  display: flex;
+  flex-direction: column;
+}
+
+:where(.nav-dialog) > :where(.window-pane) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 10px 15px 14px 14px;
+  overflow: visible;
+}
+
+:where(.nav-location) {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+:where(.nav-location) > :where(select) {
+  width: 199px;
+  margin-top: 3px;
+}
+
+:where(.nav-shortcuts) {
+  display: flex;
+}
+
+:where(.nav-shortcuts) > :where(.bevel) {
+  width: 36px;
+  height: 27px;
+}
+
+/* The file list: a 1px black line left, right and below; the header's own outline is
+   its top. The scroll bar is always there, as on the Mac. */
+:where(.nav-files) {
+  flex: 1;
+  min-height: 60px;
+  margin-top: 4px;
+  border: 1px solid var(--clio-ink);
+  border-top: 0;
+  background: var(--clio-list-view-bg);
+  overflow-y: scroll;
+}
+
+:where(.nav-files) > :where(.list-view) {
+  width: 100%;
+}
+
+:where(.nav-files) > :where(.list-view) > :where(thead) :where(th) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+:where(.nav-name) {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+}
+
+:where(.nav-name) > :where(input) {
+  flex: 1;
+  min-width: 0;
+}
+
+:where(.nav-options) {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 7px -1px 0 0;
+}
+
+/* The separator runs from 3px inside the window's left edge to 4px inside its right. */
+:where(.nav-dialog) > :where(.window-pane) > :where(hr.separator) {
+  flex: none;
+  margin: 6px -12px 0;
+}
+
+:where(.nav-dialog) > :where(.window-pane) > :where(.dialog-buttons) {
+  flex: none;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  margin: 7px -1px 0 0;
+}
+
+:where(.nav-dialog) > :where(.window-pane) > :where(.dialog-buttons) > :where(.help-button) {
+  margin-right: auto;
+}
+
+:where(.nav-dialog) :where(.nav-options, .dialog-buttons) > :where(button:not(.help-button)) {
+  min-width: 83px;
+}

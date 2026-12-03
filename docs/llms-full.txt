@@ -725,6 +725,83 @@ Accessibility: Use role="combobox" or label the <input> and give the arrow <butt
 </div>
 ```
 
+## Open and Save dialog (#nav-dialog)
+
+Navigation Services' Open and Save dialogs (Mac OS 8.5–9): a location pop-up with Shortcuts, Favorites and Recent buttons, a file list, and the help, Cancel and Open buttons.
+
+Selectors: .nav-dialog, .nav-location, .nav-shortcuts, .nav-files, .nav-name, .nav-options
+Tokens: --clio-list-view-bg
+Accessibility: Use a native <dialog class="window movable-modal nav-dialog"> opened with showModal() and aria-labelledby on its title. Label the location pop-up and each icon-only bevel button.
+
+```html
+<div class="window movable-modal nav-dialog" role="dialog" aria-labelledby="clio-nav-open" style="width: 429px; height: 287px">
+  <div class="title-bar"><h2 class="title" id="clio-nav-open">Open</h2></div>
+  <div class="window-pane">
+    <div class="nav-location">
+      <select aria-label="Location"><option>Desktop Pictures</option></select>
+      <div class="nav-shortcuts">
+        <button class="bevel menu" aria-haspopup="menu" aria-label="Shortcuts">☞</button>
+        <button class="bevel menu" aria-haspopup="menu" aria-label="Favorites">★</button>
+        <button class="bevel menu" aria-haspopup="menu" aria-label="Recent" disabled>◷</button>
+      </div>
+    </div>
+    <div class="nav-files clio-scroll">
+      <table class="list-view">
+        <thead><tr><th aria-sort="ascending">Name</th><th>Date Modified</th><th class="sort-direction" aria-label="Sort direction"></th></tr></thead>
+        <tbody>
+          <tr><td class="sorted"><button class="disclosure" aria-expanded="false" aria-label="Show"></button> Documents</td><td colspan="2">3/16/23</td></tr>
+          <tr><td class="sorted"><button class="disclosure" aria-expanded="false" aria-label="Show"></button> Pictures</td><td colspan="2">3/16/23</td></tr>
+          <tr><td class="sorted"><button class="disclosure" aria-expanded="false" aria-label="Show"></button> Projects</td><td colspan="2">3/16/23</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nav-options"><button>Show Preview</button></div>
+    <hr class="separator">
+    <div class="dialog-buttons">
+      <button class="help-button" aria-label="Help"></button>
+      <button>Cancel</button>
+      <button class="default">Open</button>
+    </div>
+  </div>
+</div>
+```
+### Save
+
+The Save dialog adds a Name field under the list. Not captured: its layout follows the Open dialog's.
+
+```html
+<div class="window movable-modal nav-dialog" role="dialog" aria-labelledby="clio-nav-save" style="width: 429px; height: 300px">
+  <div class="title-bar"><h2 class="title" id="clio-nav-save">Save</h2></div>
+  <div class="window-pane">
+    <div class="nav-location">
+      <select aria-label="Location"><option>Documents</option></select>
+      <div class="nav-shortcuts">
+        <button class="bevel menu" aria-haspopup="menu" aria-label="Shortcuts">☞</button>
+        <button class="bevel menu" aria-haspopup="menu" aria-label="Favorites">★</button>
+        <button class="bevel menu" aria-haspopup="menu" aria-label="Recent" disabled>◷</button>
+      </div>
+    </div>
+    <div class="nav-files clio-scroll">
+      <table class="list-view">
+        <thead><tr><th aria-sort="ascending">Name</th><th>Date Modified</th><th class="sort-direction" aria-label="Sort direction"></th></tr></thead>
+        <tbody>
+          <tr><td class="sorted"><button class="disclosure" aria-expanded="false" aria-label="Show"></button> Documents</td><td colspan="2">3/16/23</td></tr>
+          <tr><td class="sorted"><button class="disclosure" aria-expanded="false" aria-label="Show"></button> Pictures</td><td colspan="2">3/16/23</td></tr>
+          <tr><td class="sorted"><button class="disclosure" aria-expanded="false" aria-label="Show"></button> Projects</td><td colspan="2">3/16/23</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nav-name"><label for="clio-nav-name">Name:</label><input id="clio-nav-name" type="text" value="untitled"></div>
+    <hr class="separator">
+    <div class="dialog-buttons">
+      <button class="help-button" aria-label="Help"></button>
+      <button>Cancel</button>
+      <button class="default">Save</button>
+    </div>
+  </div>
+</div>
+```
+
 ## Type and tokens (#typography)
 
 The fonts, the palette and every --clio-* custom property you can override.
@@ -1546,10 +1623,11 @@ Accessibility: Text colours keep at least 4.5:1 on their grounds; disabled text 
   --clio-art-bevel: url("art/platinum/bevel.png");
   --clio-art-bevel-held: url("art/platinum/bevel-held.png");
   --clio-art-bevel-menu-arrow: url("art/platinum/bevel-menu-arrow.png");
-  --clio-bevel-arrow-right: 5px;
+  --clio-art-bevel-menu-arrow-dimmed: url("art/platinum/bevel-menu-arrow-dimmed.png");
+  --clio-bevel-arrow-right: 4px;
   --clio-bevel-arrow-bottom: 4px;
-  --clio-bevel-arrow-width: 3px;
-  --clio-bevel-arrow-height: 2px;
+  --clio-bevel-arrow-width: 5px;
+  --clio-bevel-arrow-height: 3px;
 
   /* Chasing arrows: Platinum's three frames (Network Browser, Mac OS 9.0). */
   --clio-art-chasing-arrows: url("art/platinum/chasing-arrows.png");
@@ -3530,6 +3608,111 @@ Accessibility: Text colours keep at least 4.5:1 on their grounds; disabled text 
 :where(.alert-icon.note)::before { content: "i"; }
 :where(.alert-icon.stop) { border-radius: 50%; }
 :where(.alert-icon.stop)::before { content: "\00D7"; }
+/* ---- Navigation Services dialog (Mac OS 8.5-9 Open and Save) ---------------------
+   <div class="window movable-modal nav-dialog"> laid out as Navigation Services draws
+   its Open dialog (Mac OS 9.0, frame hig/platinum9/nav; the window 429x287): a
+   location pop-up and three 36x27 bevel buttons, a framed file list, an options row,
+   an etched separator and the help button left of Cancel and Open. Every part is
+   the era's own control; this fragment only places them. */
+:where(.nav-dialog) {
+  display: flex;
+  flex-direction: column;
+}
+
+:where(.nav-dialog) > :where(.window-pane) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 10px 15px 14px 14px;
+  overflow: visible;
+}
+
+:where(.nav-location) {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+:where(.nav-location) > :where(select) {
+  width: 199px;
+  margin-top: 3px;
+}
+
+:where(.nav-shortcuts) {
+  display: flex;
+}
+
+:where(.nav-shortcuts) > :where(.bevel) {
+  width: 36px;
+  height: 27px;
+}
+
+/* The file list: a 1px black line left, right and below; the header's own outline is
+   its top. The scroll bar is always there, as on the Mac. */
+:where(.nav-files) {
+  flex: 1;
+  min-height: 60px;
+  margin-top: 4px;
+  border: 1px solid var(--clio-ink);
+  border-top: 0;
+  background: var(--clio-list-view-bg);
+  overflow-y: scroll;
+}
+
+:where(.nav-files) > :where(.list-view) {
+  width: 100%;
+}
+
+:where(.nav-files) > :where(.list-view) > :where(thead) :where(th) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+:where(.nav-name) {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+}
+
+:where(.nav-name) > :where(input) {
+  flex: 1;
+  min-width: 0;
+}
+
+:where(.nav-options) {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 7px -1px 0 0;
+}
+
+/* The separator runs from 3px inside the window's left edge to 4px inside its right. */
+:where(.nav-dialog) > :where(.window-pane) > :where(hr.separator) {
+  flex: none;
+  margin: 6px -12px 0;
+}
+
+:where(.nav-dialog) > :where(.window-pane) > :where(.dialog-buttons) {
+  flex: none;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  margin: 7px -1px 0 0;
+}
+
+:where(.nav-dialog) > :where(.window-pane) > :where(.dialog-buttons) > :where(.help-button) {
+  margin-right: auto;
+}
+
+:where(.nav-dialog) :where(.nav-options, .dialog-buttons) > :where(button:not(.help-button)) {
+  min-width: 83px;
+}
 
 /* Scroll bars, for scroll areas clio.css owns (.window-pane, .listbox,
    textarea, list-box selects) and for anything you mark with .clio-scroll.
@@ -5361,13 +5544,16 @@ Accessibility: Text colours keep at least 4.5:1 on their grounds; disabled text 
 /* ---- Movable modal window (Navigation Services "Open", Mac OS 9.0) --------------
    A title bar with no close box over a dialog body: no frame band, the black
    rule under the title bar runs the whole width, and the body has the modal
-   dialog's white light and #999/#555 shade inside the outline. */
+   dialog's white light and #999/#555 shade inside the outline, right and below. */
 :is([data-era="platinum"], [data-era="drawingboard"]) .window.movable-modal {
   padding: 2px 0 0;
   background:
+    linear-gradient(#555555, #555555) left 1px bottom 0 / calc(100% - 1px) 1px no-repeat,
+    linear-gradient(#999999, #999999) left 2px bottom 1px / calc(100% - 3px) 1px no-repeat,
     linear-gradient(#ffffff, #ffffff) 1px 22px / calc(100% - 3px) 1px no-repeat,
-    linear-gradient(#ffffff, #ffffff) 1px 22px / 1px calc(100% - 23px) no-repeat,
-    linear-gradient(#999999, #999999) right 0 top 1px / 1px calc(100% - 2px) no-repeat,
+    linear-gradient(#ffffff, #ffffff) 1px 22px / 1px calc(100% - 24px) no-repeat,
+    linear-gradient(#999999, #999999) right 0 top 1px / 1px 20px no-repeat,
+    linear-gradient(#999999, #999999) right 1px top 23px / 1px calc(100% - 24px) no-repeat,
     linear-gradient(#555555, #555555) 100% 22px / 1px calc(100% - 22px) no-repeat,
     linear-gradient(#ffffff, #ffffff) 0 0 / 100% 1px no-repeat,
     linear-gradient(#ffffff, #ffffff) 0 0 / 1px 19px no-repeat,
@@ -5474,6 +5660,12 @@ Accessibility: Text colours keep at least 4.5:1 on their grounds; disabled text 
 
 :is([data-era="platinum"], [data-era="drawingboard"]) .rounded-window.inactive > .rounded-title {
   font-palette: --clio-aa-rdoc-title-inactive;
+}
+/* Navigation Services' file list (frame hig/platinum9/nav): 20px rows, each closed by a
+   white line, on the list view's column colours. */
+:is([data-era="platinum"], [data-era="drawingboard"]) .nav-dialog .nav-files > .list-view > tbody > tr > td {
+  height: 19px;
+  border-bottom: 1px solid #ffffff;
 }
 
 /* Mac OS 9 Platinum only (not Drawing Board, whose theme draws its own):
@@ -5789,6 +5981,29 @@ Accessibility: Text colours keep at least 4.5:1 on their grounds; disabled text 
     url("art/platinum/utility-dots.png") right -1px top 8px / 3px 3px repeat-x,
     #cccccc;
   box-shadow: none;
+}
+/* A dimmed bevel button (Navigation Services' Recent button with nothing recent,
+   Mac OS 9.0, frame hig/platinum9/nav): flat and square, #aaa above and left, #999
+   right and below, on the #ddd face; its menu arrow is #777. Three classes outrank
+   the dimmed push button's frame (menu.platinum.css). */
+[data-era="platinum"] .bevel.bevel.bevel:is(:disabled, .disabled) {
+  border-color: transparent;
+  border-image: none;
+  background:
+    linear-gradient(#aaaaaa, #aaaaaa) 0 0 / 100% 1px no-repeat,
+    linear-gradient(#aaaaaa, #aaaaaa) 0 0 / 1px 100% no-repeat,
+    linear-gradient(#999999, #999999) 100% 1px / 1px calc(100% - 1px) no-repeat,
+    linear-gradient(#999999, #999999) 1px 100% / calc(100% - 1px) 1px no-repeat,
+    #dddddd;
+  background-origin: border-box;
+  background-clip: border-box;
+  color: #777777;
+}
+
+[data-era="platinum"] .bevel.bevel.bevel:is(.menu, [aria-haspopup]):is(:disabled, .disabled)::after {
+  right: calc(var(--clio-bevel-arrow-right) - 1px);
+  bottom: calc(var(--clio-bevel-arrow-bottom) - 1px);
+  background: var(--clio-art-bevel-menu-arrow-dimmed) 0 0 / 100% 100% no-repeat;
 }
 
 /* Mac OS 8.5 "Drawing Board" (the beta theme Apple shipped in 8.5b6 and

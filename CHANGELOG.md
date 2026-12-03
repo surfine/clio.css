@@ -14,7 +14,18 @@ New components for NeXTSTEP 3.3 and the Mac OS 8–9 eras, and a guide for AI co
 - **NeXTSTEP pull-down lists** show the held state while pressed or open and keep their arrow.
 - **Torn-off NeXTSTEP submenus** accept a real `<button class="close">`, drawn like the
   drawn close button, so a page can offer a close button that takes keyboard focus.
-- **All five components are in clio.css-preact and clio.css-react**, in `components.json`
+- **Open and Save dialog** (`.nav-dialog`): Navigation Services from Mac OS 8.5 to 9, with
+  the location pop-up, the Shortcuts, Favorites and Recent buttons, the file list, a name
+  field for Save, and the help, Cancel and Open buttons. It is laid out as Mac OS 9 draws it;
+  System 6 and 7, which used a different Open dialog, show the same layout in their own
+  controls. `NavDialog` is in clio.css-preact and clio.css-react.
+- **Platinum dimmed bevel buttons** are flat and square, with a grey menu arrow, as in
+  Mac OS 9.
+- **Platinum bevel button menu arrows** are 5×3 pixels, as in Mac OS 9. Earlier versions drew
+  only the arrow's lower 3×2 pixels.
+- **Platinum movable modal windows** have the light and dark edges inside
+  the frame that Mac OS 9 draws.
+- **All six new components are in clio.css-preact and clio.css-react**, in `components.json`
   and on the docs site in English and Chinese.
 - **For AI coding tools:** `llms.txt` says when to use clio.css, `llms-full.txt` adds era
   switching rules, core tokens, full markup for windows, menus and dialogs, and common

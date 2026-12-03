@@ -10,9 +10,9 @@
  {
   "page": "bevel-button.html",
   "segs": 8,
-  "gifBytes": 14402,
+  "gifBytes": 18206,
   "html": 4679,
-  "total": 22081,
+  "total": 25885,
   "imgs": 7
  },
  {
@@ -154,9 +154,9 @@
  {
   "page": "index.html",
   "segs": 17,
-  "gifBytes": 38812,
-  "html": 9077,
-  "total": 50889,
+  "gifBytes": 40493,
+  "html": 9079,
+  "total": 52572,
   "imgs": 13
  },
  {
@@ -214,6 +214,14 @@
   "html": 4635,
   "total": 16961,
   "imgs": 6
+ },
+ {
+  "page": "nav-dialog.html",
+  "segs": 12,
+  "gifBytes": 40591,
+  "html": 9720,
+  "total": 53311,
+  "imgs": 10
  },
  {
   "page": "placard.html",
@@ -354,17 +362,17 @@
  {
   "page": "window.html",
   "segs": 16,
-  "gifBytes": 15910,
+  "gifBytes": 15909,
   "html": 6898,
-  "total": 25808,
+  "total": 25807,
   "imgs": 10
  },
  {
   "page": "window_2.html",
   "segs": 1,
-  "gifBytes": 235424,
+  "gifBytes": 239852,
   "html": 7484,
-  "total": 245908,
+  "total": 250336,
   "imgs": 26
  }
 ]

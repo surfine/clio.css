@@ -140,7 +140,9 @@ ART = {
     # opened menu covers the bottom row: it is rebuilt as the right edge's #444.
     (P, 'bevel'): fa.nine(p_nav, 490, 198, 36, 27, 3, 4, 4),
     (P, 'bevel-held'): held_bevel(),
-    (P, 'bevel-menu-arrow'): fixed(p_nav, 518, 219, 3, 2, ((0xcc, 0xcc, 0xcc),)),
+    (P, 'bevel-menu-arrow'): fixed(p_nav, 517, 218, 5, 3, ((0xcc, 0xcc, 0xcc),)),
+    # ...and dimmed, #777 on #ddd (the Recent button, 562..597 x 198..224).
+    (P, 'bevel-menu-arrow-dimmed'): fixed(p_nav, 589, 218, 5, 3, (DDD,)),
     # Chasing arrows (Network Browser looking for servers), three frames read
     # 0.7s apart, side by side; the order between them is not known.
     (P, 'chasing-arrows'): strip([fixed(load('platinum9', 'netb-%d' % i), 20, 56, 16, 16, (DDD,)) for i in (0, 2, 1)]),

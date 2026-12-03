@@ -1,6 +1,6 @@
 {
   "note": "SHA-256 of each reference crop's RGB bytes (thresholded to 1-bit for mono specimens; masked and ink-box pixels left out), prefixed with its size. The reference images stay private; npm run fidelity:public compares clio.css's render with these digests.",
-  "generated": "2026-11-26",
+  "generated": "2026-12-03",
   "verifiable": {
     "active-titlebar": {
       "era": "platinum",
@@ -973,6 +973,24 @@
       ],
       "mono": false,
       "digest": "24126bccd30667d81a1e4f5991d89a029b0527e06a35d3ca8e81817b020b651a"
+    },
+    "p9-bevel-menu-dimmed": {
+      "era": "platinum9",
+      "size": [
+        36,
+        27
+      ],
+      "mono": false,
+      "digest": "023b98053703923395809d19c7e11c78bfcd4ec3a2dd9f0a9d671416e5896f43"
+    },
+    "p9-nav-dialog-foot": {
+      "era": "platinum9",
+      "size": [
+        429,
+        47
+      ],
+      "mono": false,
+      "digest": "9dcf832b5e8f5df15d93c496c1d687f66c35768ba39000d788ee1130d96ea114"
     },
     "p9-focus-field": {
       "era": "platinum9",

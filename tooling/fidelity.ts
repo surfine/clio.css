@@ -17,6 +17,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import navDialog from "../packages/core/src/components/nav-dialog/nav-dialog.data.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ais6 = process.env.AIS6_DIR || "";
@@ -279,6 +280,11 @@ specimens.push(
   P9("p9-slider-max", `<div style="padding:12px;background:#dddddd;display:flex"><input type="range" id="s" min="0" max="141" value="141" style="width:156px"></div>`, [0, 0, 156, 16], "slider-max", [53, 127, 156, 16]),
   // Navigation Services, the Shortcuts bevel button (frame hig/platinum9/nav); its icon masked.
   { ...P9("p9-bevel-menu", `<div style="padding:12px;background:#dddddd"><button class="bevel menu" id="s" style="width:36px;height:27px" aria-label="Shortcuts"></button></div>`, [0, 0, 36, 27], "../hig/platinum9/nav", [490, 198, 36, 27]), mask: [[9, 5, 23, 16]] },   // the icon
+  // The Recent button, dimmed (same frame): flat, its arrow #777; its icon masked.
+  { ...P9("p9-bevel-menu-dimmed", `<div style="padding:12px;background:#dddddd"><button class="bevel menu" id="s" style="width:36px;height:27px" aria-label="Recent" disabled></button></div>`, [0, 0, 36, 27], "../hig/platinum9/nav", [562, 198, 36, 27]), mask: [[10, 6, 16, 16]] },   // the icon
+  // The Open dialog's foot (same frame): Show Preview, the separator, help, Cancel and Open, the
+  // window's lower edge; the grow box masked (the dialog has none in clio.css).
+  { ...P9("p9-nav-dialog-foot", `<div style="padding:12px;background:#eeeeee">${navDialog.html.replace('class="window movable-modal nav-dialog"', 'id="s" class="window movable-modal nav-dialog"')}</div>`, [0, 240, 429, 47], "../hig/platinum9/nav", [185, 406, 429, 47]), mask: [[411, 28, 18, 19]] },
   // Date & Time while its date is edited (frame hig/platinum9/date-time-edit): the focus ring, the little arrows.
   { ...P9("p9-focus-field", `<div style="padding:12px;background:#dddddd"><input type="text" id="s" style="width:104px;height:23px" value=""></div><script>document.getElementById("s").focus()</script>`, [-2, -2, 40, 27], "../hig/platinum9/date-time-edit", [251, 114, 40, 27]), mask: [[5, 4, 35, 19]] },   // the date's digits
   { ...P9("p9-little-arrows", `<div style="padding:12px;background:#dddddd"><span class="little-arrows" id="s" role="group" aria-label="Date"><button class="up" aria-label="Later"></button><button class="down" aria-label="Earlier"></button></span></div>`, [0, 0, 13, 23], "../hig/platinum9/date-time-edit", [359, 116, 13, 23]), mask: [[0, 0, 13, 1], [0, 0, 1, 23], [12, 0, 1, 23], [0, 22, 13, 1]] },   // the focus ring round the pair (drawn by its field)

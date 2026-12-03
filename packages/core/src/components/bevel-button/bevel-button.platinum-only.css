@@ -1,0 +1,23 @@
+/* A dimmed bevel button (Navigation Services' Recent button with nothing recent,
+   Mac OS 9.0, frame hig/platinum9/nav): flat and square, #aaa above and left, #999
+   right and below, on the #ddd face; its menu arrow is #777. Three classes outrank
+   the dimmed push button's frame (menu.platinum.css). */
+[data-era="platinum"] .bevel.bevel.bevel:is(:disabled, .disabled) {
+  border-color: transparent;
+  border-image: none;
+  background:
+    linear-gradient(#aaaaaa, #aaaaaa) 0 0 / 100% 1px no-repeat,
+    linear-gradient(#aaaaaa, #aaaaaa) 0 0 / 1px 100% no-repeat,
+    linear-gradient(#999999, #999999) 100% 1px / 1px calc(100% - 1px) no-repeat,
+    linear-gradient(#999999, #999999) 1px 100% / calc(100% - 1px) 1px no-repeat,
+    #dddddd;
+  background-origin: border-box;
+  background-clip: border-box;
+  color: #777777;
+}
+
+[data-era="platinum"] .bevel.bevel.bevel:is(.menu, [aria-haspopup]):is(:disabled, .disabled)::after {
+  right: calc(var(--clio-bevel-arrow-right) - 1px);
+  bottom: calc(var(--clio-bevel-arrow-bottom) - 1px);
+  background: var(--clio-art-bevel-menu-arrow-dimmed) 0 0 / 100% 100% no-repeat;
+}

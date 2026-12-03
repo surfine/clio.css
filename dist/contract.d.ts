@@ -612,6 +612,21 @@ declare const contract: {
       ]
     },
     {
+      "id": "nav-dialog",
+      "selectors": [
+        ".nav-dialog",
+        ".nav-location",
+        ".nav-shortcuts",
+        ".nav-files",
+        ".nav-name",
+        ".nav-options"
+      ],
+      "aliases": {},
+      "tokens": [
+        "--clio-list-view-bg"
+      ]
+    },
+    {
       "id": "typography",
       "selectors": [
         ".clio",
@@ -918,6 +933,7 @@ declare const contract: {
       "--clio-art-bevel": string;
       "--clio-art-bevel-held": string;
       "--clio-art-bevel-menu-arrow": string;
+      "--clio-art-bevel-menu-arrow-dimmed": string;
       "--clio-bevel-arrow-right": string;
       "--clio-bevel-arrow-bottom": string;
       "--clio-bevel-arrow-width": string;
@@ -1255,6 +1271,7 @@ declare const contract: {
       "--clio-art-bevel": string;
       "--clio-art-bevel-held": string;
       "--clio-art-bevel-menu-arrow": string;
+      "--clio-art-bevel-menu-arrow-dimmed": string;
       "--clio-bevel-arrow-right": string;
       "--clio-bevel-arrow-bottom": string;
       "--clio-bevel-arrow-width": string;
@@ -1602,6 +1619,7 @@ declare const contract: {
       "--clio-art-bevel": string;
       "--clio-art-bevel-held": string;
       "--clio-art-bevel-menu-arrow": string;
+      "--clio-art-bevel-menu-arrow-dimmed": string;
       "--clio-bevel-arrow-right": string;
       "--clio-bevel-arrow-bottom": string;
       "--clio-bevel-arrow-width": string;
@@ -2060,6 +2078,7 @@ declare const contract: {
       "--clio-art-bevel": string;
       "--clio-art-bevel-held": string;
       "--clio-art-bevel-menu-arrow": string;
+      "--clio-art-bevel-menu-arrow-dimmed": string;
       "--clio-bevel-arrow-right": string;
       "--clio-bevel-arrow-bottom": string;
       "--clio-bevel-arrow-width": string;
@@ -2443,6 +2462,7 @@ declare const contract: {
       "--clio-art-bevel": string;
       "--clio-art-bevel-held": string;
       "--clio-art-bevel-menu-arrow": string;
+      "--clio-art-bevel-menu-arrow-dimmed": string;
       "--clio-bevel-arrow-right": string;
       "--clio-bevel-arrow-bottom": string;
       "--clio-bevel-arrow-width": string;

@@ -804,10 +804,11 @@
   --clio-art-bevel: url("art/platinum/bevel.png");
   --clio-art-bevel-held: url("art/platinum/bevel-held.png");
   --clio-art-bevel-menu-arrow: url("art/platinum/bevel-menu-arrow.png");
-  --clio-bevel-arrow-right: 5px;
+  --clio-art-bevel-menu-arrow-dimmed: url("art/platinum/bevel-menu-arrow-dimmed.png");
+  --clio-bevel-arrow-right: 4px;
   --clio-bevel-arrow-bottom: 4px;
-  --clio-bevel-arrow-width: 3px;
-  --clio-bevel-arrow-height: 2px;
+  --clio-bevel-arrow-width: 5px;
+  --clio-bevel-arrow-height: 3px;
 
   /* Chasing arrows: Platinum's three frames (Network Browser, Mac OS 9.0). */
   --clio-art-chasing-arrows: url("art/platinum/chasing-arrows.png");
@@ -2788,6 +2789,111 @@
 :where(.alert-icon.note)::before { content: "i"; }
 :where(.alert-icon.stop) { border-radius: 50%; }
 :where(.alert-icon.stop)::before { content: "\00D7"; }
+/* ---- Navigation Services dialog (Mac OS 8.5-9 Open and Save) ---------------------
+   <div class="window movable-modal nav-dialog"> laid out as Navigation Services draws
+   its Open dialog (Mac OS 9.0, frame hig/platinum9/nav; the window 429x287): a
+   location pop-up and three 36x27 bevel buttons, a framed file list, an options row,
+   an etched separator and the help button left of Cancel and Open. Every part is
+   the era's own control; this fragment only places them. */
+:where(.nav-dialog) {
+  display: flex;
+  flex-direction: column;
+}
+
+:where(.nav-dialog) > :where(.window-pane) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 10px 15px 14px 14px;
+  overflow: visible;
+}
+
+:where(.nav-location) {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+:where(.nav-location) > :where(select) {
+  width: 199px;
+  margin-top: 3px;
+}
+
+:where(.nav-shortcuts) {
+  display: flex;
+}
+
+:where(.nav-shortcuts) > :where(.bevel) {
+  width: 36px;
+  height: 27px;
+}
+
+/* The file list: a 1px black line left, right and below; the header's own outline is
+   its top. The scroll bar is always there, as on the Mac. */
+:where(.nav-files) {
+  flex: 1;
+  min-height: 60px;
+  margin-top: 4px;
+  border: 1px solid var(--clio-ink);
+  border-top: 0;
+  background: var(--clio-list-view-bg);
+  overflow-y: scroll;
+}
+
+:where(.nav-files) > :where(.list-view) {
+  width: 100%;
+}
+
+:where(.nav-files) > :where(.list-view) > :where(thead) :where(th) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+:where(.nav-name) {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+}
+
+:where(.nav-name) > :where(input) {
+  flex: 1;
+  min-width: 0;
+}
+
+:where(.nav-options) {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 7px -1px 0 0;
+}
+
+/* The separator runs from 3px inside the window's left edge to 4px inside its right. */
+:where(.nav-dialog) > :where(.window-pane) > :where(hr.separator) {
+  flex: none;
+  margin: 6px -12px 0;
+}
+
+:where(.nav-dialog) > :where(.window-pane) > :where(.dialog-buttons) {
+  flex: none;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  margin: 7px -1px 0 0;
+}
+
+:where(.nav-dialog) > :where(.window-pane) > :where(.dialog-buttons) > :where(.help-button) {
+  margin-right: auto;
+}
+
+:where(.nav-dialog) :where(.nav-options, .dialog-buttons) > :where(button:not(.help-button)) {
+  min-width: 83px;
+}
 
 /* Scroll bars, for scroll areas clio.css owns (.window-pane, .listbox,
    textarea, list-box selects) and for anything you mark with .clio-scroll.
@@ -4391,13 +4497,16 @@
 /* ---- Movable modal window (Navigation Services "Open", Mac OS 9.0) --------------
    A title bar with no close box over a dialog body: no frame band, the black
    rule under the title bar runs the whole width, and the body has the modal
-   dialog's white light and #999/#555 shade inside the outline. */
+   dialog's white light and #999/#555 shade inside the outline, right and below. */
 :root .window.movable-modal {
   padding: 2px 0 0;
   background:
+    linear-gradient(#555555, #555555) left 1px bottom 0 / calc(100% - 1px) 1px no-repeat,
+    linear-gradient(#999999, #999999) left 2px bottom 1px / calc(100% - 3px) 1px no-repeat,
     linear-gradient(#ffffff, #ffffff) 1px 22px / calc(100% - 3px) 1px no-repeat,
-    linear-gradient(#ffffff, #ffffff) 1px 22px / 1px calc(100% - 23px) no-repeat,
-    linear-gradient(#999999, #999999) right 0 top 1px / 1px calc(100% - 2px) no-repeat,
+    linear-gradient(#ffffff, #ffffff) 1px 22px / 1px calc(100% - 24px) no-repeat,
+    linear-gradient(#999999, #999999) right 0 top 1px / 1px 20px no-repeat,
+    linear-gradient(#999999, #999999) right 1px top 23px / 1px calc(100% - 24px) no-repeat,
     linear-gradient(#555555, #555555) 100% 22px / 1px calc(100% - 22px) no-repeat,
     linear-gradient(#ffffff, #ffffff) 0 0 / 100% 1px no-repeat,
     linear-gradient(#ffffff, #ffffff) 0 0 / 1px 19px no-repeat,
@@ -4504,6 +4613,12 @@
 
 :root .rounded-window.inactive > .rounded-title {
   font-palette: --clio-aa-rdoc-title-inactive;
+}
+/* Navigation Services' file list (frame hig/platinum9/nav): 20px rows, each closed by a
+   white line, on the list view's column colours. */
+:root .nav-dialog .nav-files > .list-view > tbody > tr > td {
+  height: 19px;
+  border-bottom: 1px solid #ffffff;
 }
 
 /* Mac OS 8.5 "Drawing Board" (the beta theme Apple shipped in 8.5b6 and

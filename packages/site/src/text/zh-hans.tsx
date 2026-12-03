@@ -308,6 +308,11 @@ export const zhHans: Text = {
       summary: "NeXTSTEP File Viewer 窗口顶部的凹陷托盘，用来固定常用文件夹和磁盘图标。只有 NeXTSTEP 有。",
       accessibility: "给托盘加上 aria-label（如 \"Shelf\"），内部使用 <button class=\"icon\"> 或 <figure class=\"icon\">。",
     },
+    "nav-dialog": {
+      summary: "Navigation Services 的打开和存储对话框（Mac OS 8.5–9）：位置弹出菜单和“快捷方式”“个人收藏”“最近使用”按钮、文件列表，以及帮助、取消和打开按钮。",
+      accessibility: "用原生 <dialog class=\"window movable-modal nav-dialog\"> 并以 showModal() 打开，aria-labelledby 指向标题。为位置弹出菜单和每个只有图标的斜面按钮加上标签。",
+      variants: [{ name: "存储", note: "存储对话框在列表下方加了“名称”栏。没有截图：它的布局沿用打开对话框。" }],
+    },
     "combo-box": {
       summary: "Mac OS 8/9 Appearance Manager 的可编辑组合框：文本输入框右侧附带弹出箭头按钮。",
       accessibility: "使用 role=\"combobox\" 或为 <input> 加标签，并为右侧箭头 <button> 加上 aria-label 和 aria-expanded。",

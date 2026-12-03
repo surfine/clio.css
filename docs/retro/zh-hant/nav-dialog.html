@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=big5"><title>Open and Save dialog -- clio.css</title></head>
+<body bgcolor="#888888" background="/retro/zh-hant/art/s7-desk.gif" text="#000000" link="#0000cc" vlink="#551a8b" topmargin=0 leftmargin=0 marginwidth=0 marginheight=0>
+<!--L--><!--M--><table border=0 cellspacing=0 cellpadding=0 width="100%"><tr><td bgcolor="#ffffff"><map name="mb"><area shape=rect coords="8,0,68,19" href="/retro/zh-hant/m/m1.html" alt="clio.css" target="_top"><area shape=rect coords="68,0,110,19" href="/retro/zh-hant/m/m2.html" alt="視窗" target="_top"><area shape=rect coords="110,0,164,19" href="/retro/zh-hant/m/m3.html" alt="控制項" target="_top"><area shape=rect coords="164,0,206,19" href="/retro/zh-hant/m/m4.html" alt="列表" target="_top"></map><img src="/retro/zh-hant/g/4ac4622cdc173794.gif" width=206 height=19 alt="Menu" border=0 usemap="#mb"></td></tr><tr><td bgcolor="#000000"><img src="/retro/zh-hant/art/sp.gif" width=1 height=1 alt=""></td></tr></table><!--/M-->
+<br><!--P--><table border=0 cellspacing=0 cellpadding=0><tr><td><img src="/retro/zh-hant/art/sp.gif" width=16 height=1 alt=""></td><td valign=top><!--W k=0fb1ab2fff a=1 w=680--><table border=0 cellspacing=0 cellpadding=0 width=681><tr><td bgcolor="#000000" colspan=3><img src="/retro/zh-hant/art/sp.gif" width=680 height=1 alt=""></td><td width=1><img src="/retro/zh-hant/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" width=1><img src="/retro/zh-hant/art/sp.gif" width=1 height=1 alt=""></td><td colspan=1 width=678><img src="/retro/zh-hant/g/d163db1b9021744a.gif" width=678 height=18 alt="Open and Save dialog" border=0></td><td bgcolor="#000000" width=1><img src="/retro/zh-hant/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hant/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" width=1><img src="/retro/zh-hant/art/sp.gif" width=1 height=1 alt=""></td><td width=678 bgcolor="#ffffff"><table border=0 cellspacing=0 cellpadding=0 width=678><tr><td colspan=3><img src="/retro/zh-hant/art/sp.gif" width=1 height=8 alt=""></td></tr><tr><td width=8><img src="/retro/zh-hant/art/sp.gif" width=8 height=1 alt=""></td><td width=662 valign=top><!--B--><table border=0 cellspacing=0 cellpadding=4 width=662 bgcolor="#ffffcc"><tr><td>No Chinese fonts: Chinese is shown as pictures and cannot be copied. <a href="/retro/zh-hant/t/nav-dialog.html" target="_top">I have Chinese fonts: show text</a></td></tr></table><img src="/retro/zh-hant/art/sp.gif" width=1 height=8 alt=""><br><div></div>
+<a name="nav-dialog"></a><a name="main"></a><img src="/retro/zh-hant/g/4bdd529a590341c3.gif" width=647 height=32 alt="Navigation Services 的開啟和儲存對話框（Mac OS 8.5–9）：位置彈出選單和「捷徑」「個人喜好" border=0><br><img src="/retro/zh-hant/art/sp.gif" width=1 height=12 alt=""><br>
+<p><img src="/retro/zh-hant/g/d297e81f70f3d280.gif" width=658 height=347 alt="範例：nav-dialog" border=0></p>
+<a name="code-nav-dialog"></a><pre>&lt;div class="window movable-modal nav-dialog" role="dialog"
+    aria-labelledby="clio-nav-open" style="width: 429px; height: 287px"&gt;
+  &lt;div class="title-bar"&gt;&lt;h2 class="title" id="clio-nav-open"&gt;Open&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class="window-pane"&gt;
+    &lt;div class="nav-location"&gt;
+      &lt;select aria-label="Location"&gt;&lt;option&gt;Desktop Pictures&lt;/option&gt;&lt;/select&gt;
+      &lt;div class="nav-shortcuts"&gt;
+        &lt;button class="bevel menu" aria-haspopup="menu"
+            aria-label="Shortcuts"&gt;&#9758;&lt;/button&gt;
+        &lt;button class="bevel menu" aria-haspopup="menu"
+            aria-label="Favorites"&gt;★&lt;/button&gt;
+        &lt;button class="bevel menu" aria-haspopup="menu" aria-label="Recent"
+            disabled&gt;&#9719;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="nav-files clio-scroll"&gt;
+      &lt;table class="list-view"&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th aria-sort="ascending"&gt;Name&lt;/th&gt;&lt;th&gt;Date
+            Modified&lt;/th&gt;&lt;th class="sort-direction" aria-label="Sort
+            direction"&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;tr&gt;&lt;td class="sorted"&gt;&lt;button class="disclosure"
+              aria-expanded="false" aria-label="Show"&gt;&lt;/button&gt;
+              Documents&lt;/td&gt;&lt;td colspan="2"&gt;3/16/23&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td class="sorted"&gt;&lt;button class="disclosure"
+              aria-expanded="false" aria-label="Show"&gt;&lt;/button&gt;
+              Pictures&lt;/td&gt;&lt;td colspan="2"&gt;3/16/23&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td class="sorted"&gt;&lt;button class="disclosure"
+              aria-expanded="false" aria-label="Show"&gt;&lt;/button&gt;
+              Projects&lt;/td&gt;&lt;td colspan="2"&gt;3/16/23&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+    &lt;div class="nav-options"&gt;&lt;button&gt;Show Preview&lt;/button&gt;&lt;/div&gt;
+    &lt;hr class="separator"&gt;
+    &lt;div class="dialog-buttons"&gt;
+      &lt;button class="help-button" aria-label="Help"&gt;&lt;/button&gt;
+      &lt;button&gt;Cancel&lt;/button&gt;
+      &lt;button class="default"&gt;Open&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+<img src="/retro/zh-hant/g/717c4999393d8811.gif" width=435 height=44 alt="儲存 儲存對話框在列表下方加了「名稱」欄位。沒有截圖：它的版面沿用開啟對話框。" border=0><br><img src="/retro/zh-hant/art/sp.gif" width=1 height=12 alt=""><br>
+<p><img src="/retro/zh-hant/g/350ec68077119e7d.gif" width=658 height=360 alt="範例：nav-dialog-0" border=0></p>
+<a name="code-nav-dialog-0"></a><pre>&lt;div class="window movable-modal nav-dialog" role="dialog"
+    aria-labelledby="clio-nav-save" style="width: 429px; height: 300px"&gt;
+  &lt;div class="title-bar"&gt;&lt;h2 class="title" id="clio-nav-save"&gt;Save&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class="window-pane"&gt;
+    &lt;div class="nav-location"&gt;
+      &lt;select aria-label="Location"&gt;&lt;option&gt;Documents&lt;/option&gt;&lt;/select&gt;
+      &lt;div class="nav-shortcuts"&gt;
+        &lt;button class="bevel menu" aria-haspopup="menu"
+            aria-label="Shortcuts"&gt;&#9758;&lt;/button&gt;
+        &lt;button class="bevel menu" aria-haspopup="menu"
+            aria-label="Favorites"&gt;★&lt;/button&gt;
+        &lt;button class="bevel menu" aria-haspopup="menu" aria-label="Recent"
+            disabled&gt;&#9719;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="nav-files clio-scroll"&gt;
+      &lt;table class="list-view"&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th aria-sort="ascending"&gt;Name&lt;/th&gt;&lt;th&gt;Date
+            Modified&lt;/th&gt;&lt;th class="sort-direction" aria-label="Sort
+            direction"&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;tr&gt;&lt;td class="sorted"&gt;&lt;button class="disclosure"
+              aria-expanded="false" aria-label="Show"&gt;&lt;/button&gt;
+              Documents&lt;/td&gt;&lt;td colspan="2"&gt;3/16/23&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td class="sorted"&gt;&lt;button class="disclosure"
+              aria-expanded="false" aria-label="Show"&gt;&lt;/button&gt;
+              Pictures&lt;/td&gt;&lt;td colspan="2"&gt;3/16/23&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td class="sorted"&gt;&lt;button class="disclosure"
+              aria-expanded="false" aria-label="Show"&gt;&lt;/button&gt;
+              Projects&lt;/td&gt;&lt;td colspan="2"&gt;3/16/23&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+    &lt;div class="nav-name"&gt;&lt;label for="clio-nav-name"&gt;Name:&lt;/label&gt;&lt;input
+        id="clio-nav-name" type="text" value="untitled"&gt;&lt;/div&gt;
+    &lt;hr class="separator"&gt;
+    &lt;div class="dialog-buttons"&gt;
+      &lt;button class="help-button" aria-label="Help"&gt;&lt;/button&gt;
+      &lt;button&gt;Cancel&lt;/button&gt;
+      &lt;button class="default"&gt;Save&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+<a name="info"></a><a name="h-info"></a><img src="/retro/zh-hant/g/278bddbd11e5f7f9.gif" width=662 height=320 alt="Open and Save dialog 簡介 選擇器.nav-dialog .nav-location .nav-sh" border=0><br><img src="/retro/zh-hant/g/b4c6052f78488594.gif" width=662 height=320 alt="Open and Save dialog 簡介 選擇器.nav-dialog .nav-location .nav-sh" border=0><br><img src="/retro/zh-hant/g/8e910d38bb558958.gif" width=662 height=225 alt="Open and Save dialog 簡介 選擇器.nav-dialog .nav-location .nav-sh" border=0><br><img src="/retro/zh-hant/art/sp.gif" width=1 height=12 alt=""><br><!--/B--></td><td width=8><img src="/retro/zh-hant/art/sp.gif" width=8 height=1 alt=""></td></tr><tr><td colspan=3><img src="/retro/zh-hant/art/sp.gif" width=1 height=8 alt=""></td></tr></table></td><td bgcolor="#000000" width=1><img src="/retro/zh-hant/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hant/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" colspan=3><img src="/retro/zh-hant/art/sp.gif" width=680 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hant/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td colspan=4><table border=0 cellspacing=0 cellpadding=0><tr><td width=1><img src="/retro/zh-hant/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000"><img src="/retro/zh-hant/art/sp.gif" width=680 height=1 alt=""></td></tr></table></td></tr></table><!--/W--></td></tr></table><!--/P--><!--/L-->
+</body></html>

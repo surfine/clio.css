@@ -4,7 +4,7 @@ export { Button, type ButtonProps } from "./Button.tsx";
 export { Checkbox, type CheckboxProps } from "./Checkbox.tsx";
 export { FieldRow, type FieldRowProps } from "./FieldRow.tsx";
 export { Window, type WindowProps } from "./Window.tsx";
-export { AlertBox, type AlertBoxProps, StandardDialog } from "./Dialog.tsx";
+export { AlertBox, type AlertBoxProps, NavDialog, type NavDialogProps, StandardDialog } from "./Dialog.tsx";
 export {
   ControlStrip, type ControlStripProps, ControlStripModule, type ControlStripModuleProps, Desktop, DesktopIcon, type DesktopIconProps,
   Dock, DockItem, type DockItemProps, RoundedWindow, type RoundedWindowProps, UtilityWindow, type UtilityWindowProps,

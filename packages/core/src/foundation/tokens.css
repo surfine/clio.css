@@ -401,10 +401,11 @@
   --clio-art-bevel: url("art/platinum/bevel.png");
   --clio-art-bevel-held: url("art/platinum/bevel-held.png");
   --clio-art-bevel-menu-arrow: url("art/platinum/bevel-menu-arrow.png");
-  --clio-bevel-arrow-right: 5px;
+  --clio-art-bevel-menu-arrow-dimmed: url("art/platinum/bevel-menu-arrow-dimmed.png");
+  --clio-bevel-arrow-right: 4px;
   --clio-bevel-arrow-bottom: 4px;
-  --clio-bevel-arrow-width: 3px;
-  --clio-bevel-arrow-height: 2px;
+  --clio-bevel-arrow-width: 5px;
+  --clio-bevel-arrow-height: 3px;
 
   /* Chasing arrows: Platinum's three frames (Network Browser, Mac OS 9.0). */
   --clio-art-chasing-arrows: url("art/platinum/chasing-arrows.png");

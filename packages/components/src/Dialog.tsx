@@ -24,3 +24,22 @@ export function AlertBox({ icon, message, messageId, children, className, ...res
 export function StandardDialog({ className, ...rest }: Attrs<"div">) {
   return <div {...rest} className={cx("standard-dialog", className as string)} />;
 }
+
+export type NavDialogProps = Omit<Attrs<"div">, "role" | "title"> & {
+  /** The window's title ("Open", "Save", "Choose a File"). */
+  title: Node;
+  titleId: string;
+};
+
+/** Navigation Services' Open or Save dialog: a movable modal window laid out for its
+ * location row, file list and buttons, which go in as children. */
+export function NavDialog({ title, titleId, className, children, ...rest }: NavDialogProps) {
+  return (
+    <div {...rest} role="dialog" aria-labelledby={titleId} className={cx("window", "movable-modal", "nav-dialog", className as string)}>
+      <div className="title-bar">
+        <h2 className="title" id={titleId}>{title}</h2>
+      </div>
+      <div className="window-pane">{children}</div>
+    </div>
+  );
+}
