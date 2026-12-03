@@ -31,6 +31,7 @@ P = Mac OS 8/9 Platinum. 0.10.0 added every row marked new in CHANGELOG.md.
 | Movable modal dialog (`movableDBoxProc`) | HIG92 ch. 6; HIG8 ch. 3 | `.window.movable-modal` | inferred | inferred | inferred | yes |
 | Alert: note, caution, stop | HIG87 p.60; IM-TE ch. 6 | `.alert-box`, `.alert-icon.note/.caution/.stop` | yes | yes | yes | yes |
 | Modeless dialog | HIG92 ch. 6; HIG8 ch. 2 | `.modeless-dialog` | yes | yes | yes | yes |
+| Standard File Open and Save (`SFGetFile`, `SFPutFile`) | IM-I, The Standard File Package | `.standard-file` | yes | yes | inferred | inferred |
 | Push button, default button | HIG87 p.56; IM-TE `pushButProc` | `button`, `.default` | yes | yes | yes | yes |
 | Check box (incl. mixed), radio button | HIG87 p.56; HIG8 ch. 2 | `input[type=checkbox]`, `input[type=radio]` | yes | yes | yes | yes |
 | Pop-up menu button | HIG92 ch. 4; IM-TE `popupMenuProc` | `select` | yes | yes | yes | yes |

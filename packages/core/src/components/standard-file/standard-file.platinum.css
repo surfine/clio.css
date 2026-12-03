@@ -1,0 +1,45 @@
+/* Standard File under the Appearance Manager (Mac OS 8 and 9 still drew it for older
+   programs): System 7's layout in the era's own controls, not captured. */
+:is([data-era="platinum"], [data-era="drawingboard"]) .standard-file {
+  --sf-w: 360px;
+  --sf-h: 182px;
+  --sf-pad: 13px 0 8px 19px;
+  --sf-list-w: 218px;
+  --sf-list-h: 128px;
+  --sf-row: 18px;
+  --sf-li-pad: 21px;
+  --sf-popup-gap: 5px;
+  --sf-popup-pad: 23px;
+  --sf-popup-right: 28px;
+  --sf-popup-icon: var(--sf-folder) 4px 3px / 12px 9px no-repeat;
+  --sf-side-gap: 5px;
+  --sf-disk-top: 2px;
+  --sf-frame: var(--clio-button-frame);
+  --sf-button-w: 80px;
+  --sf-button-h: 20px;
+  --sf-button-in: 17px;
+  --sf-first: 8px;
+  --sf-step: 8px;
+  --sf-rule: linear-gradient(#888888, #888888);
+  --sf-rule-w: 82px;
+  --sf-rule-x: 16px;
+  --sf-rule-before: 11px;
+  --sf-rule-after: 12px;
+  --sf-default-order: 0;
+  --sf-default-gap: 11px;
+  --sf-cancel-order: 0;
+  --sf-cancel-gap: 0px;
+  --sf-ring: visible;
+  --sf-prompt-x: 4px;
+}
+
+:is([data-era="platinum"], [data-era="drawingboard"]) .standard-file:has(> .sf-browse > input[type="text"]) {
+  --sf-h: 227px;
+  --sf-list-h: 92px;
+  --sf-rule-w: 84px;
+  --sf-rule-x: 15px;
+  --sf-rule-after: 10px;
+  --sf-prompt-top: 15px;
+  --sf-field-top: 2px;
+  --sf-option-top: 13px;
+}

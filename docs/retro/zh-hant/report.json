@@ -26,9 +26,9 @@
  {
   "page": "button.html",
   "segs": 8,
-  "gifBytes": 7767,
+  "gifBytes": 7814,
   "html": 4968,
-  "total": 15735,
+  "total": 15782,
   "imgs": 6
  },
  {
@@ -154,9 +154,9 @@
  {
   "page": "index.html",
   "segs": 17,
-  "gifBytes": 41535,
-  "html": 9081,
-  "total": 53616,
+  "gifBytes": 43408,
+  "html": 9203,
+  "total": 55611,
   "imgs": 13
  },
  {
@@ -218,9 +218,9 @@
  {
   "page": "nav-dialog.html",
   "segs": 12,
-  "gifBytes": 40692,
+  "gifBytes": 40776,
   "html": 9722,
-  "total": 53414,
+  "total": 53498,
   "imgs": 10
  },
  {
@@ -325,6 +325,22 @@
   "gifBytes": 18959,
   "html": 4794,
   "total": 26753,
+  "imgs": 7
+ },
+ {
+  "page": "standard-file.html",
+  "segs": 11,
+  "gifBytes": 18293,
+  "html": 7385,
+  "total": 28678,
+  "imgs": 8
+ },
+ {
+  "page": "standard-file_2.html",
+  "segs": 1,
+  "gifBytes": 32893,
+  "html": 4315,
+  "total": 40208,
   "imgs": 7
  },
  {

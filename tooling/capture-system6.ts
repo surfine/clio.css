@@ -99,6 +99,12 @@ await page.mouse.up(); await wait(4000); await dump("save-dialog");
 await click(160, 137); await wait(1200); await away(); await dump("list-selected");
 await move(195, 116); await page.mouse.down(); await wait(1200); await dump("popup-held");
 await away(); await page.mouse.up(); await wait(800);
-await click(343, 266); await wait(1500); await cmd("q", 4000);             // Cancel, quit TeachText
+await click(343, 266); await wait(1500);                                   // Cancel
+// Open: dimmed while a document is open, so close it first ("Save changes?": No).
+await cmd("w"); await wait(2000); await click(148, 219); await wait(2500);
+await move(53, 9); await page.mouse.down(); await wait(1200);
+await move(60, 30); await move(60, 43); await wait(800);
+await page.mouse.up(); await wait(4000); await dump("open-dialog");
+await click(386, 272); await wait(1500); await cmd("q", 4000);             // Cancel, quit TeachText
 
 await browser.close();

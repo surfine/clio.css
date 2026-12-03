@@ -845,6 +845,7 @@
   --clio-art-frame-s6-button: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJAgMAAACd/+6DAAAACVBMVEUAAAAAAAD///+D3c/SAAAAAXRSTlMAQObYZgAAACpJREFUeJxjYAxgYBINZWBiYWFgCmB0YGJgYABhBqmVDEx//jAwMAYwAAA66QRtNyAoFwAAAABJRU5ErkJggg==");
   --clio-art-frame-s6-button-held: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJAQMAAADaX5RTAAAABlBMVEUAAAAAAAClZ7nPAAAAAXRSTlMAQObYZgAAAB1JREFUeJxjkGFgSmZgYmBg/N/IxABiMNSDSRkGACm1Aqb7EOVpAAAAAElFTkSuQmCC");
   --clio-art-frame-s6-ring: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAPAQMAAAABGAcJAAAABlBMVEUAAAAAAAClZ7nPAAAAAXRSTlMAQObYZgAAADRJREFUeJxjYD/AIP+BSYGDsYaB5csahg9yTB8+MDEwgJCAAFPDPyaeBAb7H0wPfjCwHwAAEpMM/gNXK+MAAAAASUVORK5CYII=");
+  --clio-art-frame-s6-button-18: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJAgMAAACd/+6DAAAADFBMVEUAAAAAAAD///8AAADFTF0nAAAAAXRSTlMAQObYZgAAAChJREFUeJxjYA1hYBIMZGByYXFgEmBkYGJggOAP/xkYxJYyMLCGMAAAQV8EZGPrDPcAAAAASUVORK5CYII="); /* 9x9, slice 4 */;
   --clio-art-frame-p9-button: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJBAMAAAASvxsjAAAAGFBMVEUAAAAAAAB3d3fd3d27u7uqqqoiIiL///+EaqngAAAAAXRSTlMAQObYZgAAADxJREFUeJxjYEgUTGBgYnyk9JCBMUWYYa8O03qGPXIbmBj+MDAwMIERY8pFhbN2jIyOD/7fZ/ov/96eAQBghg8JraaOFgAAAABJRU5ErkJggg==");
   --clio-art-frame-p9-button-held: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAJBAMAAAASvxsjAAAAGFBMVEUAAAAAAAB3d3dVVVVmZmYiIiKIiIhEREQ39d/AAAAAAXRSTlMAQObYZgAAAD9JREFUeJxjYAgUDGBgYVRT+8XAGC5zgJ+PUVxG8NErJgZGBgYGJgaGfwwMLA6vH7i8YmRUdfg9n+m/9ur3DAAxwg5nPuolSwAAAABJRU5ErkJggg==");
   --clio-art-frame-p9-ring: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANBAMAAACAxflPAAAAG1BMVEUAAAAAAAB3d3fd3d3MzMy7u7uqqqoiIiKIiIhznn7oAAAAAXRSTlMAQObYZgAAAFpJREFUeJxjZGDnYmB7ycDCwKPAwPjzAwujgjEDg+x6xuLDrx6oOXEwCCcxMDAlCTAx/GMAISYGCEDQTGAOUyKLAoOKQgIjY6gAA9PO+4wMElwMDO8+MELNBwCaGBDQEM8mggAAAABJRU5ErkJggg==");
@@ -1572,6 +1573,8 @@
   /* The frame without its face, so the dimmed label shows through. */
   border-image-source: var(--clio-button-frame-disabled, var(--clio-button-frame));
   border-image-slice: var(--clio-button-frame-slice);
+  /* The border shorthand above resets the width to 1: the frame's corners need their own size. */
+  border-image-width: calc(var(--clio-button-frame-slice) * 1px);
 }
 
 :where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):focus-visible {
@@ -2893,6 +2896,251 @@
 
 :where(.nav-dialog) :where(.nav-options, .dialog-buttons) > :where(button:not(.help-button)) {
   min-width: 83px;
+}
+/* ---- Standard File dialog (System 6 and 7 Open and Save) -------------------------
+   <div class="modal-dialog standard-file"> holding a .sf-browse column (the folder
+   pop-up, the file list and, in Save, the prompt, the name field and an option) and
+   a .sf-side column (the disk name, Eject, Drive or Desktop, a rule, Cancel and the
+   default button). Placed as System 6.0.8 draws them (frames system6/open-dialog and
+   save-dialog); System 7's layer changes the numbers below. The parts are the era's
+   own controls; the folder, document and disk icons are drawn here. */
+:where(.standard-file) {
+  --sf-w: 364px;
+  --sf-h: 216px;
+  --sf-pad: 24px 0 8px 19px;
+  --sf-list-w: 218px;
+  --sf-list-h: 146px;
+  --sf-row: 16px;
+  --sf-popup-gap: 4px;
+  --sf-popup-pad: 22px;
+  --sf-popup-right: 3px;
+  --sf-popup-icon: var(--sf-drive) 4px 5px / 16px 6px no-repeat;
+  --sf-side-gap: 6px;
+  --sf-disk-top: 22px;
+  --sf-disk-tracking: 0;
+  --sf-button-w: 80px;
+  --sf-button-h: 18px;
+  --sf-button-in: 20px;
+  --sf-first: 13px;
+  --sf-step: 7px;
+  --sf-rule: repeating-linear-gradient(90deg, var(--clio-ink) 0 1px, transparent 1px 2px);
+  --sf-rule-w: 87px;
+  --sf-rule-x: 16px;
+  --sf-rule-before: 13px;
+  --sf-rule-after: 13px;
+  /* System 6 puts the default button above Cancel and draws no ring round it. */
+  --sf-default-order: 1;
+  --sf-default-gap: 0px;
+  --sf-cancel-order: 2;
+  --sf-cancel-gap: var(--sf-step);
+  --sf-ring: hidden;
+  --sf-prompt-top: 9px;
+  --sf-prompt-x: 1px;
+  --sf-field-top: 2px;
+  --sf-option-top: 13px;
+  --sf-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h4v1h6v8H0V1h1z' fill='%23fff'/%3E%3Cpath d='M1 0h4v1H1zM0 1h1v8H0zM5 1h6v1H5zM11 1h1v8h-1zM1 8h10v1H1zM1 2h4v1H1z'/%3E%3C/svg%3E");
+  --sf-document: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h6l3 3v9H0z' fill='%23fff'/%3E%3Cpath d='M0 0h6v1H0zM0 1h1v11H0zM1 11h8v1H1zM8 3h1v8H8zM6 1h1v1H6zM7 2h1v1H7zM5 1h1v3h3v1H5z'/%3E%3C/svg%3E");
+  --sf-drive: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h12v1H2zM2 5h12v1H2zM1 1h1v1H1zM14 1h1v1h-1zM1 4h1v1H1zM14 4h1v1h-1zM0 2h1v2H0zM15 2h1v2h-1zM3 3h2v1H3z'/%3E%3C/svg%3E");
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: var(--sf-w);
+  min-height: var(--sf-h);
+  padding: var(--sf-pad);
+  font-family: var(--clio-font-chrome);
+}
+
+/* The Save dialog (it holds a name field): System 6.0.8, frame save-dialog. */
+:where(.standard-file:has(> .sf-browse > input[type="text"])) {
+  --sf-w: 320px;
+  --sf-h: 200px;
+  --sf-pad: 14px 8px 8px 21px;
+  --sf-list-w: 183px;
+  --sf-list-h: 98px;
+  --sf-side-gap: 1px;
+  --sf-button-w: 70px;
+  --sf-first: 11px;
+  --sf-step: 8px;
+  /* No rule: the gap above Save is 32px. */
+  --sf-rule: none;
+  --sf-rule-before: 15px;
+  --sf-rule-after: 16px;
+}
+
+:where(.standard-file) > :where(.sf-browse) {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: var(--sf-list-w);
+}
+
+.standard-file > .sf-browse > select {
+  align-self: center;
+  margin: 0 0 var(--sf-popup-gap);
+  padding-left: var(--sf-popup-pad);
+  padding-right: var(--sf-popup-right);
+  background: var(--sf-popup-icon), var(--clio-popup-arrow), var(--clio-popup-bg);
+}
+
+.standard-file > .sf-browse > .listbox {
+  width: 100%;
+  height: var(--sf-list-h);
+  overflow: hidden scroll;
+  font-family: var(--clio-font-chrome);
+}
+
+.standard-file > .sf-browse > .listbox > li {
+  position: relative;
+  min-height: var(--sf-row);
+  padding-left: var(--sf-li-pad, 22px);
+  overflow: hidden;
+  line-height: var(--sf-row);
+  text-overflow: ellipsis;
+}
+
+.standard-file > .sf-browse > .listbox > li[aria-disabled="true"] {
+  color: var(--clio-disabled);
+  background-image: var(--clio-disabled-dither);
+  background-size: 2px 2px;
+  background-attachment: fixed;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: var(--clio-disabled-fill);
+}
+
+:where(.standard-file) > :where(.sf-browse) > :where(.listbox) > :where(li.sf-folder, li.sf-document)::before,
+:where(.standard-file) > :where(.sf-side) > :where(.sf-disk)::before,
+:where(.standard-file) > :where(.sf-side) > :where(.sf-new-folder)::after {
+  content: "";
+  position: absolute;
+  background: var(--sf-icon) 0 0 / 100% 100% no-repeat;
+}
+
+:where(.standard-file) > :where(.sf-browse) > :where(.listbox) > :where(li.sf-folder)::before {
+  --sf-icon: var(--sf-folder);
+  top: 3px;
+  left: 5px;
+  width: 12px;
+  height: 9px;
+}
+
+:where(.standard-file) > :where(.sf-browse) > :where(.listbox) > :where(li.sf-document)::before {
+  --sf-icon: var(--sf-document);
+  top: 2px;
+  left: 6px;
+  width: 9px;
+  height: 12px;
+}
+
+.standard-file > .sf-browse > .listbox > li:is([aria-selected="true"], .selected)::before {
+  filter: invert(1);
+}
+
+.standard-file > .sf-browse > .listbox > li[aria-disabled="true"]::before {
+  opacity: 0.5;
+}
+
+/* Save: the prompt, the name field and an option (System 7's Save As Stationery). */
+:where(.standard-file) > :where(.sf-browse) > :where(label) {
+  margin-top: var(--sf-prompt-top);
+  padding-left: var(--sf-prompt-x);
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.standard-file > .sf-browse > input[type="text"] {
+  width: 100%;
+  margin-top: var(--sf-field-top);
+  font-family: var(--clio-font-chrome);
+}
+
+.standard-file > .sf-browse > label.sf-option {
+  display: flex;
+  gap: 4px;
+  margin-top: var(--sf-option-top);
+  padding-left: 5px;
+}
+
+:where(.standard-file) > :where(.sf-side) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  margin-left: var(--sf-side-gap);
+}
+
+:where(.standard-file) > :where(.sf-side) > :where(.sf-disk) {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin-top: var(--sf-disk-top);
+  padding-left: 19px;
+  overflow: hidden;
+  letter-spacing: var(--sf-disk-tracking);
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+:where(.standard-file) > :where(.sf-side) > :where(.sf-disk)::before {
+  --sf-icon: var(--sf-drive);
+  top: 5px;
+  left: 0;
+  width: 16px;
+  height: 6px;
+}
+
+.standard-file > .sf-side > button {
+  --clio-button-frame: var(--sf-frame, var(--clio-art-frame-s6-button-18));
+  width: var(--sf-button-w);
+  min-width: 0;
+  height: var(--sf-button-h);
+  min-height: 0;
+  margin: var(--sf-step) 0 0 var(--sf-button-in);
+}
+
+.standard-file > .sf-side > .sf-disk + button {
+  margin-top: var(--sf-first);
+}
+
+.standard-file > .sf-side > hr {
+  width: var(--sf-rule-w);
+  height: 1px;
+  margin: var(--sf-rule-before) 0 var(--sf-rule-after) var(--sf-rule-x);
+  border: 0;
+  background: var(--sf-rule) var(--sf-rule-phase, 0) 0;
+}
+
+.standard-file > .sf-side > hr ~ button {
+  order: var(--sf-cancel-order);
+  margin-top: var(--sf-cancel-gap);
+}
+
+.standard-file > .sf-side > hr ~ .default {
+  order: var(--sf-default-order);
+  margin-top: var(--sf-default-gap);
+}
+
+.standard-file > .sf-side > .default::before {
+  visibility: var(--sf-ring);
+}
+
+/* New Folder (System 7.5's Save): the label, then a folder. */
+.standard-file > .sf-side > .sf-new-folder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 12px;
+}
+
+:where(.standard-file) > :where(.sf-side) > :where(.sf-new-folder)::after {
+  --sf-icon: var(--sf-folder);
+  position: static;
+  width: 12px;
+  height: 9px;
+  margin-left: 10px;
 }
 
 /* Scroll bars, for scroll areas clio.css owns (.window-pane, .listbox,

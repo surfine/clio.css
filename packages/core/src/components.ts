@@ -48,6 +48,7 @@ import form from "./components/form/form.data.ts";
 import shelf from "./components/shelf/shelf.data.ts";
 import comboBox from "./components/combo-box/combo-box.data.ts";
 import navDialog from "./components/nav-dialog/nav-dialog.data.ts";
+import standardFile from "./components/standard-file/standard-file.data.ts";
 import typography from "./components/typography/typography.data.ts";
 
 export const AIS6 = "AI System 6 @b75cd4ed";
@@ -90,5 +91,6 @@ export const components: Component[] = [
   shelf,
   comboBox,
   navDialog,
+  standardFile,
   typography,
 ];

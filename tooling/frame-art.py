@@ -84,6 +84,9 @@ frames['s6-button'] = nine(s6, 84, 158, 60, 20, 4, 10, 10, out_colour=W)
 # Held (Save dialog's Cancel, 164..223 x 158..177): solid ink, the same corners.
 frames['s6-button-held'] = nine(load('system6', 'button-pressed', mono=True), 164, 158, 60, 20, 4, 6, 10, out_colour=W)
 frames['s6-ring'] = nine(s6, 80, 154, 68, 28, 7, 10, 14, clear=(W,), hole=(4, 4, 60, 20))
+# Standard File's 18px buttons (Open dialog, 6.0.8: Drive, 346..425 x 193..210): a rounded
+# rectangle follows its height, so these corners are tighter than the 20px button's.
+frames['s6-button-18'] = nine(load('system6', 'open-dialog', mono=True), 346, 193, 80, 18, 4, 6, 9, out_colour=W)
 
 # Platinum (Mac OS 9.0). "Set Desktop" in Appearance (534..619 x 369..388) for the
 # button; GUIdebook's Mac OS 9.0 tiles (AI System 6, AIS6_DIR) for the default ring

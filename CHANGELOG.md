@@ -2,7 +2,7 @@
 
 ## 2.1.0 (unreleased)
 
-New components for NeXTSTEP 3.3 and the Mac OS 8–9 eras, and a guide for AI coding tools.
+New components for NeXTSTEP 3.3, System 6 and 7, and the Mac OS 8–9 eras, and a guide for AI coding tools.
 
 - **NeXTSTEP: five new parts.** `.miniwindow` (the 64×64 tile a miniaturized window leaves on
   the workspace), `.color-well`, `.form` (right-aligned bold labels beside text fields),
@@ -19,13 +19,22 @@ New components for NeXTSTEP 3.3 and the Mac OS 8–9 eras, and a guide for AI co
   field for Save, and the help, Cancel and Open buttons. It is laid out as Mac OS 9 draws it;
   System 6 and 7, which used a different Open dialog, show the same layout in their own
   controls. `NavDialog` is in clio.css-preact and clio.css-react.
+- **Standard File dialog** (`.standard-file`): the Open and Save dialogs of System 6 and 7,
+  measured from both: a folder pop-up over the file list, the disk's name, Eject, Drive or
+  Desktop, Cancel and the default button; Save adds a prompt, a name field, and optionally
+  System 7.5's New folder button and an option such as Save As Stationery. System 6 puts the
+  default button above Cancel without a ring, as the Mac did, from the same markup.
+  Platinum and Drawing Board show System 7's layout in their own controls. `StandardFile`
+  is in clio.css-preact and clio.css-react.
+- **Dimmed push buttons in System 6** now show their rounded frame. The dimmed style set
+  the frame's corner size to 1px, so the frame did not show.
 - **Platinum dimmed bevel buttons** are flat and square, with a grey menu arrow, as in
   Mac OS 9.
 - **Platinum bevel button menu arrows** are 5×3 pixels, as in Mac OS 9. Earlier versions drew
   only the arrow's lower 3×2 pixels.
 - **Platinum movable modal windows** have the light and dark edges inside
   the frame that Mac OS 9 draws.
-- **All six new components are in clio.css-preact and clio.css-react**, in `components.json`
+- **All seven new components are in clio.css-preact and clio.css-react**, in `components.json`
   and on the docs site in English and Chinese.
 - **For AI coding tools:** `llms.txt` says when to use clio.css, `llms-full.txt` adds era
   switching rules, core tokens, full markup for windows, menus and dialogs, and common

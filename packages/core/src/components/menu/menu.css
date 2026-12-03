@@ -260,4 +260,6 @@
   /* The frame without its face, so the dimmed label shows through. */
   border-image-source: var(--clio-button-frame-disabled, var(--clio-button-frame));
   border-image-slice: var(--clio-button-frame-slice);
+  /* The border shorthand above resets the width to 1: the frame's corners need their own size. */
+  border-image-width: calc(var(--clio-button-frame-slice) * 1px);
 }

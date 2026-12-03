@@ -627,6 +627,23 @@ declare const contract: {
       ]
     },
     {
+      "id": "standard-file",
+      "selectors": [
+        ".standard-file",
+        ".sf-browse",
+        ".sf-side",
+        ".sf-disk",
+        ".sf-folder",
+        ".sf-document",
+        ".sf-new-folder",
+        ".sf-option"
+      ],
+      "aliases": {},
+      "tokens": [
+        "--clio-art-frame-s6-button-18"
+      ]
+    },
+    {
       "id": "typography",
       "selectors": [
         ".clio",
@@ -958,6 +975,7 @@ declare const contract: {
       "--clio-art-frame-s6-button": string;
       "--clio-art-frame-s6-button-held": string;
       "--clio-art-frame-s6-ring": string;
+      "--clio-art-frame-s6-button-18": string;
       "--clio-art-frame-p9-button": string;
       "--clio-art-frame-p9-button-held": string;
       "--clio-art-frame-p9-ring": string;
@@ -1296,6 +1314,7 @@ declare const contract: {
       "--clio-art-frame-s6-button": string;
       "--clio-art-frame-s6-button-held": string;
       "--clio-art-frame-s6-ring": string;
+      "--clio-art-frame-s6-button-18": string;
       "--clio-art-frame-p9-button": string;
       "--clio-art-frame-p9-button-held": string;
       "--clio-art-frame-p9-ring": string;
@@ -1644,6 +1663,7 @@ declare const contract: {
       "--clio-art-frame-s6-button": string;
       "--clio-art-frame-s6-button-held": string;
       "--clio-art-frame-s6-ring": string;
+      "--clio-art-frame-s6-button-18": string;
       "--clio-art-frame-p9-button": string;
       "--clio-art-frame-p9-button-held": string;
       "--clio-art-frame-p9-ring": string;
@@ -2103,6 +2123,7 @@ declare const contract: {
       "--clio-art-frame-s6-button": string;
       "--clio-art-frame-s6-button-held": string;
       "--clio-art-frame-s6-ring": string;
+      "--clio-art-frame-s6-button-18": string;
       "--clio-art-frame-p9-button": string;
       "--clio-art-frame-p9-button-held": string;
       "--clio-art-frame-p9-ring": string;
@@ -2487,6 +2508,7 @@ declare const contract: {
       "--clio-art-frame-s6-button": string;
       "--clio-art-frame-s6-button-held": string;
       "--clio-art-frame-s6-ring": string;
+      "--clio-art-frame-s6-button-18": string;
       "--clio-art-frame-p9-button": string;
       "--clio-art-frame-p9-button-held": string;
       "--clio-art-frame-p9-ring": string;

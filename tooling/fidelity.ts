@@ -123,6 +123,50 @@ specimens.push(
   // screen; the specimen sits where x + y has the capture's parity (li at 37,38 vs 35,52; the menu has no top line).
   S6("s6-menu-disabled", `<div style="padding:14px 12px 12px;background:#fff"><ul class="menu" role="menu" style="width:146px"><li class="disabled" id="s"><span>Print</span></li></ul></div>`, [0, 0, 60, 16], "file-menu", [35, 52, 60, 16]),
   S6("s6-menu-separator", `<div style="padding:12px;background:#fff"><ul class="menu" role="menu" style="width:146px"><li role="separator" id="s"></li></ul></div>`, [0, 0, 136, 16], "file-menu", [34, 164, 136, 16]),
+  // Standard File (TeachText's Open and Save As). Masked: the pop-up (its width follows the
+  // label and the browser centres it a pixel apart), the icons (drawn by clio.css, not Apple's),
+  // the scroll bar (the Mac leaves it empty when the list fits), Save's selected name, the
+  // Mac's one-glyph ellipsis after the disk's name, and dimmed Eject's label (the 50% pattern
+  // meets its descender a pixel apart).
+  { ...S6("s6-standard-file-open", `<div class="modal-dialog standard-file" id="s" role="dialog" aria-label="Open">
+  <div class="sf-browse">
+    <select aria-label="Folder"><option>Macintosh HD</option></select>
+    <ul class="listbox clio-scroll" role="listbox" aria-label="Files">
+      <li role="option" aria-selected="true" class="sf-folder">System Folder</li>
+      <li role="option" class="sf-folder">Utilities Folder</li>
+      <li role="option" class="sf-document">Welcome!</li>
+    </ul>
+  </div>
+  <div class="sf-side">
+    <span class="sf-disk">Macintosh HD</span>
+    <button disabled>Eject</button>
+    <button>Drive</button>
+    <hr class="separator">
+    <button>Cancel</button>
+    <button class="default">Open</button>
+  </div>
+</div>`, [0, 0, 364, 216], "open-dialog", [82, 92, 364, 216]), mask: [[68, 23, 122, 21], [26, 46, 13, 140], [243, 50, 18, 9], [221, 62, 16, 115], [284, 80, 40, 13]] },
+  { ...S6("s6-standard-file-save", `<div class="modal-dialog standard-file" id="s" role="dialog" aria-label="Save">
+  <div class="sf-browse">
+    <select aria-label="Folder"><option>Macintosh HD</option></select>
+    <ul class="listbox clio-scroll" role="listbox" aria-label="Files">
+      <li role="option" class="sf-folder">Copy of System Folder</li>
+      <li role="option" class="sf-folder">System Folder</li>
+      <li role="option" class="sf-folder">Utilities Folder</li>
+      <li role="option" class="sf-document" aria-disabled="true">Welcome!</li>
+    </ul>
+    <label for="sf-name">Save this document as:</label>
+    <input type="text" id="sf-name" value="Welcome!">
+  </div>
+  <div class="sf-side">
+    <span class="sf-disk">Macintosh HD</span>
+    <button disabled>Eject</button>
+    <button>Drive</button>
+    <hr class="separator">
+    <button>Cancel</button>
+    <button class="default">Save</button>
+  </div>
+</div>`, [0, 0, 320, 200], "save-dialog", [82, 92, 320, 200]), mask: [[52, 13, 120, 21], [28, 36, 13, 98], [205, 40, 18, 9], [189, 38, 15, 96], [24, 164, 179, 18], [290, 40, 25, 12], [240, 66, 36, 14]] },
 );
 
 // System 7: crops of the System 7.5.3 frames from `npm run capture:system7`, in colour.
@@ -131,6 +175,55 @@ const S7 = (id: string, html: string, crop: number[], file: string, ref: number[
 const s7Window = (cls: string, title: string): string => `<div class="${cls}" id="s" style="width:376px"><div class="title-bar"><button class="close" aria-label="Close"></button><h2 class="title">${title}</h2><button class="resize" aria-label="Zoom"></button></div><div class="window-pane" style="height:40px"></div></div>`;
 specimens.push(
   { ...S7("s7-titlebar", beside(S7DESK, s7Window("window", "Infinite HD")), [0, 0, 377, 19], "hd-window", [29, 55, 377, 19]), mask: [[218, 7, 14, 13]] },   // the pointer
+  // Standard File (Stickies' Import and Export Text). Masked: the pop-up, the icons, the New
+  // button's folder (all drawn by clio.css), the empty scroll track, the frame's outer corners,
+  // aliases' names (the Mac sets them in italic); in Save, the list (aliases, dimmed in grey)
+  // and the selected name.
+  { ...S7("s7-standard-file-open", `<div class="modal-dialog standard-file" id="s" role="dialog" aria-label="Open">
+  <div class="sf-browse">
+    <select aria-label="Folder"><option>Apple Menu Items</option></select>
+    <ul class="listbox clio-scroll" role="listbox" aria-label="Files">
+      <li role="option" aria-selected="true" class="sf-folder">Automated Tasks</li>
+      <li role="option" class="sf-folder">Control Panels</li>
+      <li role="option" class="sf-folder">Recent Applications</li>
+      <li role="option" class="sf-folder">Recent Documents</li>
+    </ul>
+  </div>
+  <div class="sf-side">
+    <span class="sf-disk">Macintosh HD</span>
+    <button disabled>Eject</button>
+    <button>Desktop</button>
+    <hr class="separator">
+    <button>Cancel</button>
+    <button class="default">Open</button>
+  </div>
+</div>`, [0, 0, 360, 182], "sf-open", [220, 99, 360, 182]), mask: [[45, 12, 170, 22], [21, 38, 15, 128], [243, 20, 16, 8], [222, 38, 15, 128], [36, 38, 185, 128], [357, 0, 3, 3], [0, 179, 3, 3]] },
+  { ...S7("s7-standard-file-save", `<div class="modal-dialog standard-file" id="s" role="dialog" aria-label="Save">
+  <div class="sf-browse">
+    <select aria-label="Folder"><option>Apple Menu Items</option></select>
+    <ul class="listbox clio-scroll" role="listbox" aria-label="Files">
+      <li role="option" class="sf-document" aria-disabled="true">Apple Video Player</li>
+      <li role="option" class="sf-document" aria-disabled="true">AppleCD Audio Player</li>
+      <li role="option" class="sf-folder">Automated Tasks</li>
+      <li role="option" class="sf-document" aria-disabled="true">Calculator</li>
+      <li role="option" class="sf-document" aria-disabled="true">Chooser</li>
+      <li role="option" class="sf-document" aria-disabled="true">Control Panels</li>
+      <li role="option" class="sf-document" aria-disabled="true">Jigsaw Puzzle</li>
+    </ul>
+    <label for="sf-name7">Save the text of this note as:</label>
+    <input type="text" id="sf-name7" value="A collection of classic Macinto">
+    <label class="sf-option"><input type="checkbox"> Save As Stationery</label>
+  </div>
+  <div class="sf-side">
+    <span class="sf-disk">Macintosh HD</span>
+    <button disabled>Eject</button>
+    <button>Desktop</button>
+    <button class="sf-new-folder">New</button>
+    <hr class="separator">
+    <button>Cancel</button>
+    <button class="default">Save</button>
+  </div>
+</div>`, [0, 0, 360, 227], "sf-save", [220, 95, 360, 227]), mask: [[45, 12, 170, 22], [21, 38, 216, 90], [243, 20, 16, 8], [310, 98, 20, 16], [23, 165, 212, 16], [357, 0, 3, 3], [0, 224, 3, 3]] },
   { ...S7("s7-titlebar-inactive", beside(S7DESK, s7Window("window inactive", "Infinite HD")), [0, 0, 377, 16], "folder-window", [29, 55, 377, 16]) },
   // WindowShade (clicks set to 2, the Infinite HD window double-clicked): the title bar alone, closed by the frame.
   { ...S7("s7-collapsed", beside(S7DESK, `<div class="window collapsed" id="s" style="width:228px"><div class="title-bar"><button class="close" aria-label="Close"></button><h2 class="title">Infinite HD</h2><button class="resize" aria-label="Zoom"></button></div><div class="window-pane" style="height:40px"></div></div>`), [0, 0, 229, 20], "shaded", [109, 171, 229, 20]) },

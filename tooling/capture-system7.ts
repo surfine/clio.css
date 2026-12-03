@@ -53,6 +53,17 @@ const dump = async (name: string) => {
 const away = async () => { await move(600, 560); await wait(300); };
 const hold = async (x: number, y: number, name: string) => { await move(x, y); await page.mouse.down(); await wait(1000); await dump(name); await away(); await page.mouse.up(); await wait(600); };
 
+// Standard File: Stickies (its note on the desktop at startup) imports and exports text
+// through the Open and Save dialogs; Esc cancels each.
+await click(560, 200); await wait(1500);
+const fileItem = async (y: number, name: string) => {
+  await move(53, 9); await page.mouse.down(); await wait(1200); await move(60, 40); await move(60, y); await wait(800);
+  await page.mouse.up(); await wait(5000); await away(); await wait(500); await dump(name);
+  await page.keyboard.press("Escape"); await wait(2500);
+};
+await fileItem(107, "sf-open");                                              // Import Text...
+await fileItem(123, "sf-save");                                              // Export Text...
+
 // The Infinite HD window opens at x29-405, y55-293; click its title to bring the Finder forward.
 await click(250, 64); await wait(1500); await dump("hd-window");
 await hold(39, 64, "held-close");

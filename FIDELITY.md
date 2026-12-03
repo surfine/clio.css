@@ -36,6 +36,8 @@ Infinite Mac tints black and white as #222222 and #eeeeee.
 | s6-geneva-12 | 160×16 | 100.0% | 100.0% | 0.0% | 0 |
 | s6-menu-disabled | 60×16 | 100.0% | 100.0% | 0.0% | 0 |
 | s6-menu-separator | 136×16 | 100.0% | 100.0% | 0.0% | 0 |
+| s6-standard-file-open | 364×216 | 100.0% | 100.0% | 0.0% | 0 |
+| s6-standard-file-save | 320×200 | 100.0% | 100.0% | 0.0% | 0 |
 | s6-rdoc-title | 106×19 | 100.0% | 100.0% | 0.0% | 0 |
 | s6-rdoc-title-inactive | 106×19 | 100.0% | 100.0% | 0.0% | 0 |
 | s6-rdoc-left | 1×143 | 100.0% | 100.0% | 0.0% | 0 |
@@ -49,6 +51,8 @@ Reference: System 7.5.3 running in Infinite Mac, the 800×600 colour canvas read
 | Specimen | Size | same | exact | off | mean |
 | --- | --- | ---: | ---: | ---: | ---: |
 | s7-titlebar | 377×19 | 100.0% | 100.0% | 0.0% | 0 |
+| s7-standard-file-open | 360×182 | 100.0% | 100.0% | 0.0% | 0 |
+| s7-standard-file-save | 360×227 | 100.0% | 100.0% | 0.0% | 0 |
 | s7-titlebar-inactive | 377×16 | 100.0% | 100.0% | 0.0% | 0 |
 | s7-collapsed | 229×20 | 100.0% | 100.0% | 0.0% | 0 |
 | s7-scroll-up | 14×14 | 100.0% | 100.0% | 0.0% | 0 |

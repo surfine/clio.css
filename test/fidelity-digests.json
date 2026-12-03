@@ -236,6 +236,24 @@
       "mono": true,
       "digest": "a0ee6178e8eb7eafb6f6b5bdfc1ba8a665b2d2c8fc7e166c665b6a749abf2f6e"
     },
+    "s6-standard-file-open": {
+      "era": "system6",
+      "size": [
+        364,
+        216
+      ],
+      "mono": true,
+      "digest": "3e06e864f2c11d588b8615f10863d6dbd8713e9cbc8aef9b9438c85ecd8b670c"
+    },
+    "s6-standard-file-save": {
+      "era": "system6",
+      "size": [
+        320,
+        200
+      ],
+      "mono": true,
+      "digest": "5de7dfb61e7cfd27610f58b680469a717e6bb01ccbfb1dd19bf050221668f868"
+    },
     "s7-titlebar": {
       "era": "system7",
       "size": [
@@ -244,6 +262,24 @@
       ],
       "mono": false,
       "digest": "85d8c28332acc1c0f99b838e5d48d8149b4176f169995e1efedce3af4a4d7d9f"
+    },
+    "s7-standard-file-open": {
+      "era": "system7",
+      "size": [
+        360,
+        182
+      ],
+      "mono": false,
+      "digest": "536716474d099450fdba8261e2b2368f2c412fe65b7fd4ccf55f87a481a0966a"
+    },
+    "s7-standard-file-save": {
+      "era": "system7",
+      "size": [
+        360,
+        227
+      ],
+      "mono": false,
+      "digest": "e0426aa951b09cc78300d14573ce103bb8790870aa7853fc16b6dc88f8babd54"
     },
     "s7-titlebar-inactive": {
       "era": "system7",

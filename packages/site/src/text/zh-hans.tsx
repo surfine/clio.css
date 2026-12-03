@@ -313,6 +313,11 @@ export const zhHans: Text = {
       accessibility: "用原生 <dialog class=\"window movable-modal nav-dialog\"> 并以 showModal() 打开，aria-labelledby 指向标题。为位置弹出菜单和每个只有图标的斜面按钮加上标签。",
       variants: [{ name: "存储", note: "存储对话框在列表下方加了“名称”栏。没有截图：它的布局沿用打开对话框。" }],
     },
+    "standard-file": {
+      summary: "Standard File 的打开和存储对话框（System 6 和 7）：文件列表上方的文件夹弹出菜单、磁盘名称、推出、桌面（System 6 叫驱动器）、取消，以及打开或存储；存储对话框多了提示文字和名称栏。",
+      accessibility: "用原生 <dialog class=\"modal-dialog standard-file\"> 并以 showModal() 打开，加上 aria-label（Standard File 的对话框没有标题）。为文件夹弹出菜单和文件列表加上标签；对话框打不开的文件标上 aria-disabled=\"true\"，选中的标上 aria-selected=\"true\"。标记里把取消放在默认按钮前面：System 6 先显示默认按钮，System 7 先显示取消。",
+      variants: [{ name: "存储", note: "较短的列表下方有提示文字和名称栏。“新建”（新建文件夹，System 7.5）和栏下方的选项可以省略。" }],
+    },
     "combo-box": {
       summary: "Mac OS 8/9 Appearance Manager 的可编辑组合框：文本输入框右侧附带弹出箭头按钮。",
       accessibility: "使用 role=\"combobox\" 或为 <input> 加标签，并为右侧箭头 <button> 加上 aria-label 和 aria-expanded。",

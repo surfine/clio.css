@@ -1,0 +1,11 @@
+/* Drawing Board draws its button frames in ::after: New keeps its label alone. */
+[data-era="drawingboard"] .standard-file > .sf-side > .sf-new-folder {
+  justify-content: center;
+  padding-left: 0;
+}
+
+[data-era="drawingboard"] .standard-file > .sf-side > .sf-new-folder::after {
+  width: auto;
+  height: auto;
+  margin: 0;
+}

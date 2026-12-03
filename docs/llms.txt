@@ -1,6 +1,6 @@
 # clio.css
 
-> Zero-dependency CSS library for Classic Mac OS (System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 8/9 Platinum) and NeXTSTEP 3.3, with every value traced to measured pixels. 38 components drawn on native HTML elements; optional `dist/clio.js` adds menu tracking, scroll bars, window dragging, the text caret and sounds. MIT licence.
+> Zero-dependency CSS library for Classic Mac OS (System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 8/9 Platinum) and NeXTSTEP 3.3, with every value traced to measured pixels. 39 components drawn on native HTML elements; optional `dist/clio.js` adds menu tracking, scroll bars, window dragging, the text caret and sounds. MIT licence.
 
 ## When to use
 
@@ -64,6 +64,7 @@
 - [File Viewer shelf (NeXTSTEP)](https://clio-css.aaronlau.me/shelf.html): The sunken tray at the top of a NeXTSTEP File Viewer window holding pinned folder and disk icons. NeXTSTEP only.
 - [Combo box](https://clio-css.aaronlau.me/combo-box.html): An editable text field paired with an attached pop-up arrow button (Mac OS 8/9 Appearance Manager).
 - [Open and Save dialog](https://clio-css.aaronlau.me/nav-dialog.html): Navigation Services' Open and Save dialogs (Mac OS 8.5–9): a location pop-up with Shortcuts, Favorites and Recent buttons, a file list, and the help, Cancel and Open buttons.
+- [Standard File dialog](https://clio-css.aaronlau.me/standard-file.html): Standard File's Open and Save dialogs (System 6 and 7): a folder pop-up over a file list, the disk's name, Eject, Desktop (Drive in System 6), Cancel and Open or Save; Save adds a prompt and a name field.
 - [Type and tokens](https://clio-css.aaronlau.me/typography.html): The fonts, the palette and every --clio-* custom property you can override.
 
 ## Optional

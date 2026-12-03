@@ -5,7 +5,7 @@
 > **For AI Coding Agents / LLMs:** Feed [`llms-full.txt`](https://clio-css.aaronlau.me/llms-full.txt) (or [`llms.txt`](llms.txt) / [`components.json`](https://clio-css.aaronlau.me/components.json)) for one-shot accurate markup, `--clio-*` tokens, and anti-patterns.
 
 ```html
-<!-- Zero-dependency Classic Mac OS (37.5 kB gzip for all 4 eras) -->
+<!-- Zero-dependency Classic Mac OS (39.3 kB gzip for all 4 eras) -->
 <link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">
 <!-- NeXTSTEP 3.3 is its own file: https://unpkg.com/clio.css@2.0.4/dist/clio.nextstep.css -->
 ```
@@ -66,7 +66,7 @@ Paste this block into `CLAUDE.md`, `.cursor/rules`, or Antigravity Rules so agen
 
 | Library | Era Coverage | Multi-Era Switching | Preact / React | Native `llms.txt` / Agent Spec | Measured Evidence |
 | --- | --- | --- | --- | --- | --- |
-| **clio.css** | System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum, NeXTSTEP 3.3 | Yes (`data-era` on any element) | Yes (`clio.css-preact`, `clio.css-react`) | Yes (`llms.txt`, `llms-full.txt`, `components.json`) | 260 of 368 rows measured in [EVIDENCE.md](EVIDENCE.md); pixel check in [FIDELITY.md](FIDELITY.md) |
+| **clio.css** | System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum, NeXTSTEP 3.3 | Yes (`data-era` on any element) | Yes (`clio.css-preact`, `clio.css-react`) | Yes (`llms.txt`, `llms-full.txt`, `components.json`) | 266 of 379 rows measured in [EVIDENCE.md](EVIDENCE.md); pixel check in [FIDELITY.md](FIDELITY.md) |
 | [system.css](https://github.com/sakofchit/system.css) | System 6 | No (single era) | No | No | Not stated |
 | [98.css](https://github.com/jdan/98.css) | Windows 98 | No (single era) | No | No | Not stated |
 | [7.css](https://github.com/khang-nd/7.css) | Windows 7 | No (single era) | No | No | Not stated |
@@ -76,7 +76,7 @@ Paste this block into `CLAUDE.md`, `.cursor/rules`, or Antigravity Rules so agen
 No other NeXTSTEP CSS library was found (searched 2026-11-27). "Not stated" means no per-value evidence table was found in the project's README or repository root.
 
 - Every value has a row in [EVIDENCE.md](EVIDENCE.md) with a source and a status:
-  260 of 368 rows are **measured** from real pixels of the era, 53 **inferred**, 51 **adapted**
+  266 of 379 rows are **measured** from real pixels of the era, 55 **inferred**, 54 **adapted**
   for the web and 4 **third-party**.
 - Controls are styled on `button`, `input`, `select`, `textarea`, `fieldset` and `progress`,
   so keyboard, forms and screen readers keep the browser's behaviour. Focus rings,
@@ -121,12 +121,12 @@ jsDelivr works identically (`https://cdn.jsdelivr.net/npm/clio.css@2.0.4/dist/cl
 
 | File | Draws | Minified | gzip |
 | --- | --- | ---: | ---: |
-| `dist/clio.css` | The four Classic eras; System 6 by default, `data-era` switches any subtree | 226 kB | 37.5 kB |
-| `dist/clio.system6.css` | System 6 only | 101 kB | 18.2 kB |
-| `dist/clio.system7.css` | System 7 (colour) as the page default | 115 kB | 20.6 kB |
-| `dist/clio.drawingboard.css` | Drawing Board as the page default | 194 kB | 33.9 kB |
-| `dist/clio.platinum.css` | Platinum as the page default | 155 kB | 27.8 kB |
-| `dist/clio.nextstep.css` | NeXTSTEP 3.3 (its own file, never in `clio.css`) | 159 kB | 27.0 kB |
+| `dist/clio.css` | The four Classic eras; System 6 by default, `data-era` switches any subtree | 235 kB | 39.3 kB |
+| `dist/clio.system6.css` | System 6 only | 107 kB | 19.4 kB |
+| `dist/clio.system7.css` | System 7 (colour) as the page default | 122 kB | 22.1 kB |
+| `dist/clio.drawingboard.css` | Drawing Board as the page default | 201 kB | 35.5 kB |
+| `dist/clio.platinum.css` | Platinum as the page default | 162 kB | 29.3 kB |
+| `dist/clio.nextstep.css` | NeXTSTEP 3.3 (its own file, never in `clio.css`) | 165 kB | 28.3 kB |
 
 Sizes are the `*.min.css` builds of this version (gzip level 9); fonts and art load
 separately, by relative URL from `dist/fonts/` and `dist/art/`, so serve the `dist` folder
@@ -176,7 +176,7 @@ NeXTSTEP never enters `clio.css`.
 
 ## Components
 
-38 entries, the same as `dist/components.json`. Each name links to its docs page with
+39 entries, the same as `dist/components.json`. Each name links to its docs page with
 markup, tokens and evidence; the selectors are the first ones listed in the JSON.
 
 | Component | Selectors |
@@ -218,6 +218,7 @@ markup, tokens and evidence; the selectors are the first ones listed in the JSON
 | [File Viewer shelf (NeXTSTEP)](https://clio-css.aaronlau.me/shelf.html) | `.shelf` |
 | [Combo box](https://clio-css.aaronlau.me/combo-box.html) | `.combo-box`, `.combo-box > input`, `.combo-box > button` |
 | [Open and Save dialog](https://clio-css.aaronlau.me/nav-dialog.html) | `.nav-dialog`, `.nav-location`, `.nav-shortcuts`, `.nav-files` |
+| [Standard File dialog](https://clio-css.aaronlau.me/standard-file.html) | `.standard-file`, `.sf-browse`, `.sf-side`, `.sf-disk` |
 | [Type and tokens](https://clio-css.aaronlau.me/typography.html) | `.clio`, `.text`, `.heading`, `.display` |
 
 Where an era never had a control (tabs or sliders in System 6, for example), it borrows a
@@ -332,7 +333,7 @@ contract.tokens.nextstep["--clio-titlebar-height"];   // "22px"
 npm install clio.css clio.css-preact   # or clio.css-react
 ```
 
-The 38 components are written once in JSX (`packages/components`) and published as
+The 39 components are written once in JSX (`packages/components`) and published as
 [`clio.css-preact`](packages/preact/README.md) and [`clio.css-react`](packages/react/README.md),
 same version as clio.css. Each renders exactly the markup documented here, checked in both
 frameworks by `npm test` and, from the packed tarballs, by `npm run verify`. They are
@@ -382,7 +383,7 @@ Chinese Language Kits draw CJK at the Roman geometry. Override the stack with
 
 [![npm](https://img.shields.io/npm/v/clio.css)](https://www.npmjs.com/package/clio.css)
 [![licence](https://img.shields.io/npm/l/clio.css)](LICENSE)
-[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-37.5%20kB%20gzip-blue)](#install--bundles)
+[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-39.3%20kB%20gzip-blue)](#install--bundles)
 [![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
 
 <img src="assets/eras@2x.png" width="760" alt="The same window and alert drawn by clio.css in System 6, System 7, Drawing Board, Platinum and NeXTSTEP">
@@ -421,8 +422,8 @@ with captures of each era. From [FIDELITY.md](FIDELITY.md) (run of 2026-12-03):
 
 | Era | Reference | Specimens at 100.0% same |
 | --- | --- | ---: |
-| System 6 | System 6.0.8 in Infinite Mac (1-bit) | 23 of 23 |
-| System 7 | System 7.5.3 in Infinite Mac | 26 of 26 |
+| System 6 | System 6.0.8 in Infinite Mac (1-bit) | 25 of 25 |
+| System 7 | System 7.5.3 in Infinite Mac | 28 of 28 |
 | Drawing Board | Mac OS 8.5 + 8.5b6 theme in Infinite Mac | 52 of 54 |
 | Platinum | Mac OS 9.0 in Infinite Mac | 57 of 57 |
 | Platinum | GUIdebook Mac OS 9.0 captures | 7 of 7 |
@@ -430,7 +431,7 @@ with captures of each era. From [FIDELITY.md](FIDELITY.md) (run of 2026-12-03):
 
 The two Drawing Board specimens below 100% are the open pop-up menu (97.3%), whose text is
 antialiased over the paper. NeXTSTEP is measured on 3.0 because Infinite Mac runs no 3.3. The
-same file has the WebKit, Firefox, 2x and 3x results (212 specimens compared). Its five
+same file has the WebKit, Firefox, 2x and 3x results (216 specimens compared). Its five
 `nx-ais6-*` rows compare with AI System 6's own drawn tiles, a check of agreement rather than
 fidelity, and are left out above. The three CJK specimens were not compared in that run: their
 frames were not on the machine that ran it.
@@ -440,7 +441,7 @@ frames were not on the machine that ran it.
 The captures are Apple's pixels, so they are not in this repository. What is committed instead is
 [`test/fidelity-digests.json`](test/fidelity-digests.json): for each specimen, the SHA-256 of
 its reference crop (thresholded to 1-bit where the comparison is, masked pixels left out).
-206 of 215 specimens are publicly checkable:
+210 of 219 specimens are publicly checkable:
 
 ```bash
 git clone https://github.com/surfine/clio.css && cd clio.css

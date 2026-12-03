@@ -43,3 +43,14 @@ export function NavDialog({ title, titleId, className, children, ...rest }: NavD
     </div>
   );
 }
+
+export type StandardFileProps = Omit<Attrs<"div">, "role"> & {
+  /** Standard File's dialogs have no title: name the dialog ("Open", "Save"). */
+  label: string;
+};
+
+/** Standard File's Open or Save dialog (System 6 and 7): a .sf-browse column (pop-up, file
+ * list, Save's prompt and field) and a .sf-side column (disk, buttons), as children. */
+export function StandardFile({ label, className, ...rest }: StandardFileProps) {
+  return <div {...rest} role="dialog" aria-label={label} className={cx("modal-dialog", "standard-file", className as string)} />;
+}

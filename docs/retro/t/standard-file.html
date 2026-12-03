@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=gb2312"><title>Standard File dialog -- clio.css</title></head>
+<body bgcolor="#888888" background="/retro/art/s7-desk.gif" text="#000000" link="#0000cc" vlink="#551a8b" topmargin=0 leftmargin=0 marginwidth=0 marginheight=0>
+<!--L--><!--M--><table border=0 cellspacing=0 cellpadding=0 width="100%"><tr><td bgcolor="#ffffff"><map name="mb"><area shape=rect coords="8,0,68,19" href="/retro/m/m1.html" alt="clio.css" target="_top"><area shape=rect coords="68,0,132,19" href="/retro/m/m2.html" alt="Windows" target="_top"><area shape=rect coords="132,0,195,19" href="/retro/m/m3.html" alt="Controls" target="_top"><area shape=rect coords="195,0,240,19" href="/retro/m/m4.html" alt="Lists" target="_top"></map><img src="/retro/g/49f3192410e7ba25.gif" width=240 height=19 alt="Menu" border=0 usemap="#mb"></td></tr><tr><td bgcolor="#000000"><img src="/retro/art/sp.gif" width=1 height=1 alt=""></td></tr></table><!--/M-->
+<br><!--P--><table border=0 cellspacing=0 cellpadding=0><tr><td><img src="/retro/art/sp.gif" width=16 height=1 alt=""></td><td valign=top><!--W k=83d3001161 a=1 w=680--><table border=0 cellspacing=0 cellpadding=0 width=681><tr><td bgcolor="#000000" colspan=3><img src="/retro/art/sp.gif" width=680 height=1 alt=""></td><td width=1><img src="/retro/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" width=1><img src="/retro/art/sp.gif" width=1 height=1 alt=""></td><td colspan=1 width=678><img src="/retro/g/1bc49b42899631d5.gif" width=678 height=18 alt="Standard File dialog" border=0></td><td bgcolor="#000000" width=1><img src="/retro/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" width=1><img src="/retro/art/sp.gif" width=1 height=1 alt=""></td><td width=678 bgcolor="#ffffff"><table border=0 cellspacing=0 cellpadding=0 width=678><tr><td colspan=3><img src="/retro/art/sp.gif" width=1 height=8 alt=""></td></tr><tr><td width=8><img src="/retro/art/sp.gif" width=8 height=1 alt=""></td><td width=662 valign=top><!--B--><a href="/retro/standard-file.html" target="_top">Chinese text garbled? Show it as pictures</a><br><img src="/retro/art/sp.gif" width=1 height=8 alt=""><br><div></div>
+<a name="standard-file"></a><a name="main"></a><p><a name="standard-file"></a>Standard File's Open and Save dialogs (System 6 and 7): a folder pop-up over a file list, the disk's name, Eject, Desktop (Drive in System 6), Cancel and Open or Save; Save adds a prompt and a name field.</p>
+<p><img src="/retro/g/0b0e31c43221ef1a.gif" width=658 height=242 alt="Example: standard-file" border=0></p>
+<a name="code-standard-file"></a><pre><code>&lt;div class="modal-dialog standard-file" role="dialog" aria-label="Open"&gt;
+  &lt;div class="sf-browse"&gt;
+    &lt;select aria-label="Folder"&gt;&lt;option&gt;Macintosh HD&lt;/option&gt;&lt;/select&gt;
+    &lt;ul class="listbox clio-scroll" role="listbox" aria-label="Files"&gt;
+      &lt;li role="option" class="sf-folder" aria-selected="true"&gt;Documents&lt;/li&gt;
+      &lt;li role="option" class="sf-folder"&gt;System Folder&lt;/li&gt;
+      &lt;li role="option" class="sf-document"&gt;Read Me&lt;/li&gt;
+      &lt;li role="option" class="sf-document"&gt;Shopping List&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+  &lt;div class="sf-side"&gt;
+    &lt;span class="sf-disk"&gt;Macintosh HD&lt;/span&gt;
+    &lt;button disabled&gt;Eject&lt;/button&gt;
+    &lt;button&gt;Desktop&lt;/button&gt;
+    &lt;hr class="separator"&gt;
+    &lt;button&gt;Cancel&lt;/button&gt;
+    &lt;button class="default"&gt;Open&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<h2>Save</h2>
+<p>A prompt and a name field under a shorter list. New (a new folder, System 7.5) and the option under the field are optional.</p>
+<p><img src="/retro/g/8621d667017315bd.gif" width=658 height=287 alt="Example: standard-file-0" border=0></p>
+<a name="code-standard-file-0"></a><pre>&lt;div class="modal-dialog standard-file" role="dialog" aria-label="Save"&gt;
+  &lt;div class="sf-browse"&gt;
+    &lt;select aria-label="Folder"&gt;&lt;option&gt;Documents&lt;/option&gt;&lt;/select&gt;
+    &lt;ul class="listbox clio-scroll" role="listbox" aria-label="Files"&gt;
+      &lt;li role="option" class="sf-folder"&gt;Letters&lt;/li&gt;
+      &lt;li role="option" class="sf-document" aria-disabled="true"&gt;Read Me&lt;/li&gt;
+      &lt;li role="option" class="sf-document" aria-disabled="true"&gt;Shopping
+          List&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;label for="clio-sf-name"&gt;Save this document as:&lt;/label&gt;
+    &lt;input type="text" id="clio-sf-name" value="untitled"&gt;
+    &lt;label class="sf-option"&gt;&lt;input type="checkbox"&gt; Save As
+        Stationery&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class="sf-side"&gt;
+    &lt;span class="sf-disk"&gt;Macintosh HD&lt;/span&gt;
+    &lt;button disabled&gt;Eject&lt;/button&gt;
+    &lt;button&gt;Desktop&lt;/button&gt;
+    &lt;button class="sf-new-folder"&gt;New&lt;/button&gt;
+    &lt;hr class="separator"&gt;
+    &lt;button&gt;Cancel&lt;/button&gt;
+    &lt;button class="default"&gt;Save&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+<a name="info"></a><a name="h-info"></a><h2><a name="info"></a>Standard File dialog Info</h2>
+<dl><dt>Selectors</dt><dd><code>.standard-file</code> <code>.sf-browse</code> <code>.sf-side</code> <code>.sf-disk</code> <code>.sf-folder</code> <code>.sf-document</code> <code>.sf-new-folder</code> <code>.sf-option</code></dd><dt>Tokens</dt><dd><code>--clio-art-frame-s6-button-18</code></dd><dt>Accessibility</dt><dd>Use a native &lt;dialog class="modal-dialog standard-file"&gt; opened with showModal() and an aria-label (Standard File's dialogs have no title). Label the folder pop-up and the file list; mark files the dialog cannot open with aria-disabled="true" and the chosen one with aria-selected="true". Put Cancel before the default button in the markup: System 6 shows the default button first, System 7 shows Cancel first.</dd></dl>
+<p><b>Evidence (11)</b></p>
+<table border="1" cellpadding="3" cellspacing="0"><caption>Where each value comes from</caption><thead><tr><th scope="col">Era</th><th scope="col">Value</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead><tbody><tr><td>System 6</td><td>Open dialog 364x216 (an 8px frame round the content): the folder pop-up centred over the list at y 17; the list 218x146 at 12,39 (its scroll bar inside), 16px rows, the folder icon at x 18 and the name at x 36; the disk icon at 236,44 and its name from x 256; 80x18 buttons from x 256 at y 68 (Eject), 93 (Drive), 138 (Open) and 163 (Cancel); a dotted rule from 252 to 338 at y 124</td><td><span>Measured</span></td><td><code>clio.css capture, System 6.0.8 in Infinite Mac (tooling/capture-system6.ts), frame open-dialog (TeachText's Open)</code><br><span>positions read from the frame's pixels, content coordinates; masked compare 0 px (.notes, then the fidelity specimen)</span></td></tr><tr><td>System 6</td><td>The default button has no ring and stands above Cancel</td><td><span>Measured</span></td><td><code>clio.css capture, System 6.0.8 in Infinite Mac (tooling/capture-system6.ts), frames open-dialog and save-dialog</code><br><span>Open at y 138 over Cancel at 163; no ring pixels round Open</span></td></tr><tr><td>System 6</td><td>Save dialog 320x200: the list 183x98 at 14,29; the prompt's cap top at 139; the name field 14..196 x 154..175; 70x18 buttons from x 218 at y 56 (Eject), 82 (Drive), 132 (Save) and 158 (Cancel); no rule</td><td><span>Measured</span></td><td><code>clio.css capture, System 6.0.8 in Infinite Mac (tooling/capture-system6.ts), frame save-dialog (TeachText's Save As)</code><br><span>positions read from the frame's pixels, content coordinates</span></td></tr><tr><td>System 6</td><td>The 18px button frame: a rounded rectangle whose corners follow its height, tighter than the 20px button's</td><td><span>Measured</span></td><td><code>clio.css capture, System 6.0.8 in Infinite Mac (tooling/capture-system6.ts), frame open-dialog, the Drive button (346..425 x 193..210 on screen)</code><br><span>cut by tooling/frame-art.py (s6-button-18) into --clio-art-frame-s6-button-18</span></td></tr><tr><td>System 7</td><td>Open dialog 360x182: the pop-up at y 6 with the folder's icon; the list 218x128 at 12,29, 18px rows; the disk icon at 235,13 and its name condensed (letter-spacing -1px); 80x20 buttons from x 252 at y 32 (Eject), 60 (Desktop), 104 (Cancel) and 135 (Open, ringed); a rule of alternating #777777 and #888888 from 251 to 332 at y 91</td><td><span>Measured</span></td><td><code>clio.css capture, System 7.5.3 in Infinite Mac (tooling/capture-system7.ts), frame sf-open (Stickies' Import Text)</code><br><span>positions and colours read from the frame's pixels, content coordinates</span></td></tr><tr><td>System 7</td><td>Save dialog 360x227: the list 92 tall; the prompt's cap top at 139; the name field 12..229 x 154..175; Save As Stationery's box at 17,191; New with a folder at y 88; Cancel at 130 and Save at 161; the rule from 250 to 333 at y 119</td><td><span>Measured</span></td><td><code>clio.css capture, System 7.5.3 in Infinite Mac (tooling/capture-system7.ts), frame sf-save (Stickies' Export Text)</code><br><span>positions read from the frame's pixels, content coordinates</span></td></tr><tr><td>Classic eras</td><td>The folder, document and disk icons</td><td><span>Adapted</span></td><td><code>clio.css</code><br><span>drawn here at the measured sizes and places (12x9, 9x12, 16x6); not Apple's icons</span></td></tr><tr><td>Classic eras</td><td>The pop-up's width follows its label and is centred by the browser, where the Mac rounded down: it can sit 1px apart</td><td><span>Adapted</span></td><td><code>clio.css</code><br><span>the frames' pop-ups against the rendered ones</span></td></tr><tr><td>Classic eras</td><td>The dialog grows when its markup holds more than the Mac's (New and the option in System 6)</td><td><span>Adapted</span></td><td><code>clio.css</code><br><span>min-height in place of the fixed size</span></td></tr><tr><td>Platinum</td><td>System 7's layout in Platinum's controls, with a plain grey rule</td><td><span>Inferred</span></td><td><code>clio.css</code><br><span>Mac OS 8 and 9 still drew Standard File for older programs; not captured</span></td></tr><tr><td>Drawing Board</td><td>The same as Platinum</td><td><span>Inferred</span></td><td><code>clio.css</code><br><span>not captured</span></td></tr></tbody></table><!--/B--></td><td width=8><img src="/retro/art/sp.gif" width=8 height=1 alt=""></td></tr><tr><td colspan=3><img src="/retro/art/sp.gif" width=1 height=8 alt=""></td></tr></table></td><td bgcolor="#000000" width=1><img src="/retro/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" colspan=3><img src="/retro/art/sp.gif" width=680 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td colspan=4><table border=0 cellspacing=0 cellpadding=0><tr><td width=1><img src="/retro/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000"><img src="/retro/art/sp.gif" width=680 height=1 alt=""></td></tr></table></td></tr></table><!--/W--></td></tr></table><!--/P--><!--/L-->
+</body></html>

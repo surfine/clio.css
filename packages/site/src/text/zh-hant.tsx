@@ -313,6 +313,11 @@ export const zhHant: Text = {
       accessibility: "用原生 <dialog class=\"window movable-modal nav-dialog\"> 並以 showModal() 開啟，aria-labelledby 指向標題。為位置彈出選單和每個只有圖示的斜面按鈕加上標籤。",
       variants: [{ name: "儲存", note: "儲存對話框在列表下方加了「名稱」欄位。沒有截圖：它的版面沿用開啟對話框。" }],
     },
+    "standard-file": {
+      summary: "Standard File 的開啟和儲存對話框（System 6 和 7）：檔案列表上方的資料夾彈出選單、磁碟名稱、退出、桌面（System 6 叫磁碟機）、取消，以及開啟或儲存；儲存對話框多了提示文字和名稱欄位。",
+      accessibility: "用原生 <dialog class=\"modal-dialog standard-file\"> 並以 showModal() 開啟，加上 aria-label（Standard File 的對話框沒有標題）。為資料夾彈出選單和檔案列表加上標籤；對話框打不開的檔案標上 aria-disabled=\"true\"，選中的標上 aria-selected=\"true\"。標記裡把取消放在預設按鈕前面：System 6 先顯示預設按鈕，System 7 先顯示取消。",
+      variants: [{ name: "儲存", note: "較短的列表下方有提示文字和名稱欄位。「新增」（新增資料夾，System 7.5）和欄位下方的選項可以省略。" }],
+    },
     "combo-box": {
       summary: "Mac OS 8/9 Appearance Manager 的可編輯組合框：文字輸入框右側附帶彈出箭頭按鈕。",
       accessibility: "使用 role=\"combobox\" 或為 <input> 加標籤，並為右側箭頭 <button> 加上 aria-label 和 aria-expanded。",

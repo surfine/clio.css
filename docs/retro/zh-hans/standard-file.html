@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=gb2312"><title>Standard File dialog -- clio.css (1/2)</title></head>
+<body bgcolor="#888888" background="/retro/zh-hans/art/s7-desk.gif" text="#000000" link="#0000cc" vlink="#551a8b" topmargin=0 leftmargin=0 marginwidth=0 marginheight=0>
+<!--L--><!--M--><table border=0 cellspacing=0 cellpadding=0 width="100%"><tr><td bgcolor="#ffffff"><map name="mb"><area shape=rect coords="8,0,68,19" href="/retro/zh-hans/m/m1.html" alt="clio.css" target="_top"><area shape=rect coords="68,0,110,19" href="/retro/zh-hans/m/m2.html" alt="窗口" target="_top"><area shape=rect coords="110,0,152,19" href="/retro/zh-hans/m/m3.html" alt="控件" target="_top"><area shape=rect coords="152,0,194,19" href="/retro/zh-hans/m/m4.html" alt="列表" target="_top"></map><img src="/retro/zh-hans/g/e3c01cd1bf4e0430.gif" width=194 height=19 alt="Menu" border=0 usemap="#mb"></td></tr><tr><td bgcolor="#000000"><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr></table><!--/M-->
+<br><!--P--><table border=0 cellspacing=0 cellpadding=0><tr><td><img src="/retro/zh-hans/art/sp.gif" width=16 height=1 alt=""></td><td valign=top><!--W k=83d3001161 a=1 w=680--><table border=0 cellspacing=0 cellpadding=0 width=681><tr><td bgcolor="#000000" colspan=3><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td><td width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td colspan=1 width=678><img src="/retro/zh-hans/g/1bc49b42899631d5.gif" width=678 height=18 alt="Standard File dialog" border=0></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td width=678 bgcolor="#ffffff"><table border=0 cellspacing=0 cellpadding=0 width=678><tr><td colspan=3><img src="/retro/zh-hans/art/sp.gif" width=1 height=8 alt=""></td></tr><tr><td width=8><img src="/retro/zh-hans/art/sp.gif" width=8 height=1 alt=""></td><td width=662 valign=top><!--B--><table border=0 cellspacing=0 cellpadding=4 width=662 bgcolor="#ffffcc"><tr><td>No Chinese fonts: Chinese is shown as pictures and cannot be copied. <a href="/retro/zh-hans/t/standard-file.html" target="_top">I have Chinese fonts: show text</a></td></tr></table><img src="/retro/zh-hans/art/sp.gif" width=1 height=8 alt=""><br>Page 1 / 2: <b>1</b> <a href="/retro/zh-hans/standard-file_2.html" target="_top">2</a> | <a href="/retro/zh-hans/standard-file_2.html" target="_top">Next &gt;&gt;</a><br><img src="/retro/zh-hans/art/sp.gif" width=1 height=8 alt=""><br><div></div>
+<a name="standard-file"></a><a name="main"></a><img src="/retro/zh-hans/g/1b607cfc2247c273.gif" width=612 height=32 alt="Standard File 的打开和存储对话框（System 6 和 7）：文件列表上方的文件夹弹出菜单、磁盘名称、推出" border=0><br><img src="/retro/zh-hans/art/sp.gif" width=1 height=12 alt=""><br>
+<p><img src="/retro/zh-hans/g/b0e21f98c108d7c6.gif" width=658 height=242 alt="示例：standard-file" border=0></p>
+<a name="code-standard-file"></a><pre><code>&lt;div class="modal-dialog standard-file" role="dialog" aria-label="Open"&gt;
+  &lt;div class="sf-browse"&gt;
+    &lt;select aria-label="Folder"&gt;&lt;option&gt;Macintosh HD&lt;/option&gt;&lt;/select&gt;
+    &lt;ul class="listbox clio-scroll" role="listbox" aria-label="Files"&gt;
+      &lt;li role="option" class="sf-folder" aria-selected="true"&gt;Documents&lt;/li&gt;
+      &lt;li role="option" class="sf-folder"&gt;System Folder&lt;/li&gt;
+      &lt;li role="option" class="sf-document"&gt;Read Me&lt;/li&gt;
+      &lt;li role="option" class="sf-document"&gt;Shopping List&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+  &lt;div class="sf-side"&gt;
+    &lt;span class="sf-disk"&gt;Macintosh HD&lt;/span&gt;
+    &lt;button disabled&gt;Eject&lt;/button&gt;
+    &lt;button&gt;Desktop&lt;/button&gt;
+    &lt;hr class="separator"&gt;
+    &lt;button&gt;Cancel&lt;/button&gt;
+    &lt;button class="default"&gt;Open&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<img src="/retro/zh-hans/g/ea2a071028cb1df1.gif" width=555 height=44 alt="存储 较短的列表下方有提示文字和名称栏。“新建”（新建文件夹，System 7.5）和栏下方的选项可以省略。" border=0><br><img src="/retro/zh-hans/art/sp.gif" width=1 height=12 alt=""><br>
+<p><img src="/retro/zh-hans/g/d43123e146a73e42.gif" width=658 height=287 alt="示例：standard-file-0" border=0></p>
+<a name="code-standard-file-0"></a><pre>&lt;div class="modal-dialog standard-file" role="dialog" aria-label="Save"&gt;
+  &lt;div class="sf-browse"&gt;
+    &lt;select aria-label="Folder"&gt;&lt;option&gt;Documents&lt;/option&gt;&lt;/select&gt;
+    &lt;ul class="listbox clio-scroll" role="listbox" aria-label="Files"&gt;
+      &lt;li role="option" class="sf-folder"&gt;Letters&lt;/li&gt;
+      &lt;li role="option" class="sf-document" aria-disabled="true"&gt;Read Me&lt;/li&gt;
+      &lt;li role="option" class="sf-document" aria-disabled="true"&gt;Shopping
+          List&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;label for="clio-sf-name"&gt;Save this document as:&lt;/label&gt;
+    &lt;input type="text" id="clio-sf-name" value="untitled"&gt;
+    &lt;label class="sf-option"&gt;&lt;input type="checkbox"&gt; Save As
+        Stationery&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class="sf-side"&gt;
+    &lt;span class="sf-disk"&gt;Macintosh HD&lt;/span&gt;
+    &lt;button disabled&gt;Eject&lt;/button&gt;
+    &lt;button&gt;Desktop&lt;/button&gt;
+    &lt;button class="sf-new-folder"&gt;New&lt;/button&gt;
+    &lt;hr class="separator"&gt;
+    &lt;button&gt;Cancel&lt;/button&gt;
+    &lt;button class="default"&gt;Save&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+<a name="info"></a><a name="h-info"></a><img src="/retro/zh-hans/g/e8b314d0443dd6b5.gif" width=662 height=211 alt="Standard File dialog 简介 选择器.standard-file .sf-browse .sf-sid" border=0><br><img src="/retro/zh-hans/art/sp.gif" width=1 height=12 alt=""><br><br>Page 1 / 2: <b>1</b> <a href="/retro/zh-hans/standard-file_2.html" target="_top">2</a> | <a href="/retro/zh-hans/standard-file_2.html" target="_top">Next &gt;&gt;</a><br><img src="/retro/zh-hans/art/sp.gif" width=1 height=8 alt=""><br><!--/B--></td><td width=8><img src="/retro/zh-hans/art/sp.gif" width=8 height=1 alt=""></td></tr><tr><td colspan=3><img src="/retro/zh-hans/art/sp.gif" width=1 height=8 alt=""></td></tr></table></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" colspan=3><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td colspan=4><table border=0 cellspacing=0 cellpadding=0><tr><td width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000"><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td></tr></table></td></tr></table><!--/W--></td></tr></table><!--/P--><!--/L-->
+</body></html>
