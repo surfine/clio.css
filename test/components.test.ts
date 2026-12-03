@@ -42,7 +42,7 @@ beforeAll(async () => {
     return same(parse(a), drop(parse(b)));
   }, [want, got] as const);
 });
-afterAll(async () => { await browser?.close(); });
+afterAll(async () => { await browser?.close(); }, 60_000); // closing Chromium can take over 10 s on a loaded machine
 
 describe(`components (${framework})`, () => {
   test("every example names a component", () => {
