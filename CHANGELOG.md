@@ -42,6 +42,33 @@ New components for NeXTSTEP 3.3, System 6 and 7, and the Mac OS 8–9 eras, and 
 - **`examples/`** holds three single-file pages that open without a build: a Mac OS 9 control
   panel, a NeXTSTEP workspace and a page that switches eras.
 
+Verify, on the commit before this note was added (only CHANGELOG.md changed since):
+
+> npm run verify — PASS
+>
+> Commit 097389603c26276c870aeac2006cfe2534456d43, clio.css 2.1.0, 2026-12-03T17:02:08Z, Node v24.14.1, darwin.
+>
+> | Step | Result | Detail |
+> | --- | --- | --- |
+> | npm ci | pass |  |
+> | npm test | pass | 93 passed (93) |
+> | lint | pass |  |
+> | typecheck | pass |  |
+> | clean after build | pass | dist/, docs/, llms.txt and EVIDENCE.md match the sources |
+> | npm pack clio.css | pass | clio.css-2.1.0.tgz, 302 files, 1989.4 kB |
+> | npm pack clio.css-preact | pass | clio.css-preact-2.1.0.tgz, 17 files, 9.4 kB |
+> | npm pack clio.css-react | pass | clio.css-react-2.1.0.tgz, 17 files, 9.6 kB |
+> | install tarballs | pass | with preact 11.2.0, react 19.3.1 |
+> | clio.css exports | pass | 19 entries resolve; js.esm and contract import |
+> | clio.css-preact exports | pass | 1 entries resolve; index imports |
+> | clio.css-react exports | pass | 1 entries resolve; index imports |
+> | clio.css-preact render | pass | button, checkbox match components.json with preact |
+> | clio.css-react render | pass | button, checkbox match components.json with react |
+> | CSS rules vs 1.1.1 | pass | 12 files, 6372 rules: identical to 1.1.1 with headers and comments stripped, 1070 allow-listed change(s) |
+> | docs numbers and versions | pass | version 2.1.0 everywhere; evidence 266/55/54/4; 39 components; sizes; fidelity 25/25, 28/28, 52/54, 57/57, 7/7, 40/40, 1/5; 210 of 219 public |
+> | Markdown relative links | pass | 57 links in 14 files resolve |
+> | fidelity:public | pass | fidelity:public (chromium, 1x): 210 of 210 publicly checkable specimens identical to their reference digests; 9 not publicly checkable (test/fidelity-digests.json) |
+
 ## 2.0.4 (2026-12-03)
 
 The docs site only; the CSS rules and clio.js behave as in 2.0.3.
