@@ -1,6 +1,6 @@
-// clio.css 2.0.4 host contract: dist/contract.js's eras, components and token names.
+// clio.css 2.1.0 host contract: dist/contract.js's eras, components and token names.
 declare const contract: {
-  "version": "2.0.4",
+  "version": "2.1.0",
   "eras": [
     "system6",
     "system7",

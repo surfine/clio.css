@@ -10,10 +10,10 @@
 
 ## Install
 
-- Classic Mac OS (all 4 eras, System 6 default): `npm install clio.css` or `<link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">`
+- Classic Mac OS (all 4 eras, System 6 default): `npm install clio.css` or `<link rel="stylesheet" href="https://unpkg.com/clio.css@2.1.0/dist/clio.css">`
 - Switch Classic era: `data-era="system6"` (default), `"system7"`, `"drawingboard"`, or `"platinum"` on `<html>` or any subtree.
-- NeXTSTEP 3.3 (separate file, never in `clio.css`): `<link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.nextstep.css">` with `data-era="nextstep"`.
-- Optional behaviour script: `<script src="https://unpkg.com/clio.css@2.0.4/dist/clio.js" defer></script>`.
+- NeXTSTEP 3.3 (separate file, never in `clio.css`): `<link rel="stylesheet" href="https://unpkg.com/clio.css@2.1.0/dist/clio.nextstep.css">` with `data-era="nextstep"`.
+- Optional behaviour script: `<script src="https://unpkg.com/clio.css@2.1.0/dist/clio.js" defer></script>`.
 - Drop-in compatibility for `system.css` markup (`.window`, `.title-bar button.close`, `.btn`, `.btn-default`, `.standard-dialog`, `.modal-dialog`, `.alert-box`, `.field-row`, `role="menu-bar"`).
 
 ## Docs

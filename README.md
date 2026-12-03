@@ -6,8 +6,8 @@
 
 ```html
 <!-- Zero-dependency Classic Mac OS (39.3 kB gzip for all 4 eras) -->
-<link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">
-<!-- NeXTSTEP 3.3 is its own file: https://unpkg.com/clio.css@2.0.4/dist/clio.nextstep.css -->
+<link rel="stylesheet" href="https://unpkg.com/clio.css@2.1.0/dist/clio.css">
+<!-- NeXTSTEP 3.3 is its own file: https://unpkg.com/clio.css@2.1.0/dist/clio.nextstep.css -->
 ```
 
 ```bash
@@ -21,7 +21,7 @@ npm install clio.css   # 0 runtime dependencies; optional clio.js, clio.css-prea
 <html lang="en" data-era="platinum">
 <head>
   <meta charset="utf-8">
-  <link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">
+  <link rel="stylesheet" href="https://unpkg.com/clio.css@2.1.0/dist/clio.css">
 </head>
 <body>
   <div class="window" style="width: 320px">
@@ -92,10 +92,10 @@ Four ways in, from least to most code:
 
 ```html
 <!-- 1. CDN: the four Classic eras, System 6 by default -->
-<link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">
-<!-- NeXTSTEP is its own file: https://unpkg.com/clio.css@2.0.4/dist/clio.nextstep.css -->
+<link rel="stylesheet" href="https://unpkg.com/clio.css@2.1.0/dist/clio.css">
+<!-- NeXTSTEP is its own file: https://unpkg.com/clio.css@2.1.0/dist/clio.nextstep.css -->
 <!-- optional behaviour (menus, scroll bars, window dragging): -->
-<script src="https://unpkg.com/clio.css@2.0.4/dist/clio.js" defer></script>
+<script src="https://unpkg.com/clio.css@2.1.0/dist/clio.js" defer></script>
 ```
 
 ```js
@@ -117,7 +117,7 @@ export const App = () => (
 );
 ```
 
-jsDelivr works identically (`https://cdn.jsdelivr.net/npm/clio.css@2.0.4/dist/clio.css`).
+jsDelivr works identically (`https://cdn.jsdelivr.net/npm/clio.css@2.1.0/dist/clio.css`).
 
 | File | Draws | Minified | gzip |
 | --- | --- | ---: | ---: |
@@ -234,7 +234,7 @@ unchanged: `.title-bar button.close`, `button.resize`, `.inactive-title-bar`,
 ## clio.js (optional)
 
 ```html
-<script src="https://unpkg.com/clio.css@2.0.4/dist/clio.js" defer></script>
+<script src="https://unpkg.com/clio.css@2.1.0/dist/clio.js" defer></script>
 ```
 
 No dependencies; 72.4 kB, or 48.0 kB as `dist/clio.min.js`. clio.css works without it.

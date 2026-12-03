@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.1.0 (unreleased)
+## 2.1.0 (2026-12-04)
 
 New components for NeXTSTEP 3.3, System 6 and 7, and the Mac OS 8–9 eras, and a guide for AI coding tools.
 

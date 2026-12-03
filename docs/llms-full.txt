@@ -1,8 +1,8 @@
-# clio.css 2.0.4 — full reference
+# clio.css 2.1.0 — full reference
 
 Zero-dependency CSS library for Classic Mac OS (System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 8/9 Platinum) and NeXTSTEP 3.3.
-Install: `npm install clio.css` or `<link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css">`
-Optional JS: `<script src="https://unpkg.com/clio.css@2.0.4/dist/clio.js" defer></script>`
+Install: `npm install clio.css` or `<link rel="stylesheet" href="https://unpkg.com/clio.css@2.1.0/dist/clio.css">`
+Optional JS: `<script src="https://unpkg.com/clio.css@2.1.0/dist/clio.js" defer></script>`
 
 ## Era switching rules
 

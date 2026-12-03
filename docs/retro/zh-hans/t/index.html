@@ -13,7 +13,7 @@
 <p>原来用 system.css？它的标记不用改：<code>.window</code>、带 <code>button.close</code> 和 <code>button.resize</code> 的 <code>.title-bar</code>、<code>.details-bar</code>、<code>.window-pane</code>、<code>.btn</code>、<code>.btn-default</code>、<code>.standard-dialog</code>、<code>.modal-dialog</code>、<code>.alert-box</code>、<code>.field-row</code>，以及 <code>role="menu-bar"</code> 的菜单。</p>
 <a name="for-agents"></a><p>给 AI 代理：<a >llms.txt</a>（摘要和链接）、<a >llms-full.txt</a>（每个组件的标记和完整样式表）和 <a >components.json</a>（每个组件的选择器、token、标记和证据）。这三个文件是英文的。</p>
 <a name="install"></a><a name="h-install"></a><h2><a name="install"></a>安装器</h2>
-<a name="install-code"></a><pre><code>&lt;link rel="stylesheet" href="https://unpkg.com/clio.css@2.0.4/dist/clio.css"&gt;</code></pre>
+<a name="install-code"></a><pre><code>&lt;link rel="stylesheet" href="https://unpkg.com/clio.css@2.1.0/dist/clio.css"&gt;</code></pre>
 <p>简易安装只有一行，放进页面的 <code>&lt;head&gt;</code>。不设 <code>data-era</code> 时，页面画的是 System 6。</p>
 <p><code>clio.system6.css</code>、<code>clio.system7.css</code>、<code>clio.drawingboard.css</code> 和 <code>clio.platinum.css</code> 各自只含一个年代。字体和图片从样式表旁边的 <code>dist/fonts/</code> 和 <code>dist/art/</code> 加载，所以要把整个 <code>dist</code> 文件夹一起放上服务器。CDN 上已经是这样。</p>
 <a name="components"></a><a name="h-components"></a><h2><a name="components"></a>组件</h2>
@@ -28,7 +28,7 @@
 <ul><li><span>实测</span> 从当年系统的真实像素读出。</li><li><span>推断</span> 根据文档或行为推出，还没有测量。</li><li><span>调整</span> 为网页特意做的改动：触控尺寸、键盘焦点、对比度。</li><li><span>第三方</span> 来自注明名称和许可的项目的图片或字体。</li></ul>
 <p>clio.css 不含截图、图标、标志和 Apple 字体，截图只用作证据。System 7、Mac OS 9 和 Drawing Board 的小控件部件（方框、箭头、复选框、标签页两端）由脚本按实测像素或主题自带的资源逐像素重画，并在证据里注明；大幅纹理没有复制。完整的表在 <a href="https://github.com/surfine/clio.css/blob/main/EVIDENCE.md" target="_top">EVIDENCE.md</a>（英文）。</p>
 <a name="about"></a><a name="h-about"></a><h2><a name="about"></a>关于 clio.css</h2>
-<p>版本 2.0.4</p>
+<p>版本 2.1.0</p>
 <p>MIT 许可。<a href="https://github.com/surfine/clio.css" target="_top">源代码在 GitHub</a>。</p>
 <p>字体：Clio Sans '84、Clio Text '84 和 Clio Sans '97 是按实测点阵新做的字体。ChicagoFLF 的作者是 Robin Casady（公有领域）。Asap 的作者是 Omnibus-Type，Clio Sans NX 取自 Liberation Sans 2，Clio Pixel 取自 TakWolf 的 Fusion Pixel Font，这三种都用 SIL Open Font License 1.1。详情见 <a href="https://github.com/surfine/clio.css/blob/main/THIRD-PARTY.md" target="_top">THIRD-PARTY.md</a>（英文）。</p>
 <p>本项目与 Apple Inc. 没有关联，也未获其认可。Macintosh、Mac OS 和 Chicago 是 Apple Inc. 的商标，这里提到它们只为说明所还原的年代。</p><!--/B--></td><td width=8><img src="/retro/zh-hans/art/sp.gif" width=8 height=1 alt=""></td></tr><tr><td colspan=3><img src="/retro/zh-hans/art/sp.gif" width=1 height=8 alt=""></td></tr></table></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" colspan=3><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td colspan=4><table border=0 cellspacing=0 cellpadding=0><tr><td width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000"><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td></tr></table></td></tr></table><!--/W--></td></tr></table><!--/P--><!--/L-->
