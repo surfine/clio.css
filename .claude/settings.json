@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/dist/**)",
+      "Edit(/docs/**)",
+      "Edit(/llms.txt)",
+      "Edit(/llms-full.txt)",
+      "Edit(/EVIDENCE.md)",
+      "Bash(npm publish*)",
+      "Bash(npm version*)",
+      "Bash(git tag*)",
+      "Bash(*CLIO_OWNER_RELEASE*)"
+    ],
+    "ask": [
+      "Bash(git push*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/assisted-by.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
