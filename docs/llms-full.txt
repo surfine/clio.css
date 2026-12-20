@@ -3698,7 +3698,7 @@ Accessibility: Text colours keep at least 4.5:1 on their grounds; disabled text 
 }
 
 :where(.nav-location) > :where(select) {
-  width: 199px;
+  width: 200px;
   margin-top: 3px;
 }
 

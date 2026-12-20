@@ -2821,7 +2821,7 @@
 }
 
 :where(.nav-location) > :where(select) {
-  width: 199px;
+  width: 200px;
   margin-top: 3px;
 }
 

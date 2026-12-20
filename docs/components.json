@@ -3270,7 +3270,7 @@
       "evidence": [
         {
           "era": "platinum",
-          "claim": "Open dialog layout in a 429x287 movable modal window: the location pop-up 199x20 at 15,35; three 36x27 bevel buttons flush right, ending 16px from the right edge, at y 32; the file list framed in black from 15,63 to 412,209; Show Preview right-aligned at y 217; an etched separator at y 243 from 3px to 4px inside the edges; the help button at 15,252; Cancel and Open 83x20 at y 252, 12px apart, their right edge 1px past the list's",
+          "claim": "Open dialog layout in a 429x287 movable modal window: the location pop-up 200x20 at 15,35; three 36x27 bevel buttons flush right, ending 16px from the right edge, at y 32; the file list framed in black from 15,63 to 412,209; Show Preview right-aligned at y 217; an etched separator at y 243 from 3px to 4px inside the edges; the help button at 15,252; Cancel and Open 83x20 at y 252, 12px apart, their right edge 1px past the list's",
           "status": "measured",
           "source": "clio.css capture, Mac OS 9.0 in Infinite Mac (driven by hand, frames in .fidelity/hig/platinum9), frame nav (Navigation Services Open)",
           "upstream": "positions read from the frame's pixels; the parts themselves are the measured movable modal window, bevel button, pop-up, list view, separator and buttons"
