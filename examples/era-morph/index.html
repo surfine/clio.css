@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-era="system6">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Era Morph — Classic Mac OS (clio.css)</title>
+  <link rel="stylesheet" href="../../dist/clio.css">
+  <link rel="stylesheet" href="era-morph.css">
+  <script src="../../dist/clio.js" defer></script>
+  <style>
+    body { margin: 0; padding: 28px; min-height: 100vh; box-sizing: border-box; }
+    .era-slider { width: 100%; }
+    .era-marks { display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body class="desktop">
+  <div class="window" style="width: 460px; margin: 0 auto;">
+    <div class="title-bar">
+      <button class="close" aria-label="Close"></button>
+      <h1 class="title">Era Morph</h1>
+      <button class="resize" aria-label="Zoom"></button>
+      <button class="shade" aria-label="Collapse"></button>
+    </div>
+    <div class="details-bar">
+      <span>Era: <strong id="era-label">system6</strong></span>
+      <span id="era-mix">at an era</span>
+    </div>
+    <div class="window-pane" style="padding: 14px;">
+      <label for="era">Drag between eras:</label>
+      <input id="era" class="era-slider" type="range" min="0" max="300" step="1" value="0">
+      <div class="era-marks text"><span>System 6</span><span>System 7</span><span>Drawing Board</span><span>Platinum</span></div>
+      <div class="field-row" style="margin-top: 8px;">
+        <button type="button" id="tour" class="default">Tour</button>
+        <label><input type="checkbox" id="detents" checked> Snap near each era</label>
+      </div>
+
+      <fieldset style="margin-top: 10px;">
+        <legend>Sample Controls</legend>
+        <div class="field-row">
+          <label><input type="checkbox" checked> Grid alignment</label>
+          <label><input type="radio" name="mode" checked> Standard</label>
+          <label><input type="radio" name="mode"> Compact</label>
+        </div>
+        <div class="field-row" style="margin-top: 8px;">
+          <label for="sample-select">Volume:</label>
+          <select id="sample-select">
+            <option>Macintosh HD</option>
+            <option>System Folder</option>
+          </select>
+          <progress value="65" max="100" style="flex: 1;"></progress>
+        </div>
+        <div class="field-row" style="margin-top: 8px;">
+          <input type="text" value="Untitled" aria-label="Name">
+          <button type="button">Cancel</button>
+          <button type="button" class="default">OK</button>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+
+  <script type="module">
+    import { setEra, snapped, tour } from "./era-morph.js";
+    const slider = document.getElementById("era");
+    const label = document.getElementById("era-label");
+    const mixLabel = document.getElementById("era-mix");
+    const detents = document.getElementById("detents");
+    const show = (p) => {
+      const s = setEra(p);
+      label.textContent = s.era;
+      mixLabel.textContent = s.morph ? `${s.morph} ${(s.mix * 100).toFixed(0)}%` : "at an era";
+    };
+    slider.addEventListener("input", () => {
+      const raw = slider.valueAsNumber / 100;
+      show(detents.checked ? snapped(raw) : raw);
+    });
+    let stopTour = null;
+    document.getElementById("tour").addEventListener("click", (e) => {
+      if (stopTour) { stopTour(); stopTour = null; e.currentTarget.textContent = "Tour"; return; }
+      e.currentTarget.textContent = "Stop";
+      stopTour = tour({ onFrame: (p) => { slider.value = String(Math.round(p * 100)); show(p); } });
+    });
+  </script>
+</body>
+</html>
