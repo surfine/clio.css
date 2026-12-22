@@ -864,6 +864,126 @@ ok(await page.evaluate(() => getComputedStyle(document.documentElement).cursor.i
   ok(new Set(rows).size === 1 && rows[0] === "20/22/24/Helvetica", `nextstep: CJK keeps the rows and Helvetica leads (${rows.join(" ")})`);
 }
 
+// w1. In a modal dialog clio.js draws inside the top layer: the insertion point, the split
+// bar's band and the dragged outline show, and the dialog goes where it is dragged.
+{
+  const settle = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 20)))));
+  const at = (sel: string) => page.locator(sel).evaluate((el) => { const r = el.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width) }; });
+  const drag = async (sel: string, dx: number, dy: number, during?: () => Promise<unknown>) => {
+    const b = await at(sel); await page.mouse.move(b.x + 60, b.y + 8); await page.mouse.down(); await page.mouse.move(b.x + 60 + dx, b.y + 8 + dy);
+    const seen = during && await during(); await page.mouse.up(); await settle(); return seen;
+  };
+  const size = async (width: number, height: number) => { await page.setViewportSize({ width, height }); await settle(); };
+  const win = (style: string, inner = "text", tag = "div") => `<${tag} class="window movable-modal" id="w" style="${style}"><div class="title-bar"><h2 class="title">Doc</h2></div><div class="window-pane">${inner}</div></${tag}>`;
+
+  await load("platinum", win("width:300px", `<div class="split-view" style="height:60px"><div class="split-bar"></div></div><input id="f" value="abc">`, "dialog"));
+  await page.evaluate(() => { document.querySelector<HTMLDialogElement>("#w")!.showModal(); document.querySelector<HTMLInputElement>("#f")!.focus(); }); await settle();
+  ok(await page.evaluate(() => { const c = document.querySelector(".clio-caret"), f = document.querySelector("#f")!.getBoundingClientRect(), r = c?.getBoundingClientRect(); return !!c?.closest("dialog") && r!.left > f.left && r!.right < f.right && r!.top >= f.top && r!.bottom <= f.bottom; }), "modal dialog: the insertion point is drawn in the dialog's field");
+  const opened = await at("#w");
+  const outline = await drag("#w", 100, 90, () => page.evaluate(() => document.querySelector(".clio-outline")!.matches("dialog :popover-open")));
+  const moved = await at("#w");
+  ok(outline && moved.x === opened.x + 100 && moved.y === opened.y + 90, `modal dialog: dragged by 100,90 under its outline it lands there (${JSON.stringify([opened, moved])})`);
+  await drag("#w", -250, -150);
+  const back = await at("#w");
+  ok(back.x === opened.x - 150 && back.y === opened.y - 60, `modal dialog: it can go left of and above where it opened (${JSON.stringify(back)})`);
+  const [sx, sy] = await center(".split-bar");
+  await page.mouse.move(sx, sy); await page.mouse.down(); await page.mouse.move(sx, sy + 20);
+  ok(await page.evaluate(() => !!document.querySelector("dialog .clio-split-outline")), "modal dialog: the split bar's band is drawn in the dialog");
+  await page.evaluate(() => document.dispatchEvent(new PointerEvent("pointercancel", { pointerId: 1, bubbles: true })));
+  ok(!(await page.$(".clio-split-outline")), "split bar: a cancelled drag takes its band away"); await page.mouse.up();
+  await page.locator(".clio-move").focus(); await page.keyboard.press("ArrowRight"); await settle();
+  ok((await at("#w")).x === back.x + 16, "modal dialog: the arrow keys move it");
+  await page.evaluate(() => document.querySelector<HTMLDialogElement>("#w")!.close()); await settle();
+  await page.evaluate(() => document.querySelector<HTMLDialogElement>("#w")!.showModal()); await settle();
+  ok((await at("#w")).x === opened.x && !await page.evaluate(() => document.activeElement!.matches(".clio-move")), "modal dialog: it opens in the middle again, focus on its own first control");
+
+  // w2. A resize moves only a window that no longer fits.
+  await load("system7", `<div style="height:3000px"></div>${win("position:absolute;top:2000px;left:50px;width:200px")}`);
+  await size(810, 590);
+  ok((await at("#w")).y === 2000, "resize: a window far down a long page stays there");
+  await page.evaluate(() => scrollTo(0, 1900)); await drag("#w", 20, 20);
+  ok((await at("#w")).y === 120, "a window far down a long page is dragged from where it is");
+  await load("system7", win("position:absolute;top:50px;right:40px;width:300px"));
+  await size(700, 590); const narrow = await at("#w"); await size(800, 600);
+  ok(narrow.x === 360 && (await at("#w")).x === 460, "resize: a window placed from the right keeps to its edge");
+  await page.evaluate(() => { document.querySelector<HTMLElement>("#w")!.style.display = "none"; }); await size(700, 600);
+  await page.evaluate(() => { document.querySelector<HTMLElement>("#w")!.style.display = ""; });
+  ok((await at("#w")).x === 360, "resize: a hidden window keeps its place");
+  await size(800, 600);
+  await load("system7", win("position:absolute;top:50px;left:450px;width:300px"));
+  await size(600, 600);
+  ok((await at("#w")).x === 300, "resize: a window the smaller page cuts off is brought back");
+  await size(800, 600);
+  await load("system7", win("position:absolute;top:50px;left:50%;transform:translateX(-50%);width:300px"));
+  await drag("#w", 240, 0);
+  ok((await at("#w")).x === 490, "a window centred with a transform follows the pointer to the page's edge");
+}
+
+// w3. Scroll bars outlive a change of content, stand right in right-to-left text, and let go
+// of a host that leaves the page.
+{
+  const frame = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const lines = "<p style=\"width:400px\">line</p>".repeat(30);
+  const inside = () => page.evaluate(() => { const h = document.querySelector("#s")!.getBoundingClientRect(); return [...document.querySelectorAll("#s .clio-sb, #s .clio-sb-thumb")].filter((e) => e.getClientRects().length).map((e) => { const r = e.getBoundingClientRect(); return r.left >= h.left && r.right <= h.right && r.top >= h.top && r.bottom <= h.bottom; }); });
+  for (const [dir, x] of [["ltr", 300], ["rtl", -300]] as const) {
+    await load("platinum", `<div dir="${dir}"><div class="clio-scroll" id="s" style="width:200px;height:150px;overflow:auto;padding:10px;border:1px solid">${lines}</div></div>`);
+    await page.evaluate((l) => { document.querySelector("#s")!.innerHTML = l; }, lines); await frame();
+    ok((await inside()).join() === "true,true,true,true", `${dir}: both scroll bars stand in the scroller, after its content was replaced too (${await inside()})`);
+    await page.evaluate((x) => { document.querySelector("#s")!.scrollLeft = x; }, x); await frame();
+    const [hx, hy] = await center("#s .clio-sb-h > .clio-sb-thumb"), mid = (await center("#s .clio-sb-h"))[0];
+    ok((await inside()).every(Boolean) && (dir === "ltr" ? hx > mid : hx < mid), `${dir}: scrolled, the bars stay and the box is at its end`);
+    await page.mouse.move(hx, hy); await page.mouse.down(); await page.mouse.move(dir === "ltr" ? 0 : 800, hy); await page.mouse.up(); await frame();
+    ok(await page.evaluate(() => document.querySelector("#s")!.scrollLeft) === 0, `${dir}: the box dragged back scrolls to the start`);
+  }
+  const [ax, ay] = await center("#s .clio-sb-v > .clio-sb-inc");
+  await page.mouse.move(ax, ay); await page.mouse.down(); await page.waitForTimeout(300);
+  const steps = await page.evaluate(async () => {
+    const s = document.querySelector("#s") as HTMLElement & { n: number }, home = s.parentElement!, by = s.scrollBy.bind(s) as (o?: ScrollToOptions) => void;
+    s.n = 0; s.scrollBy = ((o?: ScrollToOptions) => { s.n++; by(o); }) as typeof s.scrollBy;
+    s.remove(); await new Promise((r) => setTimeout(r, 300));
+    const out = { n: s.n, let: !s.classList.contains("clio-sb-host") && !s.querySelector(".clio-sb-anchor") };
+    home.append(s); await new Promise((r) => setTimeout(r, 100));
+    return { ...out, back: s.classList.contains("clio-sb-host") };
+  });
+  await page.mouse.up();
+  ok(steps.n === 0 && steps.let && steps.back, `a scroller taken out of the page lets go of its held arrow and its bars, and gets them back (${JSON.stringify(steps)})`);
+}
+
+// w4. The insertion point keeps to where typing happens, and typing measures no buttons.
+{
+  await load("platinum", `<div class="window" style="width:300px"><div class="window-pane" id="s" style="height:80px"><input id="a" value="123"><input id="b" value="123" style="text-align:right"><input id="c" dir="rtl" value="שלום"><p style="height:300px"></p></div></div><button>One</button>`);
+  const drawn = async (id: string) => { await page.evaluate((id) => { const f = document.querySelector<HTMLInputElement>(id)!; f.focus(); f.setSelectionRange(9, 9); document.querySelector("#s")!.scrollTop = 0; }, id); await page.waitForTimeout(60); return page.evaluate(() => { const c = document.querySelector(".clio-caret") as HTMLElement; return !!c && !c.hidden; }); };
+  ok([await drawn("#b"), await drawn("#c"), await drawn("#a")].join() === "false,false,true", "insertion point: right-aligned and right-to-left fields keep the browser's");
+  const measured = await page.evaluate(() => { const w = window as unknown as { n: number }, was = Range.prototype.getBoundingClientRect; w.n = 0; Range.prototype.getBoundingClientRect = function () { w.n++; return was.call(this); }; return w.n; });
+  await page.keyboard.type("4567", { delay: 40 }); await page.waitForTimeout(60);
+  ok(measured === 0 && await page.evaluate(() => (window as unknown as { n: number }).n) === 0, "typing in a window's field centres no labels again");
+  const cut = await page.evaluate(async () => {
+    const s = document.querySelector("#s")!, c = document.querySelector(".clio-caret") as HTMLElement, out: boolean[] = [];
+    for (const y of [12, 60]) { s.scrollTop = y; await new Promise((r) => setTimeout(r, 80)); out.push(!!c.hidden || c.getBoundingClientRect().top >= s.getBoundingClientRect().top); }
+    return [...out, !!c.hidden];
+  });
+  ok(cut.every(Boolean), `insertion point: scrolled out of a pane it does not show over the window (${cut})`);
+}
+
+// w5. A menu bar whose titles change keeps one Tab stop.
+await load("platinum", `<ul class="menu-bar" role="menubar" id="m"><li role="none"><button role="menuitem">File</button></li><li role="none"><button role="menuitem">Edit</button></li></ul>`);
+{
+  const stops = () => page.evaluate(() => new Promise<string>((r) => setTimeout(() => r([...document.querySelectorAll<HTMLElement>("#m button")].map((b) => b.tabIndex).join()), 0)));
+  await page.evaluate(() => document.querySelector("#m > li")!.remove());
+  const removed = await stops();
+  await page.evaluate(() => document.querySelector("#m")!.insertAdjacentHTML("beforeend", `<li role="none"><button role="menuitem">View</button></li>`));
+  ok(removed === "0" && await stops() === "0,-1", `menu bar: titles removed and added leave one Tab stop (${removed})`);
+}
+
+// w6. The spinning watch follows the era: a busy element's own, and a switch while it spins.
+await load("platinum", `<div aria-busy="true" id="p">a</div><div data-era="system6"><div aria-busy="true" id="q">b</div></div>`);
+{
+  const eras = () => page.evaluate(() => ["#p", "#q"].map((s) => (document.querySelector<HTMLElement>(s)!.style.getPropertyValue("--clio-cursor-wait").match(/watch6?(?=-\d\.png)/) || [""])[0]).join());
+  await page.waitForTimeout(150); const first = await eras();
+  await page.evaluate(() => document.documentElement.setAttribute("data-era", "system6")); await page.waitForTimeout(150);
+  ok(first === "watch,watch6" && await eras() === "watch6,watch6", `cursors: each busy element spins its own era's watch, after an era switch too (${first})`);
+}
+
 ok(errors.length === 0, "no page errors: " + errors.join("; "));
 await browser.close();
 console.log(failed ? `FAIL ${failed} of ${passed + failed} behaviour checks (${ENGINE})` : `ok ${passed} behaviour checks (${ENGINE})`);
