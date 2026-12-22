@@ -18,6 +18,7 @@ export const zhHant: Text = {
   contents: "目錄",
   components: "元件",
   era: "年代：",
+  eraSlide: "拖動滑桿，從 System 6 變到 Platinum：",
   copy: "拷貝",
   copied: "已拷貝",
   copyHtml: "拷貝 HTML",

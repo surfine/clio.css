@@ -48,6 +48,14 @@
     .doc > h3:first-child { margin-top: 0; }
     .lede { font-size: 17px; }
     .era { justify-content: flex-end; margin: 0 0 4px; }
+    /* The era slider: its links stand under the tick marks. */
+    .era-slide { margin: 8px 0 12px; }
+    .era-slide input { display: block; width: 100%; margin: 4px 0 2px; }
+    .era-marks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); white-space: nowrap; }
+    .era-marks a { grid-column: span 2; justify-self: center; }
+    .era-marks a:first-child { grid-column: 1; justify-self: start; }
+    .era-marks a:last-child { grid-column: 6; justify-self: end; }
+    [data-era="nextstep"] .era-slide { display: none; }
     .overview { margin: 0 0 8px; }
     .overview dt { margin-top: 10px; font-weight: 600; }
     .overview dd { margin: 0; color: var(--doc-muted); }

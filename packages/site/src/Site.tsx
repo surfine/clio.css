@@ -2,6 +2,7 @@
 // time (Vite SSR + preact-render-to-string), so it reads in full without JavaScript. Each component's
 // live specimen is drawn by the shared components (packages/components/examples/<id>.tsx); the
 // snippet under it shows components.json's html. The words are in text/, one file per language.
+import { ERAS as MORPH } from "../../../examples/era-morph/era-morph.js";
 import type { ComponentChildren } from "preact";
 import { renderToString } from "preact-render-to-string";
 import type { Component, EvidenceStatus, PackageInfo } from "../../core/src/types.ts";
@@ -208,6 +209,23 @@ function EraPopup({ t }: { t: Text }) {
   );
 }
 
+/** The four Mac OS eras on one slider; between two of them the page is a mix of both (client.ts). */
+function EraSlider({ t }: { t: Text }) {
+  return (
+    <div class="era-slide clio" data-html32="skip" hidden>
+      <label for="era-slider">{t.eraSlide}</label>
+      <input id="era-slider" type="range" class="ticks" min="0" max={(MORPH.length - 1) * 100} value="0" autocomplete="off" style={`--clio-slider-tick-count: ${MORPH.length}`} />
+      <div class="era-marks">
+        {MORPH.map((era) => (
+          <a href={`?era=${era}`} data-era-link={era}>
+            {ERA[era]}
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 type Item = { label: string; href: string; current?: boolean | undefined; open?: string | undefined; lang?: string | undefined } | "separator";
 
 /** One menu of the menu bar. Its title is a link too, so the bar still leads somewhere without clio.js. */
@@ -276,6 +294,7 @@ function ReadMe({ t, n, links, examples }: { t: Text; n: Counts; links: Links; e
     <>
       <p class="lede">{r.lede}</p>
       <EraPopup t={t} />
+      <EraSlider t={t} />
       <div class="example" data-html32="picture" data-html32-alt={`${t.example}window, dialog`}>
         {live("window")}
         {live("dialog")}
@@ -464,6 +483,7 @@ export function Site({ pkg, components, examples, script, page, lang }: SiteProp
         <link rel="alternate" type="text/plain" title="llms.txt" href={`${root}llms.txt`} />
         <link rel="alternate" type="application/json" title="Component index" href={`${root}components.json`} />
         <link rel="stylesheet" href={`${root}dist/clio.css`} id="clio-sheet" />
+        {home && <link rel="stylesheet" href={`${root}era-morph.css`} />}
         <script dangerouslySetInnerHTML={{ __html: (home ? redirect(components.map((c) => c.id)) : "") + EARLY_ERA }} />
         <script src={`${root}dist/clio.js`} defer />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageld ?? jsonld) }} />

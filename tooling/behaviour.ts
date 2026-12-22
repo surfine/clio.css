@@ -1627,6 +1627,27 @@ ${["checkbox", "radio"].map((t) => `<div>${[1, 2].map((n) => `<input type="${t}"
   }
 }
 
+{ // The website's era slider: a drag mixes two eras, a stop near one is that era as it always is.
+  const site = await browser.newPage({ viewport: { width: 1100, height: 760 } });
+  site.on("pageerror", (e) => errors.push(e.message));
+  await site.goto(pathToFileURL(join(root, "docs/zh-hans/index.html")).href);
+  const now = () => site.evaluate(() => { const h = document.documentElement, s = document.querySelector<HTMLInputElement>("#era-slider")!; return [h.dataset.era, h.dataset.eraMorph ?? "", document.querySelector<HTMLSelectElement>("#era")!.value, s.value].join(); });
+  const paint = () => site.evaluate(() => { const c = getComputedStyle(document.documentElement); return [...c].filter((n) => n.startsWith("--clio-") && n !== "--clio-era-mix").sort().map((n) => c.getPropertyValue(n)).join("|"); });
+  await site.selectOption("#era", "platinum");
+  const plain = await paint();
+  ok(await now() === "platinum,,platinum,300", `era slider: follows the pop-up (${await now()})`);
+  const box = (await site.locator("#era-slider").boundingBox())!, at = (n: number) => box.x + 8 + (box.width - 16) * n;
+  await site.mouse.move(at(1), box.y + 7); await site.mouse.down(); await site.mouse.move(at(.8), box.y + 7, { steps: 4 });
+  ok(/^drawingboard,drawingboard-platinum,drawingboard,/.test(await now()) && await paint() !== plain, `era slider: a drag stops between two eras (${await now()})`);
+  await site.mouse.move(at(.98), box.y + 7, { steps: 4 }); await site.mouse.up();
+  ok(await now() === "platinum,,platinum,300" && await paint() === plain, `era slider: let go near an era, the page is that era again (${await now()})`);
+  await site.locator("#era-slider").press("ArrowLeft");
+  ok(await now() === "platinum,drawingboard-platinum,platinum,275", `era slider: an arrow key goes a quarter of the way (${await now()})`);
+  await site.locator(".era-marks a").nth(1).click();
+  ok(await now() === "system7,,system7,100", `era slider: a name under it goes to that era (${await now()})`);
+  await site.close();
+}
+
 ok(errors.length === 0, "no page errors: " + errors.join("; "));
 await browser.close();
 console.log(failed ? `FAIL ${failed} of ${passed + failed} behaviour checks (${ENGINE})` : `ok ${passed} behaviour checks (${ENGINE})`);

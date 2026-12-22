@@ -18,6 +18,7 @@ export const zhHans: Text = {
   contents: "目录",
   components: "组件",
   era: "年代：",
+  eraSlide: "拖动滑块，从 System 6 变到 Platinum：",
   copy: "拷贝",
   copied: "已拷贝",
   copyHtml: "拷贝 HTML",

@@ -18,6 +18,7 @@ export const en: Text = {
   contents: "Contents",
   components: "Components",
   era: "Era:",
+  eraSlide: "Drag from System 6 to Platinum:",
   copy: "Copy",
   copied: "Copied",
   copyHtml: "Copy HTML",

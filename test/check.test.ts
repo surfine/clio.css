@@ -1,6 +1,7 @@
 // Static checks for a release (Vitest: npm test). The checks run as the module loads, each
 // filed under its numbered section; every section is one test that lists its failures.
 import { expect, test } from "vitest";
+import { spawnSync } from "node:child_process";
 import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -244,6 +245,17 @@ section("12. The host contract mirrors the index and the CSS");
   // a token a component names is a page default or declared on some selector: the contract names nothing that does not exist
   const anyDeclared = new Set([...noComments.matchAll(/(--clio-[\w-]+)\s*:/g), ...nxNoComments.matchAll(/(--clio-[\w-]+)\s*:/g)].map((m) => m[1]));
   for (const x of c.components) for (const t of x.tokens) ok(anyDeclared.has(t) || optional.has(t) || fromJs(t), `${x.id} names ${t}, which no CSS declares`);
+}
+
+section("12b. The era slider: every step between two eras is a mix of both, and the home pages carry it.");
+{
+  const run = spawnSync(process.execPath, [join(root, "tooling/era-morph-check.ts")], { encoding: "utf8" });
+  ok(run.status === 0, `tooling/era-morph-check.ts: ${(run.stdout + run.stderr).split("\n").filter((l) => /FAIL|Error/.test(l)).slice(0, 3).join("; ")}`);
+  ok(read("docs/era-morph.css") === read("examples/era-morph/era-morph.css"), "docs/era-morph.css differs from the example's");
+  for (const [page, href] of [["index", "era-morph.css"], ["zh-hans/index", "../era-morph.css"], ["zh-hant/index", "../era-morph.css"]] as const) {
+    const html = read(`docs/${page}.html`);
+    ok(html.includes('id="era-slider"') && html.includes(`<link rel="stylesheet" href="${href}">`), `docs/${page}.html: era slider or its stylesheet missing`);
+  }
 }
 
 section("13. The retro edition (docs/retro) is HTML 3.2 and has every page");

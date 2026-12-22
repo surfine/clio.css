@@ -2,6 +2,7 @@
 // in a component's Info window, and the About and Find boxes. tooling/build-site.ts bundles this with
 // Vite and inlines the result at the end of every page. The era itself is applied before the first
 // paint by the script in <head> (Site.tsx, EARLY_ERA); this file keeps the pop-up in step with it.
+import { ERAS as MORPH, setEra, snapped } from "../../../examples/era-morph/era-morph.js";
 import { type Sheet, type Use, installCode } from "./install.ts";
 
 const root = document.documentElement;
@@ -42,7 +43,16 @@ if (tokens) {
 }
 
 /* ---- Era ---- */
+const slider = $<HTMLInputElement>("era-slider");
+function keep(era: string): void {
+  if (popup) popup.value = era;
+  try {
+    localStorage.setItem("clio-era", era);
+  } catch {}
+}
 function set(era: string): void {
+  root.removeAttribute("data-era-morph");
+  root.style.removeProperty("--clio-era-mix");
   root.setAttribute("data-era", ["platinum", "system7", "drawingboard", "nextstep"].indexOf(era) >= 0 ? era : "system6");
   const now = sheet?.getAttribute("href") ?? "";
   const href = now.replace(/clio(\.nextstep)?\.css$/, era === "nextstep" ? "clio.nextstep.css" : "clio.css");
@@ -50,15 +60,44 @@ function set(era: string): void {
     sheet.addEventListener("load", readTokens, { once: true });
     sheet.setAttribute("href", href);
   }
-  if (popup) popup.value = root.getAttribute("data-era") as string;
-  try {
-    localStorage.setItem("clio-era", era);
-  } catch {}
+  keep(root.getAttribute("data-era") as string);
+  place();
   readTokens();
 }
 if (popup) {
   popup.value = root.getAttribute("data-era") ?? "system6";
   popup.addEventListener("change", () => set(popup.value));
+}
+/* The slider: 100 to an era, drawn to each one it comes near. Between two eras era-morph.css mixes
+   their tokens; the pop-up and the kept era are the nearest. */
+function place(): void {
+  const at = MORPH.findIndex((era) => era === root.getAttribute("data-era"));
+  if (!slider || at < 0) return;
+  slider.value = String(at * 100);
+  slider.setAttribute("aria-valuetext", popup?.selectedOptions[0]?.text ?? "");
+}
+function slide(): void {
+  if (!slider) return;
+  const at = snapped(slider.valueAsNumber / 100), state = setEra(at), i = Math.floor(at);
+  keep(state.era);
+  const name = (era: string | undefined): string => popup?.querySelector<HTMLOptionElement>(`option[value="${era}"]`)?.text ?? "";
+  slider.setAttribute("aria-valuetext", state.morph ? `${name(MORPH[i])} – ${name(MORPH[i + 1])}, ${Math.round((at - i) * 100)}%` : name(state.era));
+}
+if (slider) {
+  (slider.parentElement as HTMLElement).hidden = false;
+  place();
+  slider.addEventListener("input", slide);
+  slider.addEventListener("change", () => {
+    slider.value = String(snapped(slider.valueAsNumber / 100) * 100);
+  });
+  // An arrow key goes a quarter of the way, Page Up and Page Down a whole era.
+  slider.addEventListener("keydown", (e) => {
+    const by = { ArrowRight: 25, ArrowUp: 25, ArrowLeft: -25, ArrowDown: -25, PageUp: 100, PageDown: -100 }[e.key];
+    if (!by || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    slider.value = String(slider.valueAsNumber + by);
+    slide();
+  });
 }
 for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-era-link]")) {
   link.addEventListener("click", (e) => {

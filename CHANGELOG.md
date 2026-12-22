@@ -16,6 +16,8 @@ and layouts real pages need. Existing markup keeps working.
 - **Tabs that switch by themselves:** add `data-clio-tabs` to a tab row and clio.js shows the
   chosen panel, on click and with the arrow keys.
 - **Window title icons:** an image at the start of a title is drawn as a 16px icon.
+- **Era slider:** the website's home page has a slider that takes the whole page from System 6 to
+  Platinum, with the steps between. `examples/era-morph/` shows how to add it to a page.
 - **New entries:** `clio.css/drawingboard` and `clio.css/drawingboard.min`.
 - **React and Preact:** a new `ListViewRow`; `collapsed`, `closable` and `zoomable` on `Window`;
   `collapsed`, `closable` and `collapsible` on `UtilityWindow`; `indeterminate` on `Checkbox`

@@ -49,6 +49,14 @@
     .doc > h3:first-child { margin-top: 0; }
     .lede { font-size: 17px; }
     .era { justify-content: flex-end; margin: 0 0 4px; }
+    /* The era slider: its links stand under the tick marks. */
+    .era-slide { margin: 8px 0 12px; }
+    .era-slide input { display: block; width: 100%; margin: 4px 0 2px; }
+    .era-marks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); white-space: nowrap; }
+    .era-marks a { grid-column: span 2; justify-self: center; }
+    .era-marks a:first-child { grid-column: 1; justify-self: start; }
+    .era-marks a:last-child { grid-column: 6; justify-self: end; }
+    [data-era="nextstep"] .era-slide { display: none; }
     .overview { margin: 0 0 8px; }
     .overview dt { margin-top: 10px; font-weight: 600; }
     .overview dd { margin: 0; color: var(--doc-muted); }
@@ -129,6 +137,51 @@
   &lt;figure class=&quot;icon&quot;>&lt;svg width=&quot;32&quot; height=&quot;32&quot; viewBox=&quot;0 0 32 32&quot; aria-hidden=&quot;true&quot;>&lt;rect x=&quot;4&quot; y=&quot;6&quot; width=&quot;24&quot; height=&quot;20&quot; fill=&quot;#aaa&quot; stroke=&quot;#000&quot;/>&lt;/svg>&lt;figcaption>LocalApps&lt;/figcaption>&lt;/figure>
 &lt;/div></code></pre></div></div></section><section id="info" class="window inactive" aria-labelledby="h-info"><div class="title-bar"><h2 class="title" id="h-info">File Viewer shelf (NeXTSTEP) 简介</h2></div><div class="window-pane doc"><dl class="facts"><dt>选择器</dt><dd><code>.shelf</code></dd><dt>Token</dt><dd data-tokens="Token|当前年代的值"><code>--clio-pane-bg</code></dd><dt>无障碍</dt><dd>给托盘加上 aria-label（如 &quot;Shelf&quot;），内部使用 &lt;button class=&quot;icon&quot;> 或 &lt;figure class=&quot;icon&quot;>。</dd></dl><details class="evidence-details"><summary>证据（1）</summary><table class="evidence"><caption>每个数值的来源（英文）</caption><thead><tr><th scope="col">年代</th><th scope="col">数值</th><th scope="col">状态</th><th scope="col">来源</th></tr></thead><tbody><tr><td>NeXTSTEP</td><td>#aaaaaa tray framed by #555555/#000000 at top and bottom (y=33..122)</td><td><span class="status status-measured">实测</span></td><td><code>clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame boot1</code><br><span class="upstream">File Viewer top shelf above the column browser</span></td></tr></tbody></table></details></div></section></main><nav class="window inactive contents" aria-labelledby="h-contents" data-html32="skip"><div class="title-bar"><h2 class="title" id="h-contents">目录</h2></div><div class="window-pane"><ul class="listbox"><li><a href="index.html">首页</a></li><li class="group">窗口与桌面</li><li><a href="window.html">Window</a></li><li><a href="dialog.html">Dialogs and alerts</a></li><li><a href="nav-dialog.html">Open and Save dialog</a></li><li><a href="standard-file.html">Standard File dialog</a></li><li><a href="rounded-window.html">Rounded-corner window</a></li><li><a href="side-utility-window.html">Side-title utility window</a></li><li><a href="menu.html">Menu bar and menus</a></li><li><a href="desktop.html">Desktop and icons</a></li><li><a href="control-strip.html">Control Strip</a></li><li><a href="dock.html">Workspace dock (NeXTSTEP)</a></li><li><a href="miniwindow.html">Miniwindow (NeXTSTEP)</a></li><li class="selected"><a href="shelf.html" aria-current="page">File Viewer shelf (NeXTSTEP)</a></li><li><a href="balloon.html">Help balloon</a></li><li><a href="placard.html">Placard</a></li><li><a href="split-bar.html">Split bar</a></li><li><a href="scrollbar.html">Scroll bar</a></li><li class="group">控件</li><li><a href="button.html">Push button</a></li><li><a href="bevel-button.html">Bevel button</a></li><li><a href="help-button.html">Help button</a></li><li><a href="checkbox.html">Check box</a></li><li><a href="radio.html">Radio button</a></li><li><a href="text-field.html">Text field</a></li><li><a href="select.html">Pop-up menu</a></li><li><a href="combo-box.html">Combo box</a></li><li><a href="pull-down.html">Pull-down list (NeXTSTEP)</a></li><li><a href="color-well.html">Color well (NeXTSTEP)</a></li><li><a href="form.html">Form (NeXTSTEP)</a></li><li><a href="slider.html">Slider</a></li><li><a href="little-arrows.html">Little arrows</a></li><li><a href="disclosure.html">Disclosure triangle</a></li><li><a href="tabs.html">Tabs</a></li><li><a href="fieldset.html">Group box</a></li><li><a href="progress.html">Progress bar</a></li><li><a href="chasing-arrows.html">Chasing arrows</a></li><li><a href="image-well.html">Image well</a></li><li class="group">列表与文字</li><li><a href="listbox.html">List box</a></li><li><a href="list-view.html">List view</a></li><li><a href="browser.html">Browser (NeXTSTEP)</a></li><li><a href="typography.html">Type and tokens</a></li></ul></div></nav></div><dialog id="about-box" class="modal-dialog site-dialog" aria-labelledby="h-about-box" data-html32="skip"><p class="heading" id="h-about-box">关于 clio.css</p><p>版本 2.1.1</p><p>MIT 许可。<a href="https://github.com/surfine/clio.css">源代码在 GitHub</a>。</p><p>字体：Clio Sans '84、Clio Text '84 和 Clio Sans '97 是按实测点阵新做的字体。ChicagoFLF 的作者是 Robin Casady（公有领域）。Asap 的作者是 Omnibus-Type，Clio Sans NX 取自 Liberation Sans 2，Clio Pixel 取自 TakWolf 的 Fusion Pixel Font，这三种都用 SIL Open Font License 1.1。详情见 <a href="https://github.com/surfine/clio.css/blob/main/THIRD-PARTY.md">THIRD-PARTY.md</a>（英文）。</p><p>本项目与 Apple Inc. 没有关联，也未获其认可。Macintosh、Mac OS 和 Chicago 是 Apple Inc. 的商标，这里提到它们只为说明所还原的年代。</p><form method="dialog" class="dialog-buttons"><button type="submit" class="default">好</button></form></dialog><dialog id="find-box" class="modal-dialog site-dialog" aria-labelledby="h-find-box" data-html32="skip" data-index="../components.json" data-none="没有找到。" data-failed="索引没有载入。" data-component="组件" data-token="Token" data-evidence="证据"><p class="heading" id="h-find-box">查找</p><div class="field-row"><label for="find-q">查找：</label><input type="search" id="find-q" autocomplete="off" spellcheck="false"></div><p class="find-hint" aria-live="polite">输入组件、选择器、token 或数值。索引是英文的，请用英文查找。</p><ul class="listbox find-results" hidden></ul><form method="dialog" class="dialog-buttons"><button type="submit" class="default">完成</button></form></dialog><script>
 (function() {
+	// examples/era-morph/era-morph.js
+	var ERAS = [
+		"system6",
+		"system7",
+		"drawingboard",
+		"platinum"
+	];
+	var EPS = .001;
+	var smoothstep = (t) => t * t * (3 - 2 * t);
+	function eraState(progress) {
+		const p = Math.min(Math.max(Number(progress) || 0, 0), ERAS.length - 1);
+		const i = Math.min(Math.floor(p), ERAS.length - 2);
+		const t = p - i;
+		if (t < EPS) return {
+			era: ERAS[i],
+			morph: null,
+			mix: null
+		};
+		if (t > .999) return {
+			era: ERAS[i + 1],
+			morph: null,
+			mix: null
+		};
+		return {
+			era: t < .5 ? ERAS[i] : ERAS[i + 1],
+			morph: `${ERAS[i]}-${ERAS[i + 1]}`,
+			mix: smoothstep(t)
+		};
+	}
+	function snapped(progress, detent = .1) {
+		const r = Math.round(progress);
+		return Math.abs(progress - r) < detent ? r : progress;
+	}
+	function setEra(progress, el = document.documentElement) {
+		const s = eraState(progress);
+		el.setAttribute("data-era", s.era);
+		if (s.morph) {
+			el.setAttribute("data-era-morph", s.morph);
+			el.style.setProperty("--clio-era-mix", s.mix.toFixed(4));
+		} else {
+			el.removeAttribute("data-era-morph");
+			el.style.removeProperty("--clio-era-mix");
+		}
+		return s;
+	}
 	// packages/site/src/install.ts
 	function installCode(o) {
 		const file = o.sheet === "all" ? "clio.css" : `clio.${o.sheet}.css`;
@@ -177,7 +230,16 @@
 		tokens.replaceChildren(table);
 		readTokens();
 	}
+	var slider = $("era-slider");
+	function keep(era) {
+		if (popup) popup.value = era;
+		try {
+			localStorage.setItem("clio-era", era);
+		} catch {}
+	}
 	function set(era) {
+		root.removeAttribute("data-era-morph");
+		root.style.removeProperty("--clio-era-mix");
 		root.setAttribute("data-era", [
 			"platinum",
 			"system7",
@@ -190,15 +252,48 @@
 			sheet.addEventListener("load", readTokens, { once: true });
 			sheet.setAttribute("href", href);
 		}
-		if (popup) popup.value = root.getAttribute("data-era");
-		try {
-			localStorage.setItem("clio-era", era);
-		} catch {}
+		keep(root.getAttribute("data-era"));
+		place();
 		readTokens();
 	}
 	if (popup) {
 		popup.value = root.getAttribute("data-era") ?? "system6";
 		popup.addEventListener("change", () => set(popup.value));
+	}
+	function place() {
+		const at = ERAS.findIndex((era) => era === root.getAttribute("data-era"));
+		if (!slider || at < 0) return;
+		slider.value = String(at * 100);
+		slider.setAttribute("aria-valuetext", popup?.selectedOptions[0]?.text ?? "");
+	}
+	function slide() {
+		if (!slider) return;
+		const at = snapped(slider.valueAsNumber / 100), state = setEra(at), i = Math.floor(at);
+		keep(state.era);
+		const name = (era) => popup?.querySelector(`option[value="${era}"]`)?.text ?? "";
+		slider.setAttribute("aria-valuetext", state.morph ? `${name(ERAS[i])} – ${name(ERAS[i + 1])}, ${Math.round((at - i) * 100)}%` : name(state.era));
+	}
+	if (slider) {
+		slider.parentElement.hidden = false;
+		place();
+		slider.addEventListener("input", slide);
+		slider.addEventListener("change", () => {
+			slider.value = String(snapped(slider.valueAsNumber / 100) * 100);
+		});
+		slider.addEventListener("keydown", (e) => {
+			const by = {
+				ArrowRight: 25,
+				ArrowUp: 25,
+				ArrowLeft: -25,
+				ArrowDown: -25,
+				PageUp: 100,
+				PageDown: -100
+			}[e.key];
+			if (!by || e.altKey || e.ctrlKey || e.metaKey) return;
+			e.preventDefault();
+			slider.value = String(slider.valueAsNumber + by);
+			slide();
+		});
 	}
 	for (const link of document.querySelectorAll("a[data-era-link]")) link.addEventListener("click", (e) => {
 		e.preventDefault();

@@ -16,6 +16,7 @@ import { build as viteBuild } from "vite";
 import { execFileSync } from "node:child_process";
 import { components, AIS6 } from "../packages/core/src/components.ts";
 import { buildSite } from "./build-site.ts";
+import { render as renderEraMorph } from "./era-morph.ts";
 import { buildRetro, setRetroAside } from "./build-retro.ts";
 import { renderLlms, renderLlmsFull, renderEvidence, renderSitemap } from "./site.ts";
 // The layers (named as src/ named its files) come from the component fragments in packages/core.
@@ -250,6 +251,10 @@ rmSync(join(root, "docs"), { recursive: true, force: true });
 const { pages, langs } = await buildSite({ pkg, components });
 for (const [file, html] of Object.entries(pages)) write(`docs/${file}`, html);
 write("docs/components.json", json);
+// the era slider's rules, from the tokens just written: for the home page and the example
+const morph = renderEraMorph().css;
+write("docs/era-morph.css", morph);
+write("examples/era-morph/era-morph.css", morph);
 const llms = renderLlms({ pkg, components });
 const llmsFull = renderLlmsFull({ pkg, components, css: all });
 write("docs/llms.txt", llms);
