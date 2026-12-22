@@ -1,7 +1,7 @@
 // Form controls: radio, group box, text field / area, pop-up menu, slider, progress bar. The label
 // and the control are siblings (a FieldRow or FieldRow stacked wraps them), tied by id/htmlFor;
 // without an id the pair gets a generated one.
-import { type Attrs, type Node, type Style, useId } from "clio-jsx";
+import { type Attrs, type Node, useId } from "clio-jsx";
 import { classed, withVar } from "./cx.ts";
 
 /** The id that ties a label to its control: the caller's, or a generated one when only a label is given. */
@@ -71,8 +71,7 @@ export function Select({ label, id, ...select }: SelectProps) {
   );
 }
 
-export type SliderProps = Omit<Attrs<"input">, "type" | "role" | "style"> & {
-  style?: Style | undefined;
+export type SliderProps = Omit<Attrs<"input">, "type" | "role"> & {
   /** Draw this many tick marks (sets --clio-slider-tick-count). */
   ticks?: number;
 };

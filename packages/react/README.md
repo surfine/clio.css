@@ -55,6 +55,9 @@ export function Root({ children }: { children: ReactNode }) {
 after the root (under `<Suspense>`, or streamed) can still be reached too early: put
 `data-clio-js="off"` on them, or call `install()` once they are in place.
 
+The package is marked `"use client"`, so a React Server Component can import and render any of its
+components. As with every client component, it cannot pass them event handlers.
+
 ### Lightning CSS
 
 Vite's default CSS pipeline and esbuild build every stylesheet. Lightning CSS (Vite's
@@ -71,7 +74,7 @@ static files and link the stylesheet from HTML.
 
 ## Components
 
-`AlertBox`, `Balloon`, `BevelButton`, `Browser`, `Button`, `ChasingArrows`, `Checkbox`, `ClioScope`, `ColorWell`, `ComboBox`, `ControlStrip`, `ControlStripModule`, `Desktop`, `DesktopIcon`, `Disclosure`, `Dock`, `DockItem`, `FieldRow`, `Fieldset`, `Form`, `HelpButton`, `ImageWell`, `ListView`, `ListViewCell`, `ListViewHeader`, `Listbox`, `ListboxOption`, `LittleArrows`, `MenuBar`, `MenuBarItem`, `MenuItem`, `MenuSeparator`, `Miniwindow`, `NavDialog`, `Placard`, `Progress`, `PullDown`, `Radio`, `RoundedWindow`, `ScrollArea`, `Select`, `Shelf`, `Slider`, `SortDirectionHeader`, `SplitBar`, `SplitLine`, `SplitView`, `StandardDialog`, `StandardFile`, `Tab`, `TabList`, `TabPanel`, `Text`, `TextArea`, `TextField`, `UtilityWindow`, `Window`.
+`AlertBox`, `Balloon`, `BevelButton`, `Browser`, `Button`, `ChasingArrows`, `Checkbox`, `ClioScope`, `ColorWell`, `ComboBox`, `ControlStrip`, `ControlStripModule`, `Desktop`, `DesktopIcon`, `Disclosure`, `Dock`, `DockItem`, `FieldRow`, `Fieldset`, `Form`, `HelpButton`, `ImageWell`, `ListView`, `ListViewCell`, `ListViewHeader`, `ListViewRow`, `Listbox`, `ListboxOption`, `LittleArrows`, `MenuBar`, `MenuBarItem`, `MenuItem`, `MenuSeparator`, `Miniwindow`, `NavDialog`, `Placard`, `Progress`, `PullDown`, `Radio`, `RoundedWindow`, `ScrollArea`, `Select`, `Shelf`, `Slider`, `SortDirectionHeader`, `SplitBar`, `SplitLine`, `SplitView`, `StandardDialog`, `StandardFile`, `Tab`, `TabList`, `TabPanel`, `Text`, `TextArea`, `TextField`, `UtilityWindow`, `Window`.
 
 Props are typed (`dist/types`); each component's markup, tokens and evidence are on the docs
 site under the same name, and `clio.css/components.json` lists them for tools.
@@ -97,6 +100,8 @@ site under the same name, and `clio.css/components.json` lists them for tools.
   `<input>`; `className` and `style` go to the box around it. Name the field with `inputLabel`, or
   with `id` and a label of your own.
 - **`Checkbox`** takes `indeterminate` for the mixed state.
+- **`ListViewRow`** takes `selected`, and `level` for an outline's depth. To light only the name of a
+  selected row, put it in `<span className="name">`.
 
 ## Versions
 

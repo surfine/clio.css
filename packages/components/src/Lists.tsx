@@ -1,6 +1,6 @@
 // Lists: list box (and the NeXTSTEP browser of list boxes), the Finder list view's table parts.
 import type { Attrs } from "clio-jsx";
-import { classed } from "./cx.ts";
+import { classed, withVar } from "./cx.ts";
 
 export type ListboxProps = Omit<Attrs<"ul">, "role">;
 
@@ -54,6 +54,5 @@ export type ListViewRowProps = Attrs<"tr"> & {
 };
 
 export function ListViewRow({ selected, level, style, ...rest }: ListViewRowProps) {
-  const s = level ? { ...(typeof style === "object" && style ? style : {}), "--clio-level": String(level) } as ListViewRowProps["style"] : style;
-  return <tr {...rest} aria-selected={selected || undefined} style={s} />;
+  return <tr {...rest} aria-selected={selected || undefined} style={level ? withVar(style, "--clio-level", String(level)) : style} />;
 }

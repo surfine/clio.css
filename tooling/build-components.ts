@@ -21,7 +21,11 @@ for (const fw of ["preact", "react"] as const) {
     build: {
       outDir: out, emptyOutDir: false, minify: false, target: "es2022", reportCompressedSize: false,
       lib: { entry: join(root, "packages/components/src/index.ts"), formats: ["es"], fileName: () => "index.js" },
-      rolldownOptions: { external: (id: string) => id === fw || id.startsWith(`${fw}/`) || (fw === "react" && id.startsWith("react-dom")) },
+      rolldownOptions: {
+        external: (id: string) => id === fw || id.startsWith(`${fw}/`) || (fw === "react" && id.startsWith("react-dom")),
+        // Some components use hooks, which React's server build does not export: the directive lets a Server Component import the package.
+        output: fw === "react" ? { banner: '"use client";' } : {},
+      },
     },
   });
   // declarations for the library alone (the shared tsconfig also covers the examples and the test)

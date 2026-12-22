@@ -27,7 +27,7 @@ export type MenuItemProps = Omit<Attrs<"button">, "role" | "type"> & {
   shortcut?: Node;
   /** Present: a check-mark item (menuitemcheckbox) with this state. */
   checked?: boolean;
-  /** Dimmed: it keeps its place in the arrow keys' order, and onClick does not run. */
+  /** Dimmed: onClick does not run, and clio.js's arrow keys pass over it. */
   disabled?: boolean;
 };
 

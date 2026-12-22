@@ -186,6 +186,7 @@ for (const name of ["clio.css", "clio.css-preact", "clio.css-react"]) {
       if (esm.has(spec)) await import(spec);
     } catch (e) { bad.push(spec + ": " + String(e.message || e).split("\\n")[0]); }
   }
+  if (name === "clio.css-react" && !/^"use client";/.test(readFileSync(dir + "dist/index.js", "utf8"))) bad.push('index.js does not start with "use client"');
   for (const f of [pj.main, pj.style, pj.types].filter(Boolean)) if (!existsSync(dir + f)) bad.push("field file missing: " + f);
   if (bad.length) { failed = true; out("FAIL", name + " exports", bad.join("\\n")); } else out("PASS", name + " exports", n + " entries resolve" + (name === "clio.css" ? "; js.esm and contract import" : "; index imports"));
 }
