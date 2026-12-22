@@ -16,7 +16,7 @@ export {
 } from "./Fields.tsx";
 export {
   Browser, Listbox, type ListboxProps, ListboxOption, type ListboxOptionProps, ListView, ListViewCell, ListViewHeader,
-  type ListViewHeaderProps, SortDirectionHeader,
+  type ListViewHeaderProps, ListViewRow, type ListViewRowProps, SortDirectionHeader,
 } from "./Lists.tsx";
 export { MenuBar, type MenuBarProps, MenuBarItem, type MenuBarItemProps, MenuItem, type MenuItemProps, MenuSeparator } from "./Menu.tsx";
 export {

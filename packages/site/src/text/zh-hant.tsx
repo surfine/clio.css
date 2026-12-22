@@ -186,6 +186,7 @@ export const zhHant: Text = {
       variants: [
         { name: "非作用中的視窗", note: "背景視窗保留標題，但條紋和各個方塊都抹掉。" },
         { name: "帶 WindowShade 方塊", note: "Platinum 把收合方塊畫在最右邊。System 6 沒有這個方塊，所以在那裡它不顯示。" },
+        { name: "標題裡帶圖示", note: "標題開頭的 <img alt=\"\"> 畫成 16px 見方，和 Mac OS 8 和 9 的 Finder 畫檔案夾視窗的圖示一樣。" },
       ],
     },
     menu: {
@@ -243,7 +244,8 @@ export const zhHant: Text = {
     },
     "list-view": {
       summary: "Finder 的列表顯示方式：欄標題（標出排序的那一欄），以及一列列的名稱和詳細資訊。",
-      accessibility: "它是真正的 <table>：替排序的欄標題加 aria-sort，表頭保留 scope；顯示三角形按鈕需要標籤。",
+      accessibility: "它是真正的 <table>：替排序的欄標題加 aria-sort，表頭保留 scope；顯示三角形按鈕需要標籤。如果列可以選取，<tr> 上的 aria-selected 要求表格帶 role=\"grid\"（選取的移動由你的腳本負責）；大綱的層級由 --clio-level 畫出，由 role=\"treegrid\" 和 aria-level 告訴螢幕閱讀器。",
+      variants: [{ name: "選取一列的大綱", note: "名稱放在 <span class=\"name\"> 裡，這樣選取的列只點亮名稱，和 Finder 一樣。在列上寫 --clio-level，名稱就往內縮；三角形都留在同一欄。" }],
     },
     slider: {
       summary: "把 <input type=range> 畫成 Appearance 滑桿，可以加刻度。",

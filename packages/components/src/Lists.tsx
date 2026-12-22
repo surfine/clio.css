@@ -45,3 +45,15 @@ export function SortDirectionHeader({ className, ...rest }: Attrs<"th">) {
 export function ListViewCell({ sorted, className, ...rest }: Attrs<"td"> & { sorted?: boolean }) {
   return <td {...rest} className={cx(sorted && "sorted", className as string) || undefined} />;
 }
+
+export type ListViewRowProps = Attrs<"tr"> & {
+  /** Lit, by its `<span className="name">`; give the table role="grid" when rows can be selected. */
+  selected?: boolean;
+  /** An outline's depth: 0 for the top level. */
+  level?: number;
+};
+
+export function ListViewRow({ selected, level, style, ...rest }: ListViewRowProps) {
+  const s = level ? { ...(typeof style === "object" && style ? style : {}), "--clio-level": String(level) } as ListViewRowProps["style"] : style;
+  return <tr {...rest} aria-selected={selected || undefined} style={s} />;
+}

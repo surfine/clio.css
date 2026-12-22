@@ -356,11 +356,15 @@
   --clio-list-view-bg: var(--clio-paper);
   --clio-list-view-row: 16px;
   --clio-list-view-header-height: 20px;
-  --clio-list-view-header-padding: 0 4px 3px;
-  --clio-list-view-header-bg: linear-gradient(var(--clio-ink), var(--clio-ink)) 0 calc(100% - 2px) / 100% 1px no-repeat, linear-gradient(var(--clio-ink), var(--clio-ink)) 0 100% / 100% 1px no-repeat;
+  --clio-list-view-header-padding: 2px 4px 1px;
+  --clio-list-view-header-bg: linear-gradient(var(--clio-ink), var(--clio-ink)) 0 calc(100% - 2px) / 100% 1px no-repeat, linear-gradient(var(--clio-ink), var(--clio-ink)) 0 100% / 100% 1px no-repeat, var(--clio-list-view-bg);
   --clio-list-view-sorted-header-bg: var(--clio-list-view-header-bg);
   --clio-list-view-sorted-decoration: underline;
   --clio-list-view-sorted-bg: transparent;
+  --clio-list-view-selection-bg: var(--clio-selection-bg);
+  --clio-list-view-selection-fg: var(--clio-selection-fg);
+  /* An outline's level: 0 for a flat list; set 1, 2... on a row (list view) */
+  --clio-level: 0;
   --clio-list-view-sort-width: 0;
 
   /* Slider: System 6 had none; it takes Platinum's (Mouse control panel,

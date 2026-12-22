@@ -33,7 +33,7 @@
 :where(.list-view) :where(th[aria-sort]:not([aria-sort="none"])) {
   background: var(--clio-list-view-sorted-header-bg);
   text-decoration: var(--clio-list-view-sorted-decoration);
-  text-underline-offset: 2px;
+  text-underline-offset: 1px;
 }
 
 :where(.list-view) :where(td) {
@@ -50,4 +50,48 @@
 :where(.list-view) :where(.sort-direction) {
   width: var(--clio-list-view-sort-width);
   padding: 0;
+}
+
+/* In a scroller the headers stay in view and the rows pass under them. */
+:where(.clio-scroll, .window-pane, .nav-files) :where(.list-view > thead) :where(th) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* A selected row lights its name alone (Finder, Navigation Services):
+   <tr aria-selected="true"> with the name in <span class="name">. */
+:where(.list-view) :where(.name) {
+  display: inline-block;
+  line-height: 13px;
+}
+
+:where(.list-view) :where(tr:is([aria-selected="true"], .selected)) :where(.name) {
+  background: var(--clio-list-view-selection-bg);
+  box-shadow: -2px 0 var(--clio-list-view-selection-bg), 2px 0 var(--clio-list-view-selection-bg);
+  color: var(--clio-list-view-selection-fg);
+}
+
+:where(.list-view) :where(tr:is([aria-selected="true"], .selected)) :where(img, svg) {
+  filter: var(--clio-icon-selected-filter, invert(1));
+}
+
+/* With no .name the sorted cell is lit; its triangle keeps the list's colour behind it. */
+:where(.list-view) :where(tr:is([aria-selected="true"], .selected):not(:has(.name)) > td.sorted) {
+  background: var(--clio-list-view-selection-bg);
+  color: var(--clio-list-view-selection-fg);
+}
+
+:where(.list-view) :where(tr:is([aria-selected="true"], .selected):not(:has(.name)) .disclosure) {
+  background-color: var(--clio-list-view-bg);
+}
+
+/* An outline: --clio-level: 1, 2... on a row moves its icon and name in by 24px a
+   level; the triangles stay in one column. */
+:where(.list-view) :where(td:first-child) {
+  padding-inline-start: calc(4px + var(--clio-level) * 24px);
+}
+
+:where(.list-view) :where(td:first-child > .disclosure) {
+  margin-inline: calc(var(--clio-level) * -24px) calc(var(--clio-level) * 24px);
 }

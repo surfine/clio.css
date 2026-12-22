@@ -1,0 +1,4 @@
+/* Drawing Board's frame is 2px thinner round the same contents (frame nav). */
+[data-era="drawingboard"] .nav-dialog > .window-pane {
+  padding: 8px 13px 12px 12px;
+}
