@@ -49,15 +49,16 @@ function moveBy(win: HTMLElement, dx: number, dy: number, say?: string, room = r
   if (win.matches("dialog") && !opened.has(win)) opened.set(win, PLACE.map((p) => s[p]));
   // left and top count in the container's pixels: a scale or turn of the window's own is not in them
   const own = !/^(none|matrix\(1, 0, 0, 1,)/.test(cs.transform) || cs.scale !== "none" || cs.rotate !== "none", k = scaleOf(own ? room.of : win);
-  const to = (at: number, d: number, size: number, start: number, length: number) => (Math.max(start, Math.min(at + d, start + length - size)) - at) / k;
-  const left = px(cs.left), top = px(cs.top), { offsetLeft, offsetTop } = win, { transition } = s;
+  const step = (d: number) => Math.sign(d) * Math.max(1, Math.round(Math.abs(d) / k)) * k;   // never less than one of its pixels
+  const to = (at: number, d: number, size: number, start: number, length: number) => (Math.max(start, Math.min(at + step(d), start + length - size)) - at) / k;
+  const left = px(cs.left), top = px(cs.top), { offsetLeft, offsetTop } = win, held = s.transitionProperty, first = s.getPropertyPriority("transition-property");
   const x = Math.round(left + to(from.left, dx, from.width, room.left, room.width)), y = Math.round(top + to(from.top, dy, from.height, room.top, room.height));
-  s.transition = "none";   // what is measured next is the new place
+  s.setProperty("transition-property", "none", "important");   // what is measured next is the new place
   s.left = `${x}px`; s.top = `${y}px`;
   // Auto margins or the right and bottom edges may hold it too: let go of them and keep its size.
   const off = () => { const r = win.getBoundingClientRect(); return { x: offsetLeft + x - left - win.offsetLeft, y: offsetTop + y - top - win.offsetTop, w: r.width - from.width, h: r.height - from.height }; };
-  const is = (n: number) => Math.abs(n) > 1;   // offsets are rounded
-  if (/absolute|fixed/.test(position) && Object.values(off()).some(is)) {
+  const is = (n: number) => Math.abs(n) > 0.5, moved = off();
+  if (/absolute|fixed/.test(position) && (is(moved.w) || is(moved.h) || Math.abs(moved.x) >= 1 || Math.abs(moved.y) >= 1)) {   // offsets are rounded, sizes are not
     s.right = s.bottom = "auto"; s.margin = "0";
     const o = off();
     if (is(o.w)) s.width = width;
@@ -65,7 +66,7 @@ function moveBy(win: HTMLElement, dx: number, dy: number, say?: string, room = r
     s.left = `${Math.round(x + o.x)}px`; s.top = `${Math.round(y + o.y)}px`;
   }
   win.getBoundingClientRect();   // lay it out there before a transition is back
-  s.transition = transition;
+  s.setProperty("transition-property", held, first);
   for (const b of live) if (win.contains(b.host)) b.schedule();   // the lanes' patterns keep to the page
   if (say) announce(`${windowName(win)} ${say}`);
   win.dispatchEvent(new CustomEvent("clio:move", { bubbles: true, detail: { dx, dy } }));

@@ -54,11 +54,11 @@
   /* Over its own label, and clear of the labels before it and above it. */
   :where(input[type="checkbox"], input[type="radio"])::before {
     inset-block: calc(50% - 13px);
-    inset-inline: -2px -12px;
+    inset-inline: -2px -4px;
   }
 
   .disclosure::after {
-    inset-block: -10px;
+    inset-block: -2px;   /* triangles stand on lines of 16px */
     inset-inline: -14px -4px;
   }
 

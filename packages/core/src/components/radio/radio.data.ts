@@ -24,7 +24,7 @@ const component: Component = {
     { era: "nextstep", claim: "Radio button: a 15x15 ring, #555555 and black on the upper left, white on the lower right; on, a white disc inside it; the panel's grey round and inside the ring is left transparent", status: "measured", source: "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame prefsapp-moved (Preferences, Mouse), Menu Button: Enabled on, Disabled off); tooling/nx-art.py check", upstream: "fidelity nx-radio-on, nx-radio-off; AI System 6's 12px ring corrected" },
     { era: "platinum", claim: "Keyboard focus: a 2px #6666cc frame round the button", status: "adapted", source: "clio.css", upstream: "Mac OS 9 gave the keyboard focus to fields and lists only" },
     { era: "drawingboard", claim: "Keyboard focus: a 2px #6666cc frame round the button", status: "adapted", source: "clio.css", upstream: "Mac OS 9 gave the keyboard focus to fields and lists only" },
-    { era: "both", claim: "On touch screens the button takes taps up to 7px above and below its art, 12px over its label and 2px on the other side, and its label is 28px tall", status: "adapted", source: "clio.css", upstream: "the art keeps its measured size" },
+    { era: "both", claim: "On touch screens the button takes taps up to 7px above and below its art, 4px over its label and 2px on the other side, and its label is 28px tall", status: "adapted", source: "clio.css", upstream: "the art keeps its measured size" },
   ],
 };
 

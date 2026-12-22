@@ -2,393 +2,417 @@
  {
   "page": "balloon.html",
   "segs": 8,
-  "gifBytes": 14361,
+  "gifBytes": 14210,
   "html": 4566,
-  "total": 21927,
+  "total": 21776,
   "imgs": 7
  },
  {
   "page": "bevel-button.html",
   "segs": 8,
-  "gifBytes": 18265,
-  "html": 4681,
-  "total": 25946,
-  "imgs": 7
+  "gifBytes": 24298,
+  "html": 4864,
+  "total": 32162,
+  "imgs": 8
  },
  {
   "page": "browser.html",
   "segs": 8,
-  "gifBytes": 16209,
+  "gifBytes": 16039,
   "html": 4991,
-  "total": 24200,
+  "total": 24030,
   "imgs": 7
  },
  {
   "page": "button.html",
   "segs": 8,
-  "gifBytes": 7814,
+  "gifBytes": 8002,
   "html": 4968,
-  "total": 15782,
+  "total": 15970,
   "imgs": 6
  },
  {
   "page": "button_2.html",
   "segs": 1,
-  "gifBytes": 75745,
-  "html": 4958,
-  "total": 83703,
-  "imgs": 11
+  "gifBytes": 86694,
+  "html": 5128,
+  "total": 94822,
+  "imgs": 12
  },
  {
   "page": "chasing-arrows.html",
   "segs": 8,
-  "gifBytes": 11844,
+  "gifBytes": 11696,
   "html": 4539,
-  "total": 19383,
+  "total": 19235,
   "imgs": 7
  },
  {
   "page": "checkbox.html",
-  "segs": 8,
-  "gifBytes": 28614,
-  "html": 4861,
-  "total": 36475,
+  "segs": 7,
+  "gifBytes": 5677,
+  "html": 5011,
+  "total": 13688,
+  "imgs": 6
+ },
+ {
+  "page": "checkbox_2.html",
+  "segs": 1,
+  "gifBytes": 34867,
+  "html": 4452,
+  "total": 42319,
   "imgs": 8
  },
  {
   "page": "color-well.html",
   "segs": 8,
-  "gifBytes": 7480,
-  "html": 4397,
-  "total": 14877,
+  "gifBytes": 7364,
+  "html": 4411,
+  "total": 14775,
   "imgs": 6
  },
  {
   "page": "combo-box.html",
   "segs": 8,
-  "gifBytes": 13547,
-  "html": 4622,
-  "total": 21169,
-  "imgs": 7
+  "gifBytes": 20989,
+  "html": 4777,
+  "total": 28766,
+  "imgs": 8
  },
  {
   "page": "control-strip.html",
   "segs": 12,
-  "gifBytes": 29518,
-  "html": 7066,
-  "total": 39584,
+  "gifBytes": 29374,
+  "html": 7174,
+  "total": 39548,
   "imgs": 10
  },
  {
   "page": "desktop.html",
   "segs": 8,
-  "gifBytes": 31984,
-  "html": 5417,
-  "total": 40401,
+  "gifBytes": 33309,
+  "html": 5446,
+  "total": 41755,
   "imgs": 9
  },
  {
   "page": "dialog.html",
   "segs": 12,
-  "gifBytes": 9951,
+  "gifBytes": 9718,
   "html": 5702,
-  "total": 18653,
+  "total": 18420,
   "imgs": 8
  },
  {
   "page": "dialog_2.html",
   "segs": 1,
-  "gifBytes": 40844,
-  "html": 4465,
-  "total": 48309,
+  "gifBytes": 47743,
+  "html": 4466,
+  "total": 55209,
   "imgs": 8
  },
  {
   "page": "disclosure.html",
   "segs": 8,
-  "gifBytes": 15660,
-  "html": 4713,
-  "total": 23373,
-  "imgs": 7
+  "gifBytes": 22985,
+  "html": 4882,
+  "total": 30867,
+  "imgs": 8
  },
  {
   "page": "dock.html",
   "segs": 8,
-  "gifBytes": 14004,
-  "html": 5038,
-  "total": 22042,
+  "gifBytes": 13873,
+  "html": 5066,
+  "total": 21939,
   "imgs": 7
  },
  {
   "page": "fieldset.html",
   "segs": 8,
-  "gifBytes": 24330,
+  "gifBytes": 24227,
   "html": 4762,
-  "total": 32092,
+  "total": 31989,
   "imgs": 8
  },
  {
   "page": "form.html",
   "segs": 8,
-  "gifBytes": 7458,
+  "gifBytes": 7367,
   "html": 4538,
-  "total": 14996,
+  "total": 14905,
   "imgs": 6
  },
  {
   "page": "help-button.html",
   "segs": 8,
-  "gifBytes": 12002,
-  "html": 4470,
-  "total": 19472,
+  "gifBytes": 11879,
+  "html": 4484,
+  "total": 19363,
   "imgs": 7
  },
  {
   "page": "image-well.html",
   "segs": 8,
-  "gifBytes": 6650,
+  "gifBytes": 6559,
   "html": 4297,
-  "total": 13947,
+  "total": 13856,
   "imgs": 6
  },
  {
   "page": "index.html",
   "segs": 17,
-  "gifBytes": 43402,
+  "gifBytes": 42217,
   "html": 9203,
-  "total": 55605,
+  "total": 54420,
   "imgs": 13
  },
  {
   "page": "index_2.html",
   "segs": 13,
-  "gifBytes": 30559,
+  "gifBytes": 29552,
   "html": 8359,
-  "total": 41918,
+  "total": 40911,
   "imgs": 8
  },
  {
   "page": "list-view.html",
-  "segs": 8,
-  "gifBytes": 17395,
-  "html": 5172,
-  "total": 25567,
+  "segs": 11,
+  "gifBytes": 11346,
+  "html": 7345,
+  "total": 21691,
+  "imgs": 8
+ },
+ {
+  "page": "list-view_2.html",
+  "segs": 1,
+  "gifBytes": 34963,
+  "html": 4285,
+  "total": 42248,
   "imgs": 7
  },
  {
   "page": "listbox.html",
   "segs": 8,
-  "gifBytes": 21656,
+  "gifBytes": 23371,
   "html": 4984,
-  "total": 29640,
+  "total": 31355,
   "imgs": 8
  },
  {
   "page": "little-arrows.html",
   "segs": 8,
-  "gifBytes": 13931,
-  "html": 4694,
-  "total": 21625,
+  "gifBytes": 15566,
+  "html": 4722,
+  "total": 23288,
   "imgs": 7
  },
  {
   "page": "menu.html",
   "segs": 8,
-  "gifBytes": 8969,
-  "html": 6098,
-  "total": 18067,
+  "gifBytes": 8747,
+  "html": 6234,
+  "total": 17981,
   "imgs": 6
  },
  {
   "page": "menu_2.html",
   "segs": 1,
-  "gifBytes": 115851,
-  "html": 5644,
-  "total": 124495,
-  "imgs": 15
+  "gifBytes": 133192,
+  "html": 5814,
+  "total": 142006,
+  "imgs": 16
  },
  {
   "page": "miniwindow.html",
   "segs": 8,
-  "gifBytes": 9360,
+  "gifBytes": 8801,
   "html": 4635,
-  "total": 16995,
+  "total": 16436,
   "imgs": 6
  },
  {
   "page": "nav-dialog.html",
   "segs": 12,
-  "gifBytes": 40776,
-  "html": 9722,
-  "total": 53498,
+  "gifBytes": 41119,
+  "html": 10230,
+  "total": 54349,
   "imgs": 10
  },
  {
   "page": "placard.html",
   "segs": 8,
-  "gifBytes": 17650,
+  "gifBytes": 18444,
   "html": 4492,
-  "total": 25142,
+  "total": 25936,
   "imgs": 7
  },
  {
   "page": "progress.html",
   "segs": 8,
-  "gifBytes": 23193,
+  "gifBytes": 23114,
   "html": 4770,
-  "total": 30963,
+  "total": 30884,
   "imgs": 8
  },
  {
   "page": "pull-down.html",
   "segs": 8,
-  "gifBytes": 9373,
-  "html": 4521,
-  "total": 16894,
+  "gifBytes": 9295,
+  "html": 4535,
+  "total": 16830,
   "imgs": 7
  },
  {
   "page": "radio.html",
   "segs": 8,
-  "gifBytes": 22401,
-  "html": 4912,
-  "total": 30313,
+  "gifBytes": 27286,
+  "html": 4913,
+  "total": 35199,
   "imgs": 8
  },
  {
   "page": "rounded-window.html",
   "segs": 8,
-  "gifBytes": 25300,
-  "html": 4867,
-  "total": 33167,
+  "gifBytes": 26189,
+  "html": 4881,
+  "total": 34070,
   "imgs": 8
  },
  {
   "page": "scrollbar.html",
   "segs": 7,
-  "gifBytes": 6846,
+  "gifBytes": 6706,
   "html": 5193,
-  "total": 15039,
+  "total": 14899,
   "imgs": 6
  },
  {
   "page": "scrollbar_2.html",
   "segs": 1,
-  "gifBytes": 105281,
-  "html": 5301,
-  "total": 113582,
-  "imgs": 13
+  "gifBytes": 107823,
+  "html": 5469,
+  "total": 116292,
+  "imgs": 14
  },
  {
   "page": "select.html",
   "segs": 7,
-  "gifBytes": 4500,
+  "gifBytes": 5643,
   "html": 5000,
-  "total": 12500,
+  "total": 13643,
   "imgs": 6
  },
  {
   "page": "select_2.html",
   "segs": 1,
-  "gifBytes": 51629,
-  "html": 4452,
-  "total": 59081,
-  "imgs": 8
+  "gifBytes": 69787,
+  "html": 4790,
+  "total": 77577,
+  "imgs": 10
  },
  {
   "page": "shelf.html",
   "segs": 8,
-  "gifBytes": 7966,
+  "gifBytes": 7837,
   "html": 4888,
-  "total": 15854,
+  "total": 15725,
   "imgs": 6
  },
  {
   "page": "side-utility-window.html",
   "segs": 8,
-  "gifBytes": 29752,
-  "html": 5019,
-  "total": 37771,
+  "gifBytes": 29649,
+  "html": 5047,
+  "total": 37696,
   "imgs": 8
  },
  {
   "page": "slider.html",
   "segs": 8,
-  "gifBytes": 27563,
-  "html": 4724,
-  "total": 35287,
-  "imgs": 8
+  "gifBytes": 36916,
+  "html": 4879,
+  "total": 44795,
+  "imgs": 9
  },
  {
   "page": "split-bar.html",
   "segs": 8,
-  "gifBytes": 18959,
-  "html": 4794,
-  "total": 26753,
-  "imgs": 7
+  "gifBytes": 20511,
+  "html": 4948,
+  "total": 28459,
+  "imgs": 8
  },
  {
   "page": "standard-file.html",
   "segs": 11,
-  "gifBytes": 18290,
+  "gifBytes": 18045,
   "html": 7385,
-  "total": 28675,
+  "total": 28430,
   "imgs": 8
  },
  {
   "page": "standard-file_2.html",
   "segs": 1,
-  "gifBytes": 54843,
-  "html": 4652,
-  "total": 62495,
+  "gifBytes": 57559,
+  "html": 4653,
+  "total": 65212,
   "imgs": 9
  },
  {
   "page": "tabs.html",
-  "segs": 8,
-  "gifBytes": 18552,
-  "html": 4978,
-  "total": 26530,
-  "imgs": 7
+  "segs": 12,
+  "gifBytes": 32641,
+  "html": 6343,
+  "total": 41984,
+  "imgs": 10
  },
  {
   "page": "text-field.html",
-  "segs": 8,
-  "gifBytes": 40546,
-  "html": 5220,
-  "total": 48766,
-  "imgs": 10
+  "segs": 7,
+  "gifBytes": 6684,
+  "html": 5070,
+  "total": 14754,
+  "imgs": 6
+ },
+ {
+  "page": "text-field_2.html",
+  "segs": 1,
+  "gifBytes": 51233,
+  "html": 4626,
+  "total": 58859,
+  "imgs": 9
  },
  {
   "page": "typography.html",
   "segs": 7,
-  "gifBytes": 12861,
+  "gifBytes": 13927,
   "html": 4941,
-  "total": 20802,
+  "total": 21868,
   "imgs": 7
  },
  {
   "page": "typography_2.html",
   "segs": 1,
-  "gifBytes": 80153,
+  "gifBytes": 80005,
   "html": 5144,
-  "total": 88297,
+  "total": 88149,
   "imgs": 12
  },
  {
   "page": "window.html",
-  "segs": 16,
-  "gifBytes": 16351,
-  "html": 6904,
-  "total": 26255,
-  "imgs": 10
+  "segs": 20,
+  "gifBytes": 18997,
+  "html": 8053,
+  "total": 30050,
+  "imgs": 12
  },
  {
   "page": "window_2.html",
   "segs": 1,
-  "gifBytes": 240054,
-  "html": 7484,
-  "total": 250538,
-  "imgs": 26
+  "gifBytes": 262750,
+  "html": 7990,
+  "total": 273740,
+  "imgs": 29
  }
 ]

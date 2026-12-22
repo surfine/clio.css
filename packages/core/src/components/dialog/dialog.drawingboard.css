@@ -36,17 +36,18 @@
 }
 
 /* An alert or modal dialog keeps the scrolling: its pictures hang round it by anchor
-   positioning, as a fixed box is outside what the dialog scrolls and cuts. */
+   positioning, as a fixed box is outside what the dialog scrolls and cuts. A dialog
+   with a transform holds fixed boxes itself: there the usual insets apply. */
 @supports (top: anchor(top)) {
   [data-era="drawingboard"] :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::before {
     position: fixed;
-    inset: anchor(top) calc(anchor(right) - 7px) calc(anchor(bottom) - 8px) calc(anchor(left) - 1px);
+    inset: anchor(top, -1px) calc(anchor(right, -1px) - 7px) calc(anchor(bottom, -1px) - 8px) calc(anchor(left, -1px) - 1px);
     position-anchor: auto;
   }
 
   [data-era="drawingboard"] :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::after {
     position: fixed;
-    inset: calc(anchor(top) - 10px) calc(anchor(right) - 11px) calc(anchor(bottom) - 18px) calc(anchor(left) - 8px);
+    inset: calc(anchor(top, -1px) - 10px) calc(anchor(right, -1px) - 11px) calc(anchor(bottom, -1px) - 18px) calc(anchor(left, -1px) - 8px);
     position-anchor: auto;
   }
 }

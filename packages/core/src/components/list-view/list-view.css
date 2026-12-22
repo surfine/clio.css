@@ -72,6 +72,10 @@
   color: var(--clio-list-view-selection-fg);
 }
 
+:where(.list-view) :where(tr:is([aria-selected="true"], .selected)) :where(.name a, td.sorted:not(:has(.name)) a) {
+  color: inherit;
+}
+
 :where(.list-view) :where(tr:is([aria-selected="true"], .selected)) :where(img, svg) {
   filter: var(--clio-icon-selected-filter, invert(1));
 }

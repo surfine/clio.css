@@ -22,11 +22,18 @@
 	const CANCEL = "[data-clio-cancel]:not(:disabled), button[value=cancel]:not(:disabled), .cancel:not(:disabled)";
 	const isUtility = (el) => !!el.closest(".window.utility");
 	const layerFor = (el) => el.closest("[data-era], dialog[open], [popover]") ?? document.body;
+	const scaleOf = (el) => {
+		const { width } = el.getBoundingClientRect();
+		return Math.abs(width - el.offsetWidth) < 1 ? 1 : width / el.offsetWidth;
+	};
 	const place$1 = (el, x, y) => {
 		el.style.left = el.style.top = "0";
 		const r = el.getBoundingClientRect();
-		el.style.left = `${Math.round(x - r.left)}px`;
-		el.style.top = `${Math.round(y - r.top)}px`;
+		el.style.left = "100px";
+		const k = (el.getBoundingClientRect().left - r.left) / 100 || 1;
+		el.style.left = `${Math.round((x - r.left) / k)}px`;
+		el.style.top = `${Math.round((y - r.top) / k)}px`;
+		return k;
 	};
 	const px = (v) => parseFloat(v) || 0;
 	const make = (cls, parent) => {
@@ -493,6 +500,12 @@
 		s.up.style.height = s.end < s.rows.length ? "" : `${s.arrow + left}px`;
 	}
 	const step = (s, d) => draw(s, s.first + d === 1 ? 1 + d : s.first + d);
+	function keepFocus(s) {
+		const at = s.rows.findIndex((row) => row.contains(document.activeElement));
+		if (at < 0 || at >= s.first && at < s.end) return;
+		const view = s.rows.slice(s.first, s.end).filter(usable$1), li = at < s.first ? view[0] : view.at(-1);
+		if (li) focusItem(li);
+	}
 	function scrollMenu(menu, height, first = 0) {
 		const rows = [...menu.children], tall = rows.map((r) => r.getBoundingClientRect().height);
 		const box = menu.getBoundingClientRect();
@@ -521,8 +534,10 @@
 			up,
 			down,
 			wheel: (e) => {
+				if (e.target.closest(MENU) !== menu) return;
 				e.preventDefault();
 				for (turned += e.deltaY; Math.abs(turned) >= arrow; turned -= Math.sign(turned) * arrow) step(s, turned > 0 ? 1 : -1);
+				keepFocus(s);
 			}
 		};
 		menu.style.width = `${box.width}px`;
@@ -548,6 +563,7 @@
 		if (!s) return;
 		rolling = setInterval(() => {
 			step(s, li === s.up ? -1 : 1);
+			keepFocus(s);
 			if (li.style.display === "none") {
 				rest(null);
 				done?.();
@@ -620,6 +636,9 @@
 		if (document.activeElement && track$1.bar.contains(document.activeElement)) document.activeElement.blur();
 		track$1 = null;
 	}
+	const letGo = () => {
+		if (track$1 && !track$1.bar.isConnected) closeAll();
+	};
 	function light(li) {
 		if (!track$1 || track$1.hot === li) return;
 		const menu = li ? li.parentElement : null;
@@ -762,7 +781,6 @@
 		b.setAttribute("data-clio-menus", "");
 		vertical(b);
 		roveBar(b);
-		new MutationObserver(() => roveBar(b)).observe(b, { childList: true });
 		for (const c of b.querySelectorAll(`:is(${MENU}) > li > :is(a, button)`)) if (!c.hasAttribute("tabindex")) c.tabIndex = -1;
 	};
 	const claimBars = (root) => {
@@ -775,8 +793,9 @@
 			signal: wait.signal
 		};
 		document.addEventListener("click", (c) => {
+			if (!c.isTrusted) return;
 			wait.abort();
-			if (c.isTrusted && which(c.target)) {
+			if (which(c.target)) {
 				c.preventDefault();
 				c.stopPropagation();
 			}
@@ -888,6 +907,12 @@
 			if (!track$1 || track$1.mode !== "press" || e.button !== 0) return;
 			const el = document.elementFromPoint(e.clientX, e.clientY);
 			const li = el && el.closest(`:is(${MENU}) > li`);
+			if (li && track$1.bar.contains(li) && usable$1(li) && submenuOf(li) && e.pointerType !== "mouse") {
+				light(li);
+				openSub(li);
+				track$1.mode = "sticky";
+				return;
+			}
 			if (li && track$1.bar.contains(li) && usable$1(li) && !submenuOf(li)) {
 				dropClick((t) => t instanceof Node && li.contains(t));
 				e.preventDefault();
@@ -1056,6 +1081,7 @@
 		return getComputedStyle(sel).getPropertyValue("--clio-popup-menu-align").trim() === "top" ? Math.round(r.top) + 1 : Math.round(r.top + (r.height - h) / 2);
 	};
 	const alignPicker = (sel) => {
+		if (sel.matches(":open")) return;
 		sel.style.setProperty("--clio-picker-shift", "0px");
 		requestAnimationFrame(() => {
 			const row = [...sel.selectedOptions, ...sel.options].find((o) => o.getClientRects().length)?.getBoundingClientRect();
@@ -1085,11 +1111,13 @@
 			li.classList.toggle("disabled", !options.has(li));
 			menu.appendChild(li);
 		}
+		const rows = [...menu.children], at = current ?? rows[0];
+		if (!at) return;
 		const r = sel.getBoundingClientRect(), cs = getComputedStyle(sel), trim = px(cs.getPropertyValue("--clio-popup-menu-trim"));
 		Object.assign(menu.style, {
 			position: "fixed",
-			left: `${Math.round(r.left)}px`,
-			top: "0px",
+			left: "0",
+			top: "0",
 			minWidth: `${Math.round(r.width) - trim}px`,
 			zIndex: "2147483000"
 		});
@@ -1116,11 +1144,9 @@
 			options,
 			gone
 		};
-		const rows = [...menu.children], at = current ?? rows[0];
-		if (!at) return;
 		const row = rowTop(sel, at.offsetHeight), top = row - menu.clientTop - at.offsetTop, tall = menu.offsetHeight, room = innerHeight - 3;
 		if (tall <= room) {
-			menu.style.top = `${Math.max(0, Math.min(top, innerHeight - tall))}px`;
+			place$1(menu, r.left, Math.max(0, Math.min(top, innerHeight - tall)));
 			return;
 		}
 		const lead = (li) => at.offsetTop - li.offsetTop + at.offsetHeight;
@@ -1130,7 +1156,7 @@
 			from = 0;
 			to = room;
 		}
-		menu.style.top = `${from}px`;
+		place$1(menu, r.left, from);
 		scrollMenu(menu, to - from, first);
 		reveal(at);
 	}
@@ -1162,12 +1188,13 @@
 		lightPopup(li);
 	}
 	function choosePopup(li) {
-		const { sel, options } = popup, option = options.get(li);
+		const { sel, options } = popup, was = options.get(li);
 		popup.mode = "blink";
 		play("mnus", sel);
 		blink(li, () => {
 			closePopup();
-			if (!option.isConnected || option.selected) return;
+			const option = was.isConnected ? was : [...sel.options].find((o) => o.value === was.value && o.label === was.label);
+			if (!option || option.selected) return;
 			option.selected = true;
 			sel.dispatchEvent(new Event("input", { bubbles: true }));
 			sel.dispatchEvent(new Event("change", { bubbles: true }));
@@ -1292,7 +1319,7 @@
 	function claim(root) {
 		const own = root instanceof Element && root.closest(LIST);
 		for (const list of own ? [own] : root.querySelectorAll(LIST)) {
-			const tabs = tabsOf(list), front = tabs.find((t) => t.getAttribute("aria-selected") === "true") ?? tabs[0];
+			const tabs = tabsOf(list), front = tabs.find((t) => t.getAttribute("aria-selected") === "true") ?? tabs.find((t) => t.matches(usable)) ?? tabs[0];
 			if (front && !optedOut(list)) show(list, front);
 		}
 	}
@@ -1320,7 +1347,10 @@
 		const start = () => {
 			claim(document);
 			new MutationObserver((records) => {
-				for (const r of records) for (const n of r.addedNodes) if (n instanceof Element) claim(n);
+				for (const r of records) {
+					for (const n of r.addedNodes) if (n instanceof Element) claim(n);
+					if (r.removedNodes.length && r.target instanceof Element && r.target.closest(LIST)) claim(r.target);
+				}
 			}).observe(document.documentElement, {
 				childList: true,
 				subtree: true
@@ -1368,7 +1398,7 @@
 			this.queued = false;
 			this.update = () => {
 				this.queued = false;
-				this.layout();
+				if (live.has(this)) this.layout();
 			};
 			this.schedule = () => {
 				if (!this.queued) {
@@ -1703,23 +1733,27 @@
 		};
 		if (getComputedStyle(win).position === "fixed") return view;
 		const page = !op || op === document.body || op === root, of = page ? root : op;
-		const r = of.getBoundingClientRect(), body = document.body.getBoundingClientRect();
+		const r = of.getBoundingClientRect(), k = page ? 1 : scaleOf(of), body = document.body.getBoundingClientRect();
 		const room = page ? {
 			...view,
 			left: -scrollX,
 			top: -scrollY
 		} : {
 			of,
-			left: r.left + of.clientLeft - of.scrollLeft,
-			top: r.top + of.clientTop - of.scrollTop,
-			width: of.clientWidth,
-			height: of.clientHeight
+			left: r.left + (of.clientLeft - of.scrollLeft) * k,
+			top: r.top + (of.clientTop - of.scrollTop) * k,
+			width: of.clientWidth * k,
+			height: of.clientHeight * k
 		};
-		const [w, h] = !still ? [of.scrollWidth, of.scrollHeight] : page ? [body.right + scrollX, body.bottom + scrollY] : [0, 0];
-		return [of, ...page ? [document.body] : []].some((el) => /hidden|clip/.test(getComputedStyle(el).overflow)) ? room : {
+		const [w, h] = !still ? [of.scrollWidth * k, of.scrollHeight * k] : page ? [body.right + scrollX, body.bottom + scrollY] : [0, 0];
+		const scrolls = (axis) => ![of, ...page ? [document.body] : []].some((el) => /hidden|clip/.test(getComputedStyle(el)[axis]));
+		const width = scrolls("overflowX") ? Math.max(room.width, w) : room.width, height = scrolls("overflowY") ? Math.max(room.height, h) : room.height;
+		const before = !still && getComputedStyle(page ? document.body : of).direction === "rtl" ? width - room.width : 0;
+		return {
 			...room,
-			width: Math.max(room.width, w),
-			height: Math.max(room.height, h)
+			left: room.left - before,
+			width,
+			height
 		};
 	}
 	const PLACE = [
@@ -1735,22 +1769,25 @@
 	function moveBy(win, dx, dy, say, room = roomFor(win)) {
 		const s = win.style, cs = getComputedStyle(win), from = win.getBoundingClientRect(), { width, height, position } = cs;
 		if (win.matches("dialog") && !opened.has(win)) opened.set(win, PLACE.map((p) => s[p]));
-		const to = (at, d, size, start, length) => Math.max(start, Math.min(at + d, start + length - size)) - at;
-		const left = px(cs.left), top = px(cs.top);
+		const own = !/^(none|matrix\(1, 0, 0, 1,)/.test(cs.transform) || cs.scale !== "none" || cs.rotate !== "none", k = scaleOf(own ? room.of : win);
+		const step = (d) => Math.sign(d) * Math.max(1, Math.round(Math.abs(d) / k)) * k;
+		const to = (at, d, size, start, length) => (Math.max(start, Math.min(at + step(d), start + length - size)) - at) / k;
+		const left = px(cs.left), top = px(cs.top), { offsetLeft, offsetTop } = win, held = s.transitionProperty, first = s.getPropertyPriority("transition-property");
 		const x = Math.round(left + to(from.left, dx, from.width, room.left, room.width)), y = Math.round(top + to(from.top, dy, from.height, room.top, room.height));
+		s.setProperty("transition-property", "none", "important");
 		s.left = `${x}px`;
 		s.top = `${y}px`;
 		const off = () => {
 			const r = win.getBoundingClientRect();
 			return {
-				x: from.left + x - left - r.left,
-				y: from.top + y - top - r.top,
+				x: offsetLeft + x - left - win.offsetLeft,
+				y: offsetTop + y - top - win.offsetTop,
 				w: r.width - from.width,
 				h: r.height - from.height
 			};
 		};
-		const is = (n) => Math.abs(n) > .5;
-		if (/absolute|fixed/.test(position) && Object.values(off()).some(is)) {
+		const is = (n) => Math.abs(n) > .5, moved = off();
+		if (/absolute|fixed/.test(position) && (is(moved.w) || is(moved.h) || Math.abs(moved.x) >= 1 || Math.abs(moved.y) >= 1)) {
 			s.right = s.bottom = "auto";
 			s.margin = "0";
 			const o = off();
@@ -1759,6 +1796,8 @@
 			s.left = `${Math.round(x + o.x)}px`;
 			s.top = `${Math.round(y + o.y)}px`;
 		}
+		win.getBoundingClientRect();
+		s.setProperty("transition-property", held, first);
 		for (const b of live) if (win.contains(b.host)) b.schedule();
 		if (say) announce(`${windowName(win)} ${say}`);
 		win.dispatchEvent(new CustomEvent("clio:move", {
@@ -1993,7 +2032,9 @@
 				o.popover = "manual";
 				o.showPopover();
 			}
-			place$1(o, r.left, r.top);
+			const k = place$1(o, r.left, r.top);
+			o.style.width = `${Math.round(r.width / k)}px`;
+			o.style.height = `${Math.round(r.height / k)}px`;
 			const x0 = e.clientX, y0 = e.clientY;
 			let dx = 0, dy = 0;
 			beginDrag(win.matches(".alert-box, [role=alertdialog]") || win.querySelector(".alert-box, [role=alertdialog]") ? "amov" : win.matches(".modal-dialog, .movable-modal, .standard-dialog, .modeless-dialog") ? "dmov" : isUtility(win) ? "umov" : "wmov", win);
@@ -2002,7 +2043,7 @@
 				dragMove();
 				dx = Math.round(ev.clientX - x0);
 				dy = Math.round(ev.clientY - y0);
-				o.style.transform = `translate(${dx}px, ${dy}px)`;
+				o.style.transform = `translate(${dx / k}px, ${dy / k}px)`;
 				grayPhase(o, Math.round(r.left) + dx, Math.round(r.top) + dy);
 			};
 			const up = (ev) => {
@@ -2111,8 +2152,7 @@
 		pointer = e.pointerId;
 		band = make("clio-split-outline", layerFor(bar));
 		band.setAttribute("aria-hidden", "true");
-		band.style.width = `${Math.round(r.width)}px`;
-		place$1(band, r.left, e.clientY - 1);
+		band.style.width = `${Math.round(r.width / place$1(band, r.left, e.clientY - 1))}px`;
 		left = r.left;
 		e.preventDefault();
 	};
@@ -2176,7 +2216,7 @@
 		if (!caretWanted(f) || composing || f.selectionStart == null || f.selectionStart !== f.selectionEnd) return caretStop();
 		const cs = getComputedStyle(f);
 		if (cs.direction === "rtl" || /right|center|end|justify/.test(cs.textAlign)) return caretStop();
-		const r = f.getBoundingClientRect(), area = f.tagName === "TEXTAREA";
+		const r = f.getBoundingClientRect(), k = scaleOf(f), area = f.tagName === "TEXTAREA";
 		const m = document.createElement("div");
 		m.className = "clio-caret-measure";
 		for (const k of MIRROR) m.style[k] = cs[k];
@@ -2190,6 +2230,10 @@
 			overflowWrap: area ? "break-word" : "normal",
 			height: "auto"
 		});
+		if (area) Object.assign(m.style, {
+			boxSizing: "border-box",
+			width: `${r.width / k - (f.offsetWidth - f.clientWidth - px(cs.borderLeftWidth) - px(cs.borderRightWidth))}px`
+		});
 		m.textContent = (f.type === "password" ? "•".repeat(f.value.length) : f.value).slice(0, f.selectionStart);
 		const mark = document.createElement("span");
 		mark.textContent = "​";
@@ -2199,18 +2243,18 @@
 		m.remove();
 		const h = px(cs.getPropertyValue("--clio-caret-height")) || Math.round(parseFloat(cs.lineHeight)) || glyph;
 		const bt = parseFloat(cs.borderTopWidth) || 0, bb = parseFloat(cs.borderBottomWidth) || 0;
-		const y = area ? my - Math.round((h - glyph) / 2) - f.scrollTop : bt + Math.floor((r.height - bt - bb - h) / 2);
-		const x = mx - 1 - f.scrollLeft, left = r.left + x;
-		let inside = x >= 0 && x <= r.width && y + h > 0 && y < r.height, top = r.top + y, bottom = top + h;
+		const y = area ? my - Math.round((h - glyph) / 2) - f.scrollTop : bt + Math.floor((r.height / k - bt - bb - h) / 2);
+		const x = mx - 1 - f.scrollLeft, left = r.left + x * k;
+		let inside = x >= 0 && x <= r.width / k && y + h > 0 && y < r.height / k, top = r.top + y * k, bottom = top + h * k;
 		let position = cs.position;
 		for (let p = f.parentElement; p && p !== document.body && position !== "fixed"; p = p.parentElement) {
 			const ps = getComputedStyle(p);
 			if (position === "absolute" && ps.position === "static") continue;
 			position = ps.position;
 			if (ps.overflowY === "visible") continue;
-			const pr = p.getBoundingClientRect();
-			top = Math.max(top, pr.top + p.clientTop);
-			bottom = Math.min(bottom, pr.top + p.clientTop + p.clientHeight);
+			const pr = p.getBoundingClientRect(), pk = scaleOf(p), edge = pr.top + p.clientTop * pk;
+			top = Math.max(top, edge);
+			bottom = Math.min(bottom, edge + p.clientHeight * pk);
 			if (top >= bottom || left < pr.left || left >= pr.right) inside = false;
 		}
 		if (!inside) {
@@ -2227,8 +2271,7 @@
 			caretEl.setAttribute("aria-hidden", "true");
 		}
 		caretEl.hidden = false;
-		caretEl.style.height = `${Math.round(bottom - top)}px`;
-		place$1(caretEl, left, top);
+		caretEl.style.height = `${Math.round((bottom - top) / place$1(caretEl, left, top))}px`;
 		caretEl.classList.remove("clio-caret-off");
 		clearInterval(caretTimer);
 		caretTimer = 0;
@@ -2381,6 +2424,7 @@
 				if (!n.classList.contains("clio-move-menu") && !n.classList.contains("clio-outline") && !n.classList.contains("clio-live")) claimWindows(n);
 			}
 			if (records.some((r) => r.removedNodes.length)) {
+				letGo();
 				for (const b of live) if (!b.host.isConnected) unscroll(b.host);
 			}
 		}).observe(document.documentElement, {

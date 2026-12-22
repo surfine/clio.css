@@ -66,8 +66,10 @@ describe(`components (${framework})`, () => {
     const Push = (p: ComponentProps<"button">) => C.Button(p);
     const Well = (p: ComponentProps<"button">) => C.ColorWell({ ...p, color: "red" });
     const Range = (p: ComponentProps<"input">) => C.Slider({ ...p, ticks: 5 });
+    const Box = (p: ComponentProps<"input">) => C.Checkbox({ ...p, label: "Check" });
     const Row = (p: ComponentProps<"tr">) => C.ListViewRow({ ...p, level: 1 });
     expect(await compare('<button class="mine"></button>', render(Push({ className: "mine" })))).toBeNull();
+    expect(await compare('<label><input type="checkbox" class="mine"> Check</label>', render(Box({ className: "mine" })))).toBeNull();
     const own = { style: react ? { color: "red" } : "color: red" } as ComponentProps<"tr">;
     expect(await compare('<table><tr style="color: red; --clio-level: 1"></tr></table>', `<table>${render(Row(own))}</table>`)).toBeNull();
     if (react) return;

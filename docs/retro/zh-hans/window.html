@@ -7,9 +7,9 @@
 <p><img src="/retro/zh-hans/g/d1f5de7527b1fcfc.gif" width=658 height=162 alt="示例：window" border=0></p>
 <a name="code-window"></a><pre><code>&lt;div class="window" style="width: 300px"&gt;
   &lt;div class="title-bar"&gt;
-    &lt;button class="close" aria-label="Close"&gt;&lt;/button&gt;
+    &lt;button type="button" class="close" aria-label="Close"&gt;&lt;/button&gt;
     &lt;h3 class="title"&gt;Macintosh HD&lt;/h3&gt;
-    &lt;button class="resize" aria-label="Zoom"&gt;&lt;/button&gt;
+    &lt;button type="button" class="resize" aria-label="Zoom"&gt;&lt;/button&gt;
   &lt;/div&gt;
   &lt;div class="details-bar"&gt;
     &lt;span&gt;12 items&lt;/span&gt;
@@ -24,9 +24,9 @@
 <p><img src="/retro/zh-hans/g/917b9d59c9460123.gif" width=658 height=94 alt="示例：window-0" border=0></p>
 <a name="code-window-0"></a><pre><code>&lt;div class="window inactive" style="width: 300px"&gt;
   &lt;div class="title-bar"&gt;
-    &lt;button class="close" aria-label="Close"&gt;&lt;/button&gt;
+    &lt;button type="button" class="close" aria-label="Close"&gt;&lt;/button&gt;
     &lt;h3 class="title"&gt;Untitled&lt;/h3&gt;
-    &lt;button class="resize" aria-label="Zoom"&gt;&lt;/button&gt;
+    &lt;button type="button" class="resize" aria-label="Zoom"&gt;&lt;/button&gt;
   &lt;/div&gt;
   &lt;div class="window-pane" style="height: 48px"&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre>
@@ -34,12 +34,26 @@
 <p><img src="/retro/zh-hans/g/915608460f396f37.gif" width=658 height=94 alt="示例：window-1" border=0></p>
 <a name="code-window-1"></a><pre><code>&lt;div class="window" style="width: 300px"&gt;
   &lt;div class="title-bar"&gt;
-    &lt;button class="close" aria-label="Close"&gt;&lt;/button&gt;
+    &lt;button type="button" class="close" aria-label="Close"&gt;&lt;/button&gt;
     &lt;h3 class="title"&gt;Appearance&lt;/h3&gt;
-    &lt;button class="resize" aria-label="Zoom"&gt;&lt;/button&gt;
-    &lt;button class="shade" aria-label="Collapse"&gt;&lt;/button&gt;
+    &lt;button type="button" class="resize" aria-label="Zoom"&gt;&lt;/button&gt;
+    &lt;button type="button" class="shade" aria-label="Collapse"&gt;&lt;/button&gt;
   &lt;/div&gt;
   &lt;div class="window-pane" style="height: 48px"&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre>
-<a name="info"></a><a name="h-info"></a><img src="/retro/zh-hans/g/72d1ee672526f1b8.gif" width=662 height=287 alt="Window 简介 选择器.window .window.inactive .title-bar .title-bar " border=0><br><img src="/retro/zh-hans/art/sp.gif" width=1 height=12 alt=""><br><br>Page 1 / 2: <b>1</b> <a href="/retro/zh-hans/window_2.html" target="_top">2</a> | <a href="/retro/zh-hans/window_2.html" target="_top">Next &gt;&gt;</a><br><img src="/retro/zh-hans/art/sp.gif" width=1 height=8 alt=""><br><!--/B--></td><td width=8><img src="/retro/zh-hans/art/sp.gif" width=8 height=1 alt=""></td></tr><tr><td colspan=3><img src="/retro/zh-hans/art/sp.gif" width=1 height=8 alt=""></td></tr></table></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" colspan=3><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td colspan=4><table border=0 cellspacing=0 cellpadding=0><tr><td width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000"><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td></tr></table></td></tr></table><!--/W--></td></tr></table><!--/P--><!--/L-->
+<img src="/retro/zh-hans/g/ba306378ab0a2baf.gif" width=546 height=44 alt="标题里带图标 标题开头的 &lt;img alt=&quot;&quot;> 画成 16px 见方，和 Mac OS 8 和 9 的 Finder" border=0><br><img src="/retro/zh-hans/art/sp.gif" width=1 height=12 alt=""><br>
+<p><img src="/retro/zh-hans/g/d2b055613654eae6.gif" width=658 height=94 alt="示例：window-2" border=0></p>
+<a name="code-window-2"></a><pre>&lt;div class="window" style="width: 300px"&gt;
+  &lt;div class="title-bar"&gt;
+    &lt;button type="button" class="close" aria-label="Close"&gt;&lt;/button&gt;
+    &lt;h3 class="title"&gt;&lt;img alt="" src="data:image/svg+xml,%3Csvg
+        xmlns='http://www.w3.org/2000/svg' width='16' height='16'
+        shape-rendering='crispEdges'%3E%3Cpath d='M1 3h6v2h8v9H1z'
+        fill='%23000'/%3E%3Cpath d='M2 4h4v2h8v7H2z'
+        fill='%23fff'/%3E%3C/svg%3E"&gt;Projects&lt;/h3&gt;
+    &lt;button type="button" class="resize" aria-label="Zoom"&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="window-pane" style="height: 48px"&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+<a name="info"></a><a name="h-info"></a><img src="/retro/zh-hans/g/08df546bada043f7.gif" width=662 height=287 alt="Window 简介 选择器.window .window.inactive .title-bar .title-bar " border=0><br><img src="/retro/zh-hans/art/sp.gif" width=1 height=12 alt=""><br><br>Page 1 / 2: <b>1</b> <a href="/retro/zh-hans/window_2.html" target="_top">2</a> | <a href="/retro/zh-hans/window_2.html" target="_top">Next &gt;&gt;</a><br><img src="/retro/zh-hans/art/sp.gif" width=1 height=8 alt=""><br><!--/B--></td><td width=8><img src="/retro/zh-hans/art/sp.gif" width=8 height=1 alt=""></td></tr><tr><td colspan=3><img src="/retro/zh-hans/art/sp.gif" width=1 height=8 alt=""></td></tr></table></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" colspan=3><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td colspan=4><table border=0 cellspacing=0 cellpadding=0><tr><td width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000"><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td></tr></table></td></tr></table><!--/W--></td></tr></table><!--/P--><!--/L-->
 </body></html>

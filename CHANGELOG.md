@@ -24,7 +24,9 @@ and layouts real pages need. Existing markup keeps working.
 
 - Menus longer than the window scroll with the era's arrow rows, by pointer, wheel or keyboard.
   Menus near the right edge stay in the window, and their submenus open on the side with room.
-- On touch screens a tap opens System 6 and System 7 menus and keeps them open.
+- On touch screens a tap opens System 6 and System 7 menus and keeps them open, and a tap on an item
+  with a submenu opens the submenu.
+- With reduced motion, a menu item clicked with the mouse runs once, not twice.
 - Pop-up menus drawn by clio.js show option groups and dividers, leave out hidden options, work
   from the keyboard and inside modal dialogs, and close when the page scrolls.
 - In System 6, System 7 and NeXTSTEP an open pop-up menu is 1px lower, so its current item covers
@@ -39,11 +41,14 @@ and layouts real pages need. Existing markup keeps working.
 
 - A dialog opened with `showModal()` sits in the middle of the window, follows the pointer when
   dragged, and can be moved from the keyboard. Its text fields show the insertion point.
-- Closed dialogs, closed popovers and hidden elements no longer show up on the page.
+- Closed dialogs and popovers no longer show up on the page, and the `hidden` attribute hides
+  windows, menus and the other parts of clio.css.
 - Resizing the browser no longer moves windows that still fit. Windows placed from the right edge,
-  stretched between two edges or centred with a transform land where you drop them.
+  stretched between two edges or centred with a transform land where you drop them, and so do windows
+  far down a page that hides its sideways overflow.
 - Scroll bars stay when a page replaces the content of a pane, and work in right-to-left pages.
-- The insertion point stays inside its window when its field is scrolled out of sight.
+- The insertion point stays inside its window when its field is scrolled out of sight, and on the
+  right line in a text area with a scroll bar.
   Right-aligned, centred and right-to-left fields keep the browser's own.
 - Typing in a window no longer gets slower as the page gains buttons, and removed windows no
   longer stay in memory.
@@ -52,7 +57,9 @@ and layouts real pages need. Existing markup keeps working.
 **States**
 
 - Disabled sliders, tabs and combo box arrows look disabled in every era. Buttons marked
-  `aria-disabled="true"` look dimmed and no longer press.
+  `aria-disabled="true"` look dimmed and no longer press. A disabled list box keeps the list's look
+  in Platinum and Drawing Board.
+- A disclosure triangle stays in place while the mouse is held on it.
 - File, colour, date and time inputs match the era's controls. Number fields no longer show the
   browser's spinner; the arrow keys still change the value.
 - Keyboard focus shows on Platinum radio buttons and on Drawing Board check boxes, radio buttons,
@@ -83,6 +90,8 @@ and layouts real pages need. Existing markup keeps working.
 
 **Packages**
 
+- `clio.css-react` is marked `"use client"`, so a React Server Component can import and render its
+  components, though not pass them event handlers.
 - TypeScript accepts `import "clio.css"` and every other stylesheet entry, and
   `import { install } from "clio.css/js.esm"`.
 - Bundlers no longer drop `import "clio.css/js"`. If your project has that import, clio.js now runs.
@@ -96,10 +105,13 @@ and layouts real pages need. Existing markup keeps working.
   `TextField`, `TextArea` and `Select` works without an `id`. A disabled `MenuItem` no longer runs
   its `onClick`. In Preact, `class` adds to a component's own classes.
 - `clio.version` reports the installed release.
-- `clio.min.css` is about 19 kB larger (3 kB gzipped).
+- `clio.min.css` is about 22 kB larger (3 kB gzipped). The single-era files are about 16 to 24 kB
+  larger (3 to 7 kB gzipped), as some carry their small pictures inside. `clio.min.js` is about
+  11 kB larger.
 
 **Known limits:** a label too long for a fixed-width push button still runs past both sides, as on
-the Mac. Window frames are not mirrored in right-to-left pages.
+the Mac. Window frames are not mirrored in right-to-left pages. A pop-up menu in a dialog that is
+both scrolled by the browser and placed with a transform is cut at the dialog's edge.
 
 ## 2.1.1 (2026-12-04)
 

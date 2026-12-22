@@ -4,7 +4,7 @@ type Name = string | false | null | undefined;
 type Style = Attrs<"div">["style"];
 
 /** A prop's value: Preact also takes a signal. */
-const plain = (v: unknown) => (v && typeof v === "object" && "value" in v ? v.value : v);
+export const plain = (v: unknown) => (v && typeof v === "object" && "value" in v ? v.value : v);
 
 /** Class names from strings and flags: cx("window", inactive && "inactive"). */
 export const cx = (...names: Name[]): string => names.filter(Boolean).join(" ");

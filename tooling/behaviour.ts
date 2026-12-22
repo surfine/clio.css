@@ -1230,8 +1230,8 @@ for (const era of ["system6", "system7", "platinum", "drawingboard", "nextstep"]
       const el = document.getElementById(id)!, r = el.getBoundingClientRect(), x = Math.round(r.x + r.width / 2), y = Math.round(r.y + r.height / 2);
       const run = (dx: number, dy: number) => { let k = 0; while (document.elementFromPoint(x + dx * (k + 1), y + dy * (k + 1)) === el) k++; return k; };
       return { id, w: run(-1, 0) + run(1, 0) + 1, h: run(0, -1) + run(0, 1) + 1 };
-    }).filter((r) => r.w < 24 || r.h < 24));
-    ok(!small.length, `touch: the small controls take taps in 24x24 or more (${JSON.stringify(small)})`);
+    }).filter((r) => r.w < (r.id === "c" ? 16 : 24) || r.h < (r.id === "d" ? 15 : 24)));   // a box has its label too; a triangle keeps to its line
+    ok(!small.length, `touch: the small controls take a finger (${JSON.stringify(small)})`);
     await phone.close();
   }
 }
@@ -1547,6 +1547,47 @@ ${["checkbox", "radio"].map((t) => `<div>${[1, 2].map((n) => `<input type="${t}"
   if (era === "nextstep") ok(p.list.paper === "exact", "nextstep: a list box is printed with its edge");
   ok(["none", ""].includes(await page.evaluate(() => CSS.supports("selector(::picker-icon)") ? getComputedStyle(document.getElementById("popup")!, "::picker-icon").content : "")), `${era}: nothing is printed over a pop-up's title`);
   await page.emulateMedia({ media: null });
+}
+
+// Moves by one pixel, transitions a page sets itself, and neighbours that keep their taps.
+{
+  const box = () => page.evaluate(() => { const r = document.querySelector("#w")!.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round) as [number, number, number, number]; });
+  const win = (style: string) => `<div class="window" id="w" style="position:absolute;${style}"><div class="title-bar"><h2 class="title">Doc</h2></div><div class="window-pane">text</div></div>`;
+  const key = async (k: string) => { const a = await box(); await page.focus("#w .clio-move"); await page.keyboard.press(k); await page.waitForTimeout(30); const b = await box(); return b.map((n, i) => n - a[i]!).join(); };
+  for (const zoom of [2, 3]) {
+    await load("platinum", `<div style="zoom:${zoom};position:relative;width:300px;height:200px">${win("left:50px;top:50px;width:120px")}</div>`);
+    const d = [await key("Shift+ArrowLeft"), await key("Shift+ArrowRight"), await key("Shift+ArrowUp"), await key("Shift+ArrowDown")];
+    ok(d.join(" ") === `-${zoom},0,0,0 ${zoom},0,0,0 0,-${zoom},0,0 0,${zoom},0,0`, `zoom ${zoom}: Shift and an arrow moves a window one of its pixels, each way (${d.join(" ")})`);
+  }
+  await load("platinum", win("left:30px;right:30px;top:50px"));
+  ok(await key("Shift+ArrowRight") === "1,0,0,0", "a window stretched between two edges keeps its width when moved 1px");
+  await load("platinum", `<script>document.documentElement.dir = "rtl"</script>${win("right:40px;top:50px;width:240px")}`);
+  ok(await key("Shift+ArrowLeft") === "-1,0,0,0", "right to left: a window held at the right moves 1px");
+  await load("platinum", `<style>.window { transition: all .2s !important }</style>${win("left:50px;top:50px;width:240px")}`);
+  ok(await key("ArrowRight") === "16,0,0,0", "an !important transition does not change how far a window moves");
+  await load("platinum", win("left:50px;top:50px;width:240px;transition-property:opacity;transition-duration:.5s")); await key("ArrowRight");
+  ok(await page.evaluate(() => { const c = getComputedStyle(document.querySelector("#w")!); return `${c.transitionProperty} ${c.transitionDuration}`; }) === "opacity 0.5s", "moving a window keeps its own transition");
+
+  await load("drawingboard", `<dialog class="modal-dialog" id="t" style="margin:0;top:50%;left:50%;translate:-50% -50%"><p>Some words</p><button>OK</button></dialog>`);
+  const frame = await page.evaluate(() => { const t = document.querySelector<HTMLDialogElement>("#t")!; t.showModal(); return parseFloat(getComputedStyle(t, "::before").width) - t.offsetWidth; });
+  ok(Math.abs(frame - 8) < 1, `Drawing Board: a modal dialog with a transform keeps its frame (${frame})`);
+
+  const phone = ENGINE === "firefox" ? null : await browser.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
+  if (phone) {
+    const tap = await phone.newPage();
+    for (const era of ["system6", "system7", "drawingboard", "platinum"]) {
+      await load(era, `<input type="checkbox" id="c" aria-label="x"> <input type="text" id="f"><p><label for="a">Bold</label> <input type="checkbox" id="a"> <label for="b" id="l">Italic</label> <input type="checkbox" id="b"></p><div><button class="disclosure" id="h1" aria-label="1"></button> One</div><div><button class="disclosure" id="h2" aria-label="2"></button> Two</div>`);
+      await tap.goto(page.url());
+      const hit = await tap.evaluate(() => ([["f", 6, .5], ["l", 6, .5], ["h1", 5, .8]] as const).map(([id, x, y]) => { const r = document.getElementById(id)!.getBoundingClientRect(); return document.elementFromPoint(r.left + x, r.top + r.height * y)!.id; }).join());
+      ok(hit === "f,l,h1", `${era}: on touch screens a check box or triangle leaves its neighbours their taps (${hit})`);
+    }
+    await phone.close();
+  }
+
+  for (const era of ["system6", "system7", "drawingboard", "platinum"]) {
+    await load(era, `<table class="list-view"><tr aria-selected="true"><td class="sorted"><span class="name" id="n"><a href="#" id="k">Report</a></span></td></tr></table>`);
+    ok(await page.evaluate(() => getComputedStyle(document.querySelector("#k")!).color === getComputedStyle(document.querySelector("#n")!).color), `${era}: a link in a selected row takes the selection's ink`);
+  }
 }
 
 ok(errors.length === 0, "no page errors: " + errors.join("; "));

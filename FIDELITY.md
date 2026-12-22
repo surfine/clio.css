@@ -319,8 +319,10 @@ its scroll-bar specimens load clio.js, whose element bars take the same rules.
 Each line is that engine's last run, dated; a run older than the tables above covers
 fewer specimens.
 
-- webkit: not run
-- firefox: not run
+- WebKit (run 2026-11-26): 203 of 210 identical; not identical: s7-popup-disabled (96.1%), db-js-popup-open (97.3%), db-popup-open (97.3%), nx-ais6-default-ok (63.8%), nx-ais6-scroll-thumb (76.7%), nx-ais6-popup-end (34.2%), nx-ais6-checkbox (24.3%)
+- Firefox (run 2026-11-26): 200 of 205 identical; not identical: db-js-popup-open (97.2%), nx-ais6-default-ok (63.8%), nx-ais6-scroll-thumb (9.6%), nx-ais6-popup-end (29.3%), nx-ais6-checkbox (24.3%)
+- 2x: Chromium 201/210 (run 2026-11-26), WebKit 198/210 (run 2026-11-26), Firefox 193/205 (run 2026-11-26)
+- 3x: Chromium 201/210 (run 2026-11-26), WebKit 193/210 (run 2026-11-26), Firefox 181/205 (run 2026-11-26)
 
 Firefox's wrapper carries Clio's metrics (a Mac window's line box) instead of the page's
 default Times, so its inline controls no longer land on quarter-pixel baselines: 142 and 130 at

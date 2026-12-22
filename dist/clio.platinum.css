@@ -956,9 +956,26 @@
   color: var(--clio-selection-fg);
 }
 
-/* Closed and hidden things stay hidden: the parts set display themselves, and any
-   author display beats the browser's own rules for these three. */
-:where([hidden]:not([hidden="until-found"])),
+/* Closed and hidden things stay hidden: these parts set display themselves, and any
+   author display beats the browser's own rules for these three. What is not a part keeps
+   its page's rules; a bare control is hidden without !important, so they win there too. */
+:where(button, .btn, .btn-default, .standard-button, .disclosure, input, select, textarea, label, summary)[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+
+:where([hidden]:not([hidden="until-found"])):where(
+  .window, .title-bar, .inactive-title-bar, .title-bar > :is(button, .shade, .shade-box, .collapse), .details-bar, .status-bar, .miniwindow, .rounded-window, .rounded-title,
+  .menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"],
+  :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) > :is(li, hr, [role="menu-item"]),
+  :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) > li > :is(a, button, span),
+  .alert-box, .alert-icon, .dialog-buttons, .alert-buttons, [role="tablist"], .tabs, [role="tablist"] > *, .tabs > *,
+  .icon, .bevel, .placard, .image-well, .combo-box, .little-arrows, .chasing-arrows, .color-well, .list-view .name,
+  .field-row, .field-row-stacked, .form, label:has(> :is(input[type="checkbox"], input[type="radio"])),
+  .split-view, .browser, .shelf, .dock, .dock > *,
+  .control-strip, .control-strip-modules, .control-strip-module-track, .control-strip-module,
+  .nav-dialog, .nav-dialog > .window-pane, .nav-location, .nav-shortcuts, .nav-name, .nav-options,
+  .standard-file, .sf-browse, .sf-side, .sf-disk, .sf-option, .sf-new-folder
+),
 :where(dialog:not([open])):where(.window, .modal-dialog, .alert-box, .standard-dialog, .modal, .rounded-window) {
   display: none !important;
 }
@@ -1575,7 +1592,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled, .disabled, [aria-disabled="true"]):is(:active:where(:not([data-clio-off])), .active),
+:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled, .disabled, [aria-disabled="true"], :where(.disclosure)):is(:active:where(:not([data-clio-off])), .active),
 :where(input[type="file"]:not(:disabled))::file-selector-button:active {
   background: var(--clio-button-active-bg);
   box-shadow: var(--clio-button-active-shadow);
@@ -1889,6 +1906,13 @@
       border: inherit;
       background: inherit;
       mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;
+    }
+
+    /* Chrome prints it without the mask, over the whole title. */
+    @media print {
+      :where(select)::picker-icon {
+        content: none;
+      }
     }
 
     :where(select)::picker(select) {
@@ -2345,6 +2369,10 @@
   background: var(--clio-list-view-selection-bg);
   box-shadow: -2px 0 var(--clio-list-view-selection-bg), 2px 0 var(--clio-list-view-selection-bg);
   color: var(--clio-list-view-selection-fg);
+}
+
+:where(.list-view) :where(tr:is([aria-selected="true"], .selected)) :where(.name a, td.sorted:not(:has(.name)) a) {
+  color: inherit;
 }
 
 :where(.list-view) :where(tr:is([aria-selected="true"], .selected)) :where(img, svg) {
@@ -4554,7 +4582,8 @@
   box-shadow: 0 0 0 1px #888888;
 }
 
-:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :where(.placard[aria-disabled])):is(:disabled, .disabled, [aria-disabled="true"]) {
+:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :where(.placard[aria-disabled])):is(:disabled, .disabled, [aria-disabled="true"]),
+:root input[type="file"]:disabled::file-selector-button {
   background: transparent;
   box-shadow: none;
   border-image: var(--clio-button-frame-disabled) var(--clio-button-frame-slice) fill / calc(var(--clio-button-frame-slice) * 1px) stretch;
@@ -4773,7 +4802,7 @@
 /* Disabled pop-up menu: #888 frame, flat face, the #aaa divider and a grey
    arrow (Mac OS 9.0 Appearance, "Position Automatically"). Browsers also fade
    a disabled <select>; Mac OS did not. */
-:root select:disabled {
+:root select:where(:not([multiple], [size]:not([size="1"]))):disabled {
   border-color: #888888;
   background:
     var(--clio-art-p-dropdown-off) right 7px top var(--clio-popup-arrow-top) / 7px 10px no-repeat,
@@ -5584,11 +5613,11 @@
 
   /* The zoom and collapse boxes stand side by side: each stops short of the other. */
   .title-bar:has(> :is(.shade, .shade-box, .collapse)) > :is(.resize, .resize-box, .zoom)::after {
-    right: -2px;
+    inset-inline-end: -2px;
   }
 
   .title-bar:has(> :is(.resize, .resize-box, .zoom)) > :is(.shade, .shade-box, .collapse)::after {
-    left: -2px;
+    inset-inline-start: -2px;
   }
 
   .rounded-window > .rounded-title > :is(button.close, .close)::after {
@@ -5611,16 +5640,30 @@
     inset: -8px;
   }
 
+  /* Over its own label, and clear of the labels before it and above it. */
+  :where(input[type="checkbox"], input[type="radio"])::before {
+    inset-block: calc(50% - 13px);
+    inset-inline: -2px -4px;
+  }
+
   .disclosure::after {
-    inset: -10px -4px -10px -14px;
+    inset-block: -2px;   /* triangles stand on lines of 16px */
+    inset-inline: -14px -4px;
+  }
+
+  /* The rows of a list touch: each triangle keeps to its own. */
+  .list-view .disclosure::after {
+    inset-block: 0;
   }
 
   .little-arrows > .up::after {
-    inset: -14px -14px 0 -2px;
+    inset-block: -14px 0;
+    inset-inline: -2px -14px;
   }
 
   .little-arrows > .down::after {
-    inset: 0 -14px -14px -2px;
+    inset-block: 0 -14px;
+    inset-inline: -2px -14px;
   }
 
   :where(input[type="checkbox"], input[type="radio"]) + label,
@@ -5660,6 +5703,8 @@
      Faces and frames stay the reader's choice. */
   :where(input[type="checkbox"], input[type="radio"], input[type="range"], progress, .disclosure, option:checked),
   :where(.listbox > li, [role="option"], [role="tab"]):where([aria-selected="true"], .selected),
+  :where(.list-view tr:is([aria-selected="true"], .selected)) :where(.name),
+  :where(.list-view tr:is([aria-selected="true"], .selected):not(:has(.name)) > td.sorted),
   :where(summary, .menu, [role="menu"], .menu > li, [role="menu"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::before,
   :where(.menu, [role="menu"], .menu > li, [role="menu"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::after {
     -webkit-print-color-adjust: exact;
@@ -5825,6 +5870,8 @@
     --clio-popup-disabled-mask: none;
     --clio-selection-bg: Highlight;
     --clio-selection-fg: HighlightText;
+    --clio-list-view-selection-bg: Highlight;
+    --clio-list-view-selection-fg: HighlightText;
     --clio-menu-title-active-bg: Highlight;
     --clio-menu-title-active-fg: HighlightText;
     --clio-menu-item-active-bg: Highlight;
@@ -5876,7 +5923,7 @@
     padding-inline: 12px !important;
   }
 
-  :is(button, .btn, .btn-default, input):is(:disabled, .disabled) {
+  :is(button, .btn, .btn-default, input):is(:disabled, .disabled, [aria-disabled="true"]) {
     color: GrayText !important;
   }
 
@@ -5886,8 +5933,10 @@
 
   /* What is selected, open or held. */
   :is([role="option"], .listbox > li, [role="tab"], .tabs > *):is([aria-selected="true"], .selected, .active),
+  .list-view tr:is([aria-selected="true"], .selected) .name,
+  .list-view tr:is([aria-selected="true"], .selected):not(:has(.name)) > td.sorted,
   .icon:is([aria-selected="true"], [aria-pressed="true"], .selected) > :is(figcaption, span, .icon-label),
-  :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled)):is(:active, .active, [aria-pressed="true"], [aria-expanded="true"]),
+  :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled, [aria-disabled="true"])):is(:active, .active, [aria-pressed="true"], [aria-expanded="true"]),
   :is(.menu-bar, [role="menubar"], [role="menu-bar"]) > li.open > :is(button, a, span),
   :is(.menu, [role="menu"]) > li:not(.disabled, [aria-disabled="true"], .separator, [role="separator"], :has(> :is(:disabled, [aria-disabled="true"]))):is(:hover, :focus-within, .active) {
     --clio-mark: HighlightText;

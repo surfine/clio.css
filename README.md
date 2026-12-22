@@ -66,7 +66,7 @@ Paste this block into `CLAUDE.md`, `.cursor/rules`, or Antigravity Rules so agen
 
 | Library | Era Coverage | Multi-Era Switching | Preact / React | Native `llms.txt` / Agent Spec | Measured Evidence |
 | --- | --- | --- | --- | --- | --- |
-| **clio.css** | System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum, NeXTSTEP 3.3 | Yes (`data-era` on any element) | Yes (`clio.css-preact`, `clio.css-react`) | Yes (`llms.txt`, `llms-full.txt`, `components.json`) | 271 of 384 rows measured in [EVIDENCE.md](EVIDENCE.md); pixel check in [FIDELITY.md](FIDELITY.md) |
+| **clio.css** | System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum, NeXTSTEP 3.3 | Yes (`data-era` on any element) | Yes (`clio.css-preact`, `clio.css-react`) | Yes (`llms.txt`, `llms-full.txt`, `components.json`) | 286 of 471 rows measured in [EVIDENCE.md](EVIDENCE.md); pixel check in [FIDELITY.md](FIDELITY.md) |
 | [system.css](https://github.com/sakofchit/system.css) | System 6 | No (single era) | No | No | Not stated |
 | [98.css](https://github.com/jdan/98.css) | Windows 98 | No (single era) | No | No | Not stated |
 | [7.css](https://github.com/khang-nd/7.css) | Windows 7 | No (single era) | No | No | Not stated |
@@ -76,7 +76,7 @@ Paste this block into `CLAUDE.md`, `.cursor/rules`, or Antigravity Rules so agen
 No other NeXTSTEP CSS library was found (searched 2026-11-27). "Not stated" means no per-value evidence table was found in the project's README or repository root.
 
 - Every value has a row in [EVIDENCE.md](EVIDENCE.md) with a source and a status:
-  271 of 384 rows are **measured** from real pixels of the era, 53 **inferred**, 56 **adapted**
+  286 of 471 rows are **measured** from real pixels of the era, 71 **inferred**, 110 **adapted**
   for the web and 4 **third-party**.
 - Controls are styled on `button`, `input`, `select`, `textarea`, `fieldset` and `progress`,
   so keyboard, forms and screen readers keep the browser's behaviour. Focus rings,
@@ -121,12 +121,12 @@ jsDelivr works identically (`https://cdn.jsdelivr.net/npm/clio.css@2.1.1/dist/cl
 
 | File | Draws | Minified | gzip |
 | --- | --- | ---: | ---: |
-| `dist/clio.css` | The four Classic eras; System 6 by default, `data-era` switches any subtree | 235 kB | 39.5 kB |
-| `dist/clio.system6.css` | System 6 only | 107 kB | 19.4 kB |
-| `dist/clio.system7.css` | System 7 (colour) as the page default | 122 kB | 22.0 kB |
-| `dist/clio.drawingboard.css` | Drawing Board as the page default | 202 kB | 35.7 kB |
-| `dist/clio.platinum.css` | Platinum as the page default | 162 kB | 29.4 kB |
-| `dist/clio.nextstep.css` | NeXTSTEP 3.3 (its own file, never in `clio.css`) | 164 kB | 28.2 kB |
+| `dist/clio.css` | The four Classic eras; System 6 by default, `data-era` switches any subtree | 257 kB | 42.8 kB |
+| `dist/clio.system6.css` | System 6 only | 126 kB | 25.1 kB |
+| `dist/clio.system7.css` | System 7 (colour) as the page default | 142 kB | 27.8 kB |
+| `dist/clio.drawingboard.css` | Drawing Board as the page default | 221 kB | 38.7 kB |
+| `dist/clio.platinum.css` | Platinum as the page default | 186 kB | 36.0 kB |
+| `dist/clio.nextstep.css` | NeXTSTEP 3.3 (its own file, never in `clio.css`) | 178 kB | 33.9 kB |
 
 Sizes are the `*.min.css` builds of this version (gzip level 9); fonts and art load
 separately, by relative URL from `dist/fonts/` and `dist/art/`, so serve the `dist` folder
@@ -253,7 +253,7 @@ unchanged: `.title-bar button.close`, `button.resize`, `.inactive-title-bar`,
 <script src="https://unpkg.com/clio.css@2.1.1/dist/clio.js" defer></script>
 ```
 
-No dependencies; 71.9 kB, or 47.6 kB as `dist/clio.min.js`. clio.css works without it.
+No dependencies; 89.1 kB, or 58.2 kB as `dist/clio.min.js`. clio.css works without it.
 As a module: `import { install } from "clio.css/js.esm"; install();` (importing alone
 installs nothing; `api` is the same object as `window.clio`).
 With it:
@@ -416,7 +416,7 @@ Chinese Language Kits draw CJK at the Roman geometry. Override the stack with
 
 [![npm](https://img.shields.io/npm/v/clio.css)](https://www.npmjs.com/package/clio.css)
 [![licence](https://img.shields.io/npm/l/clio.css)](LICENSE)
-[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-39.5%20kB%20gzip-blue)](#install--bundles)
+[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-42.8%20kB%20gzip-blue)](#install--bundles)
 [![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
 
 <img src="assets/eras@2x.png" width="760" alt="The same window and alert drawn by clio.css in System 6, System 7, Drawing Board, Platinum and NeXTSTEP">
@@ -455,16 +455,16 @@ with captures of each era. From [FIDELITY.md](FIDELITY.md) (run of 2026-12-03):
 
 | Era | Reference | Specimens at 100.0% same |
 | --- | --- | ---: |
-| System 6 | System 6.0.8 in Infinite Mac (1-bit) | 25 of 25 |
-| System 7 | System 7.5.3 in Infinite Mac | 28 of 28 |
-| Drawing Board | Mac OS 8.5 + 8.5b6 theme in Infinite Mac | 54 of 56 |
-| Platinum | Mac OS 9.0 in Infinite Mac | 59 of 59 |
+| System 6 | System 6.0.8 in Infinite Mac (1-bit) | 26 of 26 |
+| System 7 | System 7.5.3 in Infinite Mac | 30 of 30 |
+| Drawing Board | Mac OS 8.5 + 8.5b6 theme in Infinite Mac | 59 of 61 |
+| Platinum | Mac OS 9.0 in Infinite Mac | 61 of 61 |
 | Platinum | GUIdebook Mac OS 9.0 captures | 7 of 7 |
-| NeXTSTEP | NeXTStep 3.0 in Infinite Mac | 40 of 40 |
+| NeXTSTEP | NeXTStep 3.0 in Infinite Mac | 41 of 41 |
 
 The two Drawing Board specimens below 100% are the open pop-up menu (97.3%), whose text is
 antialiased over the paper. NeXTSTEP is measured on 3.0 because Infinite Mac runs no 3.3. The
-same file has the WebKit, Firefox, 2x and 3x results (220 specimens compared). Its five
+same file has the WebKit, Firefox, 2x and 3x results (231 specimens compared). Its five
 `nx-ais6-*` rows compare with AI System 6's own drawn tiles, a check of agreement rather than
 fidelity, and are left out above. The three CJK specimens were not compared in that run: their
 frames were not on the machine that ran it.
@@ -474,7 +474,7 @@ frames were not on the machine that ran it.
 The captures are Apple's pixels, so they are not in this repository. What is committed instead is
 [`test/fidelity-digests.json`](test/fidelity-digests.json): for each specimen, the SHA-256 of
 its reference crop (thresholded to 1-bit where the comparison is, masked pixels left out).
-214 of 223 specimens are publicly checkable:
+225 of 234 specimens are publicly checkable:
 
 ```bash
 git clone https://github.com/surfine/clio.css && cd clio.css

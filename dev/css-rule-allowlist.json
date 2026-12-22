@@ -6424,7 +6424,14 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ":where([hidden]:not([hidden=\"until-found\"])), :where(dialog:not([open])):where(.window, .modal-dialog, .alert-box, .standard-dialog, .modal, .rounded-window) { display: none !important;",
+      "rule": ":where(button, .btn, .btn-default, .standard-button, .disclosure, input, select, textarea, label, summary)[hidden]:where(:not([hidden=\"until-found\"])) { display: none;",
+      "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": ":where([hidden]:not([hidden=\"until-found\"])):where( .window, .title-bar, .inactive-title-bar, .title-bar > :is(button, .shade, .shade-box, .collapse), .details-bar, .status-bar, .miniwindow, .rounded-window, .rounded-title, .menu-bar, [role=\"menubar\"], [role=\"menu-bar\"], .menu, [role=\"menu\"], :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"], .menu, [role=\"menu\"]) > :is(li, hr, [role=\"menu-item\"]), :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"], .menu, [role=\"menu\"]) > li > :is(a, button, span), .alert-box, .alert-icon, .dialog-buttons, .alert-buttons, [role=\"tablist\"], .tabs, [role=\"tablist\"] > *, .tabs > *, .icon, .bevel, .placard, .image-well, .combo-box, .little-arrows, .chasing-arrows, .color-well, .list-view .name, .field-row, .field-row-stacked, .form, label:has(> :is(input[type=\"checkbox\"], input[type=\"radio\"])), .split-view, .browser, .shelf, .dock, .dock > *, .control-strip, .control-strip-modules, .control-strip-module-track, .control-strip-module, .nav-dialog, .nav-dialog > .window-pane, .nav-location, .nav-shortcuts, .nav-name, .nav-options, .standard-file, .sf-browse, .sf-side, .sf-disk, .sf-option, .sf-new-folder ), :where(dialog:not([open])):where(.window, .modal-dialog, .alert-box, .standard-dialog, .modal, .rounded-window) { display: none !important;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -6543,7 +6550,7 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ":where(button, .btn, .btn-default, .standard-button, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(:disabled, .disabled, [aria-disabled=\"true\"]):is(:active:where(:not([data-clio-off])), .active), :where(input[type=\"file\"]:not(:disabled))::file-selector-button:active { background: var(--clio-button-active-bg); box-shadow: var(--clio-button-active-shadow); border-image-source: var(--clio-button-frame-held); color: var(--clio-button-active-fg);",
+      "rule": ":where(button, .btn, .btn-default, .standard-button, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(:disabled, .disabled, [aria-disabled=\"true\"], :where(.disclosure)):is(:active:where(:not([data-clio-off])), .active), :where(input[type=\"file\"]:not(:disabled))::file-selector-button:active { background: var(--clio-button-active-bg); box-shadow: var(--clio-button-active-shadow); border-image-source: var(--clio-button-frame-held); color: var(--clio-button-active-fg);",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -6636,6 +6643,13 @@
       "change": "added",
       "rule": ":where(select)::picker-icon { content: \"\"; position: absolute; inset: -1px; box-sizing: border-box; padding: inherit; border: inherit; background: inherit; mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": "@media print { :where(select)::picker-icon { content: none;",
+      "reason": "Forced colours, print and touch adaptations",
       "changelog": "2.2.0"
     },
     {
@@ -6747,6 +6761,13 @@
       "file": "clio.css",
       "change": "added",
       "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"], .selected)) :where(.name) { background: var(--clio-list-view-selection-bg); box-shadow: -2px 0 var(--clio-list-view-selection-bg), 2px 0 var(--clio-list-view-selection-bg); color: var(--clio-list-view-selection-fg);",
+      "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"], .selected)) :where(.name a, td.sorted:not(:has(.name)) a) { color: inherit;",
       "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
       "changelog": "2.2.0"
     },
@@ -7047,7 +7068,7 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ":is([data-era=\"platinum\"], [data-era=\"drawingboard\"]) :is(button, .btn, .btn-default, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(.icon, [role=\"tab\"], [role^=\"menuitem\"], :where(.menu, .menu-bar, [role^=\"menu\"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :where(.placard[aria-disabled])):is(:disabled, .disabled, [aria-disabled=\"true\"]) { background: transparent; box-shadow: none; border-image: var(--clio-button-frame-disabled) var(--clio-button-frame-slice) fill / calc(var(--clio-button-frame-slice) * 1px) stretch;",
+      "rule": ":is([data-era=\"platinum\"], [data-era=\"drawingboard\"]) :is(button, .btn, .btn-default, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(.icon, [role=\"tab\"], [role^=\"menuitem\"], :where(.menu, .menu-bar, [role^=\"menu\"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :where(.placard[aria-disabled])):is(:disabled, .disabled, [aria-disabled=\"true\"]), :is([data-era=\"platinum\"], [data-era=\"drawingboard\"]) input[type=\"file\"]:disabled::file-selector-button { background: transparent; box-shadow: none; border-image: var(--clio-button-frame-disabled) var(--clio-button-frame-slice) fill / calc(var(--clio-button-frame-slice) * 1px) stretch;",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -7096,7 +7117,7 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ":is([data-era=\"platinum\"], [data-era=\"drawingboard\"]) select:disabled { border-color: #888888; background: var(--clio-art-p-dropdown-off) right 7px top var(--clio-popup-arrow-top) / 7px 10px no-repeat, linear-gradient(#aaaaaa, #aaaaaa) right 20px top 0 / 1px 100% no-repeat, #dddddd; background-clip: padding-box; box-shadow: none; color: #888888; opacity: 1; border-image-source: var(--clio-art-frame-p9-popup-disabled);",
+      "rule": ":is([data-era=\"platinum\"], [data-era=\"drawingboard\"]) select:where(:not([multiple], [size]:not([size=\"1\"]))):disabled { border-color: #888888; background: var(--clio-art-p-dropdown-off) right 7px top var(--clio-popup-arrow-top) / 7px 10px no-repeat, linear-gradient(#aaaaaa, #aaaaaa) right 20px top 0 / 1px 100% no-repeat, #dddddd; background-clip: padding-box; box-shadow: none; color: #888888; opacity: 1; border-image-source: var(--clio-art-frame-p9-popup-disabled);",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -7362,15 +7383,29 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": "[data-era=\"drawingboard\"] :is(.alert-box, .modal-dialog, dialog.modal):not(:modal) { position: relative;",
+      "rule": "[data-era=\"drawingboard\"] :is(.alert-box, .modal-dialog, dialog.modal):where(:not(:modal)) { position: relative;",
       "reason": "Closed or hidden windows and dialogs stay hidden; modal dialogs are centred by the browser",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.css",
       "change": "added",
-      "rule": "@media (min-height: 480px) { [data-era=\"drawingboard\"] :is(.window, .alert-box, .modal-dialog, dialog.modal):modal { overflow: visible;",
+      "rule": "@media (min-height: 480px) { [data-era=\"drawingboard\"] .window:modal { overflow: visible;",
       "reason": "Drawing Board's modal frame is not cut off",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": "@supports (top: anchor(top)) { [data-era=\"drawingboard\"] :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::before { position: fixed; inset: anchor(top, -1px) calc(anchor(right, -1px) - 7px) calc(anchor(bottom, -1px) - 8px) calc(anchor(left, -1px) - 1px); position-anchor: auto;",
+      "reason": "Forced colours, print and touch adaptations",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::after { position: fixed; inset: calc(anchor(top, -1px) - 10px) calc(anchor(right, -1px) - 11px) calc(anchor(bottom, -1px) - 18px) calc(anchor(left, -1px) - 8px); position-anchor: auto;",
+      "reason": "Closed or hidden windows and dialogs stay hidden; modal dialogs are centred by the browser",
       "changelog": "2.2.0"
     },
     {
@@ -7404,7 +7439,7 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": "[data-era=\"drawingboard\"] select:disabled { border-image: url(\"art/drawingboard/pens/popup-disabled-corners.png\") 5 / 5px stretch; border-color: transparent; background: var(--clio-art-db-popup-arrow-off) right 5px top var(--clio-popup-arrow-top) / 7px 9px no-repeat padding-box, var(--clio-art-db-popup-corner-off) right 19px bottom / 24px 24px no-repeat padding-box, url(\"art/drawingboard/pens/popup-disabled-left.png\") left 0 bottom 1px / 1px 16px repeat-y border-box, url(\"art/drawingboard/pens/popup-disabled-right.png\") right 0 bottom 1px / 1px 16px repeat-y border-box, url(\"art/drawingboard/pens/popup-disabled-top.png\") right 1px top 0 / 64px 1px repeat-x border-box, url(\"art/drawingboard/pens/popup-disabled-bottom.png\") right 1px bottom 0 / 64px 1px repeat-x border-box, #cec6b5; color: #8c8c8c;",
+      "rule": "[data-era=\"drawingboard\"] select:where(:not([multiple], [size]:not([size=\"1\"]))):disabled { border-image: url(\"art/drawingboard/pens/popup-disabled-corners.png\") 5 / 5px stretch; border-color: transparent; background: var(--clio-art-db-popup-arrow-off) right 5px top var(--clio-popup-arrow-top) / 7px 9px no-repeat padding-box, var(--clio-art-db-popup-corner-off) right 19px bottom / 24px 24px no-repeat padding-box, url(\"art/drawingboard/pens/popup-disabled-left.png\") left 0 bottom 1px / 1px 16px repeat-y border-box, url(\"art/drawingboard/pens/popup-disabled-right.png\") right 0 bottom 1px / 1px 16px repeat-y border-box, url(\"art/drawingboard/pens/popup-disabled-top.png\") right 1px top 0 / 64px 1px repeat-x border-box, url(\"art/drawingboard/pens/popup-disabled-bottom.png\") right 1px bottom 0 / 64px 1px repeat-x border-box, #cec6b5; color: #8c8c8c;",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -7586,15 +7621,15 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ".title-bar:has(> :is(.shade, .shade-box, .collapse)) > :is(.resize, .resize-box, .zoom)::after { right: -2px;",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(> :is(.shade, .shade-box, .collapse)) > :is(.resize, .resize-box, .zoom)::after { inset-inline-end: -2px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ".title-bar:has(> :is(.resize, .resize-box, .zoom)) > :is(.shade, .shade-box, .collapse)::after { left: -2px;",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(> :is(.resize, .resize-box, .zoom)) > :is(.shade, .shade-box, .collapse)::after { inset-inline-start: -2px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
@@ -7621,21 +7656,35 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ".disclosure::after { inset: -10px -4px -10px -14px;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: calc(50% - 13px); inset-inline: -2px -4px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ".little-arrows > .up::after { inset: -14px -14px 0 -2px;",
+      "rule": ".disclosure::after { inset-block: -2px; inset-inline: -14px -4px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ".little-arrows > .down::after { inset: 0 -14px -14px -2px;",
+      "rule": ".list-view .disclosure::after { inset-block: 0;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": ".little-arrows > .up::after { inset-block: -14px 0; inset-inline: -2px -14px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": ".little-arrows > .down::after { inset-block: 0 -14px; inset-inline: -2px -14px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -7656,7 +7705,7 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"], input[type=\"range\"], progress, .disclosure, option:checked), :where(.listbox > li, [role=\"option\"], [role=\"tab\"]):where([aria-selected=\"true\"], .selected), :where(summary, .menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::before, :where(.menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::after { -webkit-print-color-adjust: exact; print-color-adjust: exact;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"], input[type=\"range\"], progress, .disclosure, option:checked), :where(.listbox > li, [role=\"option\"], [role=\"tab\"]):where([aria-selected=\"true\"], .selected), :where(.list-view tr:is([aria-selected=\"true\"], .selected)) :where(.name), :where(.list-view tr:is([aria-selected=\"true\"], .selected):not(:has(.name)) > td.sorted), :where(summary, .menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::before, :where(.menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::after { -webkit-print-color-adjust: exact; print-color-adjust: exact;",
       "reason": "Print: controls keep their state on paper",
       "changelog": "2.2.0"
     },
@@ -7677,7 +7726,7 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": "@media (forced-colors: active) { :root, [data-era] { --clio-font-button: var(--clio-font-chrome); --clio-disabled: GrayText; --clio-disabled-dither: none; --clio-disabled-fill: currentcolor; --clio-popup-disabled-mask: none; --clio-selection-bg: Highlight; --clio-selection-fg: HighlightText; --clio-menu-title-active-bg: Highlight; --clio-menu-title-active-fg: HighlightText; --clio-menu-item-active-bg: Highlight; --clio-menu-item-active-fg: HighlightText; --clio-button-bg: ButtonFace; --clio-button-active-bg: Highlight; --clio-focus-outline: 2px solid Highlight;",
+      "rule": "@media (forced-colors: active) { :root, [data-era] { --clio-font-button: var(--clio-font-chrome); --clio-disabled: GrayText; --clio-disabled-dither: none; --clio-disabled-fill: currentcolor; --clio-popup-disabled-mask: none; --clio-selection-bg: Highlight; --clio-selection-fg: HighlightText; --clio-list-view-selection-bg: Highlight; --clio-list-view-selection-fg: HighlightText; --clio-menu-title-active-bg: Highlight; --clio-menu-title-active-fg: HighlightText; --clio-menu-item-active-bg: Highlight; --clio-menu-item-active-fg: HighlightText; --clio-button-bg: ButtonFace; --clio-button-active-bg: Highlight; --clio-focus-outline: 2px solid Highlight;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -7740,7 +7789,7 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ":is(button, .btn, .btn-default, input):is(:disabled, .disabled) { color: GrayText !important;",
+      "rule": ":is(button, .btn, .btn-default, input):is(:disabled, .disabled, [aria-disabled=\"true\"]) { color: GrayText !important;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -7754,7 +7803,7 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ":is([role=\"option\"], .listbox > li, [role=\"tab\"], .tabs > *):is([aria-selected=\"true\"], .selected, .active), .icon:is([aria-selected=\"true\"], [aria-pressed=\"true\"], .selected) > :is(figcaption, span, .icon-label), :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled)):is(:active, .active, [aria-pressed=\"true\"], [aria-expanded=\"true\"]), :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"]) > li.open > :is(button, a, span), :is(.menu, [role=\"menu\"]) > li:not(.disabled, [aria-disabled=\"true\"], .separator, [role=\"separator\"], :has(> :is(:disabled, [aria-disabled=\"true\"]))):is(:hover, :focus-within, .active) { --clio-mark: HighlightText; forced-color-adjust: none; background-color: Highlight !important; color: HighlightText !important;",
+      "rule": ":is([role=\"option\"], .listbox > li, [role=\"tab\"], .tabs > *):is([aria-selected=\"true\"], .selected, .active), .list-view tr:is([aria-selected=\"true\"], .selected) .name, .list-view tr:is([aria-selected=\"true\"], .selected):not(:has(.name)) > td.sorted, .icon:is([aria-selected=\"true\"], [aria-pressed=\"true\"], .selected) > :is(figcaption, span, .icon-label), :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled, [aria-disabled=\"true\"])):is(:active, .active, [aria-pressed=\"true\"], [aria-expanded=\"true\"]), :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"]) > li.open > :is(button, a, span), :is(.menu, [role=\"menu\"]) > li:not(.disabled, [aria-disabled=\"true\"], .separator, [role=\"separator\"], :has(> :is(:disabled, [aria-disabled=\"true\"]))):is(:hover, :focus-within, .active) { --clio-mark: HighlightText; forced-color-adjust: none; background-color: Highlight !important; color: HighlightText !important;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -8335,7 +8384,14 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ":where([hidden]:not([hidden=\"until-found\"])), :where(dialog:not([open])):where(.window, .modal-dialog, .alert-box, .standard-dialog, .modal, .rounded-window) { display: none !important;",
+      "rule": ":where(button, .btn, .btn-default, .standard-button, .disclosure, input, select, textarea, label, summary)[hidden]:where(:not([hidden=\"until-found\"])) { display: none;",
+      "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":where([hidden]:not([hidden=\"until-found\"])):where( .window, .title-bar, .inactive-title-bar, .title-bar > :is(button, .shade, .shade-box, .collapse), .details-bar, .status-bar, .miniwindow, .rounded-window, .rounded-title, .menu-bar, [role=\"menubar\"], [role=\"menu-bar\"], .menu, [role=\"menu\"], :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"], .menu, [role=\"menu\"]) > :is(li, hr, [role=\"menu-item\"]), :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"], .menu, [role=\"menu\"]) > li > :is(a, button, span), .alert-box, .alert-icon, .dialog-buttons, .alert-buttons, [role=\"tablist\"], .tabs, [role=\"tablist\"] > *, .tabs > *, .icon, .bevel, .placard, .image-well, .combo-box, .little-arrows, .chasing-arrows, .color-well, .list-view .name, .field-row, .field-row-stacked, .form, label:has(> :is(input[type=\"checkbox\"], input[type=\"radio\"])), .split-view, .browser, .shelf, .dock, .dock > *, .control-strip, .control-strip-modules, .control-strip-module-track, .control-strip-module, .nav-dialog, .nav-dialog > .window-pane, .nav-location, .nav-shortcuts, .nav-name, .nav-options, .standard-file, .sf-browse, .sf-side, .sf-disk, .sf-option, .sf-new-folder ), :where(dialog:not([open])):where(.window, .modal-dialog, .alert-box, .standard-dialog, .modal, .rounded-window) { display: none !important;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -8454,7 +8510,7 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ":where(button, .btn, .btn-default, .standard-button, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(:disabled, .disabled, [aria-disabled=\"true\"]):is(:active:where(:not([data-clio-off])), .active), :where(input[type=\"file\"]:not(:disabled))::file-selector-button:active { background: var(--clio-button-active-bg); box-shadow: var(--clio-button-active-shadow); border-image-source: var(--clio-button-frame-held); color: var(--clio-button-active-fg);",
+      "rule": ":where(button, .btn, .btn-default, .standard-button, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(:disabled, .disabled, [aria-disabled=\"true\"], :where(.disclosure)):is(:active:where(:not([data-clio-off])), .active), :where(input[type=\"file\"]:not(:disabled))::file-selector-button:active { background: var(--clio-button-active-bg); box-shadow: var(--clio-button-active-shadow); border-image-source: var(--clio-button-frame-held); color: var(--clio-button-active-fg);",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -8547,6 +8603,13 @@
       "change": "added",
       "rule": ":where(select)::picker-icon { content: \"\"; position: absolute; inset: -1px; box-sizing: border-box; padding: inherit; border: inherit; background: inherit; mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": "@media print { :where(select)::picker-icon { content: none;",
+      "reason": "Forced colours, print and touch adaptations",
       "changelog": "2.2.0"
     },
     {
@@ -8658,6 +8721,13 @@
       "file": "clio.drawingboard.css",
       "change": "added",
       "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"], .selected)) :where(.name) { background: var(--clio-list-view-selection-bg); box-shadow: -2px 0 var(--clio-list-view-selection-bg), 2px 0 var(--clio-list-view-selection-bg); color: var(--clio-list-view-selection-fg);",
+      "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"], .selected)) :where(.name a, td.sorted:not(:has(.name)) a) { color: inherit;",
       "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
       "changelog": "2.2.0"
     },
@@ -8944,7 +9014,7 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ":root :is(button, .btn, .btn-default, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(.icon, [role=\"tab\"], [role^=\"menuitem\"], :where(.menu, .menu-bar, [role^=\"menu\"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :where(.placard[aria-disabled])):is(:disabled, .disabled, [aria-disabled=\"true\"]) { background: transparent; box-shadow: none; border-image: var(--clio-button-frame-disabled) var(--clio-button-frame-slice) fill / calc(var(--clio-button-frame-slice) * 1px) stretch;",
+      "rule": ":root :is(button, .btn, .btn-default, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(.icon, [role=\"tab\"], [role^=\"menuitem\"], :where(.menu, .menu-bar, [role^=\"menu\"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :where(.placard[aria-disabled])):is(:disabled, .disabled, [aria-disabled=\"true\"]), :root input[type=\"file\"]:disabled::file-selector-button { background: transparent; box-shadow: none; border-image: var(--clio-button-frame-disabled) var(--clio-button-frame-slice) fill / calc(var(--clio-button-frame-slice) * 1px) stretch;",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -8993,7 +9063,7 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ":root select:disabled { border-color: #888888; background: var(--clio-art-p-dropdown-off) right 7px top var(--clio-popup-arrow-top) / 7px 10px no-repeat, linear-gradient(#aaaaaa, #aaaaaa) right 20px top 0 / 1px 100% no-repeat, #dddddd; background-clip: padding-box; box-shadow: none; color: #888888; opacity: 1; border-image-source: var(--clio-art-frame-p9-popup-disabled);",
+      "rule": ":root select:where(:not([multiple], [size]:not([size=\"1\"]))):disabled { border-color: #888888; background: var(--clio-art-p-dropdown-off) right 7px top var(--clio-popup-arrow-top) / 7px 10px no-repeat, linear-gradient(#aaaaaa, #aaaaaa) right 20px top 0 / 1px 100% no-repeat, #dddddd; background-clip: padding-box; box-shadow: none; color: #888888; opacity: 1; border-image-source: var(--clio-art-frame-p9-popup-disabled);",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -9161,15 +9231,29 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ":root :is(.alert-box, .modal-dialog, dialog.modal):not(:modal) { position: relative;",
+      "rule": ":root :is(.alert-box, .modal-dialog, dialog.modal):where(:not(:modal)) { position: relative;",
       "reason": "Closed or hidden windows and dialogs stay hidden; modal dialogs are centred by the browser",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": "@media (min-height: 480px) { :root :is(.window, .alert-box, .modal-dialog, dialog.modal):modal { overflow: visible;",
+      "rule": "@media (min-height: 480px) { :root .window:modal { overflow: visible;",
       "reason": "Drawing Board's modal frame is not cut off",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": "@supports (top: anchor(top)) { :root :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::before { position: fixed; inset: anchor(top, -1px) calc(anchor(right, -1px) - 7px) calc(anchor(bottom, -1px) - 8px) calc(anchor(left, -1px) - 1px); position-anchor: auto;",
+      "reason": "Forced colours, print and touch adaptations",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":root :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::after { position: fixed; inset: calc(anchor(top, -1px) - 10px) calc(anchor(right, -1px) - 11px) calc(anchor(bottom, -1px) - 18px) calc(anchor(left, -1px) - 8px); position-anchor: auto;",
+      "reason": "Closed or hidden windows and dialogs stay hidden; modal dialogs are centred by the browser",
       "changelog": "2.2.0"
     },
     {
@@ -9203,7 +9287,7 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ":root select:disabled { border-image: url(\"art/drawingboard/pens/popup-disabled-corners.png\") 5 / 5px stretch; border-color: transparent; background: var(--clio-art-db-popup-arrow-off) right 5px top var(--clio-popup-arrow-top) / 7px 9px no-repeat padding-box, var(--clio-art-db-popup-corner-off) right 19px bottom / 24px 24px no-repeat padding-box, url(\"art/drawingboard/pens/popup-disabled-left.png\") left 0 bottom 1px / 1px 16px repeat-y border-box, url(\"art/drawingboard/pens/popup-disabled-right.png\") right 0 bottom 1px / 1px 16px repeat-y border-box, url(\"art/drawingboard/pens/popup-disabled-top.png\") right 1px top 0 / 64px 1px repeat-x border-box, url(\"art/drawingboard/pens/popup-disabled-bottom.png\") right 1px bottom 0 / 64px 1px repeat-x border-box, #cec6b5; color: #8c8c8c;",
+      "rule": ":root select:where(:not([multiple], [size]:not([size=\"1\"]))):disabled { border-image: url(\"art/drawingboard/pens/popup-disabled-corners.png\") 5 / 5px stretch; border-color: transparent; background: var(--clio-art-db-popup-arrow-off) right 5px top var(--clio-popup-arrow-top) / 7px 9px no-repeat padding-box, var(--clio-art-db-popup-corner-off) right 19px bottom / 24px 24px no-repeat padding-box, url(\"art/drawingboard/pens/popup-disabled-left.png\") left 0 bottom 1px / 1px 16px repeat-y border-box, url(\"art/drawingboard/pens/popup-disabled-right.png\") right 0 bottom 1px / 1px 16px repeat-y border-box, url(\"art/drawingboard/pens/popup-disabled-top.png\") right 1px top 0 / 64px 1px repeat-x border-box, url(\"art/drawingboard/pens/popup-disabled-bottom.png\") right 1px bottom 0 / 64px 1px repeat-x border-box, #cec6b5; color: #8c8c8c;",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -9385,15 +9469,15 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ".title-bar:has(> :is(.shade, .shade-box, .collapse)) > :is(.resize, .resize-box, .zoom)::after { right: -2px;",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(> :is(.shade, .shade-box, .collapse)) > :is(.resize, .resize-box, .zoom)::after { inset-inline-end: -2px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ".title-bar:has(> :is(.resize, .resize-box, .zoom)) > :is(.shade, .shade-box, .collapse)::after { left: -2px;",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(> :is(.resize, .resize-box, .zoom)) > :is(.shade, .shade-box, .collapse)::after { inset-inline-start: -2px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
@@ -9420,21 +9504,35 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ".disclosure::after { inset: -10px -4px -10px -14px;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: calc(50% - 13px); inset-inline: -2px -4px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ".little-arrows > .up::after { inset: -14px -14px 0 -2px;",
+      "rule": ".disclosure::after { inset-block: -2px; inset-inline: -14px -4px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ".little-arrows > .down::after { inset: 0 -14px -14px -2px;",
+      "rule": ".list-view .disclosure::after { inset-block: 0;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ".little-arrows > .up::after { inset-block: -14px 0; inset-inline: -2px -14px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ".little-arrows > .down::after { inset-block: 0 -14px; inset-inline: -2px -14px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -9455,7 +9553,7 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"], input[type=\"range\"], progress, .disclosure, option:checked), :where(.listbox > li, [role=\"option\"], [role=\"tab\"]):where([aria-selected=\"true\"], .selected), :where(summary, .menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::before, :where(.menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::after { -webkit-print-color-adjust: exact; print-color-adjust: exact;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"], input[type=\"range\"], progress, .disclosure, option:checked), :where(.listbox > li, [role=\"option\"], [role=\"tab\"]):where([aria-selected=\"true\"], .selected), :where(.list-view tr:is([aria-selected=\"true\"], .selected)) :where(.name), :where(.list-view tr:is([aria-selected=\"true\"], .selected):not(:has(.name)) > td.sorted), :where(summary, .menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::before, :where(.menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::after { -webkit-print-color-adjust: exact; print-color-adjust: exact;",
       "reason": "Print: controls keep their state on paper",
       "changelog": "2.2.0"
     },
@@ -9469,7 +9567,7 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": "@media (forced-colors: active) { :root, [data-era] { --clio-font-button: var(--clio-font-chrome); --clio-disabled: GrayText; --clio-disabled-dither: none; --clio-disabled-fill: currentcolor; --clio-popup-disabled-mask: none; --clio-selection-bg: Highlight; --clio-selection-fg: HighlightText; --clio-menu-title-active-bg: Highlight; --clio-menu-title-active-fg: HighlightText; --clio-menu-item-active-bg: Highlight; --clio-menu-item-active-fg: HighlightText; --clio-button-bg: ButtonFace; --clio-button-active-bg: Highlight; --clio-focus-outline: 2px solid Highlight;",
+      "rule": "@media (forced-colors: active) { :root, [data-era] { --clio-font-button: var(--clio-font-chrome); --clio-disabled: GrayText; --clio-disabled-dither: none; --clio-disabled-fill: currentcolor; --clio-popup-disabled-mask: none; --clio-selection-bg: Highlight; --clio-selection-fg: HighlightText; --clio-list-view-selection-bg: Highlight; --clio-list-view-selection-fg: HighlightText; --clio-menu-title-active-bg: Highlight; --clio-menu-title-active-fg: HighlightText; --clio-menu-item-active-bg: Highlight; --clio-menu-item-active-fg: HighlightText; --clio-button-bg: ButtonFace; --clio-button-active-bg: Highlight; --clio-focus-outline: 2px solid Highlight;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -9532,7 +9630,7 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ":is(button, .btn, .btn-default, input):is(:disabled, .disabled) { color: GrayText !important;",
+      "rule": ":is(button, .btn, .btn-default, input):is(:disabled, .disabled, [aria-disabled=\"true\"]) { color: GrayText !important;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -9546,7 +9644,7 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ":is([role=\"option\"], .listbox > li, [role=\"tab\"], .tabs > *):is([aria-selected=\"true\"], .selected, .active), .icon:is([aria-selected=\"true\"], [aria-pressed=\"true\"], .selected) > :is(figcaption, span, .icon-label), :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled)):is(:active, .active, [aria-pressed=\"true\"], [aria-expanded=\"true\"]), :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"]) > li.open > :is(button, a, span), :is(.menu, [role=\"menu\"]) > li:not(.disabled, [aria-disabled=\"true\"], .separator, [role=\"separator\"], :has(> :is(:disabled, [aria-disabled=\"true\"]))):is(:hover, :focus-within, .active) { --clio-mark: HighlightText; forced-color-adjust: none; background-color: Highlight !important; color: HighlightText !important;",
+      "rule": ":is([role=\"option\"], .listbox > li, [role=\"tab\"], .tabs > *):is([aria-selected=\"true\"], .selected, .active), .list-view tr:is([aria-selected=\"true\"], .selected) .name, .list-view tr:is([aria-selected=\"true\"], .selected):not(:has(.name)) > td.sorted, .icon:is([aria-selected=\"true\"], [aria-pressed=\"true\"], .selected) > :is(figcaption, span, .icon-label), :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled, [aria-disabled=\"true\"])):is(:active, .active, [aria-pressed=\"true\"], [aria-expanded=\"true\"]), :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"]) > li.open > :is(button, a, span), :is(.menu, [role=\"menu\"]) > li:not(.disabled, [aria-disabled=\"true\"], .separator, [role=\"separator\"], :has(> :is(:disabled, [aria-disabled=\"true\"]))):is(:hover, :focus-within, .active) { --clio-mark: HighlightText; forced-color-adjust: none; background-color: Highlight !important; color: HighlightText !important;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -10127,7 +10225,14 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ":where([hidden]:not([hidden=\"until-found\"])),:where(dialog:not([open])):where(.window,.modal-dialog,.alert-box,.standard-dialog,.modal,.rounded-window){display:none !important",
+      "rule": ":where(button,.btn,.btn-default,.standard-button,.disclosure,input,select,textarea,label,summary)[hidden]:where(:not([hidden=\"until-found\"])){display:none",
+      "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":where([hidden]:not([hidden=\"until-found\"])):where( .window,.title-bar,.inactive-title-bar,.title-bar>:is(button,.shade,.shade-box,.collapse),.details-bar,.status-bar,.miniwindow,.rounded-window,.rounded-title,.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"],.menu,[role=\"menu\"],:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"],.menu,[role=\"menu\"])>:is(li,hr,[role=\"menu-item\"]),:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"],.menu,[role=\"menu\"])>li>:is(a,button,span),.alert-box,.alert-icon,.dialog-buttons,.alert-buttons,[role=\"tablist\"],.tabs,[role=\"tablist\"]>*,.tabs>*,.icon,.bevel,.placard,.image-well,.combo-box,.little-arrows,.chasing-arrows,.color-well,.list-view .name,.field-row,.field-row-stacked,.form,label:has(>:is(input[type=\"checkbox\"],input[type=\"radio\"])),.split-view,.browser,.shelf,.dock,.dock>*,.control-strip,.control-strip-modules,.control-strip-module-track,.control-strip-module,.nav-dialog,.nav-dialog>.window-pane,.nav-location,.nav-shortcuts,.nav-name,.nav-options,.standard-file,.sf-browse,.sf-side,.sf-disk,.sf-option,.sf-new-folder ),:where(dialog:not([open])):where(.window,.modal-dialog,.alert-box,.standard-dialog,.modal,.rounded-window){display:none !important",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -10246,7 +10351,7 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ":where(button,.btn,.btn-default,.standard-button,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(:disabled,.disabled,[aria-disabled=\"true\"]):is(:active:where(:not([data-clio-off])),.active),:where(input[type=\"file\"]:not(:disabled))::file-selector-button:active{background:var(--clio-button-active-bg);box-shadow:var(--clio-button-active-shadow);border-image-source:var(--clio-button-frame-held);color:var(--clio-button-active-fg)",
+      "rule": ":where(button,.btn,.btn-default,.standard-button,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(:disabled,.disabled,[aria-disabled=\"true\"],:where(.disclosure)):is(:active:where(:not([data-clio-off])),.active),:where(input[type=\"file\"]:not(:disabled))::file-selector-button:active{background:var(--clio-button-active-bg);box-shadow:var(--clio-button-active-shadow);border-image-source:var(--clio-button-frame-held);color:var(--clio-button-active-fg)",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -10339,6 +10444,13 @@
       "change": "added",
       "rule": ":where(select)::picker-icon{content:\"\";position:absolute;inset:-1px;box-sizing:border-box;padding:inherit;border:inherit;background:inherit;mask:linear-gradient(#000 0 0) exclude,linear-gradient(#000 0 0) content-box",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": "@media print{:where(select)::picker-icon{content:none",
+      "reason": "Forced colours, print and touch adaptations",
       "changelog": "2.2.0"
     },
     {
@@ -10450,6 +10562,13 @@
       "file": "clio.drawingboard.min.css",
       "change": "added",
       "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"],.selected)) :where(.name){background:var(--clio-list-view-selection-bg);box-shadow:-2px 0 var(--clio-list-view-selection-bg),2px 0 var(--clio-list-view-selection-bg);color:var(--clio-list-view-selection-fg)",
+      "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"],.selected)) :where(.name a,td.sorted:not(:has(.name)) a){color:inherit",
       "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
       "changelog": "2.2.0"
     },
@@ -10736,7 +10855,7 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ":root :is(button,.btn,.btn-default,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(.icon,[role=\"tab\"],[role^=\"menuitem\"],:where(.menu,.menu-bar,[role^=\"menu\"])>li>*,.title-bar>*,.rounded-title>*,.control-strip *,.disclosure,.little-arrows>*,.help-button,:where(.placard[aria-disabled])):is(:disabled,.disabled,[aria-disabled=\"true\"]){background:transparent;box-shadow:none;border-image:var(--clio-button-frame-disabled) var(--clio-button-frame-slice) fill / calc(var(--clio-button-frame-slice) * 1px) stretch",
+      "rule": ":root :is(button,.btn,.btn-default,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(.icon,[role=\"tab\"],[role^=\"menuitem\"],:where(.menu,.menu-bar,[role^=\"menu\"])>li>*,.title-bar>*,.rounded-title>*,.control-strip *,.disclosure,.little-arrows>*,.help-button,:where(.placard[aria-disabled])):is(:disabled,.disabled,[aria-disabled=\"true\"]),:root input[type=\"file\"]:disabled::file-selector-button{background:transparent;box-shadow:none;border-image:var(--clio-button-frame-disabled) var(--clio-button-frame-slice) fill / calc(var(--clio-button-frame-slice) * 1px) stretch",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -10785,7 +10904,7 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ":root select:disabled{border-color:#888;background:var(--clio-art-p-dropdown-off) right 7px top var(--clio-popup-arrow-top) / 7px 10px no-repeat,linear-gradient(#aaa,#aaa) right 20px top 0 / 1px 100% no-repeat,#ddd;background-clip:padding-box;box-shadow:none;color:#888;opacity:1;border-image-source:var(--clio-art-frame-p9-popup-disabled)",
+      "rule": ":root select:where(:not([multiple],[size]:not([size=\"1\"]))):disabled{border-color:#888;background:var(--clio-art-p-dropdown-off) right 7px top var(--clio-popup-arrow-top) / 7px 10px no-repeat,linear-gradient(#aaa,#aaa) right 20px top 0 / 1px 100% no-repeat,#ddd;background-clip:padding-box;box-shadow:none;color:#888;opacity:1;border-image-source:var(--clio-art-frame-p9-popup-disabled)",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -10953,15 +11072,29 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ":root :is(.alert-box,.modal-dialog,dialog.modal):not(:modal){position:relative",
+      "rule": ":root :is(.alert-box,.modal-dialog,dialog.modal):where(:not(:modal)){position:relative",
       "reason": "Closed or hidden windows and dialogs stay hidden; modal dialogs are centred by the browser",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": "@media (min-height: 480px){:root :is(.window,.alert-box,.modal-dialog,dialog.modal):modal{overflow:visible",
+      "rule": "@media (min-height: 480px){:root .window:modal{overflow:visible",
       "reason": "Drawing Board's modal frame is not cut off",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": "@supports (top: anchor(top)){:root :is(.alert-box,.modal-dialog,dialog.modal):modal:where(:not(.window))::before{position:fixed;inset:anchor(top,-1px) calc(anchor(right,-1px) - 7px) calc(anchor(bottom,-1px) - 8px) calc(anchor(left,-1px) - 1px);position-anchor:auto",
+      "reason": "Forced colours, print and touch adaptations",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":root :is(.alert-box,.modal-dialog,dialog.modal):modal:where(:not(.window))::after{position:fixed;inset:calc(anchor(top,-1px) - 10px) calc(anchor(right,-1px) - 11px) calc(anchor(bottom,-1px) - 18px) calc(anchor(left,-1px) - 8px);position-anchor:auto",
+      "reason": "Closed or hidden windows and dialogs stay hidden; modal dialogs are centred by the browser",
       "changelog": "2.2.0"
     },
     {
@@ -10995,7 +11128,7 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ":root select:disabled{border-image:url(\"art/drawingboard/pens/popup-disabled-corners.png\") 5 / 5px stretch;border-color:transparent;background:var(--clio-art-db-popup-arrow-off) right 5px top var(--clio-popup-arrow-top) / 7px 9px no-repeat padding-box,var(--clio-art-db-popup-corner-off) right 19px bottom / 24px 24px no-repeat padding-box,url(\"art/drawingboard/pens/popup-disabled-left.png\") left 0 bottom 1px / 1px 16px repeat-y border-box,url(\"art/drawingboard/pens/popup-disabled-right.png\") right 0 bottom 1px / 1px 16px repeat-y border-box,url(\"art/drawingboard/pens/popup-disabled-top.png\") right 1px top 0 / 64px 1px repeat-x border-box,url(\"art/drawingboard/pens/popup-disabled-bottom.png\") right 1px bottom 0 / 64px 1px repeat-x border-box,#cec6b5;color:#8c8c8c",
+      "rule": ":root select:where(:not([multiple],[size]:not([size=\"1\"]))):disabled{border-image:url(\"art/drawingboard/pens/popup-disabled-corners.png\") 5 / 5px stretch;border-color:transparent;background:var(--clio-art-db-popup-arrow-off) right 5px top var(--clio-popup-arrow-top) / 7px 9px no-repeat padding-box,var(--clio-art-db-popup-corner-off) right 19px bottom / 24px 24px no-repeat padding-box,url(\"art/drawingboard/pens/popup-disabled-left.png\") left 0 bottom 1px / 1px 16px repeat-y border-box,url(\"art/drawingboard/pens/popup-disabled-right.png\") right 0 bottom 1px / 1px 16px repeat-y border-box,url(\"art/drawingboard/pens/popup-disabled-top.png\") right 1px top 0 / 64px 1px repeat-x border-box,url(\"art/drawingboard/pens/popup-disabled-bottom.png\") right 1px bottom 0 / 64px 1px repeat-x border-box,#cec6b5;color:#8c8c8c",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -11177,15 +11310,15 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ".title-bar:has(>:is(.shade,.shade-box,.collapse))>:is(.resize,.resize-box,.zoom)::after{right:-2px",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(>:is(.shade,.shade-box,.collapse))>:is(.resize,.resize-box,.zoom)::after{inset-inline-end:-2px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ".title-bar:has(>:is(.resize,.resize-box,.zoom))>:is(.shade,.shade-box,.collapse)::after{left:-2px",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(>:is(.resize,.resize-box,.zoom))>:is(.shade,.shade-box,.collapse)::after{inset-inline-start:-2px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
@@ -11212,21 +11345,35 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ".disclosure::after{inset:-10px -4px -10px -14px",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:calc(50% - 13px);inset-inline:-2px -4px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ".little-arrows>.up::after{inset:-14px -14px 0 -2px",
+      "rule": ".disclosure::after{inset-block:-2px;inset-inline:-14px -4px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ".little-arrows>.down::after{inset:0 -14px -14px -2px",
+      "rule": ".list-view .disclosure::after{inset-block:0",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ".little-arrows>.up::after{inset-block:-14px 0;inset-inline:-2px -14px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ".little-arrows>.down::after{inset-block:0 -14px;inset-inline:-2px -14px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -11247,7 +11394,7 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"],input[type=\"range\"],progress,.disclosure,option:checked),:where(.listbox>li,[role=\"option\"],[role=\"tab\"]):where([aria-selected=\"true\"],.selected),:where(summary,.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::before,:where(.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::after{-webkit-print-color-adjust:exact;print-color-adjust:exact",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"],input[type=\"range\"],progress,.disclosure,option:checked),:where(.listbox>li,[role=\"option\"],[role=\"tab\"]):where([aria-selected=\"true\"],.selected),:where(.list-view tr:is([aria-selected=\"true\"],.selected)) :where(.name),:where(.list-view tr:is([aria-selected=\"true\"],.selected):not(:has(.name))>td.sorted),:where(summary,.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::before,:where(.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::after{-webkit-print-color-adjust:exact;print-color-adjust:exact",
       "reason": "Print: controls keep their state on paper",
       "changelog": "2.2.0"
     },
@@ -11261,7 +11408,7 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": "@media (forced-colors: active){:root,[data-era]{--clio-font-button:var(--clio-font-chrome);--clio-disabled:GrayText;--clio-disabled-dither:none;--clio-disabled-fill:currentcolor;--clio-popup-disabled-mask:none;--clio-selection-bg:Highlight;--clio-selection-fg:HighlightText;--clio-menu-title-active-bg:Highlight;--clio-menu-title-active-fg:HighlightText;--clio-menu-item-active-bg:Highlight;--clio-menu-item-active-fg:HighlightText;--clio-button-bg:ButtonFace;--clio-button-active-bg:Highlight;--clio-focus-outline:2px solid Highlight",
+      "rule": "@media (forced-colors: active){:root,[data-era]{--clio-font-button:var(--clio-font-chrome);--clio-disabled:GrayText;--clio-disabled-dither:none;--clio-disabled-fill:currentcolor;--clio-popup-disabled-mask:none;--clio-selection-bg:Highlight;--clio-selection-fg:HighlightText;--clio-list-view-selection-bg:Highlight;--clio-list-view-selection-fg:HighlightText;--clio-menu-title-active-bg:Highlight;--clio-menu-title-active-fg:HighlightText;--clio-menu-item-active-bg:Highlight;--clio-menu-item-active-fg:HighlightText;--clio-button-bg:ButtonFace;--clio-button-active-bg:Highlight;--clio-focus-outline:2px solid Highlight",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -11324,7 +11471,7 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ":is(button,.btn,.btn-default,input):is(:disabled,.disabled){color:GrayText !important",
+      "rule": ":is(button,.btn,.btn-default,input):is(:disabled,.disabled,[aria-disabled=\"true\"]){color:GrayText !important",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -11338,7 +11485,7 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ":is([role=\"option\"],.listbox>li,[role=\"tab\"],.tabs>*):is([aria-selected=\"true\"],.selected,.active),.icon:is([aria-selected=\"true\"],[aria-pressed=\"true\"],.selected)>:is(figcaption,span,.icon-label),:is(button,.btn,.btn-default):where(:not(.icon,.title-bar>*,.rounded-title>*,:disabled)):is(:active,.active,[aria-pressed=\"true\"],[aria-expanded=\"true\"]),:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"])>li.open>:is(button,a,span),:is(.menu,[role=\"menu\"])>li:not(.disabled,[aria-disabled=\"true\"],.separator,[role=\"separator\"],:has(>:is(:disabled,[aria-disabled=\"true\"]))):is(:hover,:focus-within,.active){--clio-mark:HighlightText;forced-color-adjust:none;background-color:Highlight !important;color:HighlightText !important",
+      "rule": ":is([role=\"option\"],.listbox>li,[role=\"tab\"],.tabs>*):is([aria-selected=\"true\"],.selected,.active),.list-view tr:is([aria-selected=\"true\"],.selected) .name,.list-view tr:is([aria-selected=\"true\"],.selected):not(:has(.name))>td.sorted,.icon:is([aria-selected=\"true\"],[aria-pressed=\"true\"],.selected)>:is(figcaption,span,.icon-label),:is(button,.btn,.btn-default):where(:not(.icon,.title-bar>*,.rounded-title>*,:disabled,[aria-disabled=\"true\"])):is(:active,.active,[aria-pressed=\"true\"],[aria-expanded=\"true\"]),:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"])>li.open>:is(button,a,span),:is(.menu,[role=\"menu\"])>li:not(.disabled,[aria-disabled=\"true\"],.separator,[role=\"separator\"],:has(>:is(:disabled,[aria-disabled=\"true\"]))):is(:hover,:focus-within,.active){--clio-mark:HighlightText;forced-color-adjust:none;background-color:Highlight !important;color:HighlightText !important",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -11982,7 +12129,14 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ":where([hidden]:not([hidden=\"until-found\"])),:where(dialog:not([open])):where(.window,.modal-dialog,.alert-box,.standard-dialog,.modal,.rounded-window){display:none !important",
+      "rule": ":where(button,.btn,.btn-default,.standard-button,.disclosure,input,select,textarea,label,summary)[hidden]:where(:not([hidden=\"until-found\"])){display:none",
+      "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": ":where([hidden]:not([hidden=\"until-found\"])):where( .window,.title-bar,.inactive-title-bar,.title-bar>:is(button,.shade,.shade-box,.collapse),.details-bar,.status-bar,.miniwindow,.rounded-window,.rounded-title,.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"],.menu,[role=\"menu\"],:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"],.menu,[role=\"menu\"])>:is(li,hr,[role=\"menu-item\"]),:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"],.menu,[role=\"menu\"])>li>:is(a,button,span),.alert-box,.alert-icon,.dialog-buttons,.alert-buttons,[role=\"tablist\"],.tabs,[role=\"tablist\"]>*,.tabs>*,.icon,.bevel,.placard,.image-well,.combo-box,.little-arrows,.chasing-arrows,.color-well,.list-view .name,.field-row,.field-row-stacked,.form,label:has(>:is(input[type=\"checkbox\"],input[type=\"radio\"])),.split-view,.browser,.shelf,.dock,.dock>*,.control-strip,.control-strip-modules,.control-strip-module-track,.control-strip-module,.nav-dialog,.nav-dialog>.window-pane,.nav-location,.nav-shortcuts,.nav-name,.nav-options,.standard-file,.sf-browse,.sf-side,.sf-disk,.sf-option,.sf-new-folder ),:where(dialog:not([open])):where(.window,.modal-dialog,.alert-box,.standard-dialog,.modal,.rounded-window){display:none !important",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -12101,7 +12255,7 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ":where(button,.btn,.btn-default,.standard-button,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(:disabled,.disabled,[aria-disabled=\"true\"]):is(:active:where(:not([data-clio-off])),.active),:where(input[type=\"file\"]:not(:disabled))::file-selector-button:active{background:var(--clio-button-active-bg);box-shadow:var(--clio-button-active-shadow);border-image-source:var(--clio-button-frame-held);color:var(--clio-button-active-fg)",
+      "rule": ":where(button,.btn,.btn-default,.standard-button,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(:disabled,.disabled,[aria-disabled=\"true\"],:where(.disclosure)):is(:active:where(:not([data-clio-off])),.active),:where(input[type=\"file\"]:not(:disabled))::file-selector-button:active{background:var(--clio-button-active-bg);box-shadow:var(--clio-button-active-shadow);border-image-source:var(--clio-button-frame-held);color:var(--clio-button-active-fg)",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -12194,6 +12348,13 @@
       "change": "added",
       "rule": ":where(select)::picker-icon{content:\"\";position:absolute;inset:-1px;box-sizing:border-box;padding:inherit;border:inherit;background:inherit;mask:linear-gradient(#000 0 0) exclude,linear-gradient(#000 0 0) content-box",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": "@media print{:where(select)::picker-icon{content:none",
+      "reason": "Forced colours, print and touch adaptations",
       "changelog": "2.2.0"
     },
     {
@@ -12305,6 +12466,13 @@
       "file": "clio.min.css",
       "change": "added",
       "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"],.selected)) :where(.name){background:var(--clio-list-view-selection-bg);box-shadow:-2px 0 var(--clio-list-view-selection-bg),2px 0 var(--clio-list-view-selection-bg);color:var(--clio-list-view-selection-fg)",
+      "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"],.selected)) :where(.name a,td.sorted:not(:has(.name)) a){color:inherit",
       "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
       "changelog": "2.2.0"
     },
@@ -12605,7 +12773,7 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ":is([data-era=\"platinum\"],[data-era=\"drawingboard\"]) :is(button,.btn,.btn-default,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(.icon,[role=\"tab\"],[role^=\"menuitem\"],:where(.menu,.menu-bar,[role^=\"menu\"])>li>*,.title-bar>*,.rounded-title>*,.control-strip *,.disclosure,.little-arrows>*,.help-button,:where(.placard[aria-disabled])):is(:disabled,.disabled,[aria-disabled=\"true\"]){background:transparent;box-shadow:none;border-image:var(--clio-button-frame-disabled) var(--clio-button-frame-slice) fill / calc(var(--clio-button-frame-slice) * 1px) stretch",
+      "rule": ":is([data-era=\"platinum\"],[data-era=\"drawingboard\"]) :is(button,.btn,.btn-default,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(.icon,[role=\"tab\"],[role^=\"menuitem\"],:where(.menu,.menu-bar,[role^=\"menu\"])>li>*,.title-bar>*,.rounded-title>*,.control-strip *,.disclosure,.little-arrows>*,.help-button,:where(.placard[aria-disabled])):is(:disabled,.disabled,[aria-disabled=\"true\"]),:is([data-era=\"platinum\"],[data-era=\"drawingboard\"]) input[type=\"file\"]:disabled::file-selector-button{background:transparent;box-shadow:none;border-image:var(--clio-button-frame-disabled) var(--clio-button-frame-slice) fill / calc(var(--clio-button-frame-slice) * 1px) stretch",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -12654,7 +12822,7 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ":is([data-era=\"platinum\"],[data-era=\"drawingboard\"]) select:disabled{border-color:#888;background:var(--clio-art-p-dropdown-off) right 7px top var(--clio-popup-arrow-top) / 7px 10px no-repeat,linear-gradient(#aaa,#aaa) right 20px top 0 / 1px 100% no-repeat,#ddd;background-clip:padding-box;box-shadow:none;color:#888;opacity:1;border-image-source:var(--clio-art-frame-p9-popup-disabled)",
+      "rule": ":is([data-era=\"platinum\"],[data-era=\"drawingboard\"]) select:where(:not([multiple],[size]:not([size=\"1\"]))):disabled{border-color:#888;background:var(--clio-art-p-dropdown-off) right 7px top var(--clio-popup-arrow-top) / 7px 10px no-repeat,linear-gradient(#aaa,#aaa) right 20px top 0 / 1px 100% no-repeat,#ddd;background-clip:padding-box;box-shadow:none;color:#888;opacity:1;border-image-source:var(--clio-art-frame-p9-popup-disabled)",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -12920,15 +13088,29 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": "[data-era=\"drawingboard\"] :is(.alert-box,.modal-dialog,dialog.modal):not(:modal){position:relative",
+      "rule": "[data-era=\"drawingboard\"] :is(.alert-box,.modal-dialog,dialog.modal):where(:not(:modal)){position:relative",
       "reason": "Closed or hidden windows and dialogs stay hidden; modal dialogs are centred by the browser",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": "@media (min-height: 480px){[data-era=\"drawingboard\"] :is(.window,.alert-box,.modal-dialog,dialog.modal):modal{overflow:visible",
+      "rule": "@media (min-height: 480px){[data-era=\"drawingboard\"] .window:modal{overflow:visible",
       "reason": "Drawing Board's modal frame is not cut off",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": "@supports (top: anchor(top)){[data-era=\"drawingboard\"] :is(.alert-box,.modal-dialog,dialog.modal):modal:where(:not(.window))::before{position:fixed;inset:anchor(top,-1px) calc(anchor(right,-1px) - 7px) calc(anchor(bottom,-1px) - 8px) calc(anchor(left,-1px) - 1px);position-anchor:auto",
+      "reason": "Forced colours, print and touch adaptations",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] :is(.alert-box,.modal-dialog,dialog.modal):modal:where(:not(.window))::after{position:fixed;inset:calc(anchor(top,-1px) - 10px) calc(anchor(right,-1px) - 11px) calc(anchor(bottom,-1px) - 18px) calc(anchor(left,-1px) - 8px);position-anchor:auto",
+      "reason": "Closed or hidden windows and dialogs stay hidden; modal dialogs are centred by the browser",
       "changelog": "2.2.0"
     },
     {
@@ -12962,7 +13144,7 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": "[data-era=\"drawingboard\"] select:disabled{border-image:url(\"art/drawingboard/pens/popup-disabled-corners.png\") 5 / 5px stretch;border-color:transparent;background:var(--clio-art-db-popup-arrow-off) right 5px top var(--clio-popup-arrow-top) / 7px 9px no-repeat padding-box,var(--clio-art-db-popup-corner-off) right 19px bottom / 24px 24px no-repeat padding-box,url(\"art/drawingboard/pens/popup-disabled-left.png\") left 0 bottom 1px / 1px 16px repeat-y border-box,url(\"art/drawingboard/pens/popup-disabled-right.png\") right 0 bottom 1px / 1px 16px repeat-y border-box,url(\"art/drawingboard/pens/popup-disabled-top.png\") right 1px top 0 / 64px 1px repeat-x border-box,url(\"art/drawingboard/pens/popup-disabled-bottom.png\") right 1px bottom 0 / 64px 1px repeat-x border-box,#cec6b5;color:#8c8c8c",
+      "rule": "[data-era=\"drawingboard\"] select:where(:not([multiple],[size]:not([size=\"1\"]))):disabled{border-image:url(\"art/drawingboard/pens/popup-disabled-corners.png\") 5 / 5px stretch;border-color:transparent;background:var(--clio-art-db-popup-arrow-off) right 5px top var(--clio-popup-arrow-top) / 7px 9px no-repeat padding-box,var(--clio-art-db-popup-corner-off) right 19px bottom / 24px 24px no-repeat padding-box,url(\"art/drawingboard/pens/popup-disabled-left.png\") left 0 bottom 1px / 1px 16px repeat-y border-box,url(\"art/drawingboard/pens/popup-disabled-right.png\") right 0 bottom 1px / 1px 16px repeat-y border-box,url(\"art/drawingboard/pens/popup-disabled-top.png\") right 1px top 0 / 64px 1px repeat-x border-box,url(\"art/drawingboard/pens/popup-disabled-bottom.png\") right 1px bottom 0 / 64px 1px repeat-x border-box,#cec6b5;color:#8c8c8c",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -13144,15 +13326,15 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ".title-bar:has(>:is(.shade,.shade-box,.collapse))>:is(.resize,.resize-box,.zoom)::after{right:-2px",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(>:is(.shade,.shade-box,.collapse))>:is(.resize,.resize-box,.zoom)::after{inset-inline-end:-2px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ".title-bar:has(>:is(.resize,.resize-box,.zoom))>:is(.shade,.shade-box,.collapse)::after{left:-2px",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(>:is(.resize,.resize-box,.zoom))>:is(.shade,.shade-box,.collapse)::after{inset-inline-start:-2px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
@@ -13179,21 +13361,35 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ".disclosure::after{inset:-10px -4px -10px -14px",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:calc(50% - 13px);inset-inline:-2px -4px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ".little-arrows>.up::after{inset:-14px -14px 0 -2px",
+      "rule": ".disclosure::after{inset-block:-2px;inset-inline:-14px -4px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ".little-arrows>.down::after{inset:0 -14px -14px -2px",
+      "rule": ".list-view .disclosure::after{inset-block:0",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": ".little-arrows>.up::after{inset-block:-14px 0;inset-inline:-2px -14px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": ".little-arrows>.down::after{inset-block:0 -14px;inset-inline:-2px -14px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -13214,7 +13410,7 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"],input[type=\"range\"],progress,.disclosure,option:checked),:where(.listbox>li,[role=\"option\"],[role=\"tab\"]):where([aria-selected=\"true\"],.selected),:where(summary,.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::before,:where(.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::after{-webkit-print-color-adjust:exact;print-color-adjust:exact",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"],input[type=\"range\"],progress,.disclosure,option:checked),:where(.listbox>li,[role=\"option\"],[role=\"tab\"]):where([aria-selected=\"true\"],.selected),:where(.list-view tr:is([aria-selected=\"true\"],.selected)) :where(.name),:where(.list-view tr:is([aria-selected=\"true\"],.selected):not(:has(.name))>td.sorted),:where(summary,.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::before,:where(.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::after{-webkit-print-color-adjust:exact;print-color-adjust:exact",
       "reason": "Print: controls keep their state on paper",
       "changelog": "2.2.0"
     },
@@ -13235,7 +13431,7 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": "@media (forced-colors: active){:root,[data-era]{--clio-font-button:var(--clio-font-chrome);--clio-disabled:GrayText;--clio-disabled-dither:none;--clio-disabled-fill:currentcolor;--clio-popup-disabled-mask:none;--clio-selection-bg:Highlight;--clio-selection-fg:HighlightText;--clio-menu-title-active-bg:Highlight;--clio-menu-title-active-fg:HighlightText;--clio-menu-item-active-bg:Highlight;--clio-menu-item-active-fg:HighlightText;--clio-button-bg:ButtonFace;--clio-button-active-bg:Highlight;--clio-focus-outline:2px solid Highlight",
+      "rule": "@media (forced-colors: active){:root,[data-era]{--clio-font-button:var(--clio-font-chrome);--clio-disabled:GrayText;--clio-disabled-dither:none;--clio-disabled-fill:currentcolor;--clio-popup-disabled-mask:none;--clio-selection-bg:Highlight;--clio-selection-fg:HighlightText;--clio-list-view-selection-bg:Highlight;--clio-list-view-selection-fg:HighlightText;--clio-menu-title-active-bg:Highlight;--clio-menu-title-active-fg:HighlightText;--clio-menu-item-active-bg:Highlight;--clio-menu-item-active-fg:HighlightText;--clio-button-bg:ButtonFace;--clio-button-active-bg:Highlight;--clio-focus-outline:2px solid Highlight",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -13298,7 +13494,7 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ":is(button,.btn,.btn-default,input):is(:disabled,.disabled){color:GrayText !important",
+      "rule": ":is(button,.btn,.btn-default,input):is(:disabled,.disabled,[aria-disabled=\"true\"]){color:GrayText !important",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -13312,7 +13508,7 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ":is([role=\"option\"],.listbox>li,[role=\"tab\"],.tabs>*):is([aria-selected=\"true\"],.selected,.active),.icon:is([aria-selected=\"true\"],[aria-pressed=\"true\"],.selected)>:is(figcaption,span,.icon-label),:is(button,.btn,.btn-default):where(:not(.icon,.title-bar>*,.rounded-title>*,:disabled)):is(:active,.active,[aria-pressed=\"true\"],[aria-expanded=\"true\"]),:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"])>li.open>:is(button,a,span),:is(.menu,[role=\"menu\"])>li:not(.disabled,[aria-disabled=\"true\"],.separator,[role=\"separator\"],:has(>:is(:disabled,[aria-disabled=\"true\"]))):is(:hover,:focus-within,.active){--clio-mark:HighlightText;forced-color-adjust:none;background-color:Highlight !important;color:HighlightText !important",
+      "rule": ":is([role=\"option\"],.listbox>li,[role=\"tab\"],.tabs>*):is([aria-selected=\"true\"],.selected,.active),.list-view tr:is([aria-selected=\"true\"],.selected) .name,.list-view tr:is([aria-selected=\"true\"],.selected):not(:has(.name))>td.sorted,.icon:is([aria-selected=\"true\"],[aria-pressed=\"true\"],.selected)>:is(figcaption,span,.icon-label),:is(button,.btn,.btn-default):where(:not(.icon,.title-bar>*,.rounded-title>*,:disabled,[aria-disabled=\"true\"])):is(:active,.active,[aria-pressed=\"true\"],[aria-expanded=\"true\"]),:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"])>li.open>:is(button,a,span),:is(.menu,[role=\"menu\"])>li:not(.disabled,[aria-disabled=\"true\"],.separator,[role=\"separator\"],:has(>:is(:disabled,[aria-disabled=\"true\"]))):is(:hover,:focus-within,.active){--clio-mark:HighlightText;forced-color-adjust:none;background-color:Highlight !important;color:HighlightText !important",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -13718,7 +13914,14 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ":where([hidden]:not([hidden=\"until-found\"])), :where(dialog:not([open])):where(.window, .modal-dialog, .alert-box, .standard-dialog, .modal, .rounded-window) { display: none !important;",
+      "rule": ":where(button, .btn, .btn-default, .standard-button, .disclosure, input, select, textarea, label, summary)[hidden]:where(:not([hidden=\"until-found\"])) { display: none;",
+      "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":where([hidden]:not([hidden=\"until-found\"])):where( .window, .title-bar, .inactive-title-bar, .title-bar > :is(button, .shade, .shade-box, .collapse), .details-bar, .status-bar, .miniwindow, .rounded-window, .rounded-title, .menu-bar, [role=\"menubar\"], [role=\"menu-bar\"], .menu, [role=\"menu\"], :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"], .menu, [role=\"menu\"]) > :is(li, hr, [role=\"menu-item\"]), :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"], .menu, [role=\"menu\"]) > li > :is(a, button, span), .alert-box, .alert-icon, .dialog-buttons, .alert-buttons, [role=\"tablist\"], .tabs, [role=\"tablist\"] > *, .tabs > *, .icon, .bevel, .placard, .image-well, .combo-box, .little-arrows, .chasing-arrows, .color-well, .list-view .name, .field-row, .field-row-stacked, .form, label:has(> :is(input[type=\"checkbox\"], input[type=\"radio\"])), .split-view, .browser, .shelf, .dock, .dock > *, .control-strip, .control-strip-modules, .control-strip-module-track, .control-strip-module, .nav-dialog, .nav-dialog > .window-pane, .nav-location, .nav-shortcuts, .nav-name, .nav-options, .standard-file, .sf-browse, .sf-side, .sf-disk, .sf-option, .sf-new-folder ), :where(dialog:not([open])):where(.window, .modal-dialog, .alert-box, .standard-dialog, .modal, .rounded-window) { display: none !important;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -13837,7 +14040,7 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ":where(button, .btn, .btn-default, .standard-button, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(:disabled, .disabled, [aria-disabled=\"true\"]):is(:active:where(:not([data-clio-off])), .active), :where(input[type=\"file\"]:not(:disabled))::file-selector-button:active { background: var(--clio-button-active-bg); box-shadow: var(--clio-button-active-shadow); border-image-source: var(--clio-button-frame-held); color: var(--clio-button-active-fg);",
+      "rule": ":where(button, .btn, .btn-default, .standard-button, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(:disabled, .disabled, [aria-disabled=\"true\"], :where(.disclosure)):is(:active:where(:not([data-clio-off])), .active), :where(input[type=\"file\"]:not(:disabled))::file-selector-button:active { background: var(--clio-button-active-bg); box-shadow: var(--clio-button-active-shadow); border-image-source: var(--clio-button-frame-held); color: var(--clio-button-active-fg);",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -13930,6 +14133,13 @@
       "change": "added",
       "rule": ":where(select)::picker-icon { content: \"\"; position: absolute; inset: -1px; box-sizing: border-box; padding: inherit; border: inherit; background: inherit; mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": "@media print { :where(select)::picker-icon { content: none;",
+      "reason": "Forced colours, print and touch adaptations",
       "changelog": "2.2.0"
     },
     {
@@ -14041,6 +14251,13 @@
       "file": "clio.nextstep.css",
       "change": "added",
       "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"], .selected)) :where(.name) { background: var(--clio-list-view-selection-bg); box-shadow: -2px 0 var(--clio-list-view-selection-bg), 2px 0 var(--clio-list-view-selection-bg); color: var(--clio-list-view-selection-fg);",
+      "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"], .selected)) :where(.name a, td.sorted:not(:has(.name)) a) { color: inherit;",
       "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
       "changelog": "2.2.0"
     },
@@ -14313,7 +14530,7 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ":root :is(input, textarea)[aria-invalid]:not([aria-invalid=\"false\"]) { box-shadow: var(--clio-field-shadow), 0 0 0 2px var(--clio-invalid);",
+      "rule": ":root :is(input:where(:not([type=\"checkbox\"], [type=\"radio\"], [type=\"range\"])), textarea)[aria-invalid]:not([aria-invalid=\"false\"]) { box-shadow: var(--clio-field-shadow), 0 0 0 2px var(--clio-invalid);",
       "reason": "New invalid state for fields and pop-up menus",
       "changelog": "2.2.0"
     },
@@ -14321,6 +14538,13 @@
       "file": "clio.nextstep.css",
       "change": "added",
       "rule": ":root select[aria-invalid]:not([aria-invalid=\"false\"]) { box-shadow: var(--clio-popup-shadow), 0 0 0 2px var(--clio-invalid);",
+      "reason": "New invalid state for fields and pop-up menus",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":root select:is([multiple], [size]:not([size=\"1\"]))[aria-invalid]:not([aria-invalid=\"false\"]) { border-color: transparent; box-shadow: 0 0 0 2px var(--clio-invalid);",
       "reason": "New invalid state for fields and pop-up menus",
       "changelog": "2.2.0"
     },
@@ -14418,7 +14642,7 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ":root :is(button, .btn, .btn-default, .standard-button, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(:disabled, .disabled, [aria-disabled=\"true\"]):is(:active:where(:not([data-clio-off])), .active, .is-active) { background: var(--clio-button-active-bg); box-shadow: var(--clio-button-active-shadow); color: var(--clio-button-active-fg);",
+      "rule": ":root :is(button, .btn, .btn-default, .standard-button, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(:disabled, .disabled, [aria-disabled=\"true\"], :where(.disclosure)):is(:active:where(:not([data-clio-off])), .active, .is-active) { background: var(--clio-button-active-bg); box-shadow: var(--clio-button-active-shadow); color: var(--clio-button-active-fg);",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -14488,7 +14712,14 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ":root :is(.modal-dialog, .alert-box, dialog.modal):not(:modal) { position: relative;",
+      "rule": "@media print { :where(:root) :where(.listbox, [role=\"listbox\"], select[multiple], select[size]:not([size=\"1\"])) { -webkit-print-color-adjust: exact; print-color-adjust: exact;",
+      "reason": "Print: controls keep their state on paper",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":root :is(.modal-dialog, .alert-box, dialog.modal):where(:not(:modal)) { position: relative;",
       "reason": "Closed or hidden windows and dialogs stay hidden; modal dialogs are centred by the browser",
       "changelog": "2.2.0"
     },
@@ -14516,15 +14747,15 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ".title-bar:has(> :is(.shade, .shade-box, .collapse)) > :is(.resize, .resize-box, .zoom)::after { right: -2px;",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(> :is(.shade, .shade-box, .collapse)) > :is(.resize, .resize-box, .zoom)::after { inset-inline-end: -2px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ".title-bar:has(> :is(.resize, .resize-box, .zoom)) > :is(.shade, .shade-box, .collapse)::after { left: -2px;",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(> :is(.resize, .resize-box, .zoom)) > :is(.shade, .shade-box, .collapse)::after { inset-inline-start: -2px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
@@ -14551,21 +14782,35 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ".disclosure::after { inset: -10px -4px -10px -14px;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: calc(50% - 13px); inset-inline: -2px -4px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ".little-arrows > .up::after { inset: -14px -14px 0 -2px;",
+      "rule": ".disclosure::after { inset-block: -2px; inset-inline: -14px -4px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ".little-arrows > .down::after { inset: 0 -14px -14px -2px;",
+      "rule": ".list-view .disclosure::after { inset-block: 0;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ".little-arrows > .up::after { inset-block: -14px 0; inset-inline: -2px -14px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ".little-arrows > .down::after { inset-block: 0 -14px; inset-inline: -2px -14px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -14586,7 +14831,7 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"], input[type=\"range\"], progress, .disclosure, option:checked), :where(.listbox > li, [role=\"option\"], [role=\"tab\"]):where([aria-selected=\"true\"], .selected), :where(summary, .menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::before, :where(.menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::after { -webkit-print-color-adjust: exact; print-color-adjust: exact;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"], input[type=\"range\"], progress, .disclosure, option:checked), :where(.listbox > li, [role=\"option\"], [role=\"tab\"]):where([aria-selected=\"true\"], .selected), :where(.list-view tr:is([aria-selected=\"true\"], .selected)) :where(.name), :where(.list-view tr:is([aria-selected=\"true\"], .selected):not(:has(.name)) > td.sorted), :where(summary, .menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::before, :where(.menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::after { -webkit-print-color-adjust: exact; print-color-adjust: exact;",
       "reason": "Print: controls keep their state on paper",
       "changelog": "2.2.0"
     },
@@ -14600,7 +14845,7 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": "@media (forced-colors: active) { :root, [data-era] { --clio-font-button: var(--clio-font-chrome); --clio-disabled: GrayText; --clio-disabled-dither: none; --clio-disabled-fill: currentcolor; --clio-popup-disabled-mask: none; --clio-selection-bg: Highlight; --clio-selection-fg: HighlightText; --clio-menu-title-active-bg: Highlight; --clio-menu-title-active-fg: HighlightText; --clio-menu-item-active-bg: Highlight; --clio-menu-item-active-fg: HighlightText; --clio-button-bg: ButtonFace; --clio-button-active-bg: Highlight; --clio-focus-outline: 2px solid Highlight;",
+      "rule": "@media (forced-colors: active) { :root, [data-era] { --clio-font-button: var(--clio-font-chrome); --clio-disabled: GrayText; --clio-disabled-dither: none; --clio-disabled-fill: currentcolor; --clio-popup-disabled-mask: none; --clio-selection-bg: Highlight; --clio-selection-fg: HighlightText; --clio-list-view-selection-bg: Highlight; --clio-list-view-selection-fg: HighlightText; --clio-menu-title-active-bg: Highlight; --clio-menu-title-active-fg: HighlightText; --clio-menu-item-active-bg: Highlight; --clio-menu-item-active-fg: HighlightText; --clio-button-bg: ButtonFace; --clio-button-active-bg: Highlight; --clio-focus-outline: 2px solid Highlight;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -14663,7 +14908,7 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ":is(button, .btn, .btn-default, input):is(:disabled, .disabled) { color: GrayText !important;",
+      "rule": ":is(button, .btn, .btn-default, input):is(:disabled, .disabled, [aria-disabled=\"true\"]) { color: GrayText !important;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -14677,7 +14922,7 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ":is([role=\"option\"], .listbox > li, [role=\"tab\"], .tabs > *):is([aria-selected=\"true\"], .selected, .active), .icon:is([aria-selected=\"true\"], [aria-pressed=\"true\"], .selected) > :is(figcaption, span, .icon-label), :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled)):is(:active, .active, [aria-pressed=\"true\"], [aria-expanded=\"true\"]), :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"]) > li.open > :is(button, a, span), :is(.menu, [role=\"menu\"]) > li:not(.disabled, [aria-disabled=\"true\"], .separator, [role=\"separator\"], :has(> :is(:disabled, [aria-disabled=\"true\"]))):is(:hover, :focus-within, .active) { --clio-mark: HighlightText; forced-color-adjust: none; background-color: Highlight !important; color: HighlightText !important;",
+      "rule": ":is([role=\"option\"], .listbox > li, [role=\"tab\"], .tabs > *):is([aria-selected=\"true\"], .selected, .active), .list-view tr:is([aria-selected=\"true\"], .selected) .name, .list-view tr:is([aria-selected=\"true\"], .selected):not(:has(.name)) > td.sorted, .icon:is([aria-selected=\"true\"], [aria-pressed=\"true\"], .selected) > :is(figcaption, span, .icon-label), :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled, [aria-disabled=\"true\"])):is(:active, .active, [aria-pressed=\"true\"], [aria-expanded=\"true\"]), :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"]) > li.open > :is(button, a, span), :is(.menu, [role=\"menu\"]) > li:not(.disabled, [aria-disabled=\"true\"], .separator, [role=\"separator\"], :has(> :is(:disabled, [aria-disabled=\"true\"]))):is(:hover, :focus-within, .active) { --clio-mark: HighlightText; forced-color-adjust: none; background-color: Highlight !important; color: HighlightText !important;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -15083,7 +15328,14 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ":where([hidden]:not([hidden=\"until-found\"])),:where(dialog:not([open])):where(.window,.modal-dialog,.alert-box,.standard-dialog,.modal,.rounded-window){display:none !important",
+      "rule": ":where(button,.btn,.btn-default,.standard-button,.disclosure,input,select,textarea,label,summary)[hidden]:where(:not([hidden=\"until-found\"])){display:none",
+      "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":where([hidden]:not([hidden=\"until-found\"])):where( .window,.title-bar,.inactive-title-bar,.title-bar>:is(button,.shade,.shade-box,.collapse),.details-bar,.status-bar,.miniwindow,.rounded-window,.rounded-title,.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"],.menu,[role=\"menu\"],:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"],.menu,[role=\"menu\"])>:is(li,hr,[role=\"menu-item\"]),:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"],.menu,[role=\"menu\"])>li>:is(a,button,span),.alert-box,.alert-icon,.dialog-buttons,.alert-buttons,[role=\"tablist\"],.tabs,[role=\"tablist\"]>*,.tabs>*,.icon,.bevel,.placard,.image-well,.combo-box,.little-arrows,.chasing-arrows,.color-well,.list-view .name,.field-row,.field-row-stacked,.form,label:has(>:is(input[type=\"checkbox\"],input[type=\"radio\"])),.split-view,.browser,.shelf,.dock,.dock>*,.control-strip,.control-strip-modules,.control-strip-module-track,.control-strip-module,.nav-dialog,.nav-dialog>.window-pane,.nav-location,.nav-shortcuts,.nav-name,.nav-options,.standard-file,.sf-browse,.sf-side,.sf-disk,.sf-option,.sf-new-folder ),:where(dialog:not([open])):where(.window,.modal-dialog,.alert-box,.standard-dialog,.modal,.rounded-window){display:none !important",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -15202,7 +15454,7 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ":where(button,.btn,.btn-default,.standard-button,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(:disabled,.disabled,[aria-disabled=\"true\"]):is(:active:where(:not([data-clio-off])),.active),:where(input[type=\"file\"]:not(:disabled))::file-selector-button:active{background:var(--clio-button-active-bg);box-shadow:var(--clio-button-active-shadow);border-image-source:var(--clio-button-frame-held);color:var(--clio-button-active-fg)",
+      "rule": ":where(button,.btn,.btn-default,.standard-button,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(:disabled,.disabled,[aria-disabled=\"true\"],:where(.disclosure)):is(:active:where(:not([data-clio-off])),.active),:where(input[type=\"file\"]:not(:disabled))::file-selector-button:active{background:var(--clio-button-active-bg);box-shadow:var(--clio-button-active-shadow);border-image-source:var(--clio-button-frame-held);color:var(--clio-button-active-fg)",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -15295,6 +15547,13 @@
       "change": "added",
       "rule": ":where(select)::picker-icon{content:\"\";position:absolute;inset:-1px;box-sizing:border-box;padding:inherit;border:inherit;background:inherit;mask:linear-gradient(#000 0 0) exclude,linear-gradient(#000 0 0) content-box",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": "@media print{:where(select)::picker-icon{content:none",
+      "reason": "Forced colours, print and touch adaptations",
       "changelog": "2.2.0"
     },
     {
@@ -15406,6 +15665,13 @@
       "file": "clio.nextstep.min.css",
       "change": "added",
       "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"],.selected)) :where(.name){background:var(--clio-list-view-selection-bg);box-shadow:-2px 0 var(--clio-list-view-selection-bg),2px 0 var(--clio-list-view-selection-bg);color:var(--clio-list-view-selection-fg)",
+      "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"],.selected)) :where(.name a,td.sorted:not(:has(.name)) a){color:inherit",
       "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
       "changelog": "2.2.0"
     },
@@ -15678,7 +15944,7 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ":root :is(input,textarea)[aria-invalid]:not([aria-invalid=\"false\"]){box-shadow:var(--clio-field-shadow),0 0 0 2px var(--clio-invalid)",
+      "rule": ":root :is(input:where(:not([type=\"checkbox\"],[type=\"radio\"],[type=\"range\"])),textarea)[aria-invalid]:not([aria-invalid=\"false\"]){box-shadow:var(--clio-field-shadow),0 0 0 2px var(--clio-invalid)",
       "reason": "New invalid state for fields and pop-up menus",
       "changelog": "2.2.0"
     },
@@ -15686,6 +15952,13 @@
       "file": "clio.nextstep.min.css",
       "change": "added",
       "rule": ":root select[aria-invalid]:not([aria-invalid=\"false\"]){box-shadow:var(--clio-popup-shadow),0 0 0 2px var(--clio-invalid)",
+      "reason": "New invalid state for fields and pop-up menus",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":root select:is([multiple],[size]:not([size=\"1\"]))[aria-invalid]:not([aria-invalid=\"false\"]){border-color:transparent;box-shadow:0 0 0 2px var(--clio-invalid)",
       "reason": "New invalid state for fields and pop-up menus",
       "changelog": "2.2.0"
     },
@@ -15783,7 +16056,7 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ":root :is(button,.btn,.btn-default,.standard-button,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(:disabled,.disabled,[aria-disabled=\"true\"]):is(:active:where(:not([data-clio-off])),.active,.is-active){background:var(--clio-button-active-bg);box-shadow:var(--clio-button-active-shadow);color:var(--clio-button-active-fg)",
+      "rule": ":root :is(button,.btn,.btn-default,.standard-button,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(:disabled,.disabled,[aria-disabled=\"true\"],:where(.disclosure)):is(:active:where(:not([data-clio-off])),.active,.is-active){background:var(--clio-button-active-bg);box-shadow:var(--clio-button-active-shadow);color:var(--clio-button-active-fg)",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -15853,7 +16126,14 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ":root :is(.modal-dialog,.alert-box,dialog.modal):not(:modal){position:relative",
+      "rule": "@media print{:where(:root) :where(.listbox,[role=\"listbox\"],select[multiple],select[size]:not([size=\"1\"])){-webkit-print-color-adjust:exact;print-color-adjust:exact",
+      "reason": "Print: controls keep their state on paper",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":root :is(.modal-dialog,.alert-box,dialog.modal):where(:not(:modal)){position:relative",
       "reason": "Closed or hidden windows and dialogs stay hidden; modal dialogs are centred by the browser",
       "changelog": "2.2.0"
     },
@@ -15881,15 +16161,15 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ".title-bar:has(>:is(.shade,.shade-box,.collapse))>:is(.resize,.resize-box,.zoom)::after{right:-2px",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(>:is(.shade,.shade-box,.collapse))>:is(.resize,.resize-box,.zoom)::after{inset-inline-end:-2px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ".title-bar:has(>:is(.resize,.resize-box,.zoom))>:is(.shade,.shade-box,.collapse)::after{left:-2px",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(>:is(.resize,.resize-box,.zoom))>:is(.shade,.shade-box,.collapse)::after{inset-inline-start:-2px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
@@ -15916,21 +16196,35 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ".disclosure::after{inset:-10px -4px -10px -14px",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:calc(50% - 13px);inset-inline:-2px -4px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ".little-arrows>.up::after{inset:-14px -14px 0 -2px",
+      "rule": ".disclosure::after{inset-block:-2px;inset-inline:-14px -4px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ".little-arrows>.down::after{inset:0 -14px -14px -2px",
+      "rule": ".list-view .disclosure::after{inset-block:0",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ".little-arrows>.up::after{inset-block:-14px 0;inset-inline:-2px -14px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ".little-arrows>.down::after{inset-block:0 -14px;inset-inline:-2px -14px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -15951,7 +16245,7 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"],input[type=\"range\"],progress,.disclosure,option:checked),:where(.listbox>li,[role=\"option\"],[role=\"tab\"]):where([aria-selected=\"true\"],.selected),:where(summary,.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::before,:where(.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::after{-webkit-print-color-adjust:exact;print-color-adjust:exact",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"],input[type=\"range\"],progress,.disclosure,option:checked),:where(.listbox>li,[role=\"option\"],[role=\"tab\"]):where([aria-selected=\"true\"],.selected),:where(.list-view tr:is([aria-selected=\"true\"],.selected)) :where(.name),:where(.list-view tr:is([aria-selected=\"true\"],.selected):not(:has(.name))>td.sorted),:where(summary,.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::before,:where(.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::after{-webkit-print-color-adjust:exact;print-color-adjust:exact",
       "reason": "Print: controls keep their state on paper",
       "changelog": "2.2.0"
     },
@@ -15965,7 +16259,7 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": "@media (forced-colors: active){:root,[data-era]{--clio-font-button:var(--clio-font-chrome);--clio-disabled:GrayText;--clio-disabled-dither:none;--clio-disabled-fill:currentcolor;--clio-popup-disabled-mask:none;--clio-selection-bg:Highlight;--clio-selection-fg:HighlightText;--clio-menu-title-active-bg:Highlight;--clio-menu-title-active-fg:HighlightText;--clio-menu-item-active-bg:Highlight;--clio-menu-item-active-fg:HighlightText;--clio-button-bg:ButtonFace;--clio-button-active-bg:Highlight;--clio-focus-outline:2px solid Highlight",
+      "rule": "@media (forced-colors: active){:root,[data-era]{--clio-font-button:var(--clio-font-chrome);--clio-disabled:GrayText;--clio-disabled-dither:none;--clio-disabled-fill:currentcolor;--clio-popup-disabled-mask:none;--clio-selection-bg:Highlight;--clio-selection-fg:HighlightText;--clio-list-view-selection-bg:Highlight;--clio-list-view-selection-fg:HighlightText;--clio-menu-title-active-bg:Highlight;--clio-menu-title-active-fg:HighlightText;--clio-menu-item-active-bg:Highlight;--clio-menu-item-active-fg:HighlightText;--clio-button-bg:ButtonFace;--clio-button-active-bg:Highlight;--clio-focus-outline:2px solid Highlight",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -16028,7 +16322,7 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ":is(button,.btn,.btn-default,input):is(:disabled,.disabled){color:GrayText !important",
+      "rule": ":is(button,.btn,.btn-default,input):is(:disabled,.disabled,[aria-disabled=\"true\"]){color:GrayText !important",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -16042,7 +16336,7 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ":is([role=\"option\"],.listbox>li,[role=\"tab\"],.tabs>*):is([aria-selected=\"true\"],.selected,.active),.icon:is([aria-selected=\"true\"],[aria-pressed=\"true\"],.selected)>:is(figcaption,span,.icon-label),:is(button,.btn,.btn-default):where(:not(.icon,.title-bar>*,.rounded-title>*,:disabled)):is(:active,.active,[aria-pressed=\"true\"],[aria-expanded=\"true\"]),:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"])>li.open>:is(button,a,span),:is(.menu,[role=\"menu\"])>li:not(.disabled,[aria-disabled=\"true\"],.separator,[role=\"separator\"],:has(>:is(:disabled,[aria-disabled=\"true\"]))):is(:hover,:focus-within,.active){--clio-mark:HighlightText;forced-color-adjust:none;background-color:Highlight !important;color:HighlightText !important",
+      "rule": ":is([role=\"option\"],.listbox>li,[role=\"tab\"],.tabs>*):is([aria-selected=\"true\"],.selected,.active),.list-view tr:is([aria-selected=\"true\"],.selected) .name,.list-view tr:is([aria-selected=\"true\"],.selected):not(:has(.name))>td.sorted,.icon:is([aria-selected=\"true\"],[aria-pressed=\"true\"],.selected)>:is(figcaption,span,.icon-label),:is(button,.btn,.btn-default):where(:not(.icon,.title-bar>*,.rounded-title>*,:disabled,[aria-disabled=\"true\"])):is(:active,.active,[aria-pressed=\"true\"],[aria-expanded=\"true\"]),:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"])>li.open>:is(button,a,span),:is(.menu,[role=\"menu\"])>li:not(.disabled,[aria-disabled=\"true\"],.separator,[role=\"separator\"],:has(>:is(:disabled,[aria-disabled=\"true\"]))):is(:hover,:focus-within,.active){--clio-mark:HighlightText;forced-color-adjust:none;background-color:Highlight !important;color:HighlightText !important",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -16490,7 +16784,14 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ":where([hidden]:not([hidden=\"until-found\"])), :where(dialog:not([open])):where(.window, .modal-dialog, .alert-box, .standard-dialog, .modal, .rounded-window) { display: none !important;",
+      "rule": ":where(button, .btn, .btn-default, .standard-button, .disclosure, input, select, textarea, label, summary)[hidden]:where(:not([hidden=\"until-found\"])) { display: none;",
+      "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": ":where([hidden]:not([hidden=\"until-found\"])):where( .window, .title-bar, .inactive-title-bar, .title-bar > :is(button, .shade, .shade-box, .collapse), .details-bar, .status-bar, .miniwindow, .rounded-window, .rounded-title, .menu-bar, [role=\"menubar\"], [role=\"menu-bar\"], .menu, [role=\"menu\"], :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"], .menu, [role=\"menu\"]) > :is(li, hr, [role=\"menu-item\"]), :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"], .menu, [role=\"menu\"]) > li > :is(a, button, span), .alert-box, .alert-icon, .dialog-buttons, .alert-buttons, [role=\"tablist\"], .tabs, [role=\"tablist\"] > *, .tabs > *, .icon, .bevel, .placard, .image-well, .combo-box, .little-arrows, .chasing-arrows, .color-well, .list-view .name, .field-row, .field-row-stacked, .form, label:has(> :is(input[type=\"checkbox\"], input[type=\"radio\"])), .split-view, .browser, .shelf, .dock, .dock > *, .control-strip, .control-strip-modules, .control-strip-module-track, .control-strip-module, .nav-dialog, .nav-dialog > .window-pane, .nav-location, .nav-shortcuts, .nav-name, .nav-options, .standard-file, .sf-browse, .sf-side, .sf-disk, .sf-option, .sf-new-folder ), :where(dialog:not([open])):where(.window, .modal-dialog, .alert-box, .standard-dialog, .modal, .rounded-window) { display: none !important;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -16609,7 +16910,7 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ":where(button, .btn, .btn-default, .standard-button, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(:disabled, .disabled, [aria-disabled=\"true\"]):is(:active:where(:not([data-clio-off])), .active), :where(input[type=\"file\"]:not(:disabled))::file-selector-button:active { background: var(--clio-button-active-bg); box-shadow: var(--clio-button-active-shadow); border-image-source: var(--clio-button-frame-held); color: var(--clio-button-active-fg);",
+      "rule": ":where(button, .btn, .btn-default, .standard-button, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(:disabled, .disabled, [aria-disabled=\"true\"], :where(.disclosure)):is(:active:where(:not([data-clio-off])), .active), :where(input[type=\"file\"]:not(:disabled))::file-selector-button:active { background: var(--clio-button-active-bg); box-shadow: var(--clio-button-active-shadow); border-image-source: var(--clio-button-frame-held); color: var(--clio-button-active-fg);",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -16702,6 +17003,13 @@
       "change": "added",
       "rule": ":where(select)::picker-icon { content: \"\"; position: absolute; inset: -1px; box-sizing: border-box; padding: inherit; border: inherit; background: inherit; mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": "@media print { :where(select)::picker-icon { content: none;",
+      "reason": "Forced colours, print and touch adaptations",
       "changelog": "2.2.0"
     },
     {
@@ -16813,6 +17121,13 @@
       "file": "clio.platinum.css",
       "change": "added",
       "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"], .selected)) :where(.name) { background: var(--clio-list-view-selection-bg); box-shadow: -2px 0 var(--clio-list-view-selection-bg), 2px 0 var(--clio-list-view-selection-bg); color: var(--clio-list-view-selection-fg);",
+      "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"], .selected)) :where(.name a, td.sorted:not(:has(.name)) a) { color: inherit;",
       "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
       "changelog": "2.2.0"
     },
@@ -17099,7 +17414,7 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ":root :is(button, .btn, .btn-default, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(.icon, [role=\"tab\"], [role^=\"menuitem\"], :where(.menu, .menu-bar, [role^=\"menu\"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :where(.placard[aria-disabled])):is(:disabled, .disabled, [aria-disabled=\"true\"]) { background: transparent; box-shadow: none; border-image: var(--clio-button-frame-disabled) var(--clio-button-frame-slice) fill / calc(var(--clio-button-frame-slice) * 1px) stretch;",
+      "rule": ":root :is(button, .btn, .btn-default, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(.icon, [role=\"tab\"], [role^=\"menuitem\"], :where(.menu, .menu-bar, [role^=\"menu\"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :where(.placard[aria-disabled])):is(:disabled, .disabled, [aria-disabled=\"true\"]), :root input[type=\"file\"]:disabled::file-selector-button { background: transparent; box-shadow: none; border-image: var(--clio-button-frame-disabled) var(--clio-button-frame-slice) fill / calc(var(--clio-button-frame-slice) * 1px) stretch;",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -17148,7 +17463,7 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ":root select:disabled { border-color: #888888; background: var(--clio-art-p-dropdown-off) right 7px top var(--clio-popup-arrow-top) / 7px 10px no-repeat, linear-gradient(#aaaaaa, #aaaaaa) right 20px top 0 / 1px 100% no-repeat, #dddddd; background-clip: padding-box; box-shadow: none; color: #888888; opacity: 1; border-image-source: var(--clio-art-frame-p9-popup-disabled);",
+      "rule": ":root select:where(:not([multiple], [size]:not([size=\"1\"]))):disabled { border-color: #888888; background: var(--clio-art-p-dropdown-off) right 7px top var(--clio-popup-arrow-top) / 7px 10px no-repeat, linear-gradient(#aaaaaa, #aaaaaa) right 20px top 0 / 1px 100% no-repeat, #dddddd; background-clip: padding-box; box-shadow: none; color: #888888; opacity: 1; border-image-source: var(--clio-art-frame-p9-popup-disabled);",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -17309,15 +17624,15 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ".title-bar:has(> :is(.shade, .shade-box, .collapse)) > :is(.resize, .resize-box, .zoom)::after { right: -2px;",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(> :is(.shade, .shade-box, .collapse)) > :is(.resize, .resize-box, .zoom)::after { inset-inline-end: -2px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ".title-bar:has(> :is(.resize, .resize-box, .zoom)) > :is(.shade, .shade-box, .collapse)::after { left: -2px;",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(> :is(.resize, .resize-box, .zoom)) > :is(.shade, .shade-box, .collapse)::after { inset-inline-start: -2px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
@@ -17344,21 +17659,35 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ".disclosure::after { inset: -10px -4px -10px -14px;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: calc(50% - 13px); inset-inline: -2px -4px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ".little-arrows > .up::after { inset: -14px -14px 0 -2px;",
+      "rule": ".disclosure::after { inset-block: -2px; inset-inline: -14px -4px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ".little-arrows > .down::after { inset: 0 -14px -14px -2px;",
+      "rule": ".list-view .disclosure::after { inset-block: 0;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": ".little-arrows > .up::after { inset-block: -14px 0; inset-inline: -2px -14px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": ".little-arrows > .down::after { inset-block: 0 -14px; inset-inline: -2px -14px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -17379,7 +17708,7 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"], input[type=\"range\"], progress, .disclosure, option:checked), :where(.listbox > li, [role=\"option\"], [role=\"tab\"]):where([aria-selected=\"true\"], .selected), :where(summary, .menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::before, :where(.menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::after { -webkit-print-color-adjust: exact; print-color-adjust: exact;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"], input[type=\"range\"], progress, .disclosure, option:checked), :where(.listbox > li, [role=\"option\"], [role=\"tab\"]):where([aria-selected=\"true\"], .selected), :where(.list-view tr:is([aria-selected=\"true\"], .selected)) :where(.name), :where(.list-view tr:is([aria-selected=\"true\"], .selected):not(:has(.name)) > td.sorted), :where(summary, .menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::before, :where(.menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::after { -webkit-print-color-adjust: exact; print-color-adjust: exact;",
       "reason": "Print: controls keep their state on paper",
       "changelog": "2.2.0"
     },
@@ -17400,7 +17729,7 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": "@media (forced-colors: active) { :root, [data-era] { --clio-font-button: var(--clio-font-chrome); --clio-disabled: GrayText; --clio-disabled-dither: none; --clio-disabled-fill: currentcolor; --clio-popup-disabled-mask: none; --clio-selection-bg: Highlight; --clio-selection-fg: HighlightText; --clio-menu-title-active-bg: Highlight; --clio-menu-title-active-fg: HighlightText; --clio-menu-item-active-bg: Highlight; --clio-menu-item-active-fg: HighlightText; --clio-button-bg: ButtonFace; --clio-button-active-bg: Highlight; --clio-focus-outline: 2px solid Highlight;",
+      "rule": "@media (forced-colors: active) { :root, [data-era] { --clio-font-button: var(--clio-font-chrome); --clio-disabled: GrayText; --clio-disabled-dither: none; --clio-disabled-fill: currentcolor; --clio-popup-disabled-mask: none; --clio-selection-bg: Highlight; --clio-selection-fg: HighlightText; --clio-list-view-selection-bg: Highlight; --clio-list-view-selection-fg: HighlightText; --clio-menu-title-active-bg: Highlight; --clio-menu-title-active-fg: HighlightText; --clio-menu-item-active-bg: Highlight; --clio-menu-item-active-fg: HighlightText; --clio-button-bg: ButtonFace; --clio-button-active-bg: Highlight; --clio-focus-outline: 2px solid Highlight;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -17463,7 +17792,7 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ":is(button, .btn, .btn-default, input):is(:disabled, .disabled) { color: GrayText !important;",
+      "rule": ":is(button, .btn, .btn-default, input):is(:disabled, .disabled, [aria-disabled=\"true\"]) { color: GrayText !important;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -17477,7 +17806,7 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ":is([role=\"option\"], .listbox > li, [role=\"tab\"], .tabs > *):is([aria-selected=\"true\"], .selected, .active), .icon:is([aria-selected=\"true\"], [aria-pressed=\"true\"], .selected) > :is(figcaption, span, .icon-label), :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled)):is(:active, .active, [aria-pressed=\"true\"], [aria-expanded=\"true\"]), :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"]) > li.open > :is(button, a, span), :is(.menu, [role=\"menu\"]) > li:not(.disabled, [aria-disabled=\"true\"], .separator, [role=\"separator\"], :has(> :is(:disabled, [aria-disabled=\"true\"]))):is(:hover, :focus-within, .active) { --clio-mark: HighlightText; forced-color-adjust: none; background-color: Highlight !important; color: HighlightText !important;",
+      "rule": ":is([role=\"option\"], .listbox > li, [role=\"tab\"], .tabs > *):is([aria-selected=\"true\"], .selected, .active), .list-view tr:is([aria-selected=\"true\"], .selected) .name, .list-view tr:is([aria-selected=\"true\"], .selected):not(:has(.name)) > td.sorted, .icon:is([aria-selected=\"true\"], [aria-pressed=\"true\"], .selected) > :is(figcaption, span, .icon-label), :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled, [aria-disabled=\"true\"])):is(:active, .active, [aria-pressed=\"true\"], [aria-expanded=\"true\"]), :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"]) > li.open > :is(button, a, span), :is(.menu, [role=\"menu\"]) > li:not(.disabled, [aria-disabled=\"true\"], .separator, [role=\"separator\"], :has(> :is(:disabled, [aria-disabled=\"true\"]))):is(:hover, :focus-within, .active) { --clio-mark: HighlightText; forced-color-adjust: none; background-color: Highlight !important; color: HighlightText !important;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -17931,7 +18260,14 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ":where([hidden]:not([hidden=\"until-found\"])),:where(dialog:not([open])):where(.window,.modal-dialog,.alert-box,.standard-dialog,.modal,.rounded-window){display:none !important",
+      "rule": ":where(button,.btn,.btn-default,.standard-button,.disclosure,input,select,textarea,label,summary)[hidden]:where(:not([hidden=\"until-found\"])){display:none",
+      "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": ":where([hidden]:not([hidden=\"until-found\"])):where( .window,.title-bar,.inactive-title-bar,.title-bar>:is(button,.shade,.shade-box,.collapse),.details-bar,.status-bar,.miniwindow,.rounded-window,.rounded-title,.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"],.menu,[role=\"menu\"],:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"],.menu,[role=\"menu\"])>:is(li,hr,[role=\"menu-item\"]),:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"],.menu,[role=\"menu\"])>li>:is(a,button,span),.alert-box,.alert-icon,.dialog-buttons,.alert-buttons,[role=\"tablist\"],.tabs,[role=\"tablist\"]>*,.tabs>*,.icon,.bevel,.placard,.image-well,.combo-box,.little-arrows,.chasing-arrows,.color-well,.list-view .name,.field-row,.field-row-stacked,.form,label:has(>:is(input[type=\"checkbox\"],input[type=\"radio\"])),.split-view,.browser,.shelf,.dock,.dock>*,.control-strip,.control-strip-modules,.control-strip-module-track,.control-strip-module,.nav-dialog,.nav-dialog>.window-pane,.nav-location,.nav-shortcuts,.nav-name,.nav-options,.standard-file,.sf-browse,.sf-side,.sf-disk,.sf-option,.sf-new-folder ),:where(dialog:not([open])):where(.window,.modal-dialog,.alert-box,.standard-dialog,.modal,.rounded-window){display:none !important",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -18050,7 +18386,7 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ":where(button,.btn,.btn-default,.standard-button,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(:disabled,.disabled,[aria-disabled=\"true\"]):is(:active:where(:not([data-clio-off])),.active),:where(input[type=\"file\"]:not(:disabled))::file-selector-button:active{background:var(--clio-button-active-bg);box-shadow:var(--clio-button-active-shadow);border-image-source:var(--clio-button-frame-held);color:var(--clio-button-active-fg)",
+      "rule": ":where(button,.btn,.btn-default,.standard-button,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(:disabled,.disabled,[aria-disabled=\"true\"],:where(.disclosure)):is(:active:where(:not([data-clio-off])),.active),:where(input[type=\"file\"]:not(:disabled))::file-selector-button:active{background:var(--clio-button-active-bg);box-shadow:var(--clio-button-active-shadow);border-image-source:var(--clio-button-frame-held);color:var(--clio-button-active-fg)",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -18143,6 +18479,13 @@
       "change": "added",
       "rule": ":where(select)::picker-icon{content:\"\";position:absolute;inset:-1px;box-sizing:border-box;padding:inherit;border:inherit;background:inherit;mask:linear-gradient(#000 0 0) exclude,linear-gradient(#000 0 0) content-box",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": "@media print{:where(select)::picker-icon{content:none",
+      "reason": "Forced colours, print and touch adaptations",
       "changelog": "2.2.0"
     },
     {
@@ -18254,6 +18597,13 @@
       "file": "clio.platinum.min.css",
       "change": "added",
       "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"],.selected)) :where(.name){background:var(--clio-list-view-selection-bg);box-shadow:-2px 0 var(--clio-list-view-selection-bg),2px 0 var(--clio-list-view-selection-bg);color:var(--clio-list-view-selection-fg)",
+      "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"],.selected)) :where(.name a,td.sorted:not(:has(.name)) a){color:inherit",
       "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
       "changelog": "2.2.0"
     },
@@ -18540,7 +18890,7 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ":root :is(button,.btn,.btn-default,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(.icon,[role=\"tab\"],[role^=\"menuitem\"],:where(.menu,.menu-bar,[role^=\"menu\"])>li>*,.title-bar>*,.rounded-title>*,.control-strip *,.disclosure,.little-arrows>*,.help-button,:where(.placard[aria-disabled])):is(:disabled,.disabled,[aria-disabled=\"true\"]){background:transparent;box-shadow:none;border-image:var(--clio-button-frame-disabled) var(--clio-button-frame-slice) fill / calc(var(--clio-button-frame-slice) * 1px) stretch",
+      "rule": ":root :is(button,.btn,.btn-default,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(.icon,[role=\"tab\"],[role^=\"menuitem\"],:where(.menu,.menu-bar,[role^=\"menu\"])>li>*,.title-bar>*,.rounded-title>*,.control-strip *,.disclosure,.little-arrows>*,.help-button,:where(.placard[aria-disabled])):is(:disabled,.disabled,[aria-disabled=\"true\"]),:root input[type=\"file\"]:disabled::file-selector-button{background:transparent;box-shadow:none;border-image:var(--clio-button-frame-disabled) var(--clio-button-frame-slice) fill / calc(var(--clio-button-frame-slice) * 1px) stretch",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -18589,7 +18939,7 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ":root select:disabled{border-color:#888;background:var(--clio-art-p-dropdown-off) right 7px top var(--clio-popup-arrow-top) / 7px 10px no-repeat,linear-gradient(#aaa,#aaa) right 20px top 0 / 1px 100% no-repeat,#ddd;background-clip:padding-box;box-shadow:none;color:#888;opacity:1;border-image-source:var(--clio-art-frame-p9-popup-disabled)",
+      "rule": ":root select:where(:not([multiple],[size]:not([size=\"1\"]))):disabled{border-color:#888;background:var(--clio-art-p-dropdown-off) right 7px top var(--clio-popup-arrow-top) / 7px 10px no-repeat,linear-gradient(#aaa,#aaa) right 20px top 0 / 1px 100% no-repeat,#ddd;background-clip:padding-box;box-shadow:none;color:#888;opacity:1;border-image-source:var(--clio-art-frame-p9-popup-disabled)",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -18750,15 +19100,15 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ".title-bar:has(>:is(.shade,.shade-box,.collapse))>:is(.resize,.resize-box,.zoom)::after{right:-2px",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(>:is(.shade,.shade-box,.collapse))>:is(.resize,.resize-box,.zoom)::after{inset-inline-end:-2px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ".title-bar:has(>:is(.resize,.resize-box,.zoom))>:is(.shade,.shade-box,.collapse)::after{left:-2px",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(>:is(.resize,.resize-box,.zoom))>:is(.shade,.shade-box,.collapse)::after{inset-inline-start:-2px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
@@ -18785,21 +19135,35 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ".disclosure::after{inset:-10px -4px -10px -14px",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:calc(50% - 13px);inset-inline:-2px -4px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ".little-arrows>.up::after{inset:-14px -14px 0 -2px",
+      "rule": ".disclosure::after{inset-block:-2px;inset-inline:-14px -4px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ".little-arrows>.down::after{inset:0 -14px -14px -2px",
+      "rule": ".list-view .disclosure::after{inset-block:0",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": ".little-arrows>.up::after{inset-block:-14px 0;inset-inline:-2px -14px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": ".little-arrows>.down::after{inset-block:0 -14px;inset-inline:-2px -14px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -18820,7 +19184,7 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"],input[type=\"range\"],progress,.disclosure,option:checked),:where(.listbox>li,[role=\"option\"],[role=\"tab\"]):where([aria-selected=\"true\"],.selected),:where(summary,.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::before,:where(.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::after{-webkit-print-color-adjust:exact;print-color-adjust:exact",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"],input[type=\"range\"],progress,.disclosure,option:checked),:where(.listbox>li,[role=\"option\"],[role=\"tab\"]):where([aria-selected=\"true\"],.selected),:where(.list-view tr:is([aria-selected=\"true\"],.selected)) :where(.name),:where(.list-view tr:is([aria-selected=\"true\"],.selected):not(:has(.name))>td.sorted),:where(summary,.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::before,:where(.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::after{-webkit-print-color-adjust:exact;print-color-adjust:exact",
       "reason": "Print: controls keep their state on paper",
       "changelog": "2.2.0"
     },
@@ -18841,7 +19205,7 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": "@media (forced-colors: active){:root,[data-era]{--clio-font-button:var(--clio-font-chrome);--clio-disabled:GrayText;--clio-disabled-dither:none;--clio-disabled-fill:currentcolor;--clio-popup-disabled-mask:none;--clio-selection-bg:Highlight;--clio-selection-fg:HighlightText;--clio-menu-title-active-bg:Highlight;--clio-menu-title-active-fg:HighlightText;--clio-menu-item-active-bg:Highlight;--clio-menu-item-active-fg:HighlightText;--clio-button-bg:ButtonFace;--clio-button-active-bg:Highlight;--clio-focus-outline:2px solid Highlight",
+      "rule": "@media (forced-colors: active){:root,[data-era]{--clio-font-button:var(--clio-font-chrome);--clio-disabled:GrayText;--clio-disabled-dither:none;--clio-disabled-fill:currentcolor;--clio-popup-disabled-mask:none;--clio-selection-bg:Highlight;--clio-selection-fg:HighlightText;--clio-list-view-selection-bg:Highlight;--clio-list-view-selection-fg:HighlightText;--clio-menu-title-active-bg:Highlight;--clio-menu-title-active-fg:HighlightText;--clio-menu-item-active-bg:Highlight;--clio-menu-item-active-fg:HighlightText;--clio-button-bg:ButtonFace;--clio-button-active-bg:Highlight;--clio-focus-outline:2px solid Highlight",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -18904,7 +19268,7 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ":is(button,.btn,.btn-default,input):is(:disabled,.disabled){color:GrayText !important",
+      "rule": ":is(button,.btn,.btn-default,input):is(:disabled,.disabled,[aria-disabled=\"true\"]){color:GrayText !important",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -18918,7 +19282,7 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ":is([role=\"option\"],.listbox>li,[role=\"tab\"],.tabs>*):is([aria-selected=\"true\"],.selected,.active),.icon:is([aria-selected=\"true\"],[aria-pressed=\"true\"],.selected)>:is(figcaption,span,.icon-label),:is(button,.btn,.btn-default):where(:not(.icon,.title-bar>*,.rounded-title>*,:disabled)):is(:active,.active,[aria-pressed=\"true\"],[aria-expanded=\"true\"]),:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"])>li.open>:is(button,a,span),:is(.menu,[role=\"menu\"])>li:not(.disabled,[aria-disabled=\"true\"],.separator,[role=\"separator\"],:has(>:is(:disabled,[aria-disabled=\"true\"]))):is(:hover,:focus-within,.active){--clio-mark:HighlightText;forced-color-adjust:none;background-color:Highlight !important;color:HighlightText !important",
+      "rule": ":is([role=\"option\"],.listbox>li,[role=\"tab\"],.tabs>*):is([aria-selected=\"true\"],.selected,.active),.list-view tr:is([aria-selected=\"true\"],.selected) .name,.list-view tr:is([aria-selected=\"true\"],.selected):not(:has(.name))>td.sorted,.icon:is([aria-selected=\"true\"],[aria-pressed=\"true\"],.selected)>:is(figcaption,span,.icon-label),:is(button,.btn,.btn-default):where(:not(.icon,.title-bar>*,.rounded-title>*,:disabled,[aria-disabled=\"true\"])):is(:active,.active,[aria-pressed=\"true\"],[aria-expanded=\"true\"]),:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"])>li.open>:is(button,a,span),:is(.menu,[role=\"menu\"])>li:not(.disabled,[aria-disabled=\"true\"],.separator,[role=\"separator\"],:has(>:is(:disabled,[aria-disabled=\"true\"]))):is(:hover,:focus-within,.active){--clio-mark:HighlightText;forced-color-adjust:none;background-color:Highlight !important;color:HighlightText !important",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -19211,7 +19575,14 @@
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ":where([hidden]:not([hidden=\"until-found\"])), :where(dialog:not([open])):where(.window, .modal-dialog, .alert-box, .standard-dialog, .modal, .rounded-window) { display: none !important;",
+      "rule": ":where(button, .btn, .btn-default, .standard-button, .disclosure, input, select, textarea, label, summary)[hidden]:where(:not([hidden=\"until-found\"])) { display: none;",
+      "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system6.css",
+      "change": "added",
+      "rule": ":where([hidden]:not([hidden=\"until-found\"])):where( .window, .title-bar, .inactive-title-bar, .title-bar > :is(button, .shade, .shade-box, .collapse), .details-bar, .status-bar, .miniwindow, .rounded-window, .rounded-title, .menu-bar, [role=\"menubar\"], [role=\"menu-bar\"], .menu, [role=\"menu\"], :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"], .menu, [role=\"menu\"]) > :is(li, hr, [role=\"menu-item\"]), :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"], .menu, [role=\"menu\"]) > li > :is(a, button, span), .alert-box, .alert-icon, .dialog-buttons, .alert-buttons, [role=\"tablist\"], .tabs, [role=\"tablist\"] > *, .tabs > *, .icon, .bevel, .placard, .image-well, .combo-box, .little-arrows, .chasing-arrows, .color-well, .list-view .name, .field-row, .field-row-stacked, .form, label:has(> :is(input[type=\"checkbox\"], input[type=\"radio\"])), .split-view, .browser, .shelf, .dock, .dock > *, .control-strip, .control-strip-modules, .control-strip-module-track, .control-strip-module, .nav-dialog, .nav-dialog > .window-pane, .nav-location, .nav-shortcuts, .nav-name, .nav-options, .standard-file, .sf-browse, .sf-side, .sf-disk, .sf-option, .sf-new-folder ), :where(dialog:not([open])):where(.window, .modal-dialog, .alert-box, .standard-dialog, .modal, .rounded-window) { display: none !important;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -19330,7 +19701,7 @@
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ":where(button, .btn, .btn-default, .standard-button, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(:disabled, .disabled, [aria-disabled=\"true\"]):is(:active:where(:not([data-clio-off])), .active), :where(input[type=\"file\"]:not(:disabled))::file-selector-button:active { background: var(--clio-button-active-bg); box-shadow: var(--clio-button-active-shadow); border-image-source: var(--clio-button-frame-held); color: var(--clio-button-active-fg);",
+      "rule": ":where(button, .btn, .btn-default, .standard-button, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(:disabled, .disabled, [aria-disabled=\"true\"], :where(.disclosure)):is(:active:where(:not([data-clio-off])), .active), :where(input[type=\"file\"]:not(:disabled))::file-selector-button:active { background: var(--clio-button-active-bg); box-shadow: var(--clio-button-active-shadow); border-image-source: var(--clio-button-frame-held); color: var(--clio-button-active-fg);",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -19423,6 +19794,13 @@
       "change": "added",
       "rule": ":where(select)::picker-icon { content: \"\"; position: absolute; inset: -1px; box-sizing: border-box; padding: inherit; border: inherit; background: inherit; mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system6.css",
+      "change": "added",
+      "rule": "@media print { :where(select)::picker-icon { content: none;",
+      "reason": "Forced colours, print and touch adaptations",
       "changelog": "2.2.0"
     },
     {
@@ -19534,6 +19912,13 @@
       "file": "clio.system6.css",
       "change": "added",
       "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"], .selected)) :where(.name) { background: var(--clio-list-view-selection-bg); box-shadow: -2px 0 var(--clio-list-view-selection-bg), 2px 0 var(--clio-list-view-selection-bg); color: var(--clio-list-view-selection-fg);",
+      "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system6.css",
+      "change": "added",
+      "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"], .selected)) :where(.name a, td.sorted:not(:has(.name)) a) { color: inherit;",
       "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
       "changelog": "2.2.0"
     },
@@ -19806,15 +20191,15 @@
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ".title-bar:has(> :is(.shade, .shade-box, .collapse)) > :is(.resize, .resize-box, .zoom)::after { right: -2px;",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(> :is(.shade, .shade-box, .collapse)) > :is(.resize, .resize-box, .zoom)::after { inset-inline-end: -2px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ".title-bar:has(> :is(.resize, .resize-box, .zoom)) > :is(.shade, .shade-box, .collapse)::after { left: -2px;",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(> :is(.resize, .resize-box, .zoom)) > :is(.shade, .shade-box, .collapse)::after { inset-inline-start: -2px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
@@ -19841,21 +20226,35 @@
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ".disclosure::after { inset: -10px -4px -10px -14px;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: calc(50% - 13px); inset-inline: -2px -4px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ".little-arrows > .up::after { inset: -14px -14px 0 -2px;",
+      "rule": ".disclosure::after { inset-block: -2px; inset-inline: -14px -4px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ".little-arrows > .down::after { inset: 0 -14px -14px -2px;",
+      "rule": ".list-view .disclosure::after { inset-block: 0;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system6.css",
+      "change": "added",
+      "rule": ".little-arrows > .up::after { inset-block: -14px 0; inset-inline: -2px -14px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system6.css",
+      "change": "added",
+      "rule": ".little-arrows > .down::after { inset-block: 0 -14px; inset-inline: -2px -14px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -19876,7 +20275,7 @@
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"], input[type=\"range\"], progress, .disclosure, option:checked), :where(.listbox > li, [role=\"option\"], [role=\"tab\"]):where([aria-selected=\"true\"], .selected), :where(summary, .menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::before, :where(.menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::after { -webkit-print-color-adjust: exact; print-color-adjust: exact;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"], input[type=\"range\"], progress, .disclosure, option:checked), :where(.listbox > li, [role=\"option\"], [role=\"tab\"]):where([aria-selected=\"true\"], .selected), :where(.list-view tr:is([aria-selected=\"true\"], .selected)) :where(.name), :where(.list-view tr:is([aria-selected=\"true\"], .selected):not(:has(.name)) > td.sorted), :where(summary, .menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::before, :where(.menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::after { -webkit-print-color-adjust: exact; print-color-adjust: exact;",
       "reason": "Print: controls keep their state on paper",
       "changelog": "2.2.0"
     },
@@ -19890,7 +20289,7 @@
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": "@media (forced-colors: active) { :root, [data-era] { --clio-font-button: var(--clio-font-chrome); --clio-disabled: GrayText; --clio-disabled-dither: none; --clio-disabled-fill: currentcolor; --clio-popup-disabled-mask: none; --clio-selection-bg: Highlight; --clio-selection-fg: HighlightText; --clio-menu-title-active-bg: Highlight; --clio-menu-title-active-fg: HighlightText; --clio-menu-item-active-bg: Highlight; --clio-menu-item-active-fg: HighlightText; --clio-button-bg: ButtonFace; --clio-button-active-bg: Highlight; --clio-focus-outline: 2px solid Highlight;",
+      "rule": "@media (forced-colors: active) { :root, [data-era] { --clio-font-button: var(--clio-font-chrome); --clio-disabled: GrayText; --clio-disabled-dither: none; --clio-disabled-fill: currentcolor; --clio-popup-disabled-mask: none; --clio-selection-bg: Highlight; --clio-selection-fg: HighlightText; --clio-list-view-selection-bg: Highlight; --clio-list-view-selection-fg: HighlightText; --clio-menu-title-active-bg: Highlight; --clio-menu-title-active-fg: HighlightText; --clio-menu-item-active-bg: Highlight; --clio-menu-item-active-fg: HighlightText; --clio-button-bg: ButtonFace; --clio-button-active-bg: Highlight; --clio-focus-outline: 2px solid Highlight;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -19953,7 +20352,7 @@
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ":is(button, .btn, .btn-default, input):is(:disabled, .disabled) { color: GrayText !important;",
+      "rule": ":is(button, .btn, .btn-default, input):is(:disabled, .disabled, [aria-disabled=\"true\"]) { color: GrayText !important;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -19967,7 +20366,7 @@
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ":is([role=\"option\"], .listbox > li, [role=\"tab\"], .tabs > *):is([aria-selected=\"true\"], .selected, .active), .icon:is([aria-selected=\"true\"], [aria-pressed=\"true\"], .selected) > :is(figcaption, span, .icon-label), :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled)):is(:active, .active, [aria-pressed=\"true\"], [aria-expanded=\"true\"]), :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"]) > li.open > :is(button, a, span), :is(.menu, [role=\"menu\"]) > li:not(.disabled, [aria-disabled=\"true\"], .separator, [role=\"separator\"], :has(> :is(:disabled, [aria-disabled=\"true\"]))):is(:hover, :focus-within, .active) { --clio-mark: HighlightText; forced-color-adjust: none; background-color: Highlight !important; color: HighlightText !important;",
+      "rule": ":is([role=\"option\"], .listbox > li, [role=\"tab\"], .tabs > *):is([aria-selected=\"true\"], .selected, .active), .list-view tr:is([aria-selected=\"true\"], .selected) .name, .list-view tr:is([aria-selected=\"true\"], .selected):not(:has(.name)) > td.sorted, .icon:is([aria-selected=\"true\"], [aria-pressed=\"true\"], .selected) > :is(figcaption, span, .icon-label), :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled, [aria-disabled=\"true\"])):is(:active, .active, [aria-pressed=\"true\"], [aria-expanded=\"true\"]), :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"]) > li.open > :is(button, a, span), :is(.menu, [role=\"menu\"]) > li:not(.disabled, [aria-disabled=\"true\"], .separator, [role=\"separator\"], :has(> :is(:disabled, [aria-disabled=\"true\"]))):is(:hover, :focus-within, .active) { --clio-mark: HighlightText; forced-color-adjust: none; background-color: Highlight !important; color: HighlightText !important;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -20254,7 +20653,14 @@
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ":where([hidden]:not([hidden=\"until-found\"])),:where(dialog:not([open])):where(.window,.modal-dialog,.alert-box,.standard-dialog,.modal,.rounded-window){display:none !important",
+      "rule": ":where(button,.btn,.btn-default,.standard-button,.disclosure,input,select,textarea,label,summary)[hidden]:where(:not([hidden=\"until-found\"])){display:none",
+      "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system6.min.css",
+      "change": "added",
+      "rule": ":where([hidden]:not([hidden=\"until-found\"])):where( .window,.title-bar,.inactive-title-bar,.title-bar>:is(button,.shade,.shade-box,.collapse),.details-bar,.status-bar,.miniwindow,.rounded-window,.rounded-title,.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"],.menu,[role=\"menu\"],:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"],.menu,[role=\"menu\"])>:is(li,hr,[role=\"menu-item\"]),:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"],.menu,[role=\"menu\"])>li>:is(a,button,span),.alert-box,.alert-icon,.dialog-buttons,.alert-buttons,[role=\"tablist\"],.tabs,[role=\"tablist\"]>*,.tabs>*,.icon,.bevel,.placard,.image-well,.combo-box,.little-arrows,.chasing-arrows,.color-well,.list-view .name,.field-row,.field-row-stacked,.form,label:has(>:is(input[type=\"checkbox\"],input[type=\"radio\"])),.split-view,.browser,.shelf,.dock,.dock>*,.control-strip,.control-strip-modules,.control-strip-module-track,.control-strip-module,.nav-dialog,.nav-dialog>.window-pane,.nav-location,.nav-shortcuts,.nav-name,.nav-options,.standard-file,.sf-browse,.sf-side,.sf-disk,.sf-option,.sf-new-folder ),:where(dialog:not([open])):where(.window,.modal-dialog,.alert-box,.standard-dialog,.modal,.rounded-window){display:none !important",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -20373,7 +20779,7 @@
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ":where(button,.btn,.btn-default,.standard-button,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(:disabled,.disabled,[aria-disabled=\"true\"]):is(:active:where(:not([data-clio-off])),.active),:where(input[type=\"file\"]:not(:disabled))::file-selector-button:active{background:var(--clio-button-active-bg);box-shadow:var(--clio-button-active-shadow);border-image-source:var(--clio-button-frame-held);color:var(--clio-button-active-fg)",
+      "rule": ":where(button,.btn,.btn-default,.standard-button,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(:disabled,.disabled,[aria-disabled=\"true\"],:where(.disclosure)):is(:active:where(:not([data-clio-off])),.active),:where(input[type=\"file\"]:not(:disabled))::file-selector-button:active{background:var(--clio-button-active-bg);box-shadow:var(--clio-button-active-shadow);border-image-source:var(--clio-button-frame-held);color:var(--clio-button-active-fg)",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -20466,6 +20872,13 @@
       "change": "added",
       "rule": ":where(select)::picker-icon{content:\"\";position:absolute;inset:-1px;box-sizing:border-box;padding:inherit;border:inherit;background:inherit;mask:linear-gradient(#000 0 0) exclude,linear-gradient(#000 0 0) content-box",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system6.min.css",
+      "change": "added",
+      "rule": "@media print{:where(select)::picker-icon{content:none",
+      "reason": "Forced colours, print and touch adaptations",
       "changelog": "2.2.0"
     },
     {
@@ -20577,6 +20990,13 @@
       "file": "clio.system6.min.css",
       "change": "added",
       "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"],.selected)) :where(.name){background:var(--clio-list-view-selection-bg);box-shadow:-2px 0 var(--clio-list-view-selection-bg),2px 0 var(--clio-list-view-selection-bg);color:var(--clio-list-view-selection-fg)",
+      "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system6.min.css",
+      "change": "added",
+      "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"],.selected)) :where(.name a,td.sorted:not(:has(.name)) a){color:inherit",
       "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
       "changelog": "2.2.0"
     },
@@ -20849,15 +21269,15 @@
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ".title-bar:has(>:is(.shade,.shade-box,.collapse))>:is(.resize,.resize-box,.zoom)::after{right:-2px",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(>:is(.shade,.shade-box,.collapse))>:is(.resize,.resize-box,.zoom)::after{inset-inline-end:-2px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ".title-bar:has(>:is(.resize,.resize-box,.zoom))>:is(.shade,.shade-box,.collapse)::after{left:-2px",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(>:is(.resize,.resize-box,.zoom))>:is(.shade,.shade-box,.collapse)::after{inset-inline-start:-2px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
@@ -20884,21 +21304,35 @@
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ".disclosure::after{inset:-10px -4px -10px -14px",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:calc(50% - 13px);inset-inline:-2px -4px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ".little-arrows>.up::after{inset:-14px -14px 0 -2px",
+      "rule": ".disclosure::after{inset-block:-2px;inset-inline:-14px -4px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ".little-arrows>.down::after{inset:0 -14px -14px -2px",
+      "rule": ".list-view .disclosure::after{inset-block:0",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system6.min.css",
+      "change": "added",
+      "rule": ".little-arrows>.up::after{inset-block:-14px 0;inset-inline:-2px -14px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system6.min.css",
+      "change": "added",
+      "rule": ".little-arrows>.down::after{inset-block:0 -14px;inset-inline:-2px -14px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -20919,7 +21353,7 @@
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"],input[type=\"range\"],progress,.disclosure,option:checked),:where(.listbox>li,[role=\"option\"],[role=\"tab\"]):where([aria-selected=\"true\"],.selected),:where(summary,.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::before,:where(.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::after{-webkit-print-color-adjust:exact;print-color-adjust:exact",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"],input[type=\"range\"],progress,.disclosure,option:checked),:where(.listbox>li,[role=\"option\"],[role=\"tab\"]):where([aria-selected=\"true\"],.selected),:where(.list-view tr:is([aria-selected=\"true\"],.selected)) :where(.name),:where(.list-view tr:is([aria-selected=\"true\"],.selected):not(:has(.name))>td.sorted),:where(summary,.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::before,:where(.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::after{-webkit-print-color-adjust:exact;print-color-adjust:exact",
       "reason": "Print: controls keep their state on paper",
       "changelog": "2.2.0"
     },
@@ -20933,7 +21367,7 @@
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": "@media (forced-colors: active){:root,[data-era]{--clio-font-button:var(--clio-font-chrome);--clio-disabled:GrayText;--clio-disabled-dither:none;--clio-disabled-fill:currentcolor;--clio-popup-disabled-mask:none;--clio-selection-bg:Highlight;--clio-selection-fg:HighlightText;--clio-menu-title-active-bg:Highlight;--clio-menu-title-active-fg:HighlightText;--clio-menu-item-active-bg:Highlight;--clio-menu-item-active-fg:HighlightText;--clio-button-bg:ButtonFace;--clio-button-active-bg:Highlight;--clio-focus-outline:2px solid Highlight",
+      "rule": "@media (forced-colors: active){:root,[data-era]{--clio-font-button:var(--clio-font-chrome);--clio-disabled:GrayText;--clio-disabled-dither:none;--clio-disabled-fill:currentcolor;--clio-popup-disabled-mask:none;--clio-selection-bg:Highlight;--clio-selection-fg:HighlightText;--clio-list-view-selection-bg:Highlight;--clio-list-view-selection-fg:HighlightText;--clio-menu-title-active-bg:Highlight;--clio-menu-title-active-fg:HighlightText;--clio-menu-item-active-bg:Highlight;--clio-menu-item-active-fg:HighlightText;--clio-button-bg:ButtonFace;--clio-button-active-bg:Highlight;--clio-focus-outline:2px solid Highlight",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -20996,7 +21430,7 @@
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ":is(button,.btn,.btn-default,input):is(:disabled,.disabled){color:GrayText !important",
+      "rule": ":is(button,.btn,.btn-default,input):is(:disabled,.disabled,[aria-disabled=\"true\"]){color:GrayText !important",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -21010,7 +21444,7 @@
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ":is([role=\"option\"],.listbox>li,[role=\"tab\"],.tabs>*):is([aria-selected=\"true\"],.selected,.active),.icon:is([aria-selected=\"true\"],[aria-pressed=\"true\"],.selected)>:is(figcaption,span,.icon-label),:is(button,.btn,.btn-default):where(:not(.icon,.title-bar>*,.rounded-title>*,:disabled)):is(:active,.active,[aria-pressed=\"true\"],[aria-expanded=\"true\"]),:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"])>li.open>:is(button,a,span),:is(.menu,[role=\"menu\"])>li:not(.disabled,[aria-disabled=\"true\"],.separator,[role=\"separator\"],:has(>:is(:disabled,[aria-disabled=\"true\"]))):is(:hover,:focus-within,.active){--clio-mark:HighlightText;forced-color-adjust:none;background-color:Highlight !important;color:HighlightText !important",
+      "rule": ":is([role=\"option\"],.listbox>li,[role=\"tab\"],.tabs>*):is([aria-selected=\"true\"],.selected,.active),.list-view tr:is([aria-selected=\"true\"],.selected) .name,.list-view tr:is([aria-selected=\"true\"],.selected):not(:has(.name))>td.sorted,.icon:is([aria-selected=\"true\"],[aria-pressed=\"true\"],.selected)>:is(figcaption,span,.icon-label),:is(button,.btn,.btn-default):where(:not(.icon,.title-bar>*,.rounded-title>*,:disabled,[aria-disabled=\"true\"])):is(:active,.active,[aria-pressed=\"true\"],[aria-expanded=\"true\"]),:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"])>li.open>:is(button,a,span),:is(.menu,[role=\"menu\"])>li:not(.disabled,[aria-disabled=\"true\"],.separator,[role=\"separator\"],:has(>:is(:disabled,[aria-disabled=\"true\"]))):is(:hover,:focus-within,.active){--clio-mark:HighlightText;forced-color-adjust:none;background-color:Highlight !important;color:HighlightText !important",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -21304,7 +21738,14 @@
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ":where([hidden]:not([hidden=\"until-found\"])), :where(dialog:not([open])):where(.window, .modal-dialog, .alert-box, .standard-dialog, .modal, .rounded-window) { display: none !important;",
+      "rule": ":where(button, .btn, .btn-default, .standard-button, .disclosure, input, select, textarea, label, summary)[hidden]:where(:not([hidden=\"until-found\"])) { display: none;",
+      "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system7.css",
+      "change": "added",
+      "rule": ":where([hidden]:not([hidden=\"until-found\"])):where( .window, .title-bar, .inactive-title-bar, .title-bar > :is(button, .shade, .shade-box, .collapse), .details-bar, .status-bar, .miniwindow, .rounded-window, .rounded-title, .menu-bar, [role=\"menubar\"], [role=\"menu-bar\"], .menu, [role=\"menu\"], :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"], .menu, [role=\"menu\"]) > :is(li, hr, [role=\"menu-item\"]), :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"], .menu, [role=\"menu\"]) > li > :is(a, button, span), .alert-box, .alert-icon, .dialog-buttons, .alert-buttons, [role=\"tablist\"], .tabs, [role=\"tablist\"] > *, .tabs > *, .icon, .bevel, .placard, .image-well, .combo-box, .little-arrows, .chasing-arrows, .color-well, .list-view .name, .field-row, .field-row-stacked, .form, label:has(> :is(input[type=\"checkbox\"], input[type=\"radio\"])), .split-view, .browser, .shelf, .dock, .dock > *, .control-strip, .control-strip-modules, .control-strip-module-track, .control-strip-module, .nav-dialog, .nav-dialog > .window-pane, .nav-location, .nav-shortcuts, .nav-name, .nav-options, .standard-file, .sf-browse, .sf-side, .sf-disk, .sf-option, .sf-new-folder ), :where(dialog:not([open])):where(.window, .modal-dialog, .alert-box, .standard-dialog, .modal, .rounded-window) { display: none !important;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -21423,7 +21864,7 @@
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ":where(button, .btn, .btn-default, .standard-button, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(:disabled, .disabled, [aria-disabled=\"true\"]):is(:active:where(:not([data-clio-off])), .active), :where(input[type=\"file\"]:not(:disabled))::file-selector-button:active { background: var(--clio-button-active-bg); box-shadow: var(--clio-button-active-shadow); border-image-source: var(--clio-button-frame-held); color: var(--clio-button-active-fg);",
+      "rule": ":where(button, .btn, .btn-default, .standard-button, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(:disabled, .disabled, [aria-disabled=\"true\"], :where(.disclosure)):is(:active:where(:not([data-clio-off])), .active), :where(input[type=\"file\"]:not(:disabled))::file-selector-button:active { background: var(--clio-button-active-bg); box-shadow: var(--clio-button-active-shadow); border-image-source: var(--clio-button-frame-held); color: var(--clio-button-active-fg);",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -21516,6 +21957,13 @@
       "change": "added",
       "rule": ":where(select)::picker-icon { content: \"\"; position: absolute; inset: -1px; box-sizing: border-box; padding: inherit; border: inherit; background: inherit; mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system7.css",
+      "change": "added",
+      "rule": "@media print { :where(select)::picker-icon { content: none;",
+      "reason": "Forced colours, print and touch adaptations",
       "changelog": "2.2.0"
     },
     {
@@ -21627,6 +22075,13 @@
       "file": "clio.system7.css",
       "change": "added",
       "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"], .selected)) :where(.name) { background: var(--clio-list-view-selection-bg); box-shadow: -2px 0 var(--clio-list-view-selection-bg), 2px 0 var(--clio-list-view-selection-bg); color: var(--clio-list-view-selection-fg);",
+      "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system7.css",
+      "change": "added",
+      "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"], .selected)) :where(.name a, td.sorted:not(:has(.name)) a) { color: inherit;",
       "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
       "changelog": "2.2.0"
     },
@@ -21913,15 +22368,15 @@
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ".title-bar:has(> :is(.shade, .shade-box, .collapse)) > :is(.resize, .resize-box, .zoom)::after { right: -2px;",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(> :is(.shade, .shade-box, .collapse)) > :is(.resize, .resize-box, .zoom)::after { inset-inline-end: -2px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ".title-bar:has(> :is(.resize, .resize-box, .zoom)) > :is(.shade, .shade-box, .collapse)::after { left: -2px;",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(> :is(.resize, .resize-box, .zoom)) > :is(.shade, .shade-box, .collapse)::after { inset-inline-start: -2px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
@@ -21948,21 +22403,35 @@
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ".disclosure::after { inset: -10px -4px -10px -14px;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: calc(50% - 13px); inset-inline: -2px -4px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ".little-arrows > .up::after { inset: -14px -14px 0 -2px;",
+      "rule": ".disclosure::after { inset-block: -2px; inset-inline: -14px -4px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ".little-arrows > .down::after { inset: 0 -14px -14px -2px;",
+      "rule": ".list-view .disclosure::after { inset-block: 0;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system7.css",
+      "change": "added",
+      "rule": ".little-arrows > .up::after { inset-block: -14px 0; inset-inline: -2px -14px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system7.css",
+      "change": "added",
+      "rule": ".little-arrows > .down::after { inset-block: 0 -14px; inset-inline: -2px -14px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -21983,7 +22452,7 @@
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"], input[type=\"range\"], progress, .disclosure, option:checked), :where(.listbox > li, [role=\"option\"], [role=\"tab\"]):where([aria-selected=\"true\"], .selected), :where(summary, .menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::before, :where(.menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::after { -webkit-print-color-adjust: exact; print-color-adjust: exact;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"], input[type=\"range\"], progress, .disclosure, option:checked), :where(.listbox > li, [role=\"option\"], [role=\"tab\"]):where([aria-selected=\"true\"], .selected), :where(.list-view tr:is([aria-selected=\"true\"], .selected)) :where(.name), :where(.list-view tr:is([aria-selected=\"true\"], .selected):not(:has(.name)) > td.sorted), :where(summary, .menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::before, :where(.menu, [role=\"menu\"], .menu > li, [role=\"menu\"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::after { -webkit-print-color-adjust: exact; print-color-adjust: exact;",
       "reason": "Print: controls keep their state on paper",
       "changelog": "2.2.0"
     },
@@ -21997,7 +22466,7 @@
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": "@media (forced-colors: active) { :root, [data-era] { --clio-font-button: var(--clio-font-chrome); --clio-disabled: GrayText; --clio-disabled-dither: none; --clio-disabled-fill: currentcolor; --clio-popup-disabled-mask: none; --clio-selection-bg: Highlight; --clio-selection-fg: HighlightText; --clio-menu-title-active-bg: Highlight; --clio-menu-title-active-fg: HighlightText; --clio-menu-item-active-bg: Highlight; --clio-menu-item-active-fg: HighlightText; --clio-button-bg: ButtonFace; --clio-button-active-bg: Highlight; --clio-focus-outline: 2px solid Highlight;",
+      "rule": "@media (forced-colors: active) { :root, [data-era] { --clio-font-button: var(--clio-font-chrome); --clio-disabled: GrayText; --clio-disabled-dither: none; --clio-disabled-fill: currentcolor; --clio-popup-disabled-mask: none; --clio-selection-bg: Highlight; --clio-selection-fg: HighlightText; --clio-list-view-selection-bg: Highlight; --clio-list-view-selection-fg: HighlightText; --clio-menu-title-active-bg: Highlight; --clio-menu-title-active-fg: HighlightText; --clio-menu-item-active-bg: Highlight; --clio-menu-item-active-fg: HighlightText; --clio-button-bg: ButtonFace; --clio-button-active-bg: Highlight; --clio-focus-outline: 2px solid Highlight;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -22060,7 +22529,7 @@
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ":is(button, .btn, .btn-default, input):is(:disabled, .disabled) { color: GrayText !important;",
+      "rule": ":is(button, .btn, .btn-default, input):is(:disabled, .disabled, [aria-disabled=\"true\"]) { color: GrayText !important;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -22074,7 +22543,7 @@
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ":is([role=\"option\"], .listbox > li, [role=\"tab\"], .tabs > *):is([aria-selected=\"true\"], .selected, .active), .icon:is([aria-selected=\"true\"], [aria-pressed=\"true\"], .selected) > :is(figcaption, span, .icon-label), :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled)):is(:active, .active, [aria-pressed=\"true\"], [aria-expanded=\"true\"]), :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"]) > li.open > :is(button, a, span), :is(.menu, [role=\"menu\"]) > li:not(.disabled, [aria-disabled=\"true\"], .separator, [role=\"separator\"], :has(> :is(:disabled, [aria-disabled=\"true\"]))):is(:hover, :focus-within, .active) { --clio-mark: HighlightText; forced-color-adjust: none; background-color: Highlight !important; color: HighlightText !important;",
+      "rule": ":is([role=\"option\"], .listbox > li, [role=\"tab\"], .tabs > *):is([aria-selected=\"true\"], .selected, .active), .list-view tr:is([aria-selected=\"true\"], .selected) .name, .list-view tr:is([aria-selected=\"true\"], .selected):not(:has(.name)) > td.sorted, .icon:is([aria-selected=\"true\"], [aria-pressed=\"true\"], .selected) > :is(figcaption, span, .icon-label), :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled, [aria-disabled=\"true\"])):is(:active, .active, [aria-pressed=\"true\"], [aria-expanded=\"true\"]), :is(.menu-bar, [role=\"menubar\"], [role=\"menu-bar\"]) > li.open > :is(button, a, span), :is(.menu, [role=\"menu\"]) > li:not(.disabled, [aria-disabled=\"true\"], .separator, [role=\"separator\"], :has(> :is(:disabled, [aria-disabled=\"true\"]))):is(:hover, :focus-within, .active) { --clio-mark: HighlightText; forced-color-adjust: none; background-color: Highlight !important; color: HighlightText !important;",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -22368,7 +22837,14 @@
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ":where([hidden]:not([hidden=\"until-found\"])),:where(dialog:not([open])):where(.window,.modal-dialog,.alert-box,.standard-dialog,.modal,.rounded-window){display:none !important",
+      "rule": ":where(button,.btn,.btn-default,.standard-button,.disclosure,input,select,textarea,label,summary)[hidden]:where(:not([hidden=\"until-found\"])){display:none",
+      "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system7.min.css",
+      "change": "added",
+      "rule": ":where([hidden]:not([hidden=\"until-found\"])):where( .window,.title-bar,.inactive-title-bar,.title-bar>:is(button,.shade,.shade-box,.collapse),.details-bar,.status-bar,.miniwindow,.rounded-window,.rounded-title,.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"],.menu,[role=\"menu\"],:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"],.menu,[role=\"menu\"])>:is(li,hr,[role=\"menu-item\"]),:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"],.menu,[role=\"menu\"])>li>:is(a,button,span),.alert-box,.alert-icon,.dialog-buttons,.alert-buttons,[role=\"tablist\"],.tabs,[role=\"tablist\"]>*,.tabs>*,.icon,.bevel,.placard,.image-well,.combo-box,.little-arrows,.chasing-arrows,.color-well,.list-view .name,.field-row,.field-row-stacked,.form,label:has(>:is(input[type=\"checkbox\"],input[type=\"radio\"])),.split-view,.browser,.shelf,.dock,.dock>*,.control-strip,.control-strip-modules,.control-strip-module-track,.control-strip-module,.nav-dialog,.nav-dialog>.window-pane,.nav-location,.nav-shortcuts,.nav-name,.nav-options,.standard-file,.sf-browse,.sf-side,.sf-disk,.sf-option,.sf-new-folder ),:where(dialog:not([open])):where(.window,.modal-dialog,.alert-box,.standard-dialog,.modal,.rounded-window){display:none !important",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -22487,7 +22963,7 @@
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ":where(button,.btn,.btn-default,.standard-button,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(:disabled,.disabled,[aria-disabled=\"true\"]):is(:active:where(:not([data-clio-off])),.active),:where(input[type=\"file\"]:not(:disabled))::file-selector-button:active{background:var(--clio-button-active-bg);box-shadow:var(--clio-button-active-shadow);border-image-source:var(--clio-button-frame-held);color:var(--clio-button-active-fg)",
+      "rule": ":where(button,.btn,.btn-default,.standard-button,input[type=\"button\"],input[type=\"submit\"],input[type=\"reset\"]):not(:disabled,.disabled,[aria-disabled=\"true\"],:where(.disclosure)):is(:active:where(:not([data-clio-off])),.active),:where(input[type=\"file\"]:not(:disabled))::file-selector-button:active{background:var(--clio-button-active-bg);box-shadow:var(--clio-button-active-shadow);border-image-source:var(--clio-button-frame-held);color:var(--clio-button-active-fg)",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
     },
@@ -22580,6 +23056,13 @@
       "change": "added",
       "rule": ":where(select)::picker-icon{content:\"\";position:absolute;inset:-1px;box-sizing:border-box;padding:inherit;border:inherit;background:inherit;mask:linear-gradient(#000 0 0) exclude,linear-gradient(#000 0 0) content-box",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system7.min.css",
+      "change": "added",
+      "rule": "@media print{:where(select)::picker-icon{content:none",
+      "reason": "Forced colours, print and touch adaptations",
       "changelog": "2.2.0"
     },
     {
@@ -22691,6 +23174,13 @@
       "file": "clio.system7.min.css",
       "change": "added",
       "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"],.selected)) :where(.name){background:var(--clio-list-view-selection-bg);box-shadow:-2px 0 var(--clio-list-view-selection-bg),2px 0 var(--clio-list-view-selection-bg);color:var(--clio-list-view-selection-fg)",
+      "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system7.min.css",
+      "change": "added",
+      "rule": ":where(.list-view) :where(tr:is([aria-selected=\"true\"],.selected)) :where(.name a,td.sorted:not(:has(.name)) a){color:inherit",
       "reason": "List views: selected rows, outline levels, sort marks and headers that stay in view",
       "changelog": "2.2.0"
     },
@@ -22977,15 +23467,15 @@
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ".title-bar:has(>:is(.shade,.shade-box,.collapse))>:is(.resize,.resize-box,.zoom)::after{right:-2px",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(>:is(.shade,.shade-box,.collapse))>:is(.resize,.resize-box,.zoom)::after{inset-inline-end:-2px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ".title-bar:has(>:is(.resize,.resize-box,.zoom))>:is(.shade,.shade-box,.collapse)::after{left:-2px",
-      "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
+      "rule": ".title-bar:has(>:is(.resize,.resize-box,.zoom))>:is(.shade,.shade-box,.collapse)::after{inset-inline-start:-2px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
@@ -23012,21 +23502,35 @@
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ".disclosure::after{inset:-10px -4px -10px -14px",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:calc(50% - 13px);inset-inline:-2px -4px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ".little-arrows>.up::after{inset:-14px -14px 0 -2px",
+      "rule": ".disclosure::after{inset-block:-2px;inset-inline:-14px -4px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ".little-arrows>.down::after{inset:0 -14px -14px -2px",
+      "rule": ".list-view .disclosure::after{inset-block:0",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system7.min.css",
+      "change": "added",
+      "rule": ".little-arrows>.up::after{inset-block:-14px 0;inset-inline:-2px -14px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system7.min.css",
+      "change": "added",
+      "rule": ".little-arrows>.down::after{inset-block:0 -14px;inset-inline:-2px -14px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -23047,7 +23551,7 @@
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"],input[type=\"range\"],progress,.disclosure,option:checked),:where(.listbox>li,[role=\"option\"],[role=\"tab\"]):where([aria-selected=\"true\"],.selected),:where(summary,.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::before,:where(.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::after{-webkit-print-color-adjust:exact;print-color-adjust:exact",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"],input[type=\"range\"],progress,.disclosure,option:checked),:where(.listbox>li,[role=\"option\"],[role=\"tab\"]):where([aria-selected=\"true\"],.selected),:where(.list-view tr:is([aria-selected=\"true\"],.selected)) :where(.name),:where(.list-view tr:is([aria-selected=\"true\"],.selected):not(:has(.name))>td.sorted),:where(summary,.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::before,:where(.menu,[role=\"menu\"],.menu>li,[role=\"menu\"]>li,button,.btn,.btn-default,.combo-box,.rounded-window)::after{-webkit-print-color-adjust:exact;print-color-adjust:exact",
       "reason": "Print: controls keep their state on paper",
       "changelog": "2.2.0"
     },
@@ -23061,7 +23565,7 @@
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": "@media (forced-colors: active){:root,[data-era]{--clio-font-button:var(--clio-font-chrome);--clio-disabled:GrayText;--clio-disabled-dither:none;--clio-disabled-fill:currentcolor;--clio-popup-disabled-mask:none;--clio-selection-bg:Highlight;--clio-selection-fg:HighlightText;--clio-menu-title-active-bg:Highlight;--clio-menu-title-active-fg:HighlightText;--clio-menu-item-active-bg:Highlight;--clio-menu-item-active-fg:HighlightText;--clio-button-bg:ButtonFace;--clio-button-active-bg:Highlight;--clio-focus-outline:2px solid Highlight",
+      "rule": "@media (forced-colors: active){:root,[data-era]{--clio-font-button:var(--clio-font-chrome);--clio-disabled:GrayText;--clio-disabled-dither:none;--clio-disabled-fill:currentcolor;--clio-popup-disabled-mask:none;--clio-selection-bg:Highlight;--clio-selection-fg:HighlightText;--clio-list-view-selection-bg:Highlight;--clio-list-view-selection-fg:HighlightText;--clio-menu-title-active-bg:Highlight;--clio-menu-title-active-fg:HighlightText;--clio-menu-item-active-bg:Highlight;--clio-menu-item-active-fg:HighlightText;--clio-button-bg:ButtonFace;--clio-button-active-bg:Highlight;--clio-focus-outline:2px solid Highlight",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -23124,7 +23628,7 @@
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ":is(button,.btn,.btn-default,input):is(:disabled,.disabled){color:GrayText !important",
+      "rule": ":is(button,.btn,.btn-default,input):is(:disabled,.disabled,[aria-disabled=\"true\"]){color:GrayText !important",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },
@@ -23138,7 +23642,7 @@
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ":is([role=\"option\"],.listbox>li,[role=\"tab\"],.tabs>*):is([aria-selected=\"true\"],.selected,.active),.icon:is([aria-selected=\"true\"],[aria-pressed=\"true\"],.selected)>:is(figcaption,span,.icon-label),:is(button,.btn,.btn-default):where(:not(.icon,.title-bar>*,.rounded-title>*,:disabled)):is(:active,.active,[aria-pressed=\"true\"],[aria-expanded=\"true\"]),:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"])>li.open>:is(button,a,span),:is(.menu,[role=\"menu\"])>li:not(.disabled,[aria-disabled=\"true\"],.separator,[role=\"separator\"],:has(>:is(:disabled,[aria-disabled=\"true\"]))):is(:hover,:focus-within,.active){--clio-mark:HighlightText;forced-color-adjust:none;background-color:Highlight !important;color:HighlightText !important",
+      "rule": ":is([role=\"option\"],.listbox>li,[role=\"tab\"],.tabs>*):is([aria-selected=\"true\"],.selected,.active),.list-view tr:is([aria-selected=\"true\"],.selected) .name,.list-view tr:is([aria-selected=\"true\"],.selected):not(:has(.name))>td.sorted,.icon:is([aria-selected=\"true\"],[aria-pressed=\"true\"],.selected)>:is(figcaption,span,.icon-label),:is(button,.btn,.btn-default):where(:not(.icon,.title-bar>*,.rounded-title>*,:disabled,[aria-disabled=\"true\"])):is(:active,.active,[aria-pressed=\"true\"],[aria-expanded=\"true\"]),:is(.menu-bar,[role=\"menubar\"],[role=\"menu-bar\"])>li.open>:is(button,a,span),:is(.menu,[role=\"menu\"])>li:not(.disabled,[aria-disabled=\"true\"],.separator,[role=\"separator\"],:has(>:is(:disabled,[aria-disabled=\"true\"]))):is(:hover,:focus-within,.active){--clio-mark:HighlightText;forced-color-adjust:none;background-color:Highlight !important;color:HighlightText !important",
       "reason": "Forced colours: every era keeps its layout and takes the system colours",
       "changelog": "2.2.0"
     },

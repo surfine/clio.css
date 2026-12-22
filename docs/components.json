@@ -754,7 +754,7 @@
         },
         {
           "era": "both",
-          "claim": "clio.js: a menu opened with a tap (touch or pen) stays open until the next tap, in System 6 and 7 too",
+          "claim": "clio.js: a menu opened with a tap (touch or pen) stays open until the next tap, in System 6 and 7 too; a tap on an item with a submenu opens the submenu",
           "status": "adapted",
           "source": "clio.css",
           "upstream": "a finger cannot hold the menu open and read it; the mouse keeps each era's rule"
@@ -1376,7 +1376,7 @@
         },
         {
           "era": "both",
-          "claim": "On touch screens the box takes taps up to 8px round its art and its label is 28px tall",
+          "claim": "On touch screens the box takes taps up to 7px above and below its art, 4px over its label and 2px on the other side, and its label is 28px tall",
           "status": "adapted",
           "source": "clio.css",
           "upstream": "the art keeps its measured size"
@@ -1390,7 +1390,7 @@
         },
         {
           "era": "both",
-          "claim": "On paper the state is always printed (check marks, radio buttons, sliders, progress, triangles, the chosen row); faces and frames follow the print dialog's background setting",
+          "claim": "On paper the state is always printed (check marks, radio buttons, sliders, progress, triangles, the chosen row); faces and frames follow the print dialog's background setting, NeXTSTEP's list boxes excepted: their chosen row is white on the list's grey",
           "status": "adapted",
           "source": "clio.css",
           "upstream": "print-color-adjust: exact on those parts only"
@@ -1463,7 +1463,7 @@
         },
         {
           "era": "both",
-          "claim": "On touch screens the button takes taps up to 8px round its art and its label is 28px tall",
+          "claim": "On touch screens the button takes taps up to 7px above and below its art, 4px over its label and 2px on the other side, and its label is 28px tall",
           "status": "adapted",
           "source": "clio.css",
           "upstream": "the art keeps its measured size"
@@ -1626,7 +1626,7 @@
         },
         {
           "era": "nextstep",
-          "claim": "A field marked aria-invalid=\"true\" keeps its well and has a 2px #990000 frame outside it",
+          "claim": "A field or list box marked aria-invalid=\"true\" keeps its well and has a 2px #990000 frame outside it",
           "status": "adapted",
           "source": "clio.css",
           "upstream": "NeXT reported a bad entry in a panel"
@@ -1800,6 +1800,13 @@
           "status": "inferred",
           "source": "clio.css",
           "upstream": "the list box component (class listbox)"
+        },
+        {
+          "era": "platinum",
+          "claim": "A disabled list box keeps the list's frame and face, its rows in the dimmed pop-up's grey (Drawing Board the same)",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "no dimmed list was captured"
         },
         {
           "era": "both",
@@ -2276,10 +2283,17 @@
         },
         {
           "era": "both",
-          "claim": "A closed <dialog>, a closed popover and anything with the hidden attribute are not drawn, whatever the class on them (hidden=\"until-found\" stays searchable)",
+          "claim": "A closed <dialog>, a closed popover and any part with the hidden attribute are not drawn, whatever the class on them (hidden=\"until-found\" stays searchable); a page's own hidden elements keep the page's rules",
           "status": "adapted",
           "source": "clio.css",
           "upstream": "the class's display would otherwise override the browser's"
+        },
+        {
+          "era": "drawingboard",
+          "claim": "A modal dialog taller than the screen scrolls inside its frame, which stays in place; a transform on the dialog, or a browser without anchor positioning, cuts the frame's overrun off",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "Mac dialogs did not scroll"
         },
         {
           "era": "both",
@@ -2787,7 +2801,14 @@
         },
         {
           "era": "both",
-          "claim": "On touch screens the triangle takes taps up to 14px round its art, less on the side of its label",
+          "claim": "Held, the triangle stays as it is: it does not take the push button's held face",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "no held triangle was captured"
+        },
+        {
+          "era": "both",
+          "claim": "On touch screens the triangle takes taps up to 14px beside its art, less on the side of its label, and 2px above and below, none in a list view, so the next line keeps its taps",
           "status": "adapted",
           "source": "clio.css",
           "upstream": "the art keeps its measured size"
