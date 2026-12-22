@@ -253,7 +253,7 @@ unchanged: `.title-bar button.close`, `button.resize`, `.inactive-title-bar`,
 <script src="https://unpkg.com/clio.css@2.1.1/dist/clio.js" defer></script>
 ```
 
-No dependencies; 90.0 kB, or 58.8 kB as `dist/clio.min.js`. clio.css works without it.
+No dependencies; 90.4 kB, or 59.1 kB as `dist/clio.min.js`. clio.css works without it.
 As a module: `import { install } from "clio.css/js.esm"; install();` (importing alone
 installs nothing; `api` is the same object as `window.clio`).
 With it:
