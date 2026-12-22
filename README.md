@@ -76,7 +76,7 @@ Paste this block into `CLAUDE.md`, `.cursor/rules`, or Antigravity Rules so agen
 No other NeXTSTEP CSS library was found (searched 2026-11-27). "Not stated" means no per-value evidence table was found in the project's README or repository root.
 
 - Every value has a row in [EVIDENCE.md](EVIDENCE.md) with a source and a status:
-  286 of 473 rows are **measured** from real pixels of the era, 71 **inferred**, 112 **adapted**
+  287 of 473 rows are **measured** from real pixels of the era, 71 **inferred**, 111 **adapted**
   for the web and 4 **third-party**.
 - Controls are styled on `button`, `input`, `select`, `textarea`, `fieldset` and `progress`,
   so keyboard, forms and screen readers keep the browser's behaviour. Focus rings,

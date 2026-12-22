@@ -42,9 +42,9 @@ export function setEra(progress, el = document.documentElement) {
 const kept = new Map();
 export async function preload(href) {
   if (new URL(href, document.baseURI).protocol === "file:") return;   // a file cannot be fetched, and needs no wait
-  const css = await fetch(href).then((r) => (r.ok ? r.text() : ""), () => "");
+  const css = await fetch(href).then((r) => (r.ok ? r.text() : "")).catch(() => "");
   const base = new URL(href, document.baseURI);
-  await Promise.all([...css.matchAll(/url\("?([^")]+\.png)"?\)/g)].map(([, file]) => {
+  await Promise.all([...css.matchAll(/url\("?(art\/[^")]+\.(?:png|svg))"?\)/g)].map(([, file]) => {
     const { href: src } = new URL(file, base);
     if (!kept.has(src)) kept.set(src, Object.assign(new Image(), { src }));
     return kept.get(src).decode().catch(() => {});

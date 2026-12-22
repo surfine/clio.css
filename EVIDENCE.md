@@ -6,9 +6,9 @@ Every value in clio.css 2.2.0 has a row here. Sources are paths in the AI System
 
 | Status | Meaning | Rows |
 | --- | --- | ---: |
-| Measured | read from real pixels of the era | 286 |
+| Measured | read from real pixels of the era | 287 |
 | Inferred | reasoned from documentation or behaviour, not measured | 71 |
-| Adapted | a deliberate departure for the web (touch, focus, contrast) | 112 |
+| Adapted | a deliberate departure for the web (touch, focus, contrast) | 111 |
 | Third-party | art or font from a named, licensed project | 4 |
 
 Pixel check: `npm run fidelity` renders specimens of all five eras and compares them with captures of each era (FIDELITY.md; it needs the author's AI System 6 checkout). `npm run fidelity:public` needs no private files: it compares the renders with the reference digests in test/fidelity-digests.json.
@@ -197,7 +197,7 @@ Pixel check: `npm run fidelity` renders specimens of all five eras and compares 
 | Text field | Platinum | clio.js: the insertion point is the same 1px line, 16px tall for 12pt text | Measured | `clio.css capture, Mac OS 9.0 in Infinite Mac (frames in .fidelity/a5b), a new SimpleText document: the pixels that change as it blinks are x 35, y 44-59` — read from the difference of two frames |
 | Text field | System 6 | clio.js: the same insertion point as System 7 | Inferred | `the System 7 and Mac OS 9 measurements` — the shape not measured in System 6.0.8; the blink is (row below) |
 | Text field | Drawing Board | clio.js: the same insertion point as Mac OS 9 | Inferred | `the System 7 and Mac OS 9 measurements` — not measured with the theme on |
-| Text field | Classic eras | clio.js: after text the insertion point is in the last pixel before the next character, clear of the letter before it; at the start of a line it is a pixel further out, where Find File's was measured | Adapted | `clio.css; tooling/behaviour.ts` — the measurement is of an empty field |
+| Text field | System 7 | clio.js: after text the insertion point is in the pixel before the next character, right against the letter before it; it crosses the end of an r, which turns white there | Measured | `clio.css capture, System 7.5.3 in Infinite Mac, Find File's field with Still H, over and 4will typed in it: the pixels that change as it blinks` — npm run behaviour checks it in every era |
 | Text field | Classic eras | clio.js: right-aligned, centred and right-to-left fields keep the browser's insertion point, and a field scrolled out of its pane shows none | Adapted | `clio.css; tooling/behaviour.ts` — clio.js places its line by measuring the text before it from the left edge |
 | Text field | Platinum | White field, 1px black frame, #888 shadow above-left and white etch below-right | Measured | `apps/desktop/styles/65-appearance-themes.css:935 (P30)` — Infinite Mac Mac OS 9.0 capture |
 | Text field | Platinum | Focus: a 2px #6666cc ring | Measured | `apps/desktop/styles/65-platinum-utility.css:38` — Mac OS 9 capture platinum-native/10b-fonts-tab |

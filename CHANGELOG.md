@@ -3,9 +3,11 @@
 ## Unreleased
 
 - **Menus:** Esc closes a menu opened with the mouse too, and the next click reaches the page.
-- **Text fields:** the insertion point no longer touches the letter before it.
+- **Text fields:** the insertion point stands where the Mac drew it, just after the letter before it.
+  It was a pixel or two too far left and cut through the letter.
 - **Era slider:** the website loads the other eras' pictures before the first drag, so windows no
-  longer appear without their frames for a moment. In `examples/era-morph/`, call `preload()`.
+  longer appear without their frames for a moment. In `examples/era-morph/`, call
+  `preload()`.
 
 ## 2.2.0 (2026-12-22)
 

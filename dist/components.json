@@ -1541,11 +1541,11 @@
           "upstream": "not measured with the theme on"
         },
         {
-          "era": "both",
-          "claim": "clio.js: after text the insertion point is in the last pixel before the next character, clear of the letter before it; at the start of a line it is a pixel further out, where Find File's was measured",
-          "status": "adapted",
-          "source": "clio.css; tooling/behaviour.ts",
-          "upstream": "the measurement is of an empty field"
+          "era": "system7",
+          "claim": "clio.js: after text the insertion point is in the pixel before the next character, right against the letter before it; it crosses the end of an r, which turns white there",
+          "status": "measured",
+          "source": "clio.css capture, System 7.5.3 in Infinite Mac, Find File's field with Still H, over and 4will typed in it: the pixels that change as it blinks",
+          "upstream": "npm run behaviour checks it in every era"
         },
         {
           "era": "both",
