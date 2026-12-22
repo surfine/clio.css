@@ -5,7 +5,7 @@ type Field = HTMLInputElement | HTMLTextAreaElement;
 /* ---- Insertion point ---------------------------------------------------- */
 // TextEdit's caret: a 1px line drawn in XOR (black on white, white on black)
 // as tall as the line, on for GetCaretTime() ticks and off as long: 32 in
-// System 6 and 7, about 48 in Mac OS 8 and 9 (--clio-caret-ticks; measured). clio.js draws it in text fields inside .window; the
+// System 6 and 7, about 48 in Mac OS 8 and 9, 42 in NeXTStep 3.0 (--clio-caret-ticks; measured). clio.js draws it in text fields inside .window; the
 // browser's own caret comes back while text is selected or an input method is
 // composing, and the caret stays lit under reduced motion. Its place is
 // measured when the text, the selection, a scroll or the size change, never
@@ -51,7 +51,8 @@ function caretUpdate() {
   // ends inside a pixel takes the next whole one. A line's first caret stays where Find File's was
   // measured, a pixel further out in a framed field, and never outside the field.
   const start = px(cs.borderLeftWidth) + px(cs.paddingLeft) + (my < px(cs.paddingTop) + glyph ? px(cs.textIndent) : 0);
-  const at = pen - start < .5 ? Math.round(pen) - (px(cs.borderLeftWidth) ? 2 : 1) : Math.ceil(pen - .05) - 1;
+  const first = cs.getPropertyValue("--clio-caret-start").trim();   // NeXTSTEP's own place for it
+  const at = pen - start < .5 ? Math.round(pen) - (first ? -px(first) : px(cs.borderLeftWidth) ? 2 : 1) : Math.ceil(pen - .05) - 1;
   const x = Math.max(0, at) - f.scrollLeft, left = r.left + x * k;
   let inside = x >= 0 && x <= r.width / k && y + h > 0 && y < r.height / k, top = r.top + y * k, bottom = top + h * k;
   // only the rows the field's scrollers show (each containing block up to the page or a fixed box)

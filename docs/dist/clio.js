@@ -848,6 +848,7 @@
 			if (!tli || optedOut(tli) || target.closest(MENU)) return;
 			e.preventDefault();
 			const bar = tli.parentElement;
+			if (track$1 && track$1.bar !== bar) closeAll();
 			track$1 = {
 				bar,
 				li: tli,
@@ -2300,7 +2301,9 @@
 		const h = px(cs.getPropertyValue("--clio-caret-height")) || Math.round(parseFloat(cs.lineHeight)) || glyph;
 		const bt = parseFloat(cs.borderTopWidth) || 0, bb = parseFloat(cs.borderBottomWidth) || 0;
 		const y = area ? my - Math.round((h - glyph) / 2) - f.scrollTop : bt + Math.floor((r.height / k - bt - bb - h) / 2);
-		const at = pen - (px(cs.borderLeftWidth) + px(cs.paddingLeft) + (my < px(cs.paddingTop) + glyph ? px(cs.textIndent) : 0)) < .5 ? Math.round(pen) - (px(cs.borderLeftWidth) ? 2 : 1) : Math.ceil(pen - .05) - 1;
+		const start = px(cs.borderLeftWidth) + px(cs.paddingLeft) + (my < px(cs.paddingTop) + glyph ? px(cs.textIndent) : 0);
+		const first = cs.getPropertyValue("--clio-caret-start").trim();
+		const at = pen - start < .5 ? Math.round(pen) - (first ? -px(first) : px(cs.borderLeftWidth) ? 2 : 1) : Math.ceil(pen - .05) - 1;
 		const x = Math.max(0, at) - f.scrollLeft, left = r.left + x * k;
 		let inside = x >= 0 && x <= r.width / k && y + h > 0 && y < r.height / k, top = r.top + y * k, bottom = top + h * k;
 		let position = cs.position;

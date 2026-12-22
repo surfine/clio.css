@@ -2607,6 +2607,7 @@ declare const contract: {
       "--clio-nx-light": string;
       "--clio-font-window-title": string;
       "--clio-title-weight": string;
+      "--clio-caret-start": string;
       "--clio-titlebar-light": string;
       "--clio-titlebar-main-bg": string;
       "--clio-titlebar-main-light": string;

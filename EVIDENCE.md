@@ -6,7 +6,7 @@ Every value in clio.css 2.2.0 has a row here. Sources are paths in the AI System
 
 | Status | Meaning | Rows |
 | --- | --- | ---: |
-| Measured | read from real pixels of the era | 287 |
+| Measured | read from real pixels of the era | 289 |
 | Inferred | reasoned from documentation or behaviour, not measured | 71 |
 | Adapted | a deliberate departure for the web (touch, focus, contrast) | 111 |
 | Third-party | art or font from a named, licensed project | 4 |
@@ -205,6 +205,8 @@ Pixel check: `npm run fidelity` renders specimens of all five eras and compares 
 | Text field | Platinum | Keyboard focus: a 2px ring of #6666cc (Purple highlight) round the field, its outer corners left out; list boxes take it too | Measured | `clio.css capture, Mac OS 9.0 in Infinite Mac (frames in .fidelity/hig/platinum9), frame date-time-edit` — 100% identical |
 | Text field | Classic eras | The insertion point blinks every 32 ticks (CaretTime) in System 6 and 7; Mac OS 9's General Controls default blinks about every 48 ticks | Measured | `clio.css capture in Infinite Mac: System 6.0.8 Find File (mean 533 ms over 15 changes), System 7.5.3 Find File (516-634 ms), Mac OS 9.0 General Controls' preview at its middle setting (731-867 ms, mean 795 ms); CaretTime = (PRAM misc & 15) x 4 with factory misc $88, Mac IIx and Quadra 650 ROMs` — clio.js blinks its insertion point at --clio-caret-ticks: 32 in System 6 and 7, 48 in Mac OS 8 and 9 (Drawing Board inferred from Mac OS 9) |
 | Text field | NeXTSTEP | Text field: a white well 21px tall, no border: two #555555 lines top and left, #aaaaaa then white bottom and right; the top lines run to the right edge, the bottom ones from the left | Measured | `clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame open-panel (Edit's Open panel, the Name field, 241x21)` — fidelity nx-field-left, nx-field-right |
+| Text field | NeXTSTEP | clio.js: the insertion point is a 1px black line, 15px tall, 3px below the field's top; text starts 5px from the field's left edge, where the line stands in an empty field, and after text in the pixel before the next character | Measured | `clio.css capture, NeXTStep 3.0 in Infinite Mac, Edit's Open panel, the Name field: the pixels that change as it blinks, empty and after h, r, w, b, p, i, l, o and still` — tooling/behaviour.ts |
+| Text field | NeXTSTEP | clio.js: the insertion point is lit and dark for about 42 ticks each | Measured | `clio.css capture, NeXTStep 3.0 in Infinite Mac, Edit's Open panel: mean 699 ms over 12 changes` — measured in the emulator's time |
 | Text field | NeXTSTEP | Keyboard focus: the dotted frame | Adapted | `clio.css` — NeXT marked the key field with its blinking caret only |
 | Text field | Classic eras | Date, time, month and week fields take the text field's frame and height; the browser's picker button stays | Adapted | `clio.css` — no era had these controls: Date & Time edited its fields with little arrows |
 | Text field | Classic eras | A number field hides the browser's own spinner; .little-arrows is the era's control and the arrow keys still step the value | Adapted | `clio.css` — Cache Size and Date & Time set their little arrows beside the field |

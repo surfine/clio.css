@@ -297,6 +297,15 @@ for (const era of ["system7", "platinum"]) {
     ok(!(await shown("#m")), "platinum: a click elsewhere closes it");
   } else ok(!stays, "system7: a clicked menu closes again (the button must be held)");
 }
+// a page can have two menu bars: one menu open at a time
+await load("platinum", `<ul class="menu-bar"><li><button id="one">File</button><ul class="menu"><li>New</li></ul></li></ul><ul class="menu-bar" style="margin-top:150px"><li><button id="two">Edit</button><ul class="menu"><li>Cut</li></ul></li></ul>`);
+{
+  const out = () => page.evaluate(() => [...document.querySelectorAll(".menu-bar > li.open > button")].map((b) => b.id).join());
+  await page.focus("#one"); const key = await out();
+  await page.click("#two"); const both = await out();
+  await page.keyboard.press("Escape");
+  ok(key === "one" && both === "two" && await out() === "", `menu: opening a menu in one bar closes the one the keyboard opened in another (${key}; ${both}; ${await out()})`);
+}
 // keyboard and Command keys
 await load("platinum", bar("data-clio-shortcuts") + '<input type="checkbox" id="below" style="position:fixed;left:300px;top:200px">');
 await page.click("#t");
@@ -585,7 +594,7 @@ for (const era of ["system6", "system7", "drawingboard", "platinum", "nextstep"]
     return page.evaluate(() => { const c = document.querySelector<HTMLElement>(".clio-caret"); return c && !c.hidden ? c.getBoundingClientRect().left - document.querySelector("#t")!.getBoundingClientRect().left : null; });
   };
   const starts = [await first(""), await first("border:0;padding:1px;box-shadow:none"), await first("border:0;padding:0;box-shadow:none")];
-  ok(starts.join() === `${era === "nextstep" || era === "drawingboard" ? 3 : 2},0,0`, `insertion point: at the start of a line, inside the field and off its frame (${era}: ${starts})`);
+  ok(starts.join() === `${era === "nextstep" ? 5 : era === "drawingboard" ? 3 : 2},${era === "nextstep" ? "1,0" : "0,0"}`, `insertion point: at the start of a line, inside the field and off its frame (${era}: ${starts})`);
   ok(gaps.every((n) => Number(n) >= 1 && Number(n) <= 3), `insertion point: just after the letter before it (${era}: ${gaps})`);
 }
 
