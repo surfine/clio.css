@@ -207,7 +207,7 @@ export const zhHant: Text = {
     "text-field": { summary: "單行輸入欄位和 <textarea>。", accessibility: "鍵盤焦點除了顯示插入點，還會在欄位外畫一圈環。" },
     select: {
       summary: "把 <select> 畫成那個年代的彈出式選單；<select multiple> 或 size 大於 1 時畫成列表方塊。",
-      accessibility: "原生 <select>，所以展開的列表是瀏覽器自己的，在任何地方都能用。",
+      accessibility: "原生 <select>：鍵盤焦點一直在它身上，螢幕閱讀器讀的也是它。由 clio.js 畫出展開的選單時，選單對輔助技術隱藏，方向鍵、Home、End、Return、空白鍵和 Esc 都能用。",
     },
     listbox: {
       summary: "可捲動的列表，可以選取一列或多列，和「打開」對話框裡的一樣。",
@@ -226,7 +226,8 @@ export const zhHant: Text = {
     progress: { summary: "把原生 <progress> 元素畫成那個年代的進度列。", accessibility: "原生 <progress>。替它加上 label 或 aria-label。" },
     tabs: {
       summary: "面板上方的一排標籤頁。Platinum 原本就有；System 6 沒有標籤頁控制項，這裡是調整出來的。",
-      accessibility: "用 role=tablist、帶 aria-selected 和 aria-controls 的 role=tab，以及 role=tabpanel。用方向鍵在標籤頁之間移動，要由你的腳本來做。",
+      accessibility: "用 role=tablist、帶 aria-selected 和 aria-controls 的 role=tab，以及 role=tabpanel。切換面板由你的腳本或框架來做；在 tablist 上加 data-clio-tabs，就交給 clio.js：按一下帶 aria-controls 的標籤頁會顯示它的面板，方向鍵、Home 和 End 在標籤頁之間移動。",
+      variants: [{ name: "由 clio.js 切換面板", note: "在 tablist 上加 data-clio-tabs，clio.js 就會切換面板：每個標籤頁用 aria-controls 指明自己的面板。標籤頁由框架管理時，不要加。" }],
     },
     "control-strip": {
       summary: "System 7.5 到 Mac OS 9 的 Control Strip：帶選單三角形的模組按鈕、捲動箭頭，以及把它收起來的拉柄。標記和 AI System 6 的一致。",
