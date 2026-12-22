@@ -297,6 +297,15 @@ for (const era of ["system7", "platinum"]) {
     ok(!(await shown("#m")), "platinum: a click elsewhere closes it");
   } else ok(!stays, "system7: a clicked menu closes again (the button must be held)");
 }
+// the title and the item under the held button wear the menu's colours, not a push button's
+for (const era of ["system6", "system7", "platinum", "drawingboard", "nextstep"]) {
+  await (era === "nextstep" ? loadNx(bar()) : load(era, bar()));
+  const look = (sel: string) => page.evaluate((s) => { const c = getComputedStyle(document.querySelector(s)!); return `${c.color} on ${c.backgroundColor} ${c.backgroundImage.slice(0, 60)}`; }, sel);
+  await page.focus("#t"); const keyed = await look("#t"); await page.keyboard.press("Escape"); await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+  await page.hover("#t"); await page.mouse.down(); await page.waitForTimeout(60);
+  const held = await look("#t"); await page.mouse.move(5, 400); await page.mouse.up();
+  ok(held === keyed, `menu: a held title is lit like an open one (${era}: ${held}; ${keyed})`);
+}
 // a page can have two menu bars: one menu open at a time
 await load("platinum", `<ul class="menu-bar"><li><button id="one">File</button><ul class="menu"><li>New</li></ul></li></ul><ul class="menu-bar" style="margin-top:150px"><li><button id="two">Edit</button><ul class="menu"><li>Cut</li></ul></li></ul>`);
 {
