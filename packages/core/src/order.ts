@@ -26,4 +26,5 @@ export const order: Record<string, [string, number][]> = {
   "97-cjk-platinum-only.css": [["foundation/cjk-platinum-only.css", 0]],
   "97-cjk-platinum.css": [["foundation/cjk-platinum.css", 0]],
   "98-cjk-drawingboard.css": [["foundation/cjk-drawingboard.css", 0]],
+  "99-forced-colors.css": [["foundation/adapt.css", 1]],
 };
