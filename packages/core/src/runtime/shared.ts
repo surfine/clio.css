@@ -10,5 +10,8 @@ export const DEFAULT = ".default:not(:disabled), .btn-default:not(:disabled), [d
 export const CANCEL = "[data-clio-cancel]:not(:disabled), button[value=cancel]:not(:disabled), .cancel:not(:disabled)";
 export const ALERT = ".alert-box, [role=alertdialog]";
 export const isUtility = (el: Element) => !!el.closest(".window.utility");
+/** Where clio.js puts what it draws for `el`: the nearest era, or the dialog or popover it sits in.
+    Anything outside an open modal dialog is painted under it and takes no clicks. */
+export const layerFor = (el: Element): Element => el.closest("[data-era], dialog[open], [popover]") ?? document.body;
 export const px = (v: string) => parseFloat(v) || 0;
 export const make = (cls: string, parent: Element) => { const d = document.createElement("div"); d.className = cls; parent.appendChild(d); return d; };
