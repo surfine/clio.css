@@ -124,6 +124,9 @@ CHECKS = [
     ('rc8/side3.png', 138, (237, 84), (504, 463), (60, 9), {0x840, 0x890, 0x8b8}, []),
     # The Application Switcher's palette; its title is text, not a piece.
     ('hig/drawingboard/switcher.png', 136, (150, 72), (614, 229), (82, 9), {0x7f8, 0x820, 0xa28}, [(34, -11, 71, 10)]),
+    # Navigation Services' "Choose a File", a movable modal dialog; its title is text,
+    # and it draws no size box (6185).
+    ('hig/drawingboard/nav.png', 134, (423, 260), (187, 187), (80, 9), set(), [(171, -16, 80, 9)]),
 ]
 
 if __name__ == '__main__':
@@ -138,7 +141,7 @@ if __name__ == '__main__':
             # repeats the pieces round the title alone), and the boxes this window has
             frame, seen = set(), set()
             for p in parts:
-                if p['type'] != 'pxm#' or p['id'] in (201, 211, 221, 450, 458) or p['id'] in seen: continue
+                if p['type'] != 'pxm#' or p['id'] in (201, 211, 221, 450, 458, 6185) or p['id'] in seen: continue
                 seen.add(p['id']); frame.add(p['off'])
             im = draw(layo, pxm, rid, size, title, parts=frame | boxes)
             same, n = compare(Image.open(os.path.join(root, file)), im, origin, mask=mask)
