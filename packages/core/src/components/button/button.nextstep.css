@@ -36,7 +36,7 @@
   border-image: none;
 }
 
-[data-era="nextstep"] :is(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled, .disabled, [aria-disabled="true"]):is(:active:where(:not([data-clio-off])), .active, .is-active) {
+[data-era="nextstep"] :is(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled, .disabled, [aria-disabled="true"], :where(.disclosure)):is(:active:where(:not([data-clio-off])), .active, .is-active) {
   background: var(--clio-button-active-bg);
   box-shadow: var(--clio-button-active-shadow);
   color: var(--clio-button-active-fg);

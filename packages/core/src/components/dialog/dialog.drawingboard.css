@@ -23,15 +23,31 @@
 
 /* The frame is placed on the box; one opened with showModal() keeps the browser's
    fixed position. */
-[data-era="drawingboard"] :is(.alert-box, .modal-dialog, dialog.modal):not(:modal) {
+[data-era="drawingboard"] :is(.alert-box, .modal-dialog, dialog.modal):where(:not(:modal)) {
   position: relative;
 }
 
-/* The browser scrolls a modal dialog's overflow, which would cut the frame off. A short
-   screen keeps the scrolling, so the buttons stay in reach. */
+/* The browser scrolls a modal dialog's overflow, which would cut a window's frame off. A
+   short screen keeps the scrolling, so the buttons stay in reach. */
 @media (min-height: 480px) {
-  [data-era="drawingboard"] :is(.window, .alert-box, .modal-dialog, dialog.modal):modal {
+  [data-era="drawingboard"] .window:modal {
     overflow: visible;
+  }
+}
+
+/* An alert or modal dialog keeps the scrolling: its pictures hang round it by anchor
+   positioning, as a fixed box is outside what the dialog scrolls and cuts. */
+@supports (top: anchor(top)) {
+  [data-era="drawingboard"] :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::before {
+    position: fixed;
+    inset: anchor(top) calc(anchor(right) - 7px) calc(anchor(bottom) - 8px) calc(anchor(left) - 1px);
+    position-anchor: auto;
+  }
+
+  [data-era="drawingboard"] :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::after {
+    position: fixed;
+    inset: calc(anchor(top) - 10px) calc(anchor(right) - 11px) calc(anchor(bottom) - 18px) calc(anchor(left) - 8px);
+    position-anchor: auto;
   }
 }
 

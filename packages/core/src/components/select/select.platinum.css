@@ -18,7 +18,7 @@
 /* Disabled pop-up menu: #888 frame, flat face, the #aaa divider and a grey
    arrow (Mac OS 9.0 Appearance, "Position Automatically"). Browsers also fade
    a disabled <select>; Mac OS did not. */
-:is([data-era="platinum"], [data-era="drawingboard"]) select:disabled {
+:is([data-era="platinum"], [data-era="drawingboard"]) select:where(:not([multiple], [size]:not([size="1"]))):disabled {
   border-color: #888888;
   background:
     var(--clio-art-p-dropdown-off) right 7px top var(--clio-popup-arrow-top) / 7px 10px no-repeat,
