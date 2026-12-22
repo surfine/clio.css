@@ -1,6 +1,6 @@
 import { play } from "../../runtime/sounds.ts";
 import { BLINK, EDGE, isArrow, rest, reveal, scrollMenu, sticky, unplace } from "../menu/menu.behaviour.ts";
-import { TICK, layerFor, optedOut, px, reduced } from "../../runtime/shared.ts";
+import { TICK, layerFor, optedOut, place, px, reduced } from "../../runtime/shared.ts";
 
 interface Popup {
   sel: HTMLSelectElement; menu: HTMLElement; mode: "press" | "sticky" | "blink"; hot: HTMLElement | null; moved: boolean; x: number; y: number;
@@ -31,6 +31,7 @@ const rowTop = (sel: Element, h: number) => {
 // The browser's picker opens below the button's top. Once it is there, and before it is
 // painted, move it up by where the current item really is (group labels, rules, scrolling).
 const alignPicker = (sel: HTMLSelectElement) => {
+  if (sel.matches(":open")) return;   // a press or a key in the open list, which may have scrolled
   sel.style.setProperty("--clio-picker-shift", "0px");
   requestAnimationFrame(() => {
     const row = [...sel.selectedOptions, ...sel.options].find((o) => o.getClientRects().length)?.getBoundingClientRect();
@@ -60,9 +61,11 @@ function openPopup(sel: HTMLSelectElement, x: number, y: number) {
     li.classList.toggle("disabled", !options.has(li));
     menu.appendChild(li);
   }
+  const rows = [...menu.children] as HTMLElement[], at = current ?? rows[0];
+  if (!at) return;   // nothing to choose from
   // As wide as the button less --clio-popup-menu-trim (Mac OS 9.0: the arrows stay in sight).
   const r = sel.getBoundingClientRect(), cs = getComputedStyle(sel), trim = px(cs.getPropertyValue("--clio-popup-menu-trim"));
-  Object.assign(menu.style, { position: "fixed", left: `${Math.round(r.left)}px`, top: "0px", minWidth: `${Math.round(r.width) - trim}px`, zIndex: "2147483000" });
+  Object.assign(menu.style, { position: "fixed", left: "0", top: "0", minWidth: `${Math.round(r.width) - trim}px`, zIndex: "2147483000" });
   const phase = cs.getPropertyValue("--clio-db-phase").trim();   // the pens keep the button's place along them
   if (phase) menu.style.setProperty("--clio-db-phase", phase);
   layerFor(sel).appendChild(menu);
@@ -74,15 +77,13 @@ function openPopup(sel: HTMLSelectElement, x: number, y: number) {
   // The current item over the button, but the whole menu on the screen, as the Menu Manager
   // keeps it. A menu longer than the screen scrolls, its current item still on the button
   // unless that leaves it less than half the height.
-  const rows = [...menu.children] as HTMLElement[], at = current ?? rows[0];
-  if (!at) return;
   const row = rowTop(sel, at.offsetHeight), top = row - menu.clientTop - at.offsetTop, tall = menu.offsetHeight, room = innerHeight - EDGE;
-  if (tall <= room) { menu.style.top = `${Math.max(0, Math.min(top, innerHeight - tall))}px`; return; }
+  if (tall <= room) { place(menu, r.left, Math.max(0, Math.min(top, innerHeight - tall))); return; }
   const lead = (li: HTMLElement) => at.offsetTop - li.offsetTop + at.offsetHeight;   // down to the current item, the up arrow first
   const first = top < 0 ? rows.findIndex((li) => lead(li) <= Math.max(row, at.offsetHeight)) : 0;
   let from = top < 0 ? Math.max(0, row - menu.clientTop - lead(rows[first]!)) : top, to = Math.min(room, top + tall);
   if (to - from < innerHeight / 2) { from = 0; to = room; }
-  menu.style.top = `${from}px`;
+  place(menu, r.left, from);
   scrollMenu(menu, to - from, first);
   reveal(at);
 }
@@ -106,12 +107,14 @@ function track(li: HTMLElement | null) {   // the pointer is on this row, or on 
   lightPopup(li);
 }
 function choosePopup(li: HTMLElement) {
-  const { sel, options } = popup!, option = options.get(li)!;
+  const { sel, options } = popup!, was = options.get(li)!;
   popup!.mode = "blink";
   play("mnus", sel);
   blink(li, () => {
     closePopup();
-    if (!option.isConnected || option.selected) return;
+    // options replaced by a rerender while the menu was open: the same one among the new
+    const option = was.isConnected ? was : [...sel.options].find((o) => o.value === was.value && o.label === was.label);
+    if (!option || option.selected) return;
     option.selected = true;
     sel.dispatchEvent(new Event("input", { bubbles: true }));
     sel.dispatchEvent(new Event("change", { bubbles: true }));

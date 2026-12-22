@@ -1289,6 +1289,99 @@ for (const era of ["system6", "platinum"]) for (const dir of ["ltr", "rtl"]) {
   ok(out === 0, `${era}: every menu of a ${dir} bar opens on the screen (${out} off it)`);
 }
 
+// 9. Menus, pop-ups and tabs that are scrolled, tapped, rerendered or taken away while open.
+{
+  const click = async (sel: string) => { const [x, y] = await center(sel); await page.mouse.click(x, y); };
+  const shown = (sel: string) => page.evaluate((s) => !!document.querySelector(s)?.getClientRects().length, sel);
+  const value = () => page.evaluate(() => (document.querySelector("#p") as HTMLSelectElement).value);
+  const rows = (n: number, id: string, first = "") => first + Array.from({ length: n }, (_, i) => `<li role="none"><button role="menuitem" id="${id}${i}" onclick="window.steps=[...(window.steps||[]),[${i},0]]">Item ${i}</button></li>`).join("");
+  const runs = () => page.evaluate(() => JSON.stringify(window.steps ?? []));
+  const menu = (items: string) => `<ul class="menu-bar" role="menubar" id="bar"><li role="none"><button role="menuitem" id="t" aria-haspopup="true">File</button><ul class="menu" role="menu" id="m">${items}</ul></li></ul>`;
+  const parent = (n: number) => `<li role="none"><button role="menuitem" id="parent" aria-haspopup="true">Recent</button><ul class="menu" role="menu" id="sub">${rows(n, "s")}</ul></li>`;
+
+  // the browser's picker, scrolled: the press chooses the option under the pointer
+  if (await page.evaluate(() => CSS.supports("appearance", "base-select"))) for (const era of ["system7", "platinum"]) {
+    await load(era, `<div style="padding:250px 40px"><select id="p">${Array.from({ length: 100 }, (_, i) => `<option${i === 3 ? " selected" : ""}>${i}</option>`).join("")}</select></div>`);
+    await click("#p"); await page.waitForTimeout(100);
+    const [x] = await center("#p"); await page.mouse.move(x, 400); await page.mouse.wheel(0, 400); await page.waitForTimeout(300);
+    const under = await page.evaluate(([px, py]) => document.elementFromPoint(px!, py!)?.closest("option")?.value, [x, 400]);
+    await page.mouse.down(); await page.waitForTimeout(100); await page.mouse.up(); await page.waitForTimeout(100);
+    ok(Number(under) > 20 && await value() === under, `${era}: a scrolled base-select list chooses the option pressed (${under}, got ${await value()})`);
+  }
+
+  // the pop-up clio.js draws: in a transformed dialog, with options replaced, with none
+  const centred = "position:fixed;margin:0;left:50%;top:50%;transform:translate(-50%,-50%);width:300px;height:200px;overflow:visible";
+  const select = `<select id="p">${["a", "b", "c", "d"].map((v) => `<option>${v}</option>`).join("")}</select>`;
+  for (const box of [`<dialog open style="${centred}">${select}</dialog>`, `<div popover id="pop" style="${centred}">${select}</div>`]) {
+    await load("drawingboard", noBase + box);
+    await page.evaluate(() => document.querySelector<HTMLElement>("#pop")?.showPopover());
+    await click("#p");
+    const [, , b] = await center("#p"), [, , m] = await center(".clio-popup-menu");
+    ok(Math.abs(m.x - b.x) <= 1 && Math.abs(m.y - b.y) <= 1, `drawingboard: a pop-up in a transformed ${box.includes("popover") ? "popover" : "dialog"} opens on its button (${m.x - b.x}, ${m.y - b.y})`);
+    await click(".clio-popup-menu > li:nth-child(3)"); await page.waitForTimeout(450);
+    ok(await value() === "c", `drawingboard: and can be chosen from (${await value()})`);
+  }
+  await load("drawingboard", noBase + select);
+  await click("#p"); await page.evaluate(() => { const p = document.querySelector("#p")!; p.replaceChildren(...[...p.children].map((o) => o.cloneNode(true))); });
+  await click(".clio-popup-menu > li:nth-child(3)"); await page.waitForTimeout(450);
+  ok(await value() === "c", `drawingboard: options replaced while the pop-up is open keep the choice (${await value()})`);
+  await load("drawingboard", noBase + `<select id="p"></select>`);
+  await click("#p");
+  ok(!(await shown(".clio-popup-menu")), "drawingboard: a select without options opens nothing");
+
+  // an item runs once with reduced motion too
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await load("platinum", menu(rows(3, "i")));
+  await click("#t"); await click("#i1"); await page.waitForTimeout(100);
+  ok(await runs() === "[[1,0]]", `platinum: with reduced motion a clicked item runs once (${await runs()})`);
+  await page.emulateMedia({ reducedMotion: null });
+
+  // the wheel: the menu keeps the focus and stays open, and a submenu turns alone
+  for (const era of ["system7", "platinum"]) {
+    await load(era, menu(rows(60, "i")));
+    await page.focus("#t"); await page.keyboard.press("ArrowDown");
+    const [x, y] = await center("#i5"); await page.mouse.move(x, y); await page.mouse.wheel(0, 130); await page.waitForTimeout(150);
+    const focus = await page.evaluate(() => { const f = document.activeElement!; return f.closest("#m") && f.getClientRects().length ? f.id : ""; });
+    ok(await shown("#m") && !(await shown("#i0")) && focus, `${era}: a menu opened from the keyboard stays open when the wheel turns, a row in view focused (${focus})`);
+    await page.keyboard.press("End");
+    ok(await page.evaluate(() => document.activeElement!.id) === "i59", `${era}: and End still reaches its last item`);
+  }
+  await load("platinum", menu(parent(60) + rows(60, "i")));
+  await click("#t"); await page.hover("#parent"); await page.waitForTimeout(300); await page.hover("#s5");
+  await page.mouse.wheel(0, 150); await page.waitForTimeout(150);
+  ok(await shown("#sub") && await shown("#parent") && !(await shown("#s0")), "platinum: the wheel over a long submenu scrolls it and not its parent menu");
+
+  // a tap on an item with a submenu opens it, and a tap in there chooses
+  for (const era of ["system6", "platinum", "nextstep"]) {
+    await (era === "nextstep" ? loadNx : (b: string) => load(era, b))(menu(parent(3) + rows(3, "i")));
+    const phone = await browser.newPage({ viewport: { width: 375, height: 600 }, hasTouch: true });
+    await phone.goto(page.url());
+    await phone.tap("#t"); await phone.tap("#parent"); await phone.waitForTimeout(300);
+    const open = await phone.evaluate(() => !!document.querySelector("#s1")!.getClientRects().length);
+    if (open) { await phone.tap("#s1"); await phone.waitForTimeout(450); }
+    ok(open && await phone.evaluate(() => JSON.stringify(window.steps)) === "[[1,0]]", `${era}: a tap opens a submenu and a tap in it chooses (${open})`);
+    await phone.close();
+  }
+
+  // titles that come and go leave no observers behind; a bar taken away lets go of the page
+  await load("platinum", `<div id="route">${menu(rows(3, "i"))}</div><button id="b" style="margin-top:200px" onclick="window.clicks=(window.clicks||0)+1">OK</button>`);
+  const more = await page.evaluate(async () => {
+    const bar = document.querySelector("#bar")!, observe = MutationObserver.prototype.observe;
+    let made = 0;
+    MutationObserver.prototype.observe = function (...args) { made++; observe.apply(this, args); };
+    for (let i = 0; i < 10; i++) { bar.insertAdjacentHTML("beforeend", '<li role="none"><button role="menuitem">New</button></li>'); await new Promise((r) => setTimeout(r)); bar.lastElementChild!.remove(); await new Promise((r) => setTimeout(r)); }
+    return made;
+  });
+  ok(more === 0, `menu bar: titles added and removed make no new observers (${more})`);
+  await click("#t"); await page.evaluate(() => document.querySelector("#route")!.replaceChildren()); await click("#b");
+  ok(await page.evaluate(() => window.clicks) === 1, "platinum: a menu bar removed with its menu open leaves the next click alone");
+
+  // the tab in front is closed: the next one that can be used takes its place
+  await load("platinum", `<div role="tablist" data-clio-tabs>${["a", "b", "c"].map((t) => `<button role="tab" id="${t}" aria-selected="${t === "a"}" aria-controls="p${t}"${t === "b" ? " disabled" : ""}>${t}</button>`).join("")}</div>${["a", "b", "c"].map((t) => `<div role="tabpanel" id="p${t}">${t}</div>`).join("")}`);
+  const front = await page.evaluate(async () => { document.querySelector("#a")!.remove(); document.querySelector("#pa")!.remove(); await new Promise((r) => setTimeout(r)); return [...document.querySelectorAll("[role=tab][aria-selected=true][tabindex='0'], [role=tabpanel]:not([hidden])")].map((e) => e.id).join(" "); });
+  ok(front === "c pc", `tabs: closing the tab in front shows the next usable one (${front})`);
+}
+
 ok(errors.length === 0, "no page errors: " + errors.join("; "));
 await browser.close();
 console.log(failed ? `FAIL ${failed} of ${passed + failed} behaviour checks (${ENGINE})` : `ok ${passed} behaviour checks (${ENGINE})`);

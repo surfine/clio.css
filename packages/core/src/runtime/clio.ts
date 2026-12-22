@@ -14,7 +14,7 @@
 
 import { install as installButton } from "../components/button/button.behaviour.ts";
 import { install as installDialog } from "../components/dialog/dialog.behaviour.ts";
-import { claimBars, install as installMenu } from "../components/menu/menu.behaviour.ts";
+import { claimBars, install as installMenu, letGo } from "../components/menu/menu.behaviour.ts";
 import { install as installSelect } from "../components/select/select.behaviour.ts";
 import { install as installTabs } from "../components/tabs/tabs.behaviour.ts";
 import { live, refresh, scrollbars, unscroll } from "../components/scrollbar/scrollbar.behaviour.ts";
@@ -48,7 +48,7 @@ function start() {
     for (const r of records) if (r.target instanceof Element && r.target.hasAttribute("data-clio-menus")) claimBars(r.target);   // its titles changed: one of them is the Tab stop
     for (const r of records) for (const n of r.addedNodes) if (n instanceof Element && !n.classList.contains("clio-sb-anchor") && !n.closest(".clio-sb-anchor")) { scrollbars(n); claimBars(n); if (!n.classList.contains("clio-move-menu") && !n.classList.contains("clio-outline") && !n.classList.contains("clio-live")) claimWindows(n); }
     // A scroller that left the page is let go; put back, it is an added node like any other.
-    if (records.some((r) => r.removedNodes.length)) for (const b of live) if (!b.host.isConnected) unscroll(b.host);
+    if (records.some((r) => r.removedNodes.length)) { letGo(); for (const b of live) if (!b.host.isConnected) unscroll(b.host); }
   }).observe(document.documentElement, { childList: true, subtree: true });
   // An era, Smart Scrolling or the writing direction switched anywhere: the bars' sizes and
   // places follow. An opened dialog's window can be measured, and moved, only now.
