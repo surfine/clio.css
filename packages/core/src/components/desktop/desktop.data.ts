@@ -31,6 +31,7 @@ const component: Component = {
     { era: "nextstep", claim: "On touch screens the menu cells grow to 32px, buttons to 36px, fields to 40px; the arrows and marks stay centred", status: "adapted", source: "clio.css (95-adapt.css's coarse-pointer sizes)", upstream: "checked at 375px wide: no sideways scroll" },
     { era: "nextstep", claim: "Workspace background #555577, flat", status: "measured", source: "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame boot1 (the desktop round the File Viewer)", upstream: "chosen 2026-11-26 over AI System 6's #555555, the 2-bit grey" },
     { era: "nextstep", claim: "Icon labels: Helvetica 12, black on the window's grey; a selected label on white", status: "measured", source: "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame boot1 (the File Viewer's shelf, \"me\" selected)", upstream: "the label's padding is inferred" },
+    { era: "both", claim: "An icon's name wraps under it, inside its 80px, and a long word breaks", status: "adapted", source: "clio.css", upstream: "the Finder keeps a name on one line; a web page's icons sit on a fixed column" },
   ],
 };
 

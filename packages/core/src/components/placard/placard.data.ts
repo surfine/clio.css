@@ -15,6 +15,7 @@ const component: Component = {
     { era: "both", claim: "The text in the era's small font, 4px in", status: "inferred", source: "clio.css", upstream: "the tester's placard is empty" },
     { era: "system7", claim: "Before the Appearance Manager there was no placard control (applications drew their own); a 1px frame on the paper", status: "adapted", source: "clio.css", upstream: "Mac OS 8 Human Interface Guidelines (1997), ch. 2 (placards)" },
     { era: "system6", claim: "Likewise System 6", status: "adapted", source: "clio.css", upstream: "—" },
+    { era: "both", claim: "Text wider than the room for the placard is cut at its frame", status: "adapted", source: "clio.css", upstream: "—" },
   ],
 };
 

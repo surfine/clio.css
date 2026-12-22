@@ -19,11 +19,16 @@
 
 :is([data-era="platinum"], [data-era="drawingboard"]) :is(.menu, [role="menu"]) > li:is(.checked, [aria-checked="true"])::before,
 :is([data-era="platinum"], [data-era="drawingboard"]) :is(.menu, [role="menu"]) > li > :is([aria-checked="true"], .checked)::before {
-  left: 8px;   /* the art's first column is the glyph's (it used to start a column early) */
+  inset-inline-start: 8px;   /* the art's first column is the glyph's (it used to start a column early) */
   width: 10px;
   height: 8px;
   margin-top: -4px;
   background: var(--clio-art-p-check) 0 0 / 10px 8px no-repeat;
+}
+
+/* Right to left, the check mark's column is on the right. */
+:is([data-era="platinum"], [data-era="drawingboard"]) :is(.menu, [role="menu"], select):dir(rtl) {
+  --clio-menu-item-padding: 0 21px 0 10px;
 }
 /* clio:segment */
 

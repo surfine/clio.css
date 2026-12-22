@@ -59,7 +59,7 @@
 
 [data-era="drawingboard"] .clio-popup-menu > li {
   min-height: 16px;
-  padding-left: 18px;
+  padding-inline-start: 18px;
   padding-bottom: 2px;
   line-height: 16px;
 }

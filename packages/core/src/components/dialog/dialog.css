@@ -26,6 +26,11 @@
   color: var(--clio-ink);
 }
 
+/* Opened with showModal(): centred, as the browser centres its own. */
+:where(dialog:modal):where(.modal-dialog, .alert-box, .standard-dialog, .modal) {
+  margin: auto;
+}
+
 :where(dialog):is(.modal-dialog, .alert-box, .standard-dialog, .modal)::backdrop {
   background: transparent;
 }

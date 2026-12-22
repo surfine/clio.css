@@ -5,6 +5,7 @@
    boxed label that joins its panel). Platinum draws the real Mac OS 9 tab. */
 :where([role="tablist"], .tabs) {
   display: flex;
+  flex-wrap: wrap;   /* a second row rather than labels over each other */
   align-items: flex-end;
   gap: 0;
   margin: 0;

@@ -48,6 +48,7 @@ const component: Component = {
     { era: "nextstep", claim: "NeXTSTEP 3.3 had no tab control; tabs take the button's bevel", status: "adapted", source: "clio.css", upstream: "NeXTSTEP User Interface Guidelines, Release 3 has no tab view" },
     { era: "both", claim: "A disabled tab (disabled, .disabled or aria-disabled=\"true\") keeps its shape and dims its label as the era's buttons do: the 50% gray in System 6, the era's disabled grey elsewhere; it does not press", status: "inferred", source: "clio.css", upstream: "the measured dimmed push button; no dimmed tab was captured" },
     { era: "nextstep", claim: "A disabled tab's label is #555555", status: "inferred", source: "clio.css", upstream: "the measured dimmed push button; NeXTSTEP 3.3 had no tabs" },
+    { era: "both", claim: "Tabs that do not fit their row make a second row", status: "adapted", source: "clio.css", upstream: "Mac OS 8 HIG asks for fewer tabs or shorter labels; before, the labels overlapped" },
   ],
 };
 

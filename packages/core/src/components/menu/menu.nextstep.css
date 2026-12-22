@@ -73,8 +73,8 @@
 
 [data-era="nextstep"] :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) li > :is(.menu, ul[role="menu"]) {
   top: 0;
-  left: 100%;
-  margin-left: 1px;
+  inset-inline-start: 100%;
+  margin-inline-start: 1px;
 }
 
 [data-era="nextstep"] :is(.menu:where(:not(.bevel)), ul[role="menu"]) {
@@ -163,8 +163,8 @@
 }
 
 [data-era="nextstep"] :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) :is(kbd, .shortcut) {
-  margin-left: auto;
-  padding-left: 12px;
+  margin-inline-start: auto;
+  padding-inline-start: 12px;
   font: inherit;
 }
 /* clio:segment */
@@ -182,5 +182,10 @@
 @media (forced-colors: active) {
   [data-era="nextstep"] :is(.menu-bar, [role="menubar"], .menu:where(:not(.bevel)), [role="menu"])::before {
     forced-color-adjust: none;
+  }
+
+  [data-era="nextstep"] :is(.menu, [role="menu"]) > li::after,
+  [data-era="nextstep"] :is(.menu, [role="menu"]) > li > [aria-haspopup="true"]::after {
+    content: none;   /* the cell's button draws the arrow as its background */
   }
 }

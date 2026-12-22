@@ -1236,6 +1236,59 @@ for (const era of ["system6", "system7", "platinum", "drawingboard", "nextstep"]
   }
 }
 
+// Layout, in all five eras: closed things stay closed, a modal dialog is centred on a
+// scrolled page, a long icon name wraps, and state survives forced colours and paper.
+for (const era of ["system6", "system7", "drawingboard", "platinum", "nextstep"]) {
+  const show = (body: string) => era === "nextstep" ? loadNx(body) : load(era, body);
+  const shut = `<dialog class="modal-dialog">a</dialog><dialog class="window">a</dialog><ul class="menu" popover id="pop"><li>a</li></ul><button hidden>a</button><ul class="menu" hidden><li>a</li></ul>`;
+  await show(`<div id="shut">${shut}</div><div style="height:3000px"></div>`);
+  ok(await page.evaluate(() => [...document.querySelectorAll("#shut > *")].every((el) => !el.getClientRects().length)), `${era}: closed dialogs, closed popovers and hidden elements are not drawn`);
+  const off = await page.evaluate(() => {
+    scrollTo(0, 500);
+    const d = document.querySelector<HTMLDialogElement>(".modal-dialog")!;
+    d.showModal();
+    const r = d.getBoundingClientRect();
+    return Math.max(Math.abs(r.left + r.width / 2 - document.documentElement.clientWidth / 2), Math.abs(r.top + r.height / 2 - innerHeight / 2));
+  });
+  ok(off <= 1, `${era}: showModal() centres the dialog on a scrolled page (${off}px off)`);
+
+  await show(`<button class="icon" id="icon"><span>Quarterly_report_final_version.txt</span></button>
+<div dir="rtl"><span class="combo-box" id="combo"><input type="text" value="a"><button aria-label="Show choices"></button></span></div>`);
+  const text = await page.evaluate(() => {
+    const box = (el: Element) => el.getBoundingClientRect();
+    const icon = document.querySelector("#icon")!, combo = document.querySelector("#combo")!, arrow = getComputedStyle(combo, "::after");
+    return {
+      name: box(icon.firstElementChild!).width - box(icon).width,
+      arrow: parseFloat(arrow.left) - (box(combo.querySelector("button")!).left - box(combo).left),
+    };
+  });
+  ok(text.name <= 0, `${era}: a long icon name stays in the icon's column (${text.name}px over)`);
+  ok(Math.abs(text.arrow) <= 1, `${era}: right to left, the combo box's arrow is on its button (${text.arrow}px off)`);
+
+  const inks = () => page.evaluate(() => {
+    const of = (id: string) => { const c = getComputedStyle(document.getElementById(id)!); return { fg: c.color, bg: c.backgroundColor }; };
+    return { on: of("on"), plain: of("plain"), tab: of("tab"), tab2: of("tab2"), paper: getComputedStyle(document.getElementById("on")!).printColorAdjust };
+  });
+  await show(`<ul class="listbox" role="listbox"><li role="option" aria-selected="true" id="on">One</li><li role="option" id="plain">Two</li></ul>
+<div role="tablist"><button role="tab" aria-selected="true" id="tab">A</button><button role="tab" id="tab2">B</button></div>`);
+  if (ENGINE === "chromium") {
+    await page.emulateMedia({ forcedColors: "active" });
+    const c = await inks();
+    ok(c.on.bg !== c.plain.bg && c.on.fg !== c.on.bg && c.tab.bg !== c.tab2.bg && c.tab.fg !== c.tab.bg, `${era}: forced colours mark the chosen row and tab (${JSON.stringify([c.on, c.tab])})`);
+    await page.emulateMedia({ forcedColors: null });
+  }
+  await page.emulateMedia({ media: "print" });
+  ok((await inks()).paper === "exact", `${era}: the chosen row is printed as chosen`);
+  await page.emulateMedia({ media: null });
+}
+
+// A menu at the bar's right end, and one in a right-to-left bar, open on the screen.
+for (const era of ["system6", "platinum"]) for (const dir of ["ltr", "rtl"]) {
+  await load(era, `<div dir="${dir}"><ul class="menu-bar" role="menubar">${["", "menu-extras"].map((c) => `<li class="${c} open"><button role="menuitem">Help</button><ul class="menu" role="menu"><li>About Balloon Help</li><li class="open"><span>More</span><ul class="menu" role="menu"><li>Inner</li></ul></li></ul></li>`).join("")}</ul></div>`);
+  const out = await page.evaluate(() => [...document.querySelectorAll(".menu")].filter((m) => { const r = m.getBoundingClientRect(); return !r.width || r.left < 0 || r.right > innerWidth; }).length);
+  ok(out === 0, `${era}: every menu of a ${dir} bar opens on the screen (${out} off it)`);
+}
+
 ok(errors.length === 0, "no page errors: " + errors.join("; "));
 await browser.close();
 console.log(failed ? `FAIL ${failed} of ${passed + failed} behaviour checks (${ENGINE})` : `ok ${passed} behaviour checks (${ENGINE})`);

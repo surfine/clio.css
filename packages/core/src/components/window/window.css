@@ -181,6 +181,13 @@
   white-space: nowrap;
 }
 
+:where(.details-bar) > :where(span) {
+  min-width: 0;
+  overflow: clip;
+  overflow-clip-margin: 1px;   /* the first letter's ink can start before its box */
+  text-overflow: ellipsis;
+}
+
 /* A separator line between groups in a window or dialog (Mac OS 8 HIG:
    "Separator Lines"): <hr class="separator"> or <div class="separator">. */
 :where(.separator) {

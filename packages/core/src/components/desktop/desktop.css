@@ -20,6 +20,8 @@
   font-family: var(--clio-font-small);
   font-size: var(--clio-font-size-small);
   text-align: center;
+  white-space: normal;   /* a <button> would keep a long name on one line */
+  overflow-wrap: anywhere;
   cursor: var(--clio-cursor-arrow);
 }
 

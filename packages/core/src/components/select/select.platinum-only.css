@@ -22,7 +22,7 @@
 }
 
 [data-era="platinum"] .clio-popup-menu > li {
-  padding-left: 20px;
+  padding-inline-start: 20px;
 }
 
 /* Black on #ddd, every antialiasing level as the screen shows it (the push
@@ -47,7 +47,7 @@
   }
 
   [data-era="platinum"] select:where(:not([multiple], [size]:not([size="1"]))) option {
-    padding-left: 20px;
+    padding-inline-start: 20px;
   }
 
   [data-era="platinum"] select:where(:not([multiple], [size]:not([size="1"]))) option:not(:disabled, :hover, :focus-visible) {
@@ -56,7 +56,7 @@
   }
 
   [data-era="platinum"] select option::checkmark {
-    left: 3px;
+    inset-inline-start: 3px;
   }
 }
 

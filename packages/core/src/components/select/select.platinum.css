@@ -3,7 +3,7 @@
 /* The same check mark in an open pop-up menu drawn by the browser (base-select). */
 @supports (appearance: base-select) {
   :is([data-era="platinum"], [data-era="drawingboard"]) select option::checkmark {
-    left: 8px;
+    inset-inline-start: 8px;
     width: 10px;
     background: var(--clio-art-p-check) 0 0 / 10px 8px no-repeat;
   }

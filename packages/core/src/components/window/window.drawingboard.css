@@ -237,6 +237,13 @@
   background: transparent;
 }
 
+/* Forced colours take the frame pictures from under the title: a plate in their colour. */
+@media (forced-colors: active) {
+  [data-era="drawingboard"] :is(.title-bar, .inactive-title-bar) {
+    background: var(--clio-window-bg) !important;
+  }
+}
+
 [data-era="drawingboard"] .title-bar > :is(.title, h1, h2, h3) {
   padding: var(--clio-title-padding);
   background: transparent;

@@ -17,9 +17,22 @@
   --db-bl: url("art/drawingboard/modal-bl.png");
   --db-left: url("art/drawingboard/modal-left.png");
   --db-left-h: 214px;
-  position: relative;
   isolation: isolate;
   background: url("art/drawingboard/paper.png") calc(4px - var(--clio-db-phase, 0px)) 4px / 128px 128px border-box;
+}
+
+/* The frame is placed on the box; one opened with showModal() keeps the browser's
+   fixed position. */
+[data-era="drawingboard"] :is(.alert-box, .modal-dialog, dialog.modal):not(:modal) {
+  position: relative;
+}
+
+/* The browser scrolls a modal dialog's overflow, which would cut the frame off. A short
+   screen keeps the scrolling, so the buttons stay in reach. */
+@media (min-height: 480px) {
+  [data-era="drawingboard"] :is(.window, .alert-box, .modal-dialog, dialog.modal):modal {
+    overflow: visible;
+  }
 }
 
 [data-era="drawingboard"] :is(.alert-box, dialog.alert-box) {

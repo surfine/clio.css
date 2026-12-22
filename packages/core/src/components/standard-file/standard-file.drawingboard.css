@@ -3,7 +3,8 @@
 [data-era="drawingboard"] .standard-file {
   --sf-w: 352px;
   --sf-h: 174px;
-  --sf-pad: 9px 0 8px 15px;
+  --sf-pad: 9px 8px;
+  --sf-pad-x: 15px 0;
   --clio-modal-frame: none;
 }
 

@@ -75,6 +75,8 @@ const component: Component = {
     { era: "nextstep", claim: "A torn-off submenu (.torn-off): a #555555 line on its top as on its left, and a close button 2px in from the title bar's face; an attached one has none", status: "measured", source: "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame ns30b/tornoff (Workspace's Info menu dragged away)", upstream: "fidelity nx-tornoff-left, nx-tornoff-right" },
     { era: "nextstep", claim: "A torn-off submenu may hold a real <button class=\"close\"> as a child: it takes the drawn close button's place, 3px from the top and right, and the drawn one is hidden", status: "adapted", source: "clio.css", upstream: "lets a page close the menu with a focusable button; same art and position as the measured close button" },
     { era: "nextstep", claim: "clio.js: a clicked menu stays up; a press dragged through it chooses on release", status: "inferred", source: "NeXTSTEP User Interface Guidelines, Release 3, ch. 6", upstream: "AI System 6 reference notes (Menus)" },
+    { era: "both", claim: "A menu-extras menu hangs from its title's far edge and its submenus open inwards, so they stay on screen", status: "adapted", source: "clio.css", upstream: "the edge the Menu Manager lines a menu up with when it meets the screen's side was not captured" },
+    { era: "both", claim: "Right to left, the check marks, shortcuts, submenus and their arrows change sides; NeXTSTEP's arrow stays on the right", status: "adapted", source: "clio.css", upstream: "no Arabic or Hebrew system was captured" },
   ],
 };
 

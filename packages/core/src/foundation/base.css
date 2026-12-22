@@ -74,6 +74,17 @@
   color: var(--clio-selection-fg);
 }
 
+/* Closed and hidden things stay hidden: the parts set display themselves, and any
+   author display beats the browser's own rules for these three. */
+:where([hidden]:not([hidden="until-found"])),
+:where(dialog:not([open])):where(.window, .modal-dialog, .alert-box, .standard-dialog, .modal, .rounded-window) {
+  display: none !important;
+}
+
+:where([popover]:not(:popover-open, dialog[open])):where(.menu, [role="menu"], .window, .modal-dialog, .alert-box, .standard-dialog, .rounded-window, .balloon) {
+  display: none !important;
+}
+
 /* A row of controls with their label (system.css name kept). */
 :where(.field-row, .field-row-stacked) {
   display: flex;
