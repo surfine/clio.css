@@ -4,6 +4,7 @@ import { expect, test } from "vitest";
 import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { transform } from "lightningcss";
 import { components } from "../packages/core/src/components.ts";
 import { usage } from "../packages/core/src/bundles.ts";
 import { segments } from "../packages/core/src/assemble.ts";
@@ -67,12 +68,14 @@ section("5. No external assets: url() is a data: URI, a bundled font, or Drawing
 //    SVG tiles of Drawing Board art and Drawing Board's outline patches (a mask picture is
 //    fetched with CORS); "%23p" is such a tile's own pattern reference. The window edges'
 //    SVG pattern files (art/drawingboard/*-tiled.svg) and the utility windows' three each
-//    (art/drawingboard/side-*.svg, utility-*.svg) carry their PNGs inside.
+//    (art/drawingboard/side-*.svg, utility-*.svg) carry their PNGs inside. The single-era
+//    files carry the token art they use as data: URIs, byte for byte the files in dist/art/.
+const inlined = new Set(readdirSync(join(root, "dist/art"), { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".png")).map((f) => `data:image/png;base64,${readFileSync(join(root, "dist/art", f), "base64")}`));
 for (const [text, m] of [noComments, nxNoComments].flatMap((t) => [...t.matchAll(/url\(\s*["']?([^"')]+)/g)].map((m): [string, RegExpExecArray] => [t, m]))) {
   const u = m[1];
   const png = u.startsWith("data:image/png;base64,") && /--clio-(art-(db|p9|s7|frame)|db-outline)-[\w-]+:\s*$/.test(text.slice(Math.max(0, m.index - 60), m.index));
   if (u.startsWith("art/")) ok(existsSync(join(root, "dist", u)), `missing art file dist/${u}`);
-  ok(u.startsWith("data:image/svg+xml,") || png || /^fonts\/(ChicagoFLF\.woff2?|Asap-Variable\.woff2|ClioSans84\.woff2|ClioText84\.woff2|ClioText84-9\.woff2|ClioSans97\.woff2|ClioSans97Display\.woff2|ClioSans97Title\.woff2|ClioSans97Exact\.woff2|ClioSans97TitleExact\.woff2|ClioSans97Plain\.woff2|ClioSans97TitlePlain\.woff2|ClioSans97PlainExact\.woff2|ClioSans97TitlePlainExact\.woff2|ClioSansNX(-Bold)?\.woff2|Virtue\.woff2|FusionPixel12-(TC|SC|JA|KO)\.woff2)$/.test(u) || /^art\/(drawingboard|platinum|system7|system6|cursors)\/(pens\/|parts\/)?[a-z0-9-]+\.png$/.test(u) || /^art\/drawingboard\/([a-z0-9-]+-tiled|(side|utility)-(frame|runs|edges))\.svg$/.test(u) || /^%23\w+$/.test(u), `unexpected url(): ${u.slice(0, 60)}`);
+  ok(u.startsWith("data:image/svg+xml,") || png || (text === nxNoComments && inlined.has(u)) || /^fonts\/(ChicagoFLF\.woff2?|Asap-Variable\.woff2|ClioSans84\.woff2|ClioText84\.woff2|ClioText84-9\.woff2|ClioSans97\.woff2|ClioSans97Display\.woff2|ClioSans97Title\.woff2|ClioSans97Exact\.woff2|ClioSans97TitleExact\.woff2|ClioSans97Plain\.woff2|ClioSans97TitlePlain\.woff2|ClioSans97PlainExact\.woff2|ClioSans97TitlePlainExact\.woff2|ClioSansNX(-Bold)?\.woff2|Virtue\.woff2|FusionPixel12-(TC|SC|JA|KO)\.woff2)$/.test(u) || /^art\/(drawingboard|platinum|system7|system6|cursors)\/(pens\/|parts\/)?[a-z0-9-]+\.png$/.test(u) || /^art\/drawingboard\/([a-z0-9-]+-tiled|(side|utility)-(frame|runs|edges))\.svg$/.test(u) || /^%23\w+$/.test(u), `unexpected url(): ${u.slice(0, 60)}`);
 }
 
 section("6. Component index: every component is documented, evidenced and styled.");
@@ -109,6 +112,10 @@ for (const c of components) {
     ok(!/<script/i.test(html), `${c.id}: example contains a script`);
   }
 }
+
+// Only a push button submits the form around it: title-bar boxes, tabs, arrows, menu items and the like say type="button".
+for (const c of components) for (const html of [c.html, ...(c.variants || []).map((v) => v.html)])
+  for (const [tag] of html.matchAll(/<button\b[^>]*>/g)) if (!/^<button( class="(default|active|sf-new-folder)")?( disabled)?>$/.test(tag)) ok(tag.includes('type="button"'), `${c.id}: ${tag} submits a form around it`);
 
 section("7. components.json mirrors the source.");
 const json = JSON.parse(read("dist/components.json"));
@@ -189,8 +196,11 @@ ok(read("docs/llms-full.txt").includes("```css"), "llms-full.txt: stylesheet mis
 }
 
 section("10. Package.");
-const pkg: { exports: Record<string, string | Record<string, string>> } = JSON.parse(read("package.json"));
+const pkg: { version: string; exports: Record<string, string | Record<string, string>> } = JSON.parse(read("package.json"));
 for (const [k, e] of Object.entries(pkg.exports)) for (const v of typeof e === "string" ? [e] : Object.values(e)) if (!v.includes("*")) ok(existsSync(join(root, v)), `exports ${k} -> ${v} missing`);   // a conditional export ({ types, default }) names each file
+const exported = Object.values(pkg.exports).map((e) => (typeof e === "string" ? e : e.default));
+for (const f of outputs.filter((f) => f.endsWith(".css"))) ok(exported.includes(`./dist/${f}`), `package.json exports no entry for dist/${f}`);
+for (const f of ["clio.js", "clio.mjs"]) ok(read(`dist/${f}`).includes(`version: "${pkg.version}"`), `dist/${f}: clio.version is not the package version`);
 // 200 KB since 0.10.0, which added every control the classic guidelines define (dev/COVERAGE.md);
 // 220 KB from the Classic close (2026-11-14): the all-eras file keeps the four Classic
 // eras, and Mac OS X eras ship as files of their own. 222 KB on 2026-11-18 for the
@@ -257,6 +267,14 @@ if (!existsSync(join(root, "docs/retro/index.html"))) {
     const drawn = parts.reduce((n, part) => n + (readFileSync(join(root, "docs/retro", part), "latin1").match(/alt="Example: /g) ?? []).length, 0);
     ok(modern > 0 && drawn === modern, `docs/retro/${c.id}.html: ${drawn} example pictures for ${modern} examples`);
   }
+}
+
+section("14. Lightning CSS builds the single-era files");
+// clio.css and clio.drawingboard.css are not here: they keep Drawing Board's art in files (tooling/build.ts).
+for (const era of ["system6", "system7", "platinum", "nextstep"]) for (const f of [`clio.${era}.css`, `clio.${era}.min.css`]) {
+  let error = "";
+  try { transform({ filename: f, code: readFileSync(join(root, "dist", f)), analyzeDependencies: true }); } catch (e) { error = String(e); }
+  ok(!error, `${f}: ${error}`);
 }
 
 for (const [name, r] of sections) {

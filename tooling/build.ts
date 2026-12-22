@@ -131,17 +131,24 @@ function minify(css: string): string {
     .trim() + "\n";
 }
 
+// Lightning CSS (Vite's css.transformer option, Parcel) refuses a relative url() in a custom property,
+// because the property may be read from another file. The single-era files' token art is small
+// (4 to 6 KB), so they carry it as data: URIs. clio.css and clio.drawingboard.css would grow by 85 KB:
+// they keep the files, and Lightning CSS cannot build them.
+const inlineTokenArt = (css: string): string => css.replace(/--clio-[\w-]+\s*:[^;{}]*/g, (token) =>
+  token.replace(/art\/[\w/-]+\.png/g, (f) => `data:image/png;base64,${readFileSync(join(root, f), "base64")}`));
+
 rmSync(join(root, "dist"), { recursive: true, force: true });
 const outputs = {
   "clio.css": banner("", "the four Classic eras, System 6 by default (NeXTSTEP is clio.nextstep.css)") + all,
-  "clio.system6.css": banner(" (System 6 only)", "System 6 only") + system6,
-  "clio.system7.css": banner(" (System 7 default)", "System 7 only, as the page default") + system7Default,
-  "clio.platinum.css": banner(" (Platinum default)", "Platinum only, as the page default") + platinumDefault,
+  "clio.system6.css": banner(" (System 6 only)", "System 6 only") + inlineTokenArt(system6),
+  "clio.system7.css": banner(" (System 7 default)", "System 7 only, as the page default") + inlineTokenArt(system7Default),
+  "clio.platinum.css": banner(" (Platinum default)", "Platinum only, as the page default") + inlineTokenArt(platinumDefault),
   "clio.drawingboard.css": banner(" (Drawing Board default)", "Drawing Board only, as the page default") + drawingboardDefault,
   "clio.nextstep.css": `/*! clio.css ${pkg.version} (NeXTSTEP) | MIT | ${pkg.homepage}
 ${eras} * This file: NeXTSTEP 3.3 only: windows, menus, controls, scrollers, browser and dock.
  * Every value is measured, inferred or adapted; see EVIDENCE.md.
- * Fonts: Clio Sans NX is Liberation Sans 2 (SIL OFL 1.1), renamed; see THIRD-PARTY.md. */\n` + nextstepDefault,
+ * Fonts: Clio Sans NX is Liberation Sans 2 (SIL OFL 1.1), renamed; see THIRD-PARTY.md. */\n` + inlineTokenArt(nextstepDefault),
 };
 for (const [name, css] of Object.entries(outputs)) {
   write(`dist/${name}`, css);
@@ -183,11 +190,14 @@ async function bundleRuntime(entry: string, format: "iife" | "es"): Promise<stri
   // a script keeps "use strict" inside its own function, so concatenating it does not make its neighbours strict
   return format === "iife" ? chunk.code.replace(/^\(function\(\) \{\n/, '(function() {\n"use strict";\n') : chunk.code;
 }
-const version = (js: string): string => js.replace("0.11.0-dev", pkg.version);
+const version = (js: string): string => {
+  if (!js.includes("0.11.0-dev")) throw new Error("clio.js: the version placeholder in runtime/clio.ts is gone");
+  return js.replace("0.11.0-dev", pkg.version);
+};
 write("dist/clio.js", version(jsBanner + await bundleRuntime("iife.ts", "iife")));
 write("dist/clio.mjs", version(jsBanner + await bundleRuntime("clio.ts", "es")));
 write("dist/clio-sounds-panel.js", emitted("clio-sounds-panel.js"));
-write("dist/clio.d.ts", read("types/clio.d.ts"));
+for (const f of readdirSync(join(root, "types"))) write(`dist/${f}`, read(`types/${f}`));
 // clio.min.js: the same program, minified by esbuild (a dev dependency). It bundles the entry itself
 // instead of minifying dist/clio.js: esbuild folds, inlines and drops unused top-level code in a
 // module graph, which it cannot do inside the function Vite wraps a script in (about 800 bytes).
