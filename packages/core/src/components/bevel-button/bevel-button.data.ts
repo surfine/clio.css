@@ -5,7 +5,7 @@ const component: Component = {
   id: "bevel-button",
   name: "Bevel button",
   summary: "A square bevelled button for an icon or a short label: push button, toggle (aria-pressed) or menu (class menu).",
-  selectors: [".bevel", ".bevel.menu", ".bevel[aria-pressed=true]", ".bevel:active"],
+  selectors: [".bevel", ".bevel.menu", ".bevel[aria-pressed=true]", ".bevel:active", ".bevel:disabled", ".bevel[aria-disabled=true]"],
   tokens: ["--clio-art-bevel", "--clio-art-bevel-held", "--clio-bevel-slice"],
   accessibility: "A real button: label icon-only ones; a menu bevel needs aria-haspopup and aria-expanded.",
   html: `<button class="bevel menu" style="width: 36px; height: 27px" aria-label="Shortcuts" aria-haspopup="menu">☞</button>
@@ -16,6 +16,7 @@ const component: Component = {
     { era: "drawingboard", claim: "Drawn as the theme's push button (pens, corner pixels, hatch)", status: "inferred", source: "clio.css", upstream: "the Navigation Services bevel buttons were not matched pen for pen" },
     { era: "system7", claim: "Earlier eras had none; they use Platinum's", status: "adapted", source: "clio.css", upstream: "Mac OS 8 Human Interface Guidelines (1997), ch. 2 (Bevel Buttons)" },
     { era: "system6", claim: "System 6 had none; it uses Platinum's", status: "adapted", source: "clio.css", upstream: "—" },
+    { era: "both", claim: "aria-disabled=\"true\" draws as disabled", status: "inferred", source: "clio.css", upstream: "the measured dimmed bevel button" },
   ],
 };
 

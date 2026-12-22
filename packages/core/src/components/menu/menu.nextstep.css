@@ -150,7 +150,7 @@
 /* clio:segment */
 
 
-[data-era="nextstep"] :is(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):is(:disabled, .disabled, .is-disabled) {
+[data-era="nextstep"] :is(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):not(:where([role="tab"], .tabs > *, [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .disclosure, .help-button, .little-arrows > *)):is(:disabled, .disabled, .is-disabled, [aria-disabled="true"]:where(:not(.icon, .title-bar > *, .rounded-title > *, .control-strip *, .placard))) {
   background: var(--clio-button-bg);
   color: var(--clio-button-disabled-fg);
   -webkit-text-fill-color: var(--clio-button-disabled-fg);

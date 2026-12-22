@@ -41,7 +41,8 @@
    Enter (:active) or from the .active class; disabled keeps full geometry. */
 
 /* ---- Push buttons -------------------------------------------------------- */
-:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]) {
+:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]),
+:where(input[type="file"])::file-selector-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -73,11 +74,23 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled, .disabled):is(:active:where(:not([data-clio-off])), .active) {
+:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled, .disabled, [aria-disabled="true"]):is(:active:where(:not([data-clio-off])), .active),
+:where(input[type="file"]:not(:disabled))::file-selector-button:active {
   background: var(--clio-button-active-bg);
   box-shadow: var(--clio-button-active-shadow);
   border-image-source: var(--clio-button-frame-held);
   color: var(--clio-button-active-fg);
+}
+
+/* A file input: its button is the era's push button, the file name in the chrome font. */
+:where(input[type="file"]) {
+  color: var(--clio-ink);
+  font-family: var(--clio-font-chrome);
+  font-size: var(--clio-font-size);
+}
+
+:where(input[type="file"])::file-selector-button {
+  margin-inline-end: 8px;
 }
 
 /* Default button: the ring that says Return will press it. Drawn as its own
