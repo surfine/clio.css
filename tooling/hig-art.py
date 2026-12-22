@@ -124,6 +124,8 @@ ART = {
     (P, 'disclosure-open'): fixed(p_list_open, 34, 120, 13, 13, (DDD,)),
     # The sort-direction button's mark (the header's last cell), on #ccc.
     (P, 'sort-direction'): fixed(p_list, 393, 101, 8, 7, ((0xcc, 0xcc, 0xcc),)),
+    # ...descending: not on screen, the same mark turned over (inferred).
+    (P, 'sort-direction-descending'): fixed(p_list, 393, 101, 8, 7, ((0xcc, 0xcc, 0xcc),)).transpose(Image.FLIP_TOP_BOTTOM),
     # Slider (Mouse, "Mouse Tracking"): the track as a 3x3-corner nine-slice
     # (53..208 x 130..136), the 15x16 thumb pointing down, a tick mark (2px of
     # white and black on #ddd with a #888 shade, 4 rows).

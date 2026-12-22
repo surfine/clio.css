@@ -48,7 +48,10 @@
   --clio-list-view-header-padding: 3px 4px 0;
   --clio-list-view-sorted-decoration: none;
   --clio-list-view-sorted-bg: #dddddd;
+  --clio-list-view-selection-bg: #000000;
+  --clio-list-view-selection-fg: #ffffff;
   --clio-list-view-sort-width: 15px;
+  --clio-art-sort-direction: url("art/platinum/sort-direction.png"); /* 8x7 */
   /* Separator (Mouse control panel, Mac OS 9.0): etched, #888 then white one
      row lower and one column further right. */
   --clio-separator-height: 2px;

@@ -4,8 +4,9 @@
    The shade: 2px of pencil (ppat 130, 131) down the right from 3px below the
    menu's top and along the foot from 4px in. A menu that is not a drop-down
    becomes the shade's containing block. --clio-db-phase shifts the pens
-   along the menu (Mac OS drew the Finder's File menu 64px further along). */
-[data-era="drawingboard"] :is(.menu, ul[role="menu"]):not(li > *) {
+   along the menu (Mac OS drew the Finder's File menu 64px further along).
+   A .bevel.menu is a button, not a panel. */
+[data-era="drawingboard"] :is(.menu:where(:not(.bevel)), ul[role="menu"]):not(li > *) {
   position: relative;
 }
 
@@ -13,7 +14,7 @@
    pens (ppat 129-132), each tiled from the menu's own corner: the left pen
    and the top from the top-left, the right pen from 4px lower, the foot from
    4px in. Rules, not tokens: the pens read this menu's own top line and phase. */
-[data-era="drawingboard"] :is(.menu, ul[role="menu"]) {
+[data-era="drawingboard"] :is(.menu:where(:not(.bevel)), ul[role="menu"]) {
   background:
     url("art/drawingboard/menu-top.png") 0 calc(var(--clio-menu-border-top-width) - 1px) / 128px 1px repeat-x border-box,
     url("art/drawingboard/menu-left.png") 0 calc(var(--clio-menu-border-top-width) - 1px) / 1px 128px repeat-y border-box,
@@ -32,7 +33,7 @@
   --clio-menu-border-top-width: 0px;
 }
 
-[data-era="drawingboard"] :is(.menu, ul[role="menu"])::before {
+[data-era="drawingboard"] :is(.menu:where(:not(.bevel)), ul[role="menu"])::before {
   content: "";
   position: absolute;
   top: 3px;      /* from the padding box: 4px below the top line */
@@ -46,7 +47,7 @@
 }
 
 /* The fixed pencil pixels where the pens meet (File and Edit menus agree). */
-[data-era="drawingboard"] :is(.menu, ul[role="menu"])::after {
+[data-era="drawingboard"] :is(.menu:where(:not(.bevel)), ul[role="menu"])::after {
   content: "";
   position: absolute;
   top: 1px;      /* from the padding box: 2px below the top line */

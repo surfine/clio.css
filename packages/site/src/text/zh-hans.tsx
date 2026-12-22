@@ -186,6 +186,7 @@ export const zhHans: Text = {
       variants: [
         { name: "非活跃窗口", note: "后台窗口保留标题，但条纹和各个框都抹掉。" },
         { name: "带 WindowShade 框", note: "Platinum 把折叠框画在最右边。System 6 没有这个框，所以在那里它不显示。" },
+        { name: "标题里带图标", note: "标题开头的 <img alt=\"\"> 画成 16px 见方，和 Mac OS 8 和 9 的 Finder 画文件夹窗口的图标一样。" },
       ],
     },
     menu: {
@@ -244,7 +245,8 @@ export const zhHans: Text = {
     },
     "list-view": {
       summary: "Finder 的列表视图：栏标题（标出排序的那一栏），以及一行行的名称和详情。",
-      accessibility: "它是真正的 <table>：给排序的栏标题加 aria-sort，表头保留 scope；显示三角按钮需要标签。",
+      accessibility: "它是真正的 <table>：给排序的栏标题加 aria-sort，表头保留 scope；显示三角按钮需要标签。如果行可以选中，<tr> 上的 aria-selected 要求表格带 role=\"grid\"（选择的移动由你的脚本负责）；大纲的层级由 --clio-level 画出，由 role=\"treegrid\" 和 aria-level 告诉读屏软件。",
+      variants: [{ name: "选中一行的大纲", note: "名称放在 <span class=\"name\"> 里，这样选中的行只点亮名称，和 Finder 一样。在行上写 --clio-level，名称就往里缩；三角都留在同一列。" }],
     },
     slider: {
       summary: "把 <input type=range> 画成 Appearance 滑块，可以加刻度。",

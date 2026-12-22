@@ -259,10 +259,23 @@
   --clio-details-font-size: 10px;
   --clio-details-height: 16px;
   --clio-details-padding: 0 8px;
-  --clio-list-bg: #ffffff;
-  --clio-list-border: 1px solid #000000;
+  /* A list (Preferences, System Beep): a 2px sunken edge, #555555 then black at the
+     top and left, #aaaaaa then white at the bottom and right; #555555 where the
+     black lines end. */
+  --clio-list-border: 2px solid transparent;
+  --clio-list-bg:
+    linear-gradient(#555555, #555555) right 1px top 1px / 1px 1px no-repeat border-box,
+    linear-gradient(#555555, #555555) left 1px bottom 1px / 1px 1px no-repeat border-box,
+    linear-gradient(#ffffff, #ffffff) 100% 0 / 1px 100% no-repeat border-box,
+    linear-gradient(#ffffff, #ffffff) 0 100% / 100% 1px no-repeat border-box,
+    linear-gradient(#555555, #555555) 0 0 / 100% 1px no-repeat border-box,
+    linear-gradient(#555555, #555555) 0 0 / 1px 100% no-repeat border-box,
+    linear-gradient(#000000, #000000) 1px 1px / calc(100% - 2px) 1px no-repeat border-box,
+    linear-gradient(#000000, #000000) 1px 1px / 1px calc(100% - 2px) no-repeat border-box,
+    #aaaaaa;
   --clio-list-shadow: none;
-  --clio-list-row: 16px;
+  --clio-list-row: 15px;
+  --clio-bevel-slice: 0px;   /* a bevel button's edge is the push button's shadow */
   --clio-group-border: 1px solid #555555;
   --clio-group-shadow: none;
   --clio-group-bg: transparent;

@@ -31,3 +31,9 @@
   outline: var(--clio-focus-outline);
   outline-offset: -2px;
 }
+
+:where(.listbox, [role="listbox"]) :where(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

@@ -13,7 +13,7 @@ const Location = ({ where }: { where: string }) => (
 
 const Row = ({ name }: { name: string }) => (
   <tr>
-    <ListViewCell sorted><Disclosure aria-label="Show" /> {name}</ListViewCell>
+    <ListViewCell sorted><Disclosure aria-label="Show" /> <span className="name">{name}</span></ListViewCell>
     <ListViewCell colSpan={2}>3/16/23</ListViewCell>
   </tr>
 );

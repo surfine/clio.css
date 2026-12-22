@@ -83,10 +83,10 @@ art = {
 # The menu check mark is no pixmap: Mac OS 8.5 draws the menu font's check glyph in the
 # menu's ink, #313131 (popup-open.png: the mark's solid pixels are 49,49,49 and its edges
 # that ink's coverage over the paper). The glyph is Platinum's (tooling/p9-art.py, kept in
-# src/90-platinum.css as --clio-art-p9-menucheck), recoloured.
+# packages/core/src/foundation/platinum.css as --clio-art-p9-menucheck), recoloured.
 def _menucheck():
     import re
-    css = open(os.path.join(HERE, '..', 'src', '90-platinum.css')).read()
+    css = open(os.path.join(HERE, '..', 'packages', 'core', 'src', 'foundation', 'platinum.css')).read()
     b64 = re.search(r'--clio-art-p9-menucheck: url\("data:image/png;base64,([^"]+)"\)', css).group(1)
     im = Image.open(io.BytesIO(base64.b64decode(b64))).convert('RGBA')
     im.putdata([(0x31, 0x31, 0x31, a) if a else (0, 0, 0, 0) for (_, _, _, a) in im.getdata()])
@@ -144,6 +144,12 @@ FILES = {
     'alert-br': (6129, 0), 'alert-bottom': (6134, 0), 'alert-bl': (6130, 0), 'alert-left': (6131, 0),
     'modal-tl': (6135, 0), 'modal-top': (6140, 0), 'modal-tr': (6136, 0), 'modal-right': (6141, 0),
     'modal-br': (6137, 0), 'modal-bottom': (6142, 0), 'modal-bl': (6138, 0), 'modal-left': (6139, 0),
+    # A movable modal dialog's own top left corner and title bar (Navigation Services'
+    # "Choose a File", layo 134, found 1:1); its other pieces are the modal's pictures.
+    'movable-tl': (6168, 0), 'movable-top': (6169, 0),
+    'movable-tl-inactive': (6168, 1), 'movable-top-inactive': (6169, 1),
+    'modal-tr-inactive': (6136, 1), 'modal-right-inactive': (6141, 1), 'modal-br-inactive': (6137, 1),
+    'modal-bottom-inactive': (6142, 1), 'modal-bl-inactive': (6138, 1), 'modal-left-inactive': (6139, 1),
     'menubar': (6104, 0),          # 630x27, tiled from the screen's left; the bar shows its top 22 rows
 }
 if '--files' in sys.argv:

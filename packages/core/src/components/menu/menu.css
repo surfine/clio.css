@@ -69,7 +69,7 @@
 
 /* ---- Menu panel ----------------------------------------------------------
    System 6: paper, a 1px ink frame and a 1px ink drop shadow. */
-:where(.menu, ul[role="menu"]) {
+:where(.menu:not(.bevel), ul[role="menu"]) {   /* .bevel.menu is a button */
   z-index: 10;
   touch-action: none;
   -webkit-touch-callout: none;

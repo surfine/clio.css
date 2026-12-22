@@ -14,7 +14,7 @@
   border-bottom: 0;
 }
 
-[data-era="nextstep"] :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]):is([aria-label], .torn-off)::before {
+[data-era="nextstep"] :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu:where(:not(.bevel)), [role="menu"]):is([aria-label], .torn-off)::before {
   content: attr(aria-label);
   display: block;
   flex: none;
@@ -63,7 +63,7 @@
 /* A submenu opens right against its menu, level with that menu's top (whichever
    cell opened it): the cells do not position it, the menu does. */
 [data-era="nextstep"] :is(.menu-bar, [role="menubar"], [role="menu-bar"]),
-[data-era="nextstep"] :is(.menu, [role="menu"]):not(li > *) {
+[data-era="nextstep"] :is(.menu:where(:not(.bevel)), [role="menu"]):not(li > *) {
   position: relative;
 }
 
@@ -77,7 +77,7 @@
   margin-left: 1px;
 }
 
-[data-era="nextstep"] :is(.menu, ul[role="menu"]) {
+[data-era="nextstep"] :is(.menu:where(:not(.bevel)), ul[role="menu"]) {
   min-width: 93px;
   border-left: 1px solid #555555;
   border-right: 1px solid #000000;
@@ -180,7 +180,7 @@
 
 
 @media (forced-colors: active) {
-  [data-era="nextstep"] :is(.menu-bar, [role="menubar"], .menu, [role="menu"])::before {
+  [data-era="nextstep"] :is(.menu-bar, [role="menubar"], .menu:where(:not(.bevel)), [role="menu"])::before {
     forced-color-adjust: none;
   }
 }

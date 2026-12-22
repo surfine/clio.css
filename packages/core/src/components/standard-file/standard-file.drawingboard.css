@@ -38,7 +38,15 @@
   margin-top: -1px;
 }
 
-/* Drawing Board draws its button frames in ::after: New keeps its label alone. */
+/* Drawing Board draws its button frames in ::after: New's folder lies on its face. */
+[data-era="drawingboard"] .standard-file > .sf-side > .sf-new-folder.sf-new-folder {
+  background: var(--sf-folder) 46px 5px / 12px 9px no-repeat, var(--clio-button-bg);
+}
+
+[data-era="drawingboard"] .standard-file > .sf-side > .sf-new-folder.sf-new-folder:is(:active:where(:not([data-clio-off])), .active):not(:disabled) {
+  background: var(--sf-folder) 46px 5px / 12px 9px no-repeat, var(--clio-button-active-bg);
+}
+
 [data-era="drawingboard"] .standard-file > .sf-side > .sf-new-folder::after {
   width: auto;
   height: auto;

@@ -1121,6 +1121,44 @@ await load("platinum", `<div aria-busy="true" id="p">a</div><div data-era="syste
   ok(await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("[role=tab]")].map((t) => t.tabIndex).join()) === "-1,-1,0", "tabs: the row is one Tab stop");
 }
 
+// er1-er4. Parts drawn per era, in all five: a bevel button with a menu is a button, not a menu
+// panel; list views in a scroller; a selected row and an outline; an icon in a title.
+for (const era of ["system6", "system7", "platinum", "drawingboard", "nextstep"]) {
+  const open = (body: string) => (era === "nextstep" ? loadNx(body) : load(era, body));
+
+  await open(`<div style="display:flex"><button class="bevel menu" id="b" aria-label="Shortcuts" aria-haspopup="menu" style="width:36px;height:27px"></button></div>`);
+  const bevel = await page.evaluate(() => {
+    const b = document.querySelector("#b")!, r = b.getBoundingClientRect(), mark = getComputedStyle(b, "::after"), cs = getComputedStyle(b);
+    return { size: `${r.width}x${r.height}`, title: getComputedStyle(b, "::before").content.includes("Shortcuts"), mark: `${mark.width} ${mark.height}`, face: cs.backgroundColor !== "rgba(0, 0, 0, 0)" || cs.backgroundImage !== "none" || cs.borderImageSource !== "none" };
+  });
+  ok(bevel.size === "36x27" && !bevel.title && bevel.mark === "5px 3px" && bevel.face, `${era}: a bevel button with a menu keeps its size, has a face and a 5x3 arrow, and shows no menu title (${JSON.stringify(bevel)})`);
+
+  const row = (n: number, attrs = "", name = `<span class="name">Item ${n}</span>`) => `<tr ${attrs}><td class="sorted"><button class="disclosure" aria-label="Show"></button> ${name}</td><td>Today</td></tr>`;
+  await open(`<div class="clio-scroll" id="s" style="width:260px;height:100px;overflow:auto"><table class="list-view" style="width:100%"><thead><tr><th aria-sort="ascending">Name</th><th>Date</th></tr></thead><tbody>${row(1)}${row(2, 'aria-selected="true"')}${row(3, 'style="--clio-level:1"')}${row(4, 'aria-selected="true"', "Item 4")}${Array.from({ length: 16 }, (_, i) => row(i + 5)).join("")}</tbody></table></div>`);
+  const list = await page.evaluate(() => {
+    const cells = [...document.querySelectorAll<HTMLElement>("#s td.sorted")], bg = (e: Element) => getComputedStyle(e).backgroundColor, x = (e: Element) => e.getBoundingClientRect().left;
+    const names = cells.slice(0, 3).map((c) => c.querySelector(".name")!), triangles = cells.slice(0, 3).map((c) => c.querySelector(".disclosure")!);
+    return { name: bg(names[1]!), ink: getComputedStyle(names[1]!).color, plain: bg(names[0]!), cell: bg(cells[1]!) === bg(cells[0]!), whole: bg(cells[3]!), step: x(names[2]!) - x(names[0]!), triangle: x(triangles[2]!) - x(triangles[0]!) };
+  });
+  ok(list.name !== list.plain && list.name !== list.ink && list.cell && list.whole === list.name, `${era}: a selected row lights its name alone, or its whole sorted cell without a .name (${JSON.stringify(list)})`);
+  ok(list.step === 24 && list.triangle === 0, `${era}: --clio-level: 1 moves a name in by 24px and leaves the triangle in its column (${list.step}, ${list.triangle})`);
+  const header = await page.evaluate(() => {
+    const s = document.querySelector("#s")!, th = s.querySelector("th")!; s.scrollTop = 150;
+    const r = th.getBoundingClientRect();
+    return { moved: s.scrollTop, top: r.top - s.getBoundingClientRect().top - s.clientTop, over: document.elementFromPoint(r.left + 10, r.top + 8) === th, solid: !/^rgba|transparent/.test(getComputedStyle(th).backgroundColor) };
+  });
+  ok(header.moved > 100 && header.top === 0 && header.over && header.solid, `${era}: a scrolled list view keeps its headers at the top, over the rows and not see-through (${JSON.stringify(header)})`);
+
+  const win = (id: string, icon: string) => `<div class="window" id="${id}" style="width:240px"><div class="title-bar"><h2 class="title">${icon}Games</h2></div><div class="window-pane"></div></div>`;
+  await open(win("plain", "") + win("icon", `<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">`));
+  const titles = await page.evaluate(() => {
+    const at = (id: string) => { const bar = document.querySelector(`#${id} .title-bar`)!, t = bar.querySelector(".title")!, text = document.createRange(); text.selectNodeContents(t.lastChild!); return { bar: bar.getBoundingClientRect(), text: text.getBoundingClientRect(), img: t.querySelector("img")?.getBoundingClientRect() }; };
+    const a = at("plain"), b = at("icon");
+    return { bar: b.bar.height - a.bar.height, text: (b.text.top - b.bar.top) - (a.text.top - a.bar.top), size: `${b.img!.width}x${b.img!.height}`, inside: b.img!.top >= b.bar.top && b.img!.bottom <= b.bar.bottom + 1, gap: b.text.left - b.img!.right };
+  });
+  ok(titles.bar === 0 && titles.text === 0 && titles.size === "16x16" && titles.inside && titles.gap === 4, `${era}: an icon in a title is 16px, in the bar, 4px before the name, and moves neither the bar nor the name's line (${JSON.stringify(titles)})`);
+}
+
 ok(errors.length === 0, "no page errors: " + errors.join("; "));
 await browser.close();
 console.log(failed ? `FAIL ${failed} of ${passed + failed} behaviour checks (${ENGINE})` : `ok ${passed} behaviour checks (${ENGINE})`);

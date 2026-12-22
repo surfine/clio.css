@@ -24,15 +24,11 @@
 
 [data-era="drawingboard"] .list-view th.sort-direction {
   background:
+    var(--clio-art-sort-direction) 4px 6px / 8px 7px no-repeat,
     linear-gradient(#555555, #555555) 100% 1px / 1px calc(100% - 2px) no-repeat,
     linear-gradient(#9f9a94, #9f9a94) 0 0 / 100% 1px no-repeat,
     linear-gradient(#9f9a94, #9f9a94) 0 100% / 100% 1px no-repeat,
     linear-gradient(#555555, #555555) 0 calc(100% - 1px) / 100% 1px no-repeat,
     linear-gradient(#888888, #888888) 0 1px / 1px calc(100% - 2px) no-repeat,
     #cdc6bd;
-}
-
-[data-era="drawingboard"] .list-view {
-  --clio-list-view-bg: #e7ded6;
-  --clio-list-view-sorted-bg: #d6c6b5;
 }

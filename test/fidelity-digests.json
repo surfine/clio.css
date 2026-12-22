@@ -1,6 +1,6 @@
 {
   "note": "SHA-256 of each reference crop's RGB bytes (thresholded to 1-bit for mono specimens; masked and ink-box pixels left out), prefixed with its size. The reference images stay private; npm run fidelity:public compares clio.css's render with these digests.",
-  "generated": "2026-12-03",
+  "generated": "2026-12-22",
   "verifiable": {
     "active-titlebar": {
       "era": "platinum",
@@ -209,6 +209,15 @@
       "mono": true,
       "digest": "571546934e870a5652bf437b2b335c6cf3cfcd140b4acf2feaac8dda18de49f8"
     },
+    "s6-list-header": {
+      "era": "system6",
+      "size": [
+        100,
+        20
+      ],
+      "mono": true,
+      "digest": "5a9d77a5135264b3b15d656ec1dbc5d5e6ec45335de4c05e65afde0a90816f9b"
+    },
     "s6-geneva-12": {
       "era": "system6",
       "size": [
@@ -262,6 +271,24 @@
       ],
       "mono": false,
       "digest": "85d8c28332acc1c0f99b838e5d48d8149b4176f169995e1efedce3af4a4d7d9f"
+    },
+    "s7-list-header": {
+      "era": "system7",
+      "size": [
+        100,
+        20
+      ],
+      "mono": false,
+      "digest": "633e218759c0b0eb05055ce0ea86b13c6759bad1ba7f41920b6fc5fcb8f5a5a1"
+    },
+    "s7-listbox-selected": {
+      "era": "system7",
+      "size": [
+        180,
+        17
+      ],
+      "mono": false,
+      "digest": "fdc399e69bf15ce1fc46f1bd792862c44aa99d3ef221bf12709ad34ba0f3843d"
     },
     "s7-standard-file-open": {
       "era": "system7",
@@ -541,6 +568,51 @@
       ],
       "mono": false,
       "digest": "6fd805a5350e5dca6491d957d93a8e7c3ee16bd50be1f0bba5b636a06f829698"
+    },
+    "db-movable-modal-top": {
+      "era": "drawingboard",
+      "size": [
+        425,
+        30
+      ],
+      "mono": false,
+      "digest": "e20754230be6fa8c8ece74aadcd72c606ecf33622c8818aa8f1a2d2dd841b893"
+    },
+    "db-movable-modal-foot": {
+      "era": "drawingboard",
+      "size": [
+        102,
+        15
+      ],
+      "mono": false,
+      "digest": "9ff18495ba59c9dda35c8321dadc6eca33190e3d622e48dce6f008894f5910dc"
+    },
+    "db-nav-dialog-top": {
+      "era": "drawingboard",
+      "size": [
+        300,
+        34
+      ],
+      "mono": false,
+      "digest": "eb11f96a305cf682b841377ae4feb160972afda8c57cdb9299b0b4363f90b7e6"
+    },
+    "db-sort-direction": {
+      "era": "drawingboard",
+      "size": [
+        13,
+        15
+      ],
+      "mono": false,
+      "digest": "cb7fce68286a65e43a127036aac207728717c42bafc8760a99f9f0fb88dd2bd9"
+    },
+    "db-bevel-menu-arrow": {
+      "era": "drawingboard",
+      "size": [
+        5,
+        3
+      ],
+      "mono": false,
+      "digest": "e6dec6e27a78eaac5826d81c99936cb90a81360ed6cc38d010ffbb1ff0925a05"
     },
     "db-popup-end": {
       "era": "drawingboard",
@@ -902,6 +974,15 @@
       "mono": false,
       "digest": "16f3be5926b2d1ca08ca0c4df96f1c7b0324280d5f50d28a413d2e6026351291"
     },
+    "p9-title-icon": {
+      "era": "platinum9",
+      "size": [
+        387,
+        23
+      ],
+      "mono": false,
+      "digest": "f604c19235a336090e8601b8b066b620ccf187dd97f48625999348aaa0f3cf23"
+    },
     "p9-titlebar-right": {
       "era": "platinum9",
       "size": [
@@ -1027,6 +1108,15 @@
       ],
       "mono": false,
       "digest": "9dcf832b5e8f5df15d93c496c1d687f66c35768ba39000d788ee1130d96ea114"
+    },
+    "p9-list-view-selected": {
+      "era": "platinum9",
+      "size": [
+        78,
+        19
+      ],
+      "mono": false,
+      "digest": "52eb3cade1cc337ebf395d81303aee3023b47eca229c234f499c27ada4839cb4"
     },
     "p9-focus-field": {
       "era": "platinum9",
@@ -1693,6 +1783,15 @@
       ],
       "mono": false,
       "digest": "2bf1d30ca4437494235beb700cd24d49c063b8ffd05197e6d69e8d6704fe51db"
+    },
+    "nx-listbox": {
+      "era": "nextstep",
+      "size": [
+        108,
+        92
+      ],
+      "mono": false,
+      "digest": "19a79ea910e1496e1281a35c25b2689dd8bc50e3e8660351a0d26b88c8e04bfb"
     },
     "nx-field-left": {
       "era": "nextstep",
