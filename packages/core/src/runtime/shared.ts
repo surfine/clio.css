@@ -13,12 +13,18 @@ export const isUtility = (el: Element) => !!el.closest(".window.utility");
 /** Where clio.js puts what it draws for `el`: the nearest era, or the dialog or popover it sits in.
     Anything outside an open modal dialog is painted under it and takes no clicks. */
 export const layerFor = (el: Element): Element => el.closest("[data-era], dialog[open], [popover]") ?? document.body;
+/** Viewport pixels to one of the element's own, under a scaled or zoomed ancestor
+    (offsetWidth is rounded: less than a pixel apart is no scale). */
+export const scaleOf = (el: HTMLElement) => { const { width } = el.getBoundingClientRect(); return Math.abs(width - el.offsetWidth) < 1 ? 1 : width / el.offsetWidth; };
 /** Puts the top left corner of an absolute or fixed element at a point of the viewport, whatever its
-    containing block (a dialog, or an ancestor with a transform). */
+    containing block (a dialog, or an ancestor with a transform), and returns the scale it is drawn at. */
 export const place = (el: HTMLElement, x: number, y: number) => {
   el.style.left = el.style.top = "0";
   const r = el.getBoundingClientRect();
-  el.style.left = `${Math.round(x - r.left)}px`; el.style.top = `${Math.round(y - r.top)}px`;
+  el.style.left = "100px";
+  const k = (el.getBoundingClientRect().left - r.left) / 100 || 1;
+  el.style.left = `${Math.round((x - r.left) / k)}px`; el.style.top = `${Math.round((y - r.top) / k)}px`;
+  return k;
 };
 export const px = (v: string) => parseFloat(v) || 0;
 export const make = (cls: string, parent: Element) => { const d = document.createElement("div"); d.className = cls; parent.appendChild(d); return d; };

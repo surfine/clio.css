@@ -40,7 +40,7 @@ class Bars {
     host.prepend(a);
     this.need = { x: false, y: false };
     this.queued = false;
-    this.update = () => { this.queued = false; this.layout(); };
+    this.update = () => { this.queued = false; if (live.has(this)) this.layout(); };   // not once destroyed
     this.schedule = () => { if (!this.queued) { this.queued = true; requestAnimationFrame(this.update); } };
     host.addEventListener("scroll", this.schedule, { passive: true });
     this.ro = new ResizeObserver(this.schedule);
