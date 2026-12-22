@@ -159,7 +159,7 @@ function shortcut(e: KeyboardEvent) {
 }
 
 const claimBar = (b: Element) => {
-  if (optedOut(b) || b.hasAttribute("data-clio-menus")) return;
+  if (optedOut(b)) return;
   b.setAttribute("data-clio-menus", "");
   vertical(b);
   const ts = titlesOf(b), cur = ts.find((li) => titleOf(li)!.tabIndex === 0 && titleOf(li)!.hasAttribute("tabindex")) || ts[0];

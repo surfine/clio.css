@@ -1,4 +1,4 @@
-import { TICK, optedOut, px, reduced } from "../../runtime/shared.ts";
+import { TICK, layerFor, make, optedOut, place, px, reduced } from "../../runtime/shared.ts";
 
 type Field = HTMLInputElement | HTMLTextAreaElement;
 
@@ -25,8 +25,12 @@ function caretUpdate() {
   const f = document.activeElement;
   if (!caretWanted(f) || composing || f.selectionStart == null || f.selectionStart !== f.selectionEnd) return caretStop();
   // reads: the field, and a hidden copy of it holding the text before the caret
-  const cs = getComputedStyle(f), r = f.getBoundingClientRect(), area = f.tagName === "TEXTAREA";
+  const cs = getComputedStyle(f);
+  // the copy says how wide the text before the caret is, which places it only in text that starts at the left
+  if (cs.direction === "rtl" || /right|center|end|justify/.test(cs.textAlign)) return caretStop();
+  const r = f.getBoundingClientRect(), area = f.tagName === "TEXTAREA";
   const m = document.createElement("div");
+  m.className = "clio-caret-measure";
   for (const k of MIRROR) m.style[k] = cs[k];
   Object.assign(m.style, { position: "absolute", visibility: "hidden", left: "-9999px", top: "0", borderStyle: "solid", whiteSpace: area ? "pre-wrap" : "pre", overflowWrap: area ? "break-word" : "normal", height: "auto" });
   const text = f.type === "password" ? "•".repeat(f.value.length) : f.value;
@@ -39,14 +43,26 @@ function caretUpdate() {
   const h = px(cs.getPropertyValue("--clio-caret-height")) || Math.round(parseFloat(cs.lineHeight)) || glyph;
   const bt = parseFloat(cs.borderTopWidth) || 0, bb = parseFloat(cs.borderBottomWidth) || 0;
   const y = area ? my - Math.round((h - glyph) / 2) - f.scrollTop : bt + Math.floor((r.height - bt - bb - h) / 2);
-  const x = mx - 1 - f.scrollLeft;
-  const inside = x >= 0 && x <= r.width && y + h > 0 && y < r.height;
+  const x = mx - 1 - f.scrollLeft, left = r.left + x;
+  let inside = x >= 0 && x <= r.width && y + h > 0 && y < r.height, top = r.top + y, bottom = top + h;
+  // only the rows the field's scrollers show (each containing block up to the page or a fixed box)
+  let position = cs.position;
+  for (let p = f.parentElement; p && p !== document.body && position !== "fixed"; p = p.parentElement) {
+    const ps = getComputedStyle(p);
+    if (position === "absolute" && ps.position === "static") continue;
+    position = ps.position;
+    if (ps.overflowY === "visible") continue;
+    const pr = p.getBoundingClientRect();
+    top = Math.max(top, pr.top + p.clientTop); bottom = Math.min(bottom, pr.top + p.clientTop + p.clientHeight);
+    if (top >= bottom || left < pr.left || left >= pr.right) inside = false;
+  }
   // writes
   if (!inside) { if (caretEl) caretEl.hidden = true; return; }
   if (caretField !== f) { caretStop(); caretField = f; f.classList.add("clio-caret-field"); }
-  if (!caretEl) { caretEl = document.createElement("div"); caretEl.className = "clio-caret"; caretEl.setAttribute("aria-hidden", "true"); document.body.appendChild(caretEl); }
+  if (!caretEl) { caretEl = make("clio-caret", layerFor(f)); caretEl.setAttribute("aria-hidden", "true"); }
   caretEl.hidden = false;
-  Object.assign(caretEl.style, { left: `${Math.round(r.left + scrollX + x)}px`, top: `${Math.round(r.top + scrollY + y)}px`, height: `${h}px` });
+  caretEl.style.height = `${Math.round(bottom - top)}px`;
+  place(caretEl, left, top);
   // each move shows the caret and starts the blink again (TEBlink after TEKey/TEClick)
   caretEl.classList.remove("clio-caret-off");
   clearInterval(caretTimer); caretTimer = 0;

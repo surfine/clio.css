@@ -37,6 +37,7 @@
   height: var(--clio-split-bar-height, 5px);
   background: var(--clio-split-ink, var(--clio-ink));
   cursor: row-resize;
+  touch-action: none;   /* a finger on it drags the split, not the page */
 }
 
 :where(.split-line) {

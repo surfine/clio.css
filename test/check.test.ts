@@ -44,7 +44,9 @@ const optional = new Set(["--clio-details-shadow", "--clio-icon-selected-filter"
 const js = readFileSync(join(root, "dist/clio.js"), "utf8");
 const fromJs = (v: string): boolean => (/^--clio-sb-/.test(v) && js.includes(v.replace(/^--clio-sb-/, ""))) || js.includes(`"${v}"`);
 for (const v of used) ok(declared.has(v) || optional.has(v) || fromJs(v), `read but never declared: ${v}`);
-ok(/^\/\*! clio\.js/.test(js) && !js.includes("0.11.0-dev"), "dist/clio.js carries its banner and the package version");
+ok(/^\/\*! clio\.js/.test(js), "dist/clio.js carries its banner");
+const { version } = JSON.parse(read("package.json")) as { version: string };
+for (const f of ["clio.js", "clio.mjs", "clio.min.js"]) ok(read(`dist/${f}`).match(/\bversion: ?"([^"]+)"/)?.[1] === version, `dist/${f}: clio.version is not package.json's ${version}`);
 for (const v of optional) ok(noComments.includes(`var(${v},`), `${v} is optional but read without a fallback`);
 // ...and in the NeXTSTEP file, which is built from the base files and its own layer.
 const nxNoComments = nx.replace(/\/\*[\s\S]*?\*\//g, "");
