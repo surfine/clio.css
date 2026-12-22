@@ -1722,6 +1722,23 @@
 		d.style.backgroundPosition = `${Math.round(x + y + scrollX + scrollY) & 1}px 0`;
 	};
 	const outlineWidth = (el) => px(getComputedStyle(el).getPropertyValue("--clio-drag-outline-width")) || 1;
+	let bare;
+	function content(of) {
+		if (!bare) {
+			bare = new CSSStyleSheet();
+			bare.replaceSync(":is(.window, .modal-dialog, .alert-box, .standard-dialog, .modeless-dialog, .rounded-window, .balloon, .menu) { contain: paint !important }");
+		}
+		const { scrollLeft, scrollTop } = of, sheets = [...document.adoptedStyleSheets];
+		document.adoptedStyleSheets = [...sheets, bare];
+		const size = [of.scrollWidth, of.scrollHeight];
+		document.adoptedStyleSheets = sheets;
+		if (of.scrollLeft !== scrollLeft || of.scrollTop !== scrollTop) of.scrollTo({
+			left: scrollLeft,
+			top: scrollTop,
+			behavior: "instant"
+		});
+		return size;
+	}
 	function roomFor(win, still = false) {
 		const root = document.documentElement, op = win.offsetParent;
 		const view = {
@@ -1745,13 +1762,10 @@
 			width: of.clientWidth * k,
 			height: of.clientHeight * k
 		};
-		const [w, h] = !still ? [of.scrollWidth * k, of.scrollHeight * k] : page ? [body.right + scrollX, body.bottom + scrollY] : [0, 0];
+		const [w, h] = !still ? content(of).map((n) => n * k) : page ? [body.right + scrollX, body.bottom + scrollY] : [0, 0];
 		const scrolls = (axis) => ![of, ...page ? [document.body] : []].some((el) => /hidden|clip/.test(getComputedStyle(el)[axis]));
-		const rtl = !still && getComputedStyle(page ? document.body : of).direction === "rtl", me = win.getBoundingClientRect(), SHADE = 24 * k;
-		const reach = (view, all, end) => Math.max(view, !still && all - end < SHADE ? end : all);
-		const width = scrolls("overflowX") ? reach(room.width, w, rtl ? room.left + room.width - me.left : me.right - room.left) : room.width;
-		const height = scrolls("overflowY") ? reach(room.height, h, me.bottom - room.top) : room.height;
-		const before = rtl ? width - room.width : 0;
+		const width = scrolls("overflowX") ? Math.max(room.width, w) : room.width, height = scrolls("overflowY") ? Math.max(room.height, h) : room.height;
+		const before = !still && getComputedStyle(page ? document.body : of).direction === "rtl" ? width - room.width : 0;
 		return {
 			...room,
 			left: room.left - before,

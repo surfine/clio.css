@@ -65,8 +65,8 @@ and layouts real pages need. Existing markup keeps working.
   browser's spinner; the arrow keys still change the value.
 - Keyboard focus shows on Platinum radio buttons and on Drawing Board check boxes, radio buttons,
   sliders, and file and colour inputs.
-- On touch screens, triangles, little arrows, check boxes, radio buttons and small window boxes
-  are easier to tap.
+- On touch screens, labelled check boxes and radio buttons and the small window boxes are easier
+  to tap.
 
 **Each era's look**
 

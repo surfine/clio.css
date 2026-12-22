@@ -7677,7 +7677,7 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ".disclosure::after, .little-arrows > button::after, :where(input[type=\"checkbox\"], input[type=\"radio\"])::before { content: \"\"; position: absolute; inset: -8px;",
+      "rule": ".disclosure::after, .little-arrows > button::after, :where(input[type=\"checkbox\"], input[type=\"radio\"])::before { content: \"\"; position: absolute; inset: -2px;",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -7691,42 +7691,35 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ":where(label > input:is([type=\"checkbox\"], [type=\"radio\"]), input:is([type=\"checkbox\"], [type=\"radio\"]):has(+ label))::before { inset-block: calc(50% - 13px);",
+      "rule": ":where(label > input:is([type=\"checkbox\"], [type=\"radio\"]), input:is([type=\"checkbox\"], [type=\"radio\"]):has(+ label))::before { inset-block: calc(50% - 12px);",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ".disclosure::after { inset-block: -2px; inset-inline: -14px -4px;",
+      "rule": ".disclosure::after { inset-inline-end: -4px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ".disclosure:not(:first-child)::after { inset-inline-start: -2px;",
+      "rule": ".little-arrows > .up::after { inset-block-end: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after, .list-view :is(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: 0;",
+      "rule": ".little-arrows > .down::after { inset-block-start: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ".little-arrows > .up::after { inset-block: -14px 0; inset-inline: -2px -14px;",
-      "reason": "Touch: larger touch areas; the art keeps its size",
-      "changelog": "2.2.0"
-    },
-    {
-      "file": "clio.css",
-      "change": "added",
-      "rule": ".little-arrows > .down::after { inset-block: 0 -14px; inset-inline: -2px -14px;",
+      "rule": ".list-view :is(.disclosure, .little-arrows > button)::after, .list-view :is(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -7740,7 +7733,7 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"]) + label { display: inline-flex; align-items: center;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"]) + label { padding-block: 2px; line-height: 24px; unicode-bidi: isolate;",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -9567,7 +9560,7 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ".disclosure::after, .little-arrows > button::after, :where(input[type=\"checkbox\"], input[type=\"radio\"])::before { content: \"\"; position: absolute; inset: -8px;",
+      "rule": ".disclosure::after, .little-arrows > button::after, :where(input[type=\"checkbox\"], input[type=\"radio\"])::before { content: \"\"; position: absolute; inset: -2px;",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -9581,42 +9574,35 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ":where(label > input:is([type=\"checkbox\"], [type=\"radio\"]), input:is([type=\"checkbox\"], [type=\"radio\"]):has(+ label))::before { inset-block: calc(50% - 13px);",
+      "rule": ":where(label > input:is([type=\"checkbox\"], [type=\"radio\"]), input:is([type=\"checkbox\"], [type=\"radio\"]):has(+ label))::before { inset-block: calc(50% - 12px);",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ".disclosure::after { inset-block: -2px; inset-inline: -14px -4px;",
+      "rule": ".disclosure::after { inset-inline-end: -4px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ".disclosure:not(:first-child)::after { inset-inline-start: -2px;",
+      "rule": ".little-arrows > .up::after { inset-block-end: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after, .list-view :is(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: 0;",
+      "rule": ".little-arrows > .down::after { inset-block-start: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ".little-arrows > .up::after { inset-block: -14px 0; inset-inline: -2px -14px;",
-      "reason": "Touch: larger touch areas; the art keeps its size",
-      "changelog": "2.2.0"
-    },
-    {
-      "file": "clio.drawingboard.css",
-      "change": "added",
-      "rule": ".little-arrows > .down::after { inset-block: 0 -14px; inset-inline: -2px -14px;",
+      "rule": ".list-view :is(.disclosure, .little-arrows > button)::after, .list-view :is(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -9630,7 +9616,7 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"]) + label { display: inline-flex; align-items: center;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"]) + label { padding-block: 2px; line-height: 24px; unicode-bidi: isolate;",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -11450,7 +11436,7 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ".disclosure::after,.little-arrows>button::after,:where(input[type=\"checkbox\"],input[type=\"radio\"])::before{content:\"\";position:absolute;inset:-8px",
+      "rule": ".disclosure::after,.little-arrows>button::after,:where(input[type=\"checkbox\"],input[type=\"radio\"])::before{content:\"\";position:absolute;inset:-2px",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -11464,42 +11450,35 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ":where(label>input:is([type=\"checkbox\"],[type=\"radio\"]),input:is([type=\"checkbox\"],[type=\"radio\"]):has(+ label))::before{inset-block:calc(50% - 13px)",
+      "rule": ":where(label>input:is([type=\"checkbox\"],[type=\"radio\"]),input:is([type=\"checkbox\"],[type=\"radio\"]):has(+ label))::before{inset-block:calc(50% - 12px)",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ".disclosure::after{inset-block:-2px;inset-inline:-14px -4px",
+      "rule": ".disclosure::after{inset-inline-end:-4px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ".disclosure:not(:first-child)::after{inset-inline-start:-2px",
+      "rule": ".little-arrows>.up::after{inset-block-end:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after,.list-view :is(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:0",
+      "rule": ".little-arrows>.down::after{inset-block-start:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ".little-arrows>.up::after{inset-block:-14px 0;inset-inline:-2px -14px",
-      "reason": "Touch: larger touch areas; the art keeps its size",
-      "changelog": "2.2.0"
-    },
-    {
-      "file": "clio.drawingboard.min.css",
-      "change": "added",
-      "rule": ".little-arrows>.down::after{inset-block:0 -14px;inset-inline:-2px -14px",
+      "rule": ".list-view :is(.disclosure,.little-arrows>button)::after,.list-view :is(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -11513,7 +11492,7 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"]) + label{display:inline-flex;align-items:center",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"]) + label{padding-block:2px;line-height:24px;unicode-bidi:isolate",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -13508,7 +13487,7 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ".disclosure::after,.little-arrows>button::after,:where(input[type=\"checkbox\"],input[type=\"radio\"])::before{content:\"\";position:absolute;inset:-8px",
+      "rule": ".disclosure::after,.little-arrows>button::after,:where(input[type=\"checkbox\"],input[type=\"radio\"])::before{content:\"\";position:absolute;inset:-2px",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -13522,42 +13501,35 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ":where(label>input:is([type=\"checkbox\"],[type=\"radio\"]),input:is([type=\"checkbox\"],[type=\"radio\"]):has(+ label))::before{inset-block:calc(50% - 13px)",
+      "rule": ":where(label>input:is([type=\"checkbox\"],[type=\"radio\"]),input:is([type=\"checkbox\"],[type=\"radio\"]):has(+ label))::before{inset-block:calc(50% - 12px)",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ".disclosure::after{inset-block:-2px;inset-inline:-14px -4px",
+      "rule": ".disclosure::after{inset-inline-end:-4px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ".disclosure:not(:first-child)::after{inset-inline-start:-2px",
+      "rule": ".little-arrows>.up::after{inset-block-end:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after,.list-view :is(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:0",
+      "rule": ".little-arrows>.down::after{inset-block-start:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ".little-arrows>.up::after{inset-block:-14px 0;inset-inline:-2px -14px",
-      "reason": "Touch: larger touch areas; the art keeps its size",
-      "changelog": "2.2.0"
-    },
-    {
-      "file": "clio.min.css",
-      "change": "added",
-      "rule": ".little-arrows>.down::after{inset-block:0 -14px;inset-inline:-2px -14px",
+      "rule": ".list-view :is(.disclosure,.little-arrows>button)::after,.list-view :is(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -13571,7 +13543,7 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"]) + label{display:inline-flex;align-items:center",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"]) + label{padding-block:2px;line-height:24px;unicode-bidi:isolate",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -14957,7 +14929,7 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ".disclosure::after, .little-arrows > button::after, :where(input[type=\"checkbox\"], input[type=\"radio\"])::before { content: \"\"; position: absolute; inset: -8px;",
+      "rule": ".disclosure::after, .little-arrows > button::after, :where(input[type=\"checkbox\"], input[type=\"radio\"])::before { content: \"\"; position: absolute; inset: -2px;",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -14971,42 +14943,35 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ":where(label > input:is([type=\"checkbox\"], [type=\"radio\"]), input:is([type=\"checkbox\"], [type=\"radio\"]):has(+ label))::before { inset-block: calc(50% - 13px);",
+      "rule": ":where(label > input:is([type=\"checkbox\"], [type=\"radio\"]), input:is([type=\"checkbox\"], [type=\"radio\"]):has(+ label))::before { inset-block: calc(50% - 12px);",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ".disclosure::after { inset-block: -2px; inset-inline: -14px -4px;",
+      "rule": ".disclosure::after { inset-inline-end: -4px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ".disclosure:not(:first-child)::after { inset-inline-start: -2px;",
+      "rule": ".little-arrows > .up::after { inset-block-end: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after, .list-view :is(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: 0;",
+      "rule": ".little-arrows > .down::after { inset-block-start: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ".little-arrows > .up::after { inset-block: -14px 0; inset-inline: -2px -14px;",
-      "reason": "Touch: larger touch areas; the art keeps its size",
-      "changelog": "2.2.0"
-    },
-    {
-      "file": "clio.nextstep.css",
-      "change": "added",
-      "rule": ".little-arrows > .down::after { inset-block: 0 -14px; inset-inline: -2px -14px;",
+      "rule": ".list-view :is(.disclosure, .little-arrows > button)::after, .list-view :is(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -15020,7 +14985,7 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"]) + label { display: inline-flex; align-items: center;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"]) + label { padding-block: 2px; line-height: 24px; unicode-bidi: isolate;",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -16399,7 +16364,7 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ".disclosure::after,.little-arrows>button::after,:where(input[type=\"checkbox\"],input[type=\"radio\"])::before{content:\"\";position:absolute;inset:-8px",
+      "rule": ".disclosure::after,.little-arrows>button::after,:where(input[type=\"checkbox\"],input[type=\"radio\"])::before{content:\"\";position:absolute;inset:-2px",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -16413,42 +16378,35 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ":where(label>input:is([type=\"checkbox\"],[type=\"radio\"]),input:is([type=\"checkbox\"],[type=\"radio\"]):has(+ label))::before{inset-block:calc(50% - 13px)",
+      "rule": ":where(label>input:is([type=\"checkbox\"],[type=\"radio\"]),input:is([type=\"checkbox\"],[type=\"radio\"]):has(+ label))::before{inset-block:calc(50% - 12px)",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ".disclosure::after{inset-block:-2px;inset-inline:-14px -4px",
+      "rule": ".disclosure::after{inset-inline-end:-4px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ".disclosure:not(:first-child)::after{inset-inline-start:-2px",
+      "rule": ".little-arrows>.up::after{inset-block-end:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after,.list-view :is(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:0",
+      "rule": ".little-arrows>.down::after{inset-block-start:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ".little-arrows>.up::after{inset-block:-14px 0;inset-inline:-2px -14px",
-      "reason": "Touch: larger touch areas; the art keeps its size",
-      "changelog": "2.2.0"
-    },
-    {
-      "file": "clio.nextstep.min.css",
-      "change": "added",
-      "rule": ".little-arrows>.down::after{inset-block:0 -14px;inset-inline:-2px -14px",
+      "rule": ".list-view :is(.disclosure,.little-arrows>button)::after,.list-view :is(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -16462,7 +16420,7 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"]) + label{display:inline-flex;align-items:center",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"]) + label{padding-block:2px;line-height:24px;unicode-bidi:isolate",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -17883,7 +17841,7 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ".disclosure::after, .little-arrows > button::after, :where(input[type=\"checkbox\"], input[type=\"radio\"])::before { content: \"\"; position: absolute; inset: -8px;",
+      "rule": ".disclosure::after, .little-arrows > button::after, :where(input[type=\"checkbox\"], input[type=\"radio\"])::before { content: \"\"; position: absolute; inset: -2px;",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -17897,42 +17855,35 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ":where(label > input:is([type=\"checkbox\"], [type=\"radio\"]), input:is([type=\"checkbox\"], [type=\"radio\"]):has(+ label))::before { inset-block: calc(50% - 13px);",
+      "rule": ":where(label > input:is([type=\"checkbox\"], [type=\"radio\"]), input:is([type=\"checkbox\"], [type=\"radio\"]):has(+ label))::before { inset-block: calc(50% - 12px);",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ".disclosure::after { inset-block: -2px; inset-inline: -14px -4px;",
+      "rule": ".disclosure::after { inset-inline-end: -4px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ".disclosure:not(:first-child)::after { inset-inline-start: -2px;",
+      "rule": ".little-arrows > .up::after { inset-block-end: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after, .list-view :is(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: 0;",
+      "rule": ".little-arrows > .down::after { inset-block-start: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ".little-arrows > .up::after { inset-block: -14px 0; inset-inline: -2px -14px;",
-      "reason": "Touch: larger touch areas; the art keeps its size",
-      "changelog": "2.2.0"
-    },
-    {
-      "file": "clio.platinum.css",
-      "change": "added",
-      "rule": ".little-arrows > .down::after { inset-block: 0 -14px; inset-inline: -2px -14px;",
+      "rule": ".list-view :is(.disclosure, .little-arrows > button)::after, .list-view :is(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -17946,7 +17897,7 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"]) + label { display: inline-flex; align-items: center;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"]) + label { padding-block: 2px; line-height: 24px; unicode-bidi: isolate;",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -19380,7 +19331,7 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ".disclosure::after,.little-arrows>button::after,:where(input[type=\"checkbox\"],input[type=\"radio\"])::before{content:\"\";position:absolute;inset:-8px",
+      "rule": ".disclosure::after,.little-arrows>button::after,:where(input[type=\"checkbox\"],input[type=\"radio\"])::before{content:\"\";position:absolute;inset:-2px",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -19394,42 +19345,35 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ":where(label>input:is([type=\"checkbox\"],[type=\"radio\"]),input:is([type=\"checkbox\"],[type=\"radio\"]):has(+ label))::before{inset-block:calc(50% - 13px)",
+      "rule": ":where(label>input:is([type=\"checkbox\"],[type=\"radio\"]),input:is([type=\"checkbox\"],[type=\"radio\"]):has(+ label))::before{inset-block:calc(50% - 12px)",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ".disclosure::after{inset-block:-2px;inset-inline:-14px -4px",
+      "rule": ".disclosure::after{inset-inline-end:-4px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ".disclosure:not(:first-child)::after{inset-inline-start:-2px",
+      "rule": ".little-arrows>.up::after{inset-block-end:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after,.list-view :is(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:0",
+      "rule": ".little-arrows>.down::after{inset-block-start:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ".little-arrows>.up::after{inset-block:-14px 0;inset-inline:-2px -14px",
-      "reason": "Touch: larger touch areas; the art keeps its size",
-      "changelog": "2.2.0"
-    },
-    {
-      "file": "clio.platinum.min.css",
-      "change": "added",
-      "rule": ".little-arrows>.down::after{inset-block:0 -14px;inset-inline:-2px -14px",
+      "rule": ".list-view :is(.disclosure,.little-arrows>button)::after,.list-view :is(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -19443,7 +19387,7 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"]) + label{display:inline-flex;align-items:center",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"]) + label{padding-block:2px;line-height:24px;unicode-bidi:isolate",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -20485,7 +20429,7 @@
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ".disclosure::after, .little-arrows > button::after, :where(input[type=\"checkbox\"], input[type=\"radio\"])::before { content: \"\"; position: absolute; inset: -8px;",
+      "rule": ".disclosure::after, .little-arrows > button::after, :where(input[type=\"checkbox\"], input[type=\"radio\"])::before { content: \"\"; position: absolute; inset: -2px;",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -20499,42 +20443,35 @@
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ":where(label > input:is([type=\"checkbox\"], [type=\"radio\"]), input:is([type=\"checkbox\"], [type=\"radio\"]):has(+ label))::before { inset-block: calc(50% - 13px);",
+      "rule": ":where(label > input:is([type=\"checkbox\"], [type=\"radio\"]), input:is([type=\"checkbox\"], [type=\"radio\"]):has(+ label))::before { inset-block: calc(50% - 12px);",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ".disclosure::after { inset-block: -2px; inset-inline: -14px -4px;",
+      "rule": ".disclosure::after { inset-inline-end: -4px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ".disclosure:not(:first-child)::after { inset-inline-start: -2px;",
+      "rule": ".little-arrows > .up::after { inset-block-end: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after, .list-view :is(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: 0;",
+      "rule": ".little-arrows > .down::after { inset-block-start: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ".little-arrows > .up::after { inset-block: -14px 0; inset-inline: -2px -14px;",
-      "reason": "Touch: larger touch areas; the art keeps its size",
-      "changelog": "2.2.0"
-    },
-    {
-      "file": "clio.system6.css",
-      "change": "added",
-      "rule": ".little-arrows > .down::after { inset-block: 0 -14px; inset-inline: -2px -14px;",
+      "rule": ".list-view :is(.disclosure, .little-arrows > button)::after, .list-view :is(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -20548,7 +20485,7 @@
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"]) + label { display: inline-flex; align-items: center;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"]) + label { padding-block: 2px; line-height: 24px; unicode-bidi: isolate;",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -21577,7 +21514,7 @@
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ".disclosure::after,.little-arrows>button::after,:where(input[type=\"checkbox\"],input[type=\"radio\"])::before{content:\"\";position:absolute;inset:-8px",
+      "rule": ".disclosure::after,.little-arrows>button::after,:where(input[type=\"checkbox\"],input[type=\"radio\"])::before{content:\"\";position:absolute;inset:-2px",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -21591,42 +21528,35 @@
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ":where(label>input:is([type=\"checkbox\"],[type=\"radio\"]),input:is([type=\"checkbox\"],[type=\"radio\"]):has(+ label))::before{inset-block:calc(50% - 13px)",
+      "rule": ":where(label>input:is([type=\"checkbox\"],[type=\"radio\"]),input:is([type=\"checkbox\"],[type=\"radio\"]):has(+ label))::before{inset-block:calc(50% - 12px)",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ".disclosure::after{inset-block:-2px;inset-inline:-14px -4px",
+      "rule": ".disclosure::after{inset-inline-end:-4px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ".disclosure:not(:first-child)::after{inset-inline-start:-2px",
+      "rule": ".little-arrows>.up::after{inset-block-end:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after,.list-view :is(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:0",
+      "rule": ".little-arrows>.down::after{inset-block-start:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ".little-arrows>.up::after{inset-block:-14px 0;inset-inline:-2px -14px",
-      "reason": "Touch: larger touch areas; the art keeps its size",
-      "changelog": "2.2.0"
-    },
-    {
-      "file": "clio.system6.min.css",
-      "change": "added",
-      "rule": ".little-arrows>.down::after{inset-block:0 -14px;inset-inline:-2px -14px",
+      "rule": ".list-view :is(.disclosure,.little-arrows>button)::after,.list-view :is(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -21640,7 +21570,7 @@
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"]) + label{display:inline-flex;align-items:center",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"]) + label{padding-block:2px;line-height:24px;unicode-bidi:isolate",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -22690,7 +22620,7 @@
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ".disclosure::after, .little-arrows > button::after, :where(input[type=\"checkbox\"], input[type=\"radio\"])::before { content: \"\"; position: absolute; inset: -8px;",
+      "rule": ".disclosure::after, .little-arrows > button::after, :where(input[type=\"checkbox\"], input[type=\"radio\"])::before { content: \"\"; position: absolute; inset: -2px;",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -22704,42 +22634,35 @@
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ":where(label > input:is([type=\"checkbox\"], [type=\"radio\"]), input:is([type=\"checkbox\"], [type=\"radio\"]):has(+ label))::before { inset-block: calc(50% - 13px);",
+      "rule": ":where(label > input:is([type=\"checkbox\"], [type=\"radio\"]), input:is([type=\"checkbox\"], [type=\"radio\"]):has(+ label))::before { inset-block: calc(50% - 12px);",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ".disclosure::after { inset-block: -2px; inset-inline: -14px -4px;",
+      "rule": ".disclosure::after { inset-inline-end: -4px;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ".disclosure:not(:first-child)::after { inset-inline-start: -2px;",
+      "rule": ".little-arrows > .up::after { inset-block-end: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after, .list-view :is(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: 0;",
+      "rule": ".little-arrows > .down::after { inset-block-start: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ".little-arrows > .up::after { inset-block: -14px 0; inset-inline: -2px -14px;",
-      "reason": "Touch: larger touch areas; the art keeps its size",
-      "changelog": "2.2.0"
-    },
-    {
-      "file": "clio.system7.css",
-      "change": "added",
-      "rule": ".little-arrows > .down::after { inset-block: 0 -14px; inset-inline: -2px -14px;",
+      "rule": ".list-view :is(.disclosure, .little-arrows > button)::after, .list-view :is(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -22753,7 +22676,7 @@
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"]) + label { display: inline-flex; align-items: center;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"]) + label { padding-block: 2px; line-height: 24px; unicode-bidi: isolate;",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -23803,7 +23726,7 @@
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ".disclosure::after,.little-arrows>button::after,:where(input[type=\"checkbox\"],input[type=\"radio\"])::before{content:\"\";position:absolute;inset:-8px",
+      "rule": ".disclosure::after,.little-arrows>button::after,:where(input[type=\"checkbox\"],input[type=\"radio\"])::before{content:\"\";position:absolute;inset:-2px",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -23817,42 +23740,35 @@
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ":where(label>input:is([type=\"checkbox\"],[type=\"radio\"]),input:is([type=\"checkbox\"],[type=\"radio\"]):has(+ label))::before{inset-block:calc(50% - 13px)",
+      "rule": ":where(label>input:is([type=\"checkbox\"],[type=\"radio\"]),input:is([type=\"checkbox\"],[type=\"radio\"]):has(+ label))::before{inset-block:calc(50% - 12px)",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ".disclosure::after{inset-block:-2px;inset-inline:-14px -4px",
+      "rule": ".disclosure::after{inset-inline-end:-4px",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ".disclosure:not(:first-child)::after{inset-inline-start:-2px",
+      "rule": ".little-arrows>.up::after{inset-block-end:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after,.list-view :is(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:0",
+      "rule": ".little-arrows>.down::after{inset-block-start:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ".little-arrows>.up::after{inset-block:-14px 0;inset-inline:-2px -14px",
-      "reason": "Touch: larger touch areas; the art keeps its size",
-      "changelog": "2.2.0"
-    },
-    {
-      "file": "clio.system7.min.css",
-      "change": "added",
-      "rule": ".little-arrows>.down::after{inset-block:0 -14px;inset-inline:-2px -14px",
+      "rule": ".list-view :is(.disclosure,.little-arrows>button)::after,.list-view :is(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -23866,7 +23782,7 @@
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"]) + label{display:inline-flex;align-items:center",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"]) + label{padding-block:2px;line-height:24px;unicode-bidi:isolate",
       "reason": "Focus and touch: visible keyboard focus and larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },

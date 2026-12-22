@@ -37,8 +37,8 @@
     inset: -17px;
   }
 
-  /* So do the small controls': up to a finger's width of space round the art, less on the
-     side where a label or a field stands. The little arrows split theirs at the middle. */
+  /* The small controls take a little space round their art, and no more: what stands
+     beside, above or below keeps its own taps. A labelled check box or radio button has the height of its line. */
   :where(.disclosure, .little-arrows > button, input[type="radio"]) {
     position: relative;
   }
@@ -48,7 +48,7 @@
   :where(input[type="checkbox"], input[type="radio"])::before {
     content: "";
     position: absolute;
-    inset: -8px;
+    inset: -2px;
   }
 
   /* Over its own label, and clear of the labels before it and above it. A bare one keeps
@@ -59,32 +59,25 @@
   }
 
   :where(label > input:is([type="checkbox"], [type="radio"]), input:is([type="checkbox"], [type="radio"]):has(+ label))::before {
-    inset-block: calc(50% - 13px);
+    inset-block: calc(50% - 12px);
   }
 
   .disclosure::after {
-    inset-block: -2px;   /* triangles stand on lines of 16px */
-    inset-inline: -14px -4px;
-  }
-
-  .disclosure:not(:first-child)::after {
-    inset-inline-start: -2px;   /* clear of the control before it */
-  }
-
-  /* The rows of a list touch: each control keeps to its own. */
-  .list-view .disclosure::after,
-  .list-view :is(input[type="checkbox"], input[type="radio"])::before {
-    inset-block: 0;
+    inset-inline-end: -4px;
   }
 
   .little-arrows > .up::after {
-    inset-block: -14px 0;
-    inset-inline: -2px -14px;
+    inset-block-end: 0;
   }
 
   .little-arrows > .down::after {
-    inset-block: 0 -14px;
-    inset-inline: -2px -14px;
+    inset-block-start: 0;
+  }
+
+  /* The rows of a list touch: each control keeps to its own. */
+  .list-view :is(.disclosure, .little-arrows > button)::after,
+  .list-view :is(input[type="checkbox"], input[type="radio"])::before {
+    inset-block: 0;
   }
 
   :where(input[type="checkbox"], input[type="radio"]) + label,
@@ -94,8 +87,9 @@
   }
 
   :where(input[type="checkbox"], input[type="radio"]) + label {
-    display: inline-flex;
-    align-items: center;
+    padding-block: 2px;   /* the line's whole height, wrapped text included */
+    line-height: 24px;
+    unicode-bidi: isolate;   /* its box stays on its own side in a right-to-left page */
   }
 }
 

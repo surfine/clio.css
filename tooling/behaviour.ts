@@ -1230,7 +1230,7 @@ for (const era of ["system6", "system7", "platinum", "drawingboard", "nextstep"]
       const el = document.getElementById(id)!, r = el.getBoundingClientRect(), x = Math.round(r.x + r.width / 2), y = Math.round(r.y + r.height / 2);
       const run = (dx: number, dy: number) => { let k = 0; while (document.elementFromPoint(x + dx * (k + 1), y + dy * (k + 1)) === el) k++; return k; };
       return { id, w: run(-1, 0) + run(1, 0) + 1, h: run(0, -1) + run(0, 1) + 1 };
-    }).filter((r) => r.w < (r.id === "c" ? 16 : 24) || r.h < (r.id === "d" ? 15 : 24)));   // a box has its label too; a triangle keeps to its line
+    }).filter((r) => r.id === "x" ? r.w < 24 || r.h < 24 : r.w < 15 || r.h < (r.id === "c" ? 23 : 11)));   // a box has its label too; the bare ones keep to their line
     ok(!small.length, `touch: the small controls take a finger (${JSON.stringify(small)})`);
     await phone.close();
   }
@@ -1577,6 +1577,17 @@ ${["checkbox", "radio"].map((t) => `<div>${[1, 2].map((n) => `<input type="${t}"
   await load("platinum", `<div style="zoom:.5;position:relative;width:601px;height:401px">${win("left:40px;right:1px;top:40px;height:100px")}</div>`);
   const wide = await box(); for (let i = 0; i < 4; i++) await key("Shift+ArrowRight");
   ok((await box())[2] === wide[2], `zoom .5: a stretched window at the end of its room keeps its width (${wide} ${await box()})`);
+  // Nor is the shade of another window: two moved in turn stay on the page.
+  await load("drawingboard", `<div class="window" id="v" style="position:absolute;left:50px;top:40px;width:200px"><div class="title-bar"><h2 class="title">A</h2></div><div class="window-pane">a</div></div>${win("left:300px;top:200px;width:180px")}`);
+  const drag = async (sel: string, dx: number, dy: number) => { const r = (await page.locator(`${sel} .title`).boundingBox())!; await page.mouse.move(r.x + 5, r.y + 5); await page.mouse.down(); await page.mouse.move(r.x + 5 + dx, r.y + 5 + dy); await page.mouse.up(); await page.waitForTimeout(30); };
+  for (const sel of ["#v", "#w", "#v", "#w"]) { await drag(sel, -60, -60); await drag(sel, 1500, 900); }
+  const both = await page.evaluate(() => ["#v", "#w"].map((s) => { const r = document.querySelector(s)!.getBoundingClientRect(); return [Math.round(r.right - document.documentElement.clientWidth), Math.round(r.bottom - innerHeight)]; }).flat());
+  ok(both.every((n) => n === 0), `two windows dragged to the corner in turn stop at the page's edge (${both})`);
+  await load("system6", `<div style="position:relative;overflow:auto;width:400px;height:200px"><div style="width:600px;height:150px"></div>${win("left:20px;top:20px;width:150px")}</div>`);
+  const inner = () => page.evaluate(() => { const w = document.querySelector<HTMLElement>("#w")!; return w.offsetLeft + w.offsetWidth; });
+  for (let i = 0; i < 40; i++) await key("ArrowRight");
+  ok(await inner() === 600, `a window moved by key reaches the end of what its container scrolls (${await inner()})`);
+  ok(await page.evaluate(() => document.adoptedStyleSheets.length) === 0, "moving a window leaves no style sheet behind");
   // The shade a frame throws is not room to move in.
   for (const era of ["platinum", "drawingboard"]) for (const dir of ["ltr", "rtl"]) {
     const side = dir === "rtl" ? "left" : "right";
@@ -1601,10 +1612,11 @@ ${["checkbox", "radio"].map((t) => `<div>${[1, 2].map((n) => `<input type="${t}"
   if (phone) {
     const tap = await phone.newPage();
     for (const era of ["system6", "system7", "drawingboard", "platinum"]) {
-      await load(era, `<input type="checkbox" id="c" aria-label="x"> <input type="text" id="f"><p><label for="a">Bold</label> <input type="checkbox" id="a"> <label for="b" id="l">Italic</label> <input type="checkbox" id="b"></p><div><button class="disclosure" id="h1" aria-label="1"></button> One</div><div><button class="disclosure" id="h2" aria-label="2"></button> Two</div><table class="list-view">${[1, 2].map((n) => `<tr><td><input type="checkbox" id="r${n}" aria-label="r"> <button class="disclosure" id="t${n}" aria-label="t"></button> Row</td></tr>`).join("")}</table>`);
+      await load(era, `<input type="checkbox" id="c" aria-label="x"> <input type="text" id="f"><p><label for="a">Bold</label> <input type="checkbox" id="a"> <label for="b" id="l">Italic</label> <input type="checkbox" id="b"></p><div><button class="disclosure" id="h1" aria-label="1"></button> One</div><div><button class="disclosure" id="h2" aria-label="2"></button> Two</div><table><tr><td><input type="checkbox" id="k1" aria-label="k"></td><td><button type="button" class="disclosure" id="k2" aria-label="k"></button> Folder</td></tr></table><table>${[1, 2].map((n) => `<tr><td>Copies <span class="little-arrows"><button type="button" class="up" id="u${n}" aria-label="u"></button><button type="button" class="down" id="d${n}" aria-label="d"></button></span></td></tr>`).join("")}</table><p style="width:200px"><input type="checkbox" id="s"><label for="s" id="sl">I agree to the <a href="#">terms of service</a> and the <b>privacy</b> policy</label></p><table class="list-view">${[1, 2].map((n) => `<tr><td><input type="checkbox" id="r${n}" aria-label="r"> <button class="disclosure" id="t${n}" aria-label="t"></button> Row</td></tr>`).join("")}</table>`);
       await tap.goto(page.url());
-      const hit = await tap.evaluate(() => ([["f", 6, .5], ["l", 6, .5], ["h1", 5, .8], ["r1", 6, .95], ["r1", 2, .5], ["r1", 11, .5], ["t1", 5, .9]] as const).map(([id, x, y]) => { const r = document.getElementById(id)!.getBoundingClientRect(); return document.elementFromPoint(r.left + x, r.top + r.height * y)!.id; }).join());
-      ok(hit === "f,l,h1,r1,r1,r1,t1", `${era}: on touch screens a check box or triangle leaves its neighbours their taps (${hit})`);
+      const hit = await tap.evaluate(() => ([["f", 6, .5], ["l", 6, .5], ["h1", 5, .8], ["r1", 6, .95], ["r1", 2, .5], ["r1", 11, .5], ["t1", 5, .9], ["k1", 6, .5], ["k1", 11, .5], ["d1", 5, .9], ["u2", 5, .1]] as const).map(([id, x, y]) => { const r = document.getElementById(id)!.getBoundingClientRect(); return document.elementFromPoint(r.left + x, r.top + r.height * y)!.id; }).join());
+      ok(await tap.evaluate(() => getComputedStyle(document.querySelector("#sl")!).display) === "inline", `${era}: on touch screens a label after its box keeps its text in one run`);
+      ok(hit === "f,l,h1,r1,r1,r1,t1,k1,k1,d1,u2", `${era}: on touch screens a check box or triangle leaves its neighbours their taps (${hit})`);
     }
     await phone.close();
   }

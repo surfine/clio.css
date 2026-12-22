@@ -1376,7 +1376,7 @@
         },
         {
           "era": "both",
-          "claim": "On touch screens the box takes taps up to 7px above and below its art (2px without a label, none in a list view), 4px over its label and 2px on the other side, and its label is 28px tall",
+          "claim": "On touch screens the box takes taps over 24px of its line's height beside a label (2px round its art without one, none above and below in a list view), 4px over the label and 2px on the other side, and its label is at least 24px tall",
           "status": "adapted",
           "source": "clio.css",
           "upstream": "the art keeps its measured size"
@@ -1463,7 +1463,7 @@
         },
         {
           "era": "both",
-          "claim": "On touch screens the button takes taps up to 7px above and below its art (2px without a label, none in a list view), 4px over its label and 2px on the other side, and its label is 28px tall",
+          "claim": "On touch screens the button takes taps over 24px of its line's height beside a label (2px round its art without one, none above and below in a list view), 4px over the label and 2px on the other side, and its label is at least 24px tall",
           "status": "adapted",
           "source": "clio.css",
           "upstream": "the art keeps its measured size"
@@ -2808,7 +2808,7 @@
         },
         {
           "era": "both",
-          "claim": "On touch screens the triangle takes taps up to 14px before its art (2px when a control stands there) and 4px after it, and 2px above and below, none in a list view, so the next line keeps its taps",
+          "claim": "On touch screens the triangle takes taps up to 2px round its art and 4px after it, none above and below in a list view, so what stands beside it keeps its taps",
           "status": "adapted",
           "source": "clio.css",
           "upstream": "the art keeps its measured size"
@@ -3101,7 +3101,7 @@
         },
         {
           "era": "both",
-          "claim": "On touch screens each arrow takes taps up to 14px outside the pair; the two halves meet in the middle",
+          "claim": "On touch screens each arrow takes taps up to 2px outside the pair, none above and below in a list view, so what stands beside it keeps its taps; the two halves meet in the middle",
           "status": "adapted",
           "source": "clio.css",
           "upstream": "the art keeps its measured size"

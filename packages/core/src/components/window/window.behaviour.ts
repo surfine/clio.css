@@ -25,6 +25,18 @@ const outlineWidth = (el: Element) => px(getComputedStyle(el).getPropertyValue("
 // The room a window keeps to, in viewport coordinates: the viewport (a fixed window), its container
 // or the page. Moving reaches all that scrolls; `still` leaves out what only the windows
 // themselves stretch.
+// How far a container scrolls, without the shades and touch areas that reach out of the windows
+// in it: counted as room, they would push the edge along with every move.
+let bare: CSSStyleSheet | undefined;
+function content(of: HTMLElement): [number, number] {
+  if (!bare) { bare = new CSSStyleSheet(); bare.replaceSync(":is(.window, .modal-dialog, .alert-box, .standard-dialog, .modeless-dialog, .rounded-window, .balloon, .menu) { contain: paint !important }"); }
+  const { scrollLeft, scrollTop } = of, sheets = [...document.adoptedStyleSheets];   // a copy: the list itself is live
+  document.adoptedStyleSheets = [...sheets, bare];
+  const size: [number, number] = [of.scrollWidth, of.scrollHeight];
+  document.adoptedStyleSheets = sheets;
+  if (of.scrollLeft !== scrollLeft || of.scrollTop !== scrollTop) of.scrollTo({ left: scrollLeft, top: scrollTop, behavior: "instant" });
+  return size;
+}
 interface Room { of: HTMLElement; left: number; top: number; width: number; height: number }
 function roomFor(win: HTMLElement, still = false): Room {
   const root = document.documentElement, op = win.offsetParent as HTMLElement | null;
@@ -33,13 +45,10 @@ function roomFor(win: HTMLElement, still = false): Room {
   const page = !op || op === document.body || op === root, of = page ? root : op;
   const r = of.getBoundingClientRect(), k = page ? 1 : scaleOf(of), body = document.body.getBoundingClientRect();
   const room = page ? { ...view, left: -scrollX, top: -scrollY } : { of, left: r.left + (of.clientLeft - of.scrollLeft) * k, top: r.top + (of.clientTop - of.scrollTop) * k, width: of.clientWidth * k, height: of.clientHeight * k };
-  const [w, h] = !still ? [of.scrollWidth * k, of.scrollHeight * k] : page ? [body.right + scrollX, body.bottom + scrollY] : [0, 0];
+  const [w, h] = !still ? content(of).map((n) => n * k) as [number, number] : page ? [body.right + scrollX, body.bottom + scrollY] : [0, 0];
   const scrolls = (axis: "overflowX" | "overflowY") => ![of, ...(page ? [document.body] : [])].some((el) => /hidden|clip/.test(getComputedStyle(el)[axis]));
-  // What scrolls is room too, but not where only this window's own shade reaches: it would push the edge along as it goes.
-  const rtl = !still && getComputedStyle(page ? document.body : of).direction === "rtl", me = win.getBoundingClientRect(), SHADE = 24 * k;
-  const reach = (view: number, all: number, end: number) => Math.max(view, !still && all - end < SHADE ? end : all);
-  const width = scrolls("overflowX") ? reach(room.width, w, rtl ? room.left + room.width - me.left : me.right - room.left) : room.width;
-  const height = scrolls("overflowY") ? reach(room.height, h, me.bottom - room.top) : room.height;
+  const width = scrolls("overflowX") ? Math.max(room.width, w) : room.width, height = scrolls("overflowY") ? Math.max(room.height, h) : room.height;
+  const rtl = !still && getComputedStyle(page ? document.body : of).direction === "rtl";
   const before = rtl ? width - room.width : 0;   // right to left, what scrolls lies to the left
   return { ...room, left: room.left - before, width, height };
 }

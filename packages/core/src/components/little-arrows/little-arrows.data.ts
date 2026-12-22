@@ -17,7 +17,7 @@ const component: Component = {
     { era: "platinum", claim: "13x23, normal while its field is edited and dimmed otherwise", status: "measured", source: "clio.css capture, Mac OS 9.0 in Infinite Mac (driven by hand, frames in .fidelity/hig/platinum9), frames date-time-edit and date-time", upstream: "both 100% identical; held states were under the pointer" },
     { era: "drawingboard", claim: "The theme's 13x21 pictures (350): normal, up held, down held, dimmed, through 16 bits", status: "measured", source: "the theme file's pxm# and ppat resources (tooling/db-art.py)", upstream: "dimmed found 1:1 in Date & Time" },
     { era: "system6", claim: "System 6 had none; it uses System 7's", status: "adapted", source: "clio.css", upstream: "—" },
-    { era: "both", claim: "On touch screens each arrow takes taps up to 14px outside the pair; the two halves meet in the middle", status: "adapted", source: "clio.css", upstream: "the art keeps its measured size" },
+    { era: "both", claim: "On touch screens each arrow takes taps up to 2px outside the pair, none above and below in a list view, so what stands beside it keeps its taps; the two halves meet in the middle", status: "adapted", source: "clio.css", upstream: "the art keeps its measured size" },
   ],
 };
 
