@@ -6,7 +6,8 @@
 :is([data-era="platinum"], [data-era="drawingboard"]) .standard-file {
   --sf-w: 356px;
   --sf-h: 178px;
-  --sf-pad: 11px 0 8px 17px;
+  --sf-pad: 11px 8px;
+  --sf-pad-x: 17px 0;
   --sf-list-w: 218px;
   --sf-list-h: 128px;
   --sf-row: 18px;

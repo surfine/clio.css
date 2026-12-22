@@ -92,13 +92,13 @@
 :where(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) li > :is(.menu, ul[role="menu"]) {
   position: absolute;
   top: calc(100% + 1px);
-  left: 0;
+  inset-inline-start: 0;
   display: none;
 }
 
 :where(.menu, [role="menu"]) li > :is(.menu, ul[role="menu"]) {
   top: -1px;
-  left: 100%;
+  inset-inline-start: 100%;
 }
 
 :where(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) li:is(.open, :focus-within) > :is(.menu, ul[role="menu"]),
@@ -144,7 +144,7 @@
   box-shadow: none;
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   appearance: none;
   -webkit-appearance: none;
@@ -164,10 +164,10 @@
   -webkit-text-fill-color: var(--clio-disabled-fill);
 }
 
-/* Keyboard shortcut column, right-aligned. */
+/* Keyboard shortcut column, at the line's end. */
 :where(.menu, [role="menu"]) :is(kbd, .shortcut) {
-  margin-left: auto;
-  padding-left: 24px;
+  margin-inline-start: auto;
+  padding-inline-start: 24px;
   font: inherit;
 }
 
@@ -177,7 +177,7 @@
   content: "";
   position: absolute;
   top: 50%;
-  left: 3px;
+  inset-inline-start: 3px;
   width: 9px;
   height: 8px;
   margin-top: -4px;
@@ -192,11 +192,15 @@
   content: "";
   position: absolute;
   top: 50%;
-  right: 4px;
+  inset-inline-end: 4px;
   width: 6px;
   height: 11px;
   margin-top: -5.5px;
   background: var(--clio-art-s6-submenu) 0 0 / 6px 11px no-repeat;
+}
+
+:where(.menu, [role="menu"]) :where(li, [aria-haspopup="true"]):dir(rtl)::after {
+  scale: -1 1;   /* it points the way the submenu opens */
 }
 /* clio:segment */
 
@@ -233,13 +237,22 @@
 }
 
 :where(.menu-bar, [role="menubar"]) > :where(li.menu-extras) {
-  margin-left: auto;
+  margin-inline-start: auto;
+}
+
+/* Their menus hang from the title's far edge and open inwards, so they stay on screen. */
+:where(.menu-bar, [role="menubar"]) > li:where(.menu-extras) > :is(.menu, ul[role="menu"]) {
+  inset-inline: auto 0;
+}
+
+:where(li.menu-extras) li > :is(.menu, ul[role="menu"]) {
+  inset-inline: auto 100%;
 }
 
 :where(.menu-bar, [role="menubar"], .menu, [role="menu"]) :where(img) {
   width: 16px;
   height: 16px;
-  margin-right: 4px;
+  margin-inline-end: 4px;
   vertical-align: -3px;
   image-rendering: pixelated;
 }

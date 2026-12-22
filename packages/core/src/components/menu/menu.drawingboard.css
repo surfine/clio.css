@@ -110,6 +110,6 @@
 
 
 [data-era="drawingboard"] .clio-popup-menu > li:is(.checked, [aria-checked="true"])::before {
-  left: 1px;
+  inset-inline-start: 1px;
   margin-top: -5px;
 }

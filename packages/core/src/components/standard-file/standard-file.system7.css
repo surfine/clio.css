@@ -4,7 +4,8 @@
 [data-era="system7"] .standard-file {
   --sf-w: 360px;
   --sf-h: 182px;
-  --sf-pad: 13px 0 8px 19px;
+  --sf-pad: 13px 8px;
+  --sf-pad-x: 19px 0;
   --sf-list-w: 218px;
   --sf-list-h: 128px;
   --sf-row: 18px;
