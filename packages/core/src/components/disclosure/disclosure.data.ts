@@ -19,7 +19,7 @@ const component: Component = {
     { era: "platinum", claim: "13px with its shadow, closed and open (the Finder list view)", status: "measured", source: "clio.css capture, Mac OS 9.0 in Infinite Mac (driven by hand, frames in .fidelity/hig/platinum9), frames list and list-open; tooling/hig-art.py", upstream: "100% identical, both states" },
     { era: "drawingboard", claim: "The theme's 11px pictures, closed (340) and open (343, drawn through 16 bits)", status: "measured", source: "the theme file's pxm# and ppat resources (tooling/db-art.py)", upstream: "both found 1:1 in the Finder list view" },
     { era: "both", claim: "An outline of nested <details>: --clio-level: 1 on the outer one moves each inner one in by 24px; without it they are not moved", status: "adapted", source: "clio.css; the step is the Finder's list view's (evidence row in List view, frame list-open)", upstream: "opt-in, so accordions keep their layout; the Finder keeps its triangles in one column, which --clio-level on a list view's row does" },
-    { era: "both", claim: "On touch screens the triangle takes taps up to 14px round its art, less on the side of its label", status: "adapted", source: "clio.css", upstream: "the art keeps its measured size" },
+    { era: "both", claim: "On touch screens the triangle takes taps up to 14px round its art, less on the side of its label; in a list view, no higher or lower than the art, so the next row keeps its taps", status: "adapted", source: "clio.css", upstream: "the art keeps its measured size" },
   ],
 };
 

@@ -6,6 +6,14 @@
   background: #ffffff;
   color: #000000;
 }
+
+/* On paper the list keeps its grey: its edge is part of it, and the chosen row is white. */
+@media print {
+  :where([data-era="nextstep"]) :where(.listbox, [role="listbox"], select[multiple], select[size]:not([size="1"])) {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
 /* clio:segment */
 
 

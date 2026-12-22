@@ -77,6 +77,13 @@
       mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;
     }
 
+    /* Chrome prints it without the mask, over the whole title. */
+    @media print {
+      :where(select)::picker-icon {
+        content: none;
+      }
+    }
+
     :where(select)::picker(select) {
       position-area: span-block-end span-inline-end;   /* top and left on the button's */
       position-try-fallbacks: none;

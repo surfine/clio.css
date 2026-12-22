@@ -24,11 +24,11 @@
 
   /* The zoom and collapse boxes stand side by side: each stops short of the other. */
   .title-bar:has(> :is(.shade, .shade-box, .collapse)) > :is(.resize, .resize-box, .zoom)::after {
-    right: -2px;
+    inset-inline-end: -2px;
   }
 
   .title-bar:has(> :is(.resize, .resize-box, .zoom)) > :is(.shade, .shade-box, .collapse)::after {
-    left: -2px;
+    inset-inline-start: -2px;
   }
 
   .rounded-window > .rounded-title > :is(button.close, .close)::after {
@@ -51,16 +51,30 @@
     inset: -8px;
   }
 
+  /* Over its own label, and clear of the labels before it and above it. */
+  :where(input[type="checkbox"], input[type="radio"])::before {
+    inset-block: calc(50% - 13px);
+    inset-inline: -2px -12px;
+  }
+
   .disclosure::after {
-    inset: -10px -4px -10px -14px;
+    inset-block: -10px;
+    inset-inline: -14px -4px;
+  }
+
+  /* The rows of a list touch: each triangle keeps to its own. */
+  .list-view .disclosure::after {
+    inset-block: 0;
   }
 
   .little-arrows > .up::after {
-    inset: -14px -14px 0 -2px;
+    inset-block: -14px 0;
+    inset-inline: -2px -14px;
   }
 
   .little-arrows > .down::after {
-    inset: 0 -14px -14px -2px;
+    inset-block: 0 -14px;
+    inset-inline: -2px -14px;
   }
 
   :where(input[type="checkbox"], input[type="radio"]) + label,
@@ -100,6 +114,8 @@
      Faces and frames stay the reader's choice. */
   :where(input[type="checkbox"], input[type="radio"], input[type="range"], progress, .disclosure, option:checked),
   :where(.listbox > li, [role="option"], [role="tab"]):where([aria-selected="true"], .selected),
+  :where(.list-view tr:is([aria-selected="true"], .selected)) :where(.name),
+  :where(.list-view tr:is([aria-selected="true"], .selected):not(:has(.name)) > td.sorted),
   :where(summary, .menu, [role="menu"], .menu > li, [role="menu"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::before,
   :where(.menu, [role="menu"], .menu > li, [role="menu"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::after {
     -webkit-print-color-adjust: exact;
@@ -144,6 +160,8 @@
     --clio-popup-disabled-mask: none;
     --clio-selection-bg: Highlight;
     --clio-selection-fg: HighlightText;
+    --clio-list-view-selection-bg: Highlight;
+    --clio-list-view-selection-fg: HighlightText;
     --clio-menu-title-active-bg: Highlight;
     --clio-menu-title-active-fg: HighlightText;
     --clio-menu-item-active-bg: Highlight;
@@ -195,7 +213,7 @@
     padding-inline: 12px !important;
   }
 
-  :is(button, .btn, .btn-default, input):is(:disabled, .disabled) {
+  :is(button, .btn, .btn-default, input):is(:disabled, .disabled, [aria-disabled="true"]) {
     color: GrayText !important;
   }
 
@@ -205,8 +223,10 @@
 
   /* What is selected, open or held. */
   :is([role="option"], .listbox > li, [role="tab"], .tabs > *):is([aria-selected="true"], .selected, .active),
+  .list-view tr:is([aria-selected="true"], .selected) .name,
+  .list-view tr:is([aria-selected="true"], .selected):not(:has(.name)) > td.sorted,
   .icon:is([aria-selected="true"], [aria-pressed="true"], .selected) > :is(figcaption, span, .icon-label),
-  :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled)):is(:active, .active, [aria-pressed="true"], [aria-expanded="true"]),
+  :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled, [aria-disabled="true"])):is(:active, .active, [aria-pressed="true"], [aria-expanded="true"]),
   :is(.menu-bar, [role="menubar"], [role="menu-bar"]) > li.open > :is(button, a, span),
   :is(.menu, [role="menu"]) > li:not(.disabled, [aria-disabled="true"], .separator, [role="separator"], :has(> :is(:disabled, [aria-disabled="true"]))):is(:hover, :focus-within, .active) {
     --clio-mark: HighlightText;
