@@ -119,9 +119,9 @@ for (const era of Object.keys(lengths)) {
   ok(info.len === lengths[era], `${era}: the scroll box is ${lengths[era]}px whatever the content (${info.len})`);
   const [ax, ay] = await center("#s .clio-sb-v > .clio-sb-inc");
   // the steps' times, taken in the page (a slow engine round trip must not decide the pause)
-  await page.evaluate(() => { const s = document.querySelector("#s")!; window.steps = []; s.addEventListener("scroll", () => window.steps.push([performance.now(), s.scrollTop])); s.addEventListener("pointerdown", () => { window.pressed = performance.now(); setTimeout(() => { s.setAttribute("data-first", String(s.scrollTop)); }); }, true); });
+  await page.evaluate(() => { const s = document.querySelector("#s")!; window.steps = []; s.addEventListener("scroll", () => window.steps.push([performance.now(), s.scrollTop])); s.addEventListener("pointerdown", () => { window.pressed = performance.now(); }, true); });
   await page.mouse.move(ax, ay); await page.mouse.down();
-  const first = Number(await page.locator("#s").getAttribute("data-first"));
+  const first = await page.evaluate(async () => { while (!window.steps.length) await new Promise(requestAnimationFrame); return window.steps[0][1]; });
   ok(first === 16, `${era}: pressing the down arrow scrolls one step at once (${first})`);
   await page.waitForTimeout(120);
   const pause = await page.evaluate(() => { const s = window.steps.find(([, top]) => top > 16); return s ? Math.round(s[0] - window.pressed) : Infinity; });
