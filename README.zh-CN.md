@@ -66,7 +66,7 @@ npm install clio.css   # 0 运行时依赖；可选 clio.js、clio.css-preact、
 
 | 库 | 覆盖年代 | 多年代切换 | Preact / React | 原生 `llms.txt` / Agent 规范 | 数值考据 |
 | --- | --- | --- | --- | --- | --- |
-| **clio.css** | System 6、System 7、Mac OS 8.5 Drawing Board、Mac OS 9 Platinum、NeXTSTEP 3.3 | 支持（任意元素 `data-era`） | 支持（`clio.css-preact`、`clio.css-react`） | 支持（`llms.txt`、`llms-full.txt`、`components.json`） | [EVIDENCE.md](EVIDENCE.md) 471 行中 286 行实测；[FIDELITY.md](FIDELITY.md) 逐像素比对 |
+| **clio.css** | System 6、System 7、Mac OS 8.5 Drawing Board、Mac OS 9 Platinum、NeXTSTEP 3.3 | 支持（任意元素 `data-era`） | 支持（`clio.css-preact`、`clio.css-react`） | 支持（`llms.txt`、`llms-full.txt`、`components.json`） | [EVIDENCE.md](EVIDENCE.md) 472 行中 286 行实测；[FIDELITY.md](FIDELITY.md) 逐像素比对 |
 | [system.css](https://github.com/sakofchit/system.css) | System 6 | 不支持（单年代） | 不支持 | 不支持 | 未注明 |
 | [98.css](https://github.com/jdan/98.css) | Windows 98 | 不支持（单年代） | 不支持 | 不支持 | 未注明 |
 | [7.css](https://github.com/khang-nd/7.css) | Windows 7 | 不支持（单年代） | 不支持 | 不支持 | 未注明 |
@@ -75,7 +75,7 @@ npm install clio.css   # 0 运行时依赖；可选 clio.js、clio.css-preact、
 
 没有找到其他 NeXTSTEP 的 CSS 库（2026-11-27 搜索）。“未注明”指在该项目的 README 和仓库根目录里没找到逐个数值的证据表。
 
-- 每个数值在 [EVIDENCE.md](EVIDENCE.md) 里都有一行，写明来源和状态：471 行中 286 行是从当年系统的真实像素**实测**的，71 行是**推断**，110 行为网页做了**改编**，4 行来自**第三方**。
+- 每个数值在 [EVIDENCE.md](EVIDENCE.md) 里都有一行，写明来源和状态：472 行中 286 行是从当年系统的真实像素**实测**的，71 行是**推断**，111 行为网页做了**改编**，4 行来自**第三方**。
 - 控件直接套在 `button`、`input`、`select`、`textarea`、`fieldset` 和 `progress` 上，键盘、表单和读屏软件都保留浏览器原本的行为。焦点框、强制颜色模式，以及标题栏按钮 45px 的触控范围，都是[标明的改编](#当年没有的东西)。
 - 每个数值都是 `--clio-*` 自定义属性。把 clio.css 导入一个层叠层（cascade layer），你自己的 class 不用 `!important` 就能覆盖它（见[主题](#主题)）。
 - 像素比对可以自己重跑：`npm run fidelity:public`（见[还原度](#还原度)）。
@@ -115,12 +115,12 @@ jsDelivr 的地址用法相同（`https://cdn.jsdelivr.net/npm/clio.css@2.1.1/di
 
 | 文件 | 画什么 | 压缩后 | gzip |
 | --- | --- | ---: | ---: |
-| `dist/clio.css` | 四个经典年代；默认 System 6，`data-era` 可切换任意子树 | 257 kB | 42.8 kB |
-| `dist/clio.system6.css` | 只有 System 6 | 126 kB | 25.1 kB |
+| `dist/clio.css` | 四个经典年代；默认 System 6，`data-era` 可切换任意子树 | 257 kB | 42.9 kB |
+| `dist/clio.system6.css` | 只有 System 6 | 127 kB | 25.1 kB |
 | `dist/clio.system7.css` | 以 System 7（彩色）为页面默认 | 142 kB | 27.8 kB |
-| `dist/clio.drawingboard.css` | 以 Drawing Board 为页面默认 | 221 kB | 38.7 kB |
+| `dist/clio.drawingboard.css` | 以 Drawing Board 为页面默认 | 222 kB | 38.8 kB |
 | `dist/clio.platinum.css` | 以 Platinum 为页面默认 | 186 kB | 36.0 kB |
-| `dist/clio.nextstep.css` | NeXTSTEP 3.3（单独文件，不会进入 `clio.css`） | 178 kB | 33.9 kB |
+| `dist/clio.nextstep.css` | NeXTSTEP 3.3（单独文件，不会进入 `clio.css`） | 178 kB | 34.0 kB |
 
 大小按本版本的 `*.min.css` 计算（gzip 级别 9）。字体和图像另外加载，用相对地址指向 `dist/fonts/` 和 `dist/art/`，所以要把整个 `dist` 文件夹一起部署（CDN 就是这样做的）。Vite 默认的 CSS 处理和 esbuild 可以构建每个文件。Lightning CSS 能构建 System 6、System 7、Platinum 和 NeXTSTEP 的文件，但不能构建 `clio.css` 和 `clio.drawingboard.css`，因为它不接受自定义属性里的相对 `url()`。在服务端渲染的 React 或 Preact 应用里，要等 hydration 之后在 effect 中调用 `install()`（[示例](packages/react/README.md)）。`dist/components.json` 是给程序读的索引，列出每个组件的选择器、token、HTML 和证据。
 
@@ -218,7 +218,7 @@ Drawing Board 用 128px 的图案画铅笔线。Mac OS 有时会根据窗口位�
 <script src="https://unpkg.com/clio.css@2.1.1/dist/clio.js" defer></script>
 ```
 
-没有依赖；89.1 kB，`dist/clio.min.js` 为 58.2 kB。不加载它，clio.css 也能用。作为模块使用：`import { install } from "clio.css/js.esm"; install();`（只 import 不会安装任何东西；`api` 和 `window.clio` 是同一个对象）。加载后：
+没有依赖；89.7 kB，`dist/clio.min.js` 为 58.5 kB。不加载它，clio.css 也能用。作为模块使用：`import { install } from "clio.css/js.esm"; install();`（只 import 不会安装任何东西；`api` 和 `window.clio` 是同一个对象）。加载后：
 
 - 按钮、复选框、单选按钮和标题栏按钮像当年的 Mac 控件一样跟随指针；Return 键按下对话框的 `.default` 按钮，Esc 或 Cmd-. 按下取消按钮。
 - 菜单支持按住拖动、打开子菜单，并能像应用程序菜单栏一样用键盘操作。比浏览器窗口还长的菜单会用当年的箭头行滚动。
@@ -313,7 +313,7 @@ token 声明在 `:root`（System 6）上，并在 `[data-era="system7"]`、`[dat
 
 [![npm](https://img.shields.io/npm/v/clio.css)](https://www.npmjs.com/package/clio.css)
 [![licence](https://img.shields.io/npm/l/clio.css)](LICENSE)
-[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-42.8%20kB%20gzip-blue)](#安装与产物)
+[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-42.9%20kB%20gzip-blue)](#安装与产物)
 [![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
 
 <img src="assets/eras@2x.png" width="760" alt="clio.css 在 System 6、System 7、Drawing Board、Platinum 和 NeXTSTEP 中画出的同一个窗口和警告框">
@@ -339,7 +339,7 @@ clio.css 不附带任何 Apple 字体文件。Clio 字体是像素复刻：从�
 
 ## 还原度
 
-`npm run fidelity` 在 Chromium 中以 1x 渲染样本，与各年代的截图逐像素比较。以下数据摘自 [FIDELITY.md](FIDELITY.md)（2026-12-03 的运行结果）：
+`npm run fidelity` 在 Chromium 中以 1x 渲染样本，与各年代的截图逐像素比较。以下数据摘自 [FIDELITY.md](FIDELITY.md)（2026-12-22 的运行结果）：
 
 | 年代 | 参照 | 100.0% 相同的样本 |
 | --- | --- | ---: |

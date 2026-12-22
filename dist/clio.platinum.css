@@ -4815,6 +4815,11 @@
   border-image-source: var(--clio-art-frame-p9-popup-disabled);
 }
 
+/* The chosen row of a disabled list box is dimmed with the others. */
+:root select:disabled option:checked {
+  color: #888888;
+}
+
 /* The face stays inside the frame, so the rounded corners show what is behind. */
 :root select {
   background-clip: padding-box;
@@ -5640,10 +5645,15 @@
     inset: -8px;
   }
 
-  /* Over its own label, and clear of the labels before it and above it. */
+  /* Over its own label, and clear of the labels before it and above it. A bare one keeps
+     to its line. */
   :where(input[type="checkbox"], input[type="radio"])::before {
-    inset-block: calc(50% - 13px);
+    inset-block: -2px;
     inset-inline: -2px -4px;
+  }
+
+  :where(label > input:is([type="checkbox"], [type="radio"]), input:is([type="checkbox"], [type="radio"]):has(+ label))::before {
+    inset-block: calc(50% - 13px);
   }
 
   .disclosure::after {
@@ -5651,8 +5661,13 @@
     inset-inline: -14px -4px;
   }
 
-  /* The rows of a list touch: each triangle keeps to its own. */
-  .list-view .disclosure::after {
+  .disclosure:not(:first-child)::after {
+    inset-inline-start: -2px;   /* clear of the control before it */
+  }
+
+  /* The rows of a list touch: each control keeps to its own. */
+  .list-view .disclosure::after,
+  .list-view :is(input[type="checkbox"], input[type="radio"])::before {
     inset-block: 0;
   }
 

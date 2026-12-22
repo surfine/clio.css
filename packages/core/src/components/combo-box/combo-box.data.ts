@@ -21,6 +21,7 @@ const component: Component = {
     { era: "drawingboard", claim: "Disabled: the arrow is the pop-up menu's dimmed one", status: "inferred", source: "clio.css", upstream: "reuses --clio-art-db-popup-arrow-off; no combo box captured" },
     { era: "system7", claim: "Disabled: the arrow is drawn through the 50% gray, as a dimmed pop-up menu is", status: "adapted", source: "clio.css", upstream: "reuses --clio-popup-disabled-mask; System 7 had no combo box" },
     { era: "system6", claim: "Disabled: the same as System 7", status: "adapted", source: "clio.css", upstream: "reuses --clio-popup-disabled-mask; System 6 had no combo box" },
+    { era: "nextstep", claim: "Disabled: the arrow is in the era's dimmed ink, #555", status: "adapted", source: "clio.css", upstream: "no combo box captured" },
     { era: "both", claim: "Right to left, the arrow is on the button, at the left", status: "adapted", source: "clio.css", upstream: "no Arabic or Hebrew system was captured" },
   ],
 };

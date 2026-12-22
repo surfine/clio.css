@@ -35,9 +35,12 @@ function roomFor(win: HTMLElement, still = false): Room {
   const room = page ? { ...view, left: -scrollX, top: -scrollY } : { of, left: r.left + (of.clientLeft - of.scrollLeft) * k, top: r.top + (of.clientTop - of.scrollTop) * k, width: of.clientWidth * k, height: of.clientHeight * k };
   const [w, h] = !still ? [of.scrollWidth * k, of.scrollHeight * k] : page ? [body.right + scrollX, body.bottom + scrollY] : [0, 0];
   const scrolls = (axis: "overflowX" | "overflowY") => ![of, ...(page ? [document.body] : [])].some((el) => /hidden|clip/.test(getComputedStyle(el)[axis]));
-  const width = scrolls("overflowX") ? Math.max(room.width, w) : room.width, height = scrolls("overflowY") ? Math.max(room.height, h) : room.height;
-  // right to left, what scrolls lies to the left
-  const before = !still && getComputedStyle(page ? document.body : of).direction === "rtl" ? width - room.width : 0;
+  // What scrolls is room too, but not where only this window's own shade reaches: it would push the edge along as it goes.
+  const rtl = !still && getComputedStyle(page ? document.body : of).direction === "rtl", me = win.getBoundingClientRect(), SHADE = 24 * k;
+  const reach = (view: number, all: number, end: number) => Math.max(view, !still && all - end < SHADE ? end : all);
+  const width = scrolls("overflowX") ? reach(room.width, w, rtl ? room.left + room.width - me.left : me.right - room.left) : room.width;
+  const height = scrolls("overflowY") ? reach(room.height, h, me.bottom - room.top) : room.height;
+  const before = rtl ? width - room.width : 0;   // right to left, what scrolls lies to the left
   return { ...room, left: room.left - before, width, height };
 }
 // A native dialog opens in its own place again, as the Mac's did: what moving it wrote, undone on close.
@@ -51,22 +54,28 @@ function moveBy(win: HTMLElement, dx: number, dy: number, say?: string, room = r
   const own = !/^(none|matrix\(1, 0, 0, 1,)/.test(cs.transform) || cs.scale !== "none" || cs.rotate !== "none", k = scaleOf(own ? room.of : win);
   const step = (d: number) => Math.sign(d) * Math.max(1, Math.round(Math.abs(d) / k)) * k;   // never less than one of its pixels
   const to = (at: number, d: number, size: number, start: number, length: number) => (Math.max(start, Math.min(at + step(d), start + length - size)) - at) / k;
-  const left = px(cs.left), top = px(cs.top), { offsetLeft, offsetTop } = win, held = s.transitionProperty, first = s.getPropertyPriority("transition-property");
+  const left = px(cs.left), top = px(cs.top), { offsetLeft, offsetTop } = win;
   const x = Math.round(left + to(from.left, dx, from.width, room.left, room.width)), y = Math.round(top + to(from.top, dy, from.height, room.top, room.height));
+  // With var() in it a transition has no longhands to read, and with some longhands no shorthand.
+  const kept = s.transition ? "transition" : "transition-property", held = s.getPropertyValue(kept), first = s.getPropertyPriority(kept);
   s.setProperty("transition-property", "none", "important");   // what is measured next is the new place
   s.left = `${x}px`; s.top = `${y}px`;
   // Auto margins or the right and bottom edges may hold it too: let go of them and keep its size.
-  const off = () => { const r = win.getBoundingClientRect(); return { x: offsetLeft + x - left - win.offsetLeft, y: offsetTop + y - top - win.offsetTop, w: r.width - from.width, h: r.height - from.height }; };
-  const is = (n: number) => Math.abs(n) > 0.5, moved = off();
-  if (/absolute|fixed/.test(position) && (is(moved.w) || is(moved.h) || Math.abs(moved.x) >= 1 || Math.abs(moved.y) >= 1)) {   // offsets are rounded, sizes are not
+  const off = () => { const r = win.getBoundingClientRect(); return { x: offsetLeft + x - left - win.offsetLeft, y: offsetTop + y - top - win.offsetTop, w: (r.width - from.width) / k, h: (r.height - from.height) / k }; };
+  const sized = (n: number) => Math.abs(n) > 0.5, moved = off();
+  if (/absolute|fixed/.test(position) && (sized(moved.w) || sized(moved.h) || Math.abs(moved.x) >= 1 || Math.abs(moved.y) >= 1)) {   // offsets are rounded, sizes are not
     s.right = s.bottom = "auto"; s.margin = "0";
     const o = off();
-    if (is(o.w)) s.width = width;
-    if (is(o.h)) s.height = height;
+    if (sized(o.w)) s.width = width;
+    if (sized(o.h)) s.height = height;
     s.left = `${Math.round(x + o.x)}px`; s.top = `${Math.round(y + o.y)}px`;
   }
+  // Half a pixel rounded up may stand past the end of the room, which would then grow with it.
+  const at = win.getBoundingClientRect();
+  if (at.right > room.left + room.width + 0.05 && at.left - k >= room.left) s.left = `${px(s.left) - 1}px`;
+  if (at.bottom > room.top + room.height + 0.05 && at.top - k >= room.top) s.top = `${px(s.top) - 1}px`;
   win.getBoundingClientRect();   // lay it out there before a transition is back
-  s.setProperty("transition-property", held, first);
+  s.setProperty(kept, held, first);
   for (const b of live) if (win.contains(b.host)) b.schedule();   // the lanes' patterns keep to the page
   if (say) announce(`${windowName(win)} ${say}`);
   win.dispatchEvent(new CustomEvent("clio:move", { bubbles: true, detail: { dx, dy } }));

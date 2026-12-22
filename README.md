@@ -66,7 +66,7 @@ Paste this block into `CLAUDE.md`, `.cursor/rules`, or Antigravity Rules so agen
 
 | Library | Era Coverage | Multi-Era Switching | Preact / React | Native `llms.txt` / Agent Spec | Measured Evidence |
 | --- | --- | --- | --- | --- | --- |
-| **clio.css** | System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum, NeXTSTEP 3.3 | Yes (`data-era` on any element) | Yes (`clio.css-preact`, `clio.css-react`) | Yes (`llms.txt`, `llms-full.txt`, `components.json`) | 286 of 471 rows measured in [EVIDENCE.md](EVIDENCE.md); pixel check in [FIDELITY.md](FIDELITY.md) |
+| **clio.css** | System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum, NeXTSTEP 3.3 | Yes (`data-era` on any element) | Yes (`clio.css-preact`, `clio.css-react`) | Yes (`llms.txt`, `llms-full.txt`, `components.json`) | 286 of 472 rows measured in [EVIDENCE.md](EVIDENCE.md); pixel check in [FIDELITY.md](FIDELITY.md) |
 | [system.css](https://github.com/sakofchit/system.css) | System 6 | No (single era) | No | No | Not stated |
 | [98.css](https://github.com/jdan/98.css) | Windows 98 | No (single era) | No | No | Not stated |
 | [7.css](https://github.com/khang-nd/7.css) | Windows 7 | No (single era) | No | No | Not stated |
@@ -76,7 +76,7 @@ Paste this block into `CLAUDE.md`, `.cursor/rules`, or Antigravity Rules so agen
 No other NeXTSTEP CSS library was found (searched 2026-11-27). "Not stated" means no per-value evidence table was found in the project's README or repository root.
 
 - Every value has a row in [EVIDENCE.md](EVIDENCE.md) with a source and a status:
-  286 of 471 rows are **measured** from real pixels of the era, 71 **inferred**, 110 **adapted**
+  286 of 472 rows are **measured** from real pixels of the era, 71 **inferred**, 111 **adapted**
   for the web and 4 **third-party**.
 - Controls are styled on `button`, `input`, `select`, `textarea`, `fieldset` and `progress`,
   so keyboard, forms and screen readers keep the browser's behaviour. Focus rings,
@@ -121,12 +121,12 @@ jsDelivr works identically (`https://cdn.jsdelivr.net/npm/clio.css@2.1.1/dist/cl
 
 | File | Draws | Minified | gzip |
 | --- | --- | ---: | ---: |
-| `dist/clio.css` | The four Classic eras; System 6 by default, `data-era` switches any subtree | 257 kB | 42.8 kB |
-| `dist/clio.system6.css` | System 6 only | 126 kB | 25.1 kB |
+| `dist/clio.css` | The four Classic eras; System 6 by default, `data-era` switches any subtree | 257 kB | 42.9 kB |
+| `dist/clio.system6.css` | System 6 only | 127 kB | 25.1 kB |
 | `dist/clio.system7.css` | System 7 (colour) as the page default | 142 kB | 27.8 kB |
-| `dist/clio.drawingboard.css` | Drawing Board as the page default | 221 kB | 38.7 kB |
+| `dist/clio.drawingboard.css` | Drawing Board as the page default | 222 kB | 38.8 kB |
 | `dist/clio.platinum.css` | Platinum as the page default | 186 kB | 36.0 kB |
-| `dist/clio.nextstep.css` | NeXTSTEP 3.3 (its own file, never in `clio.css`) | 178 kB | 33.9 kB |
+| `dist/clio.nextstep.css` | NeXTSTEP 3.3 (its own file, never in `clio.css`) | 178 kB | 34.0 kB |
 
 Sizes are the `*.min.css` builds of this version (gzip level 9); fonts and art load
 separately, by relative URL from `dist/fonts/` and `dist/art/`, so serve the `dist` folder
@@ -253,7 +253,7 @@ unchanged: `.title-bar button.close`, `button.resize`, `.inactive-title-bar`,
 <script src="https://unpkg.com/clio.css@2.1.1/dist/clio.js" defer></script>
 ```
 
-No dependencies; 89.1 kB, or 58.2 kB as `dist/clio.min.js`. clio.css works without it.
+No dependencies; 89.7 kB, or 58.5 kB as `dist/clio.min.js`. clio.css works without it.
 As a module: `import { install } from "clio.css/js.esm"; install();` (importing alone
 installs nothing; `api` is the same object as `window.clio`).
 With it:
@@ -416,7 +416,7 @@ Chinese Language Kits draw CJK at the Roman geometry. Override the stack with
 
 [![npm](https://img.shields.io/npm/v/clio.css)](https://www.npmjs.com/package/clio.css)
 [![licence](https://img.shields.io/npm/l/clio.css)](LICENSE)
-[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-42.8%20kB%20gzip-blue)](#install--bundles)
+[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-42.9%20kB%20gzip-blue)](#install--bundles)
 [![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
 
 <img src="assets/eras@2x.png" width="760" alt="The same window and alert drawn by clio.css in System 6, System 7, Drawing Board, Platinum and NeXTSTEP">
@@ -451,7 +451,7 @@ the real screen shows; if you recolour them, set `--clio-font-window-title` or
 ## Fidelity
 
 `npm run fidelity` renders specimens in Chromium at 1x and compares them pixel by pixel
-with captures of each era. From [FIDELITY.md](FIDELITY.md) (run of 2026-12-03):
+with captures of each era. From [FIDELITY.md](FIDELITY.md) (run of 2026-12-22):
 
 | Era | Reference | Specimens at 100.0% same |
 | --- | --- | ---: |

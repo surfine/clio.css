@@ -6270,6 +6270,13 @@
     {
       "file": "clio.css",
       "change": "removed",
+      "rule": "[data-era=\"drawingboard\"] :is(.alert-box, dialog.alert-box) { --db-tl: url(\"art/drawingboard/alert-tl.png\"); --db-top: url(\"art/drawingboard/alert-top.png\"); --db-tr: url(\"art/drawingboard/alert-tr.png\"); --db-right: url(\"art/drawingboard/alert-right.png\"); --db-right-h: 43px; --db-br: url(\"art/drawingboard/alert-br.png\"); --db-bottom: url(\"art/drawingboard/alert-bottom.png\"); --db-bl: url(\"art/drawingboard/alert-bl.png\"); --db-left: url(\"art/drawingboard/alert-left.png\"); --db-left-h: 106px;",
+      "reason": "Modal dialogs opened with showModal() keep the browser's centring",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "removed",
       "rule": "[data-era=\"drawingboard\"] :is(button, .btn, .btn-default, input[type=\"button\"], input[type=\"submit\"], input[type=\"reset\"]):not(.icon, [role=\"tab\"], [role=\"menuitem\"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):is(:disabled, .disabled) { background: var(--clio-button-bg); color: #9f9a94; -webkit-text-fill-color: #9f9a94;",
       "reason": "Push buttons: their look skips menu items and other chrome, file inputs share it, aria-disabled dims it",
       "changelog": "2.2.0"
@@ -7124,6 +7131,13 @@
     {
       "file": "clio.css",
       "change": "added",
+      "rule": ":is([data-era=\"platinum\"], [data-era=\"drawingboard\"]) select:disabled option:checked { color: #888888;",
+      "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
       "rule": ":is([data-era=\"platinum\"], [data-era=\"drawingboard\"]) .combo-box:has(> button:disabled) { --clio-combo-arrow: var(--clio-art-p-dropdown-off);",
       "reason": "Combo box: a disabled one dims its arrow; the arrow follows the text direction",
       "changelog": "2.2.0"
@@ -7376,7 +7390,7 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": "[data-era=\"drawingboard\"] :is(.alert-box, .modal-dialog, dialog.modal) { --db-tl: url(\"art/drawingboard/modal-tl.png\"); --db-top: url(\"art/drawingboard/modal-top.png\"); --db-tr: url(\"art/drawingboard/modal-tr.png\"); --db-right: url(\"art/drawingboard/modal-right.png\"); --db-right-h: 150px; --db-br: url(\"art/drawingboard/modal-br.png\"); --db-bottom: url(\"art/drawingboard/modal-bottom.png\"); --db-bl: url(\"art/drawingboard/modal-bl.png\"); --db-left: url(\"art/drawingboard/modal-left.png\"); --db-left-h: 214px; isolation: isolate; background: url(\"art/drawingboard/paper.png\") calc(4px - var(--clio-db-phase, 0px)) 4px / 128px 128px border-box;",
+      "rule": "[data-era=\"drawingboard\"] :is(.alert-box, .modal-dialog, dialog.modal) { --db-tl: url(\"art/drawingboard/modal-tl.png\"); --db-top: url(\"art/drawingboard/modal-top.png\"); --db-line: #5a5a5a; --db-tr: url(\"art/drawingboard/modal-tr.png\"); --db-right: url(\"art/drawingboard/modal-right.png\"); --db-right-h: 150px; --db-br: url(\"art/drawingboard/modal-br.png\"); --db-bottom: url(\"art/drawingboard/modal-bottom.png\"); --db-bl: url(\"art/drawingboard/modal-bl.png\"); --db-left: url(\"art/drawingboard/modal-left.png\"); --db-left-h: 214px; isolation: isolate; background: url(\"art/drawingboard/paper.png\") calc(4px - var(--clio-db-phase, 0px)) 4px / 128px 128px border-box;",
       "reason": "Modal dialogs opened with showModal() keep the browser's centring",
       "changelog": "2.2.0"
     },
@@ -7397,15 +7411,29 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": "@supports (top: anchor(top)) { [data-era=\"drawingboard\"] :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::before { position: fixed; inset: anchor(top, -1px) calc(anchor(right, -1px) - 7px) calc(anchor(bottom, -1px) - 8px) calc(anchor(left, -1px) - 1px); position-anchor: auto;",
+      "rule": "[data-era=\"drawingboard\"] :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window)) { border-color: var(--db-line);",
+      "reason": "Closed or hidden windows and dialogs stay hidden; modal dialogs are centred by the browser",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": "@supports (top: anchor(top)) { [data-era=\"drawingboard\"] :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::before { position: fixed; inset: anchor(top) calc(anchor(right) - 7px) calc(anchor(bottom) - 8px) calc(anchor(left) - 1px); position-anchor: auto;",
       "reason": "Forced colours, print and touch adaptations",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.css",
       "change": "added",
-      "rule": "[data-era=\"drawingboard\"] :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::after { position: fixed; inset: calc(anchor(top, -1px) - 10px) calc(anchor(right, -1px) - 11px) calc(anchor(bottom, -1px) - 18px) calc(anchor(left, -1px) - 8px); position-anchor: auto;",
+      "rule": "[data-era=\"drawingboard\"] :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::after { position: fixed; inset: calc(anchor(top) - 10px) calc(anchor(right) - 11px) calc(anchor(bottom) - 18px) calc(anchor(left) - 8px); position-anchor: auto;",
       "reason": "Closed or hidden windows and dialogs stay hidden; modal dialogs are centred by the browser",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] :is(.alert-box, dialog.alert-box) { --db-tl: url(\"art/drawingboard/alert-tl.png\"); --db-top: url(\"art/drawingboard/alert-top.png\"); --db-line: #8d250e; --db-tr: url(\"art/drawingboard/alert-tr.png\"); --db-right: url(\"art/drawingboard/alert-right.png\"); --db-right-h: 43px; --db-br: url(\"art/drawingboard/alert-br.png\"); --db-bottom: url(\"art/drawingboard/alert-bottom.png\"); --db-bl: url(\"art/drawingboard/alert-bl.png\"); --db-left: url(\"art/drawingboard/alert-left.png\"); --db-left-h: 106px;",
+      "reason": "Modal dialogs opened with showModal() keep the browser's centring",
       "changelog": "2.2.0"
     },
     {
@@ -7656,7 +7684,14 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: calc(50% - 13px); inset-inline: -2px -4px;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: -2px; inset-inline: -2px -4px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": ":where(label > input:is([type=\"checkbox\"], [type=\"radio\"]), input:is([type=\"checkbox\"], [type=\"radio\"]):has(+ label))::before { inset-block: calc(50% - 13px);",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -7670,7 +7705,14 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after { inset-block: 0;",
+      "rule": ".disclosure:not(:first-child)::after { inset-inline-start: -2px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.css",
+      "change": "added",
+      "rule": ".list-view .disclosure::after, .list-view :is(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -8231,6 +8273,13 @@
       "file": "clio.drawingboard.css",
       "change": "removed",
       "rule": ":root :is(.alert-box, .modal-dialog, dialog.modal) { --db-tl: url(\"art/drawingboard/modal-tl.png\"); --db-top: url(\"art/drawingboard/modal-top.png\"); --db-tr: url(\"art/drawingboard/modal-tr.png\"); --db-right: url(\"art/drawingboard/modal-right.png\"); --db-right-h: 150px; --db-br: url(\"art/drawingboard/modal-br.png\"); --db-bottom: url(\"art/drawingboard/modal-bottom.png\"); --db-bl: url(\"art/drawingboard/modal-bl.png\"); --db-left: url(\"art/drawingboard/modal-left.png\"); --db-left-h: 214px; position: relative; isolation: isolate; background: url(\"art/drawingboard/paper.png\") calc(4px - var(--clio-db-phase, 0px)) 4px / 128px 128px border-box;",
+      "reason": "Modal dialogs opened with showModal() keep the browser's centring",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "removed",
+      "rule": ":root :is(.alert-box, dialog.alert-box) { --db-tl: url(\"art/drawingboard/alert-tl.png\"); --db-top: url(\"art/drawingboard/alert-top.png\"); --db-tr: url(\"art/drawingboard/alert-tr.png\"); --db-right: url(\"art/drawingboard/alert-right.png\"); --db-right-h: 43px; --db-br: url(\"art/drawingboard/alert-br.png\"); --db-bottom: url(\"art/drawingboard/alert-bottom.png\"); --db-bl: url(\"art/drawingboard/alert-bl.png\"); --db-left: url(\"art/drawingboard/alert-left.png\"); --db-left-h: 106px;",
       "reason": "Modal dialogs opened with showModal() keep the browser's centring",
       "changelog": "2.2.0"
     },
@@ -9070,6 +9119,13 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
+      "rule": ":root select:disabled option:checked { color: #888888;",
+      "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
       "rule": ":root .combo-box:has(> button:disabled) { --clio-combo-arrow: var(--clio-art-p-dropdown-off);",
       "reason": "Combo box: a disabled one dims its arrow; the arrow follows the text direction",
       "changelog": "2.2.0"
@@ -9224,7 +9280,7 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ":root :is(.alert-box, .modal-dialog, dialog.modal) { --db-tl: url(\"art/drawingboard/modal-tl.png\"); --db-top: url(\"art/drawingboard/modal-top.png\"); --db-tr: url(\"art/drawingboard/modal-tr.png\"); --db-right: url(\"art/drawingboard/modal-right.png\"); --db-right-h: 150px; --db-br: url(\"art/drawingboard/modal-br.png\"); --db-bottom: url(\"art/drawingboard/modal-bottom.png\"); --db-bl: url(\"art/drawingboard/modal-bl.png\"); --db-left: url(\"art/drawingboard/modal-left.png\"); --db-left-h: 214px; isolation: isolate; background: url(\"art/drawingboard/paper.png\") calc(4px - var(--clio-db-phase, 0px)) 4px / 128px 128px border-box;",
+      "rule": ":root :is(.alert-box, .modal-dialog, dialog.modal) { --db-tl: url(\"art/drawingboard/modal-tl.png\"); --db-top: url(\"art/drawingboard/modal-top.png\"); --db-line: #5a5a5a; --db-tr: url(\"art/drawingboard/modal-tr.png\"); --db-right: url(\"art/drawingboard/modal-right.png\"); --db-right-h: 150px; --db-br: url(\"art/drawingboard/modal-br.png\"); --db-bottom: url(\"art/drawingboard/modal-bottom.png\"); --db-bl: url(\"art/drawingboard/modal-bl.png\"); --db-left: url(\"art/drawingboard/modal-left.png\"); --db-left-h: 214px; isolation: isolate; background: url(\"art/drawingboard/paper.png\") calc(4px - var(--clio-db-phase, 0px)) 4px / 128px 128px border-box;",
       "reason": "Modal dialogs opened with showModal() keep the browser's centring",
       "changelog": "2.2.0"
     },
@@ -9245,15 +9301,29 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": "@supports (top: anchor(top)) { :root :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::before { position: fixed; inset: anchor(top, -1px) calc(anchor(right, -1px) - 7px) calc(anchor(bottom, -1px) - 8px) calc(anchor(left, -1px) - 1px); position-anchor: auto;",
+      "rule": ":root :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window)) { border-color: var(--db-line);",
+      "reason": "Closed or hidden windows and dialogs stay hidden; modal dialogs are centred by the browser",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": "@supports (top: anchor(top)) { :root :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::before { position: fixed; inset: anchor(top) calc(anchor(right) - 7px) calc(anchor(bottom) - 8px) calc(anchor(left) - 1px); position-anchor: auto;",
       "reason": "Forced colours, print and touch adaptations",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ":root :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::after { position: fixed; inset: calc(anchor(top, -1px) - 10px) calc(anchor(right, -1px) - 11px) calc(anchor(bottom, -1px) - 18px) calc(anchor(left, -1px) - 8px); position-anchor: auto;",
+      "rule": ":root :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::after { position: fixed; inset: calc(anchor(top) - 10px) calc(anchor(right) - 11px) calc(anchor(bottom) - 18px) calc(anchor(left) - 8px); position-anchor: auto;",
       "reason": "Closed or hidden windows and dialogs stay hidden; modal dialogs are centred by the browser",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":root :is(.alert-box, dialog.alert-box) { --db-tl: url(\"art/drawingboard/alert-tl.png\"); --db-top: url(\"art/drawingboard/alert-top.png\"); --db-line: #8d250e; --db-tr: url(\"art/drawingboard/alert-tr.png\"); --db-right: url(\"art/drawingboard/alert-right.png\"); --db-right-h: 43px; --db-br: url(\"art/drawingboard/alert-br.png\"); --db-bottom: url(\"art/drawingboard/alert-bottom.png\"); --db-bl: url(\"art/drawingboard/alert-bl.png\"); --db-left: url(\"art/drawingboard/alert-left.png\"); --db-left-h: 106px;",
+      "reason": "Modal dialogs opened with showModal() keep the browser's centring",
       "changelog": "2.2.0"
     },
     {
@@ -9504,7 +9574,14 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: calc(50% - 13px); inset-inline: -2px -4px;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: -2px; inset-inline: -2px -4px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ":where(label > input:is([type=\"checkbox\"], [type=\"radio\"]), input:is([type=\"checkbox\"], [type=\"radio\"]):has(+ label))::before { inset-block: calc(50% - 13px);",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -9518,7 +9595,14 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after { inset-block: 0;",
+      "rule": ".disclosure:not(:first-child)::after { inset-inline-start: -2px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.css",
+      "change": "added",
+      "rule": ".list-view .disclosure::after, .list-view :is(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -10072,6 +10156,13 @@
       "file": "clio.drawingboard.min.css",
       "change": "removed",
       "rule": ":root :is(.alert-box,.modal-dialog,dialog.modal){--db-tl:url(\"art/drawingboard/modal-tl.png\");--db-top:url(\"art/drawingboard/modal-top.png\");--db-tr:url(\"art/drawingboard/modal-tr.png\");--db-right:url(\"art/drawingboard/modal-right.png\");--db-right-h:150px;--db-br:url(\"art/drawingboard/modal-br.png\");--db-bottom:url(\"art/drawingboard/modal-bottom.png\");--db-bl:url(\"art/drawingboard/modal-bl.png\");--db-left:url(\"art/drawingboard/modal-left.png\");--db-left-h:214px;position:relative;isolation:isolate;background:url(\"art/drawingboard/paper.png\") calc(4px - var(--clio-db-phase,0px)) 4px / 128px 128px border-box",
+      "reason": "Modal dialogs opened with showModal() keep the browser's centring",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "removed",
+      "rule": ":root :is(.alert-box,dialog.alert-box){--db-tl:url(\"art/drawingboard/alert-tl.png\");--db-top:url(\"art/drawingboard/alert-top.png\");--db-tr:url(\"art/drawingboard/alert-tr.png\");--db-right:url(\"art/drawingboard/alert-right.png\");--db-right-h:43px;--db-br:url(\"art/drawingboard/alert-br.png\");--db-bottom:url(\"art/drawingboard/alert-bottom.png\");--db-bl:url(\"art/drawingboard/alert-bl.png\");--db-left:url(\"art/drawingboard/alert-left.png\");--db-left-h:106px",
       "reason": "Modal dialogs opened with showModal() keep the browser's centring",
       "changelog": "2.2.0"
     },
@@ -10911,6 +11002,13 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
+      "rule": ":root select:disabled option:checked{color:#888",
+      "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
       "rule": ":root .combo-box:has(>button:disabled){--clio-combo-arrow:var(--clio-art-p-dropdown-off)",
       "reason": "Combo box: a disabled one dims its arrow; the arrow follows the text direction",
       "changelog": "2.2.0"
@@ -11065,7 +11163,7 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ":root :is(.alert-box,.modal-dialog,dialog.modal){--db-tl:url(\"art/drawingboard/modal-tl.png\");--db-top:url(\"art/drawingboard/modal-top.png\");--db-tr:url(\"art/drawingboard/modal-tr.png\");--db-right:url(\"art/drawingboard/modal-right.png\");--db-right-h:150px;--db-br:url(\"art/drawingboard/modal-br.png\");--db-bottom:url(\"art/drawingboard/modal-bottom.png\");--db-bl:url(\"art/drawingboard/modal-bl.png\");--db-left:url(\"art/drawingboard/modal-left.png\");--db-left-h:214px;isolation:isolate;background:url(\"art/drawingboard/paper.png\") calc(4px - var(--clio-db-phase,0px)) 4px / 128px 128px border-box",
+      "rule": ":root :is(.alert-box,.modal-dialog,dialog.modal){--db-tl:url(\"art/drawingboard/modal-tl.png\");--db-top:url(\"art/drawingboard/modal-top.png\");--db-line:#5a5a5a;--db-tr:url(\"art/drawingboard/modal-tr.png\");--db-right:url(\"art/drawingboard/modal-right.png\");--db-right-h:150px;--db-br:url(\"art/drawingboard/modal-br.png\");--db-bottom:url(\"art/drawingboard/modal-bottom.png\");--db-bl:url(\"art/drawingboard/modal-bl.png\");--db-left:url(\"art/drawingboard/modal-left.png\");--db-left-h:214px;isolation:isolate;background:url(\"art/drawingboard/paper.png\") calc(4px - var(--clio-db-phase,0px)) 4px / 128px 128px border-box",
       "reason": "Modal dialogs opened with showModal() keep the browser's centring",
       "changelog": "2.2.0"
     },
@@ -11086,15 +11184,29 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": "@supports (top: anchor(top)){:root :is(.alert-box,.modal-dialog,dialog.modal):modal:where(:not(.window))::before{position:fixed;inset:anchor(top,-1px) calc(anchor(right,-1px) - 7px) calc(anchor(bottom,-1px) - 8px) calc(anchor(left,-1px) - 1px);position-anchor:auto",
+      "rule": ":root :is(.alert-box,.modal-dialog,dialog.modal):modal:where(:not(.window)){border-color:var(--db-line)",
+      "reason": "Closed or hidden windows and dialogs stay hidden; modal dialogs are centred by the browser",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": "@supports (top: anchor(top)){:root :is(.alert-box,.modal-dialog,dialog.modal):modal:where(:not(.window))::before{position:fixed;inset:anchor(top) calc(anchor(right) - 7px) calc(anchor(bottom) - 8px) calc(anchor(left) - 1px);position-anchor:auto",
       "reason": "Forced colours, print and touch adaptations",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ":root :is(.alert-box,.modal-dialog,dialog.modal):modal:where(:not(.window))::after{position:fixed;inset:calc(anchor(top,-1px) - 10px) calc(anchor(right,-1px) - 11px) calc(anchor(bottom,-1px) - 18px) calc(anchor(left,-1px) - 8px);position-anchor:auto",
+      "rule": ":root :is(.alert-box,.modal-dialog,dialog.modal):modal:where(:not(.window))::after{position:fixed;inset:calc(anchor(top) - 10px) calc(anchor(right) - 11px) calc(anchor(bottom) - 18px) calc(anchor(left) - 8px);position-anchor:auto",
       "reason": "Closed or hidden windows and dialogs stay hidden; modal dialogs are centred by the browser",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":root :is(.alert-box,dialog.alert-box){--db-tl:url(\"art/drawingboard/alert-tl.png\");--db-top:url(\"art/drawingboard/alert-top.png\");--db-line:#8d250e;--db-tr:url(\"art/drawingboard/alert-tr.png\");--db-right:url(\"art/drawingboard/alert-right.png\");--db-right-h:43px;--db-br:url(\"art/drawingboard/alert-br.png\");--db-bottom:url(\"art/drawingboard/alert-bottom.png\");--db-bl:url(\"art/drawingboard/alert-bl.png\");--db-left:url(\"art/drawingboard/alert-left.png\");--db-left-h:106px",
+      "reason": "Modal dialogs opened with showModal() keep the browser's centring",
       "changelog": "2.2.0"
     },
     {
@@ -11345,7 +11457,14 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:calc(50% - 13px);inset-inline:-2px -4px",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:-2px;inset-inline:-2px -4px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ":where(label>input:is([type=\"checkbox\"],[type=\"radio\"]),input:is([type=\"checkbox\"],[type=\"radio\"]):has(+ label))::before{inset-block:calc(50% - 13px)",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -11359,7 +11478,14 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after{inset-block:0",
+      "rule": ".disclosure:not(:first-child)::after{inset-inline-start:-2px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.drawingboard.min.css",
+      "change": "added",
+      "rule": ".list-view .disclosure::after,.list-view :is(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -11969,6 +12095,13 @@
       "file": "clio.min.css",
       "change": "removed",
       "rule": "[data-era=\"drawingboard\"] :is(.alert-box,.modal-dialog,dialog.modal){--db-tl:url(\"art/drawingboard/modal-tl.png\");--db-top:url(\"art/drawingboard/modal-top.png\");--db-tr:url(\"art/drawingboard/modal-tr.png\");--db-right:url(\"art/drawingboard/modal-right.png\");--db-right-h:150px;--db-br:url(\"art/drawingboard/modal-br.png\");--db-bottom:url(\"art/drawingboard/modal-bottom.png\");--db-bl:url(\"art/drawingboard/modal-bl.png\");--db-left:url(\"art/drawingboard/modal-left.png\");--db-left-h:214px;position:relative;isolation:isolate;background:url(\"art/drawingboard/paper.png\") calc(4px - var(--clio-db-phase,0px)) 4px / 128px 128px border-box",
+      "reason": "Modal dialogs opened with showModal() keep the browser's centring",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "removed",
+      "rule": "[data-era=\"drawingboard\"] :is(.alert-box,dialog.alert-box){--db-tl:url(\"art/drawingboard/alert-tl.png\");--db-top:url(\"art/drawingboard/alert-top.png\");--db-tr:url(\"art/drawingboard/alert-tr.png\");--db-right:url(\"art/drawingboard/alert-right.png\");--db-right-h:43px;--db-br:url(\"art/drawingboard/alert-br.png\");--db-bottom:url(\"art/drawingboard/alert-bottom.png\");--db-bl:url(\"art/drawingboard/alert-bl.png\");--db-left:url(\"art/drawingboard/alert-left.png\");--db-left-h:106px",
       "reason": "Modal dialogs opened with showModal() keep the browser's centring",
       "changelog": "2.2.0"
     },
@@ -12829,6 +12962,13 @@
     {
       "file": "clio.min.css",
       "change": "added",
+      "rule": ":is([data-era=\"platinum\"],[data-era=\"drawingboard\"]) select:disabled option:checked{color:#888",
+      "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
       "rule": ":is([data-era=\"platinum\"],[data-era=\"drawingboard\"]) .combo-box:has(>button:disabled){--clio-combo-arrow:var(--clio-art-p-dropdown-off)",
       "reason": "Combo box: a disabled one dims its arrow; the arrow follows the text direction",
       "changelog": "2.2.0"
@@ -13081,7 +13221,7 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": "[data-era=\"drawingboard\"] :is(.alert-box,.modal-dialog,dialog.modal){--db-tl:url(\"art/drawingboard/modal-tl.png\");--db-top:url(\"art/drawingboard/modal-top.png\");--db-tr:url(\"art/drawingboard/modal-tr.png\");--db-right:url(\"art/drawingboard/modal-right.png\");--db-right-h:150px;--db-br:url(\"art/drawingboard/modal-br.png\");--db-bottom:url(\"art/drawingboard/modal-bottom.png\");--db-bl:url(\"art/drawingboard/modal-bl.png\");--db-left:url(\"art/drawingboard/modal-left.png\");--db-left-h:214px;isolation:isolate;background:url(\"art/drawingboard/paper.png\") calc(4px - var(--clio-db-phase,0px)) 4px / 128px 128px border-box",
+      "rule": "[data-era=\"drawingboard\"] :is(.alert-box,.modal-dialog,dialog.modal){--db-tl:url(\"art/drawingboard/modal-tl.png\");--db-top:url(\"art/drawingboard/modal-top.png\");--db-line:#5a5a5a;--db-tr:url(\"art/drawingboard/modal-tr.png\");--db-right:url(\"art/drawingboard/modal-right.png\");--db-right-h:150px;--db-br:url(\"art/drawingboard/modal-br.png\");--db-bottom:url(\"art/drawingboard/modal-bottom.png\");--db-bl:url(\"art/drawingboard/modal-bl.png\");--db-left:url(\"art/drawingboard/modal-left.png\");--db-left-h:214px;isolation:isolate;background:url(\"art/drawingboard/paper.png\") calc(4px - var(--clio-db-phase,0px)) 4px / 128px 128px border-box",
       "reason": "Modal dialogs opened with showModal() keep the browser's centring",
       "changelog": "2.2.0"
     },
@@ -13102,15 +13242,29 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": "@supports (top: anchor(top)){[data-era=\"drawingboard\"] :is(.alert-box,.modal-dialog,dialog.modal):modal:where(:not(.window))::before{position:fixed;inset:anchor(top,-1px) calc(anchor(right,-1px) - 7px) calc(anchor(bottom,-1px) - 8px) calc(anchor(left,-1px) - 1px);position-anchor:auto",
+      "rule": "[data-era=\"drawingboard\"] :is(.alert-box,.modal-dialog,dialog.modal):modal:where(:not(.window)){border-color:var(--db-line)",
+      "reason": "Closed or hidden windows and dialogs stay hidden; modal dialogs are centred by the browser",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": "@supports (top: anchor(top)){[data-era=\"drawingboard\"] :is(.alert-box,.modal-dialog,dialog.modal):modal:where(:not(.window))::before{position:fixed;inset:anchor(top) calc(anchor(right) - 7px) calc(anchor(bottom) - 8px) calc(anchor(left) - 1px);position-anchor:auto",
       "reason": "Forced colours, print and touch adaptations",
       "changelog": "2.2.0"
     },
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": "[data-era=\"drawingboard\"] :is(.alert-box,.modal-dialog,dialog.modal):modal:where(:not(.window))::after{position:fixed;inset:calc(anchor(top,-1px) - 10px) calc(anchor(right,-1px) - 11px) calc(anchor(bottom,-1px) - 18px) calc(anchor(left,-1px) - 8px);position-anchor:auto",
+      "rule": "[data-era=\"drawingboard\"] :is(.alert-box,.modal-dialog,dialog.modal):modal:where(:not(.window))::after{position:fixed;inset:calc(anchor(top) - 10px) calc(anchor(right) - 11px) calc(anchor(bottom) - 18px) calc(anchor(left) - 8px);position-anchor:auto",
       "reason": "Closed or hidden windows and dialogs stay hidden; modal dialogs are centred by the browser",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": "[data-era=\"drawingboard\"] :is(.alert-box,dialog.alert-box){--db-tl:url(\"art/drawingboard/alert-tl.png\");--db-top:url(\"art/drawingboard/alert-top.png\");--db-line:#8d250e;--db-tr:url(\"art/drawingboard/alert-tr.png\");--db-right:url(\"art/drawingboard/alert-right.png\");--db-right-h:43px;--db-br:url(\"art/drawingboard/alert-br.png\");--db-bottom:url(\"art/drawingboard/alert-bottom.png\");--db-bl:url(\"art/drawingboard/alert-bl.png\");--db-left:url(\"art/drawingboard/alert-left.png\");--db-left-h:106px",
+      "reason": "Modal dialogs opened with showModal() keep the browser's centring",
       "changelog": "2.2.0"
     },
     {
@@ -13361,7 +13515,14 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:calc(50% - 13px);inset-inline:-2px -4px",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:-2px;inset-inline:-2px -4px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": ":where(label>input:is([type=\"checkbox\"],[type=\"radio\"]),input:is([type=\"checkbox\"],[type=\"radio\"]):has(+ label))::before{inset-block:calc(50% - 13px)",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -13375,7 +13536,14 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after{inset-block:0",
+      "rule": ".disclosure:not(:first-child)::after{inset-inline-start:-2px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.min.css",
+      "change": "added",
+      "rule": ".list-view .disclosure::after,.list-view :is(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -14712,6 +14880,20 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
+      "rule": ":root :is(select[multiple], select[size]:not([size=\"1\"])):disabled option:checked { color: var(--clio-disabled);",
+      "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":root .combo-box:has(> button:disabled)::after { filter: invert(0.3333);",
+      "reason": "Combo box: a disabled one dims its arrow; the arrow follows the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
       "rule": "@media print { :where(:root) :where(.listbox, [role=\"listbox\"], select[multiple], select[size]:not([size=\"1\"])) { -webkit-print-color-adjust: exact; print-color-adjust: exact;",
       "reason": "Print: controls keep their state on paper",
       "changelog": "2.2.0"
@@ -14782,7 +14964,14 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: calc(50% - 13px); inset-inline: -2px -4px;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: -2px; inset-inline: -2px -4px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ":where(label > input:is([type=\"checkbox\"], [type=\"radio\"]), input:is([type=\"checkbox\"], [type=\"radio\"]):has(+ label))::before { inset-block: calc(50% - 13px);",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -14796,7 +14985,14 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after { inset-block: 0;",
+      "rule": ".disclosure:not(:first-child)::after { inset-inline-start: -2px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.css",
+      "change": "added",
+      "rule": ".list-view .disclosure::after, .list-view :is(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -16126,6 +16322,20 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
+      "rule": ":root :is(select[multiple],select[size]:not([size=\"1\"])):disabled option:checked{color:var(--clio-disabled)",
+      "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":root .combo-box:has(>button:disabled)::after{filter:invert(0.3333)",
+      "reason": "Combo box: a disabled one dims its arrow; the arrow follows the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
       "rule": "@media print{:where(:root) :where(.listbox,[role=\"listbox\"],select[multiple],select[size]:not([size=\"1\"])){-webkit-print-color-adjust:exact;print-color-adjust:exact",
       "reason": "Print: controls keep their state on paper",
       "changelog": "2.2.0"
@@ -16196,7 +16406,14 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:calc(50% - 13px);inset-inline:-2px -4px",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:-2px;inset-inline:-2px -4px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ":where(label>input:is([type=\"checkbox\"],[type=\"radio\"]),input:is([type=\"checkbox\"],[type=\"radio\"]):has(+ label))::before{inset-block:calc(50% - 13px)",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -16210,7 +16427,14 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after{inset-block:0",
+      "rule": ".disclosure:not(:first-child)::after{inset-inline-start:-2px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.nextstep.min.css",
+      "change": "added",
+      "rule": ".list-view .disclosure::after,.list-view :is(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -17470,6 +17694,13 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
+      "rule": ":root select:disabled option:checked { color: #888888;",
+      "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
       "rule": ":root .combo-box:has(> button:disabled) { --clio-combo-arrow: var(--clio-art-p-dropdown-off);",
       "reason": "Combo box: a disabled one dims its arrow; the arrow follows the text direction",
       "changelog": "2.2.0"
@@ -17659,7 +17890,14 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: calc(50% - 13px); inset-inline: -2px -4px;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: -2px; inset-inline: -2px -4px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": ":where(label > input:is([type=\"checkbox\"], [type=\"radio\"]), input:is([type=\"checkbox\"], [type=\"radio\"]):has(+ label))::before { inset-block: calc(50% - 13px);",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -17673,7 +17911,14 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after { inset-block: 0;",
+      "rule": ".disclosure:not(:first-child)::after { inset-inline-start: -2px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.platinum.css",
+      "change": "added",
+      "rule": ".list-view .disclosure::after, .list-view :is(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -18946,6 +19191,13 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
+      "rule": ":root select:disabled option:checked{color:#888",
+      "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
       "rule": ":root .combo-box:has(>button:disabled){--clio-combo-arrow:var(--clio-art-p-dropdown-off)",
       "reason": "Combo box: a disabled one dims its arrow; the arrow follows the text direction",
       "changelog": "2.2.0"
@@ -19135,7 +19387,14 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:calc(50% - 13px);inset-inline:-2px -4px",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:-2px;inset-inline:-2px -4px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": ":where(label>input:is([type=\"checkbox\"],[type=\"radio\"]),input:is([type=\"checkbox\"],[type=\"radio\"]):has(+ label))::before{inset-block:calc(50% - 13px)",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -19149,7 +19408,14 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after{inset-block:0",
+      "rule": ".disclosure:not(:first-child)::after{inset-inline-start:-2px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.platinum.min.css",
+      "change": "added",
+      "rule": ".list-view .disclosure::after,.list-view :is(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -20226,7 +20492,14 @@
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: calc(50% - 13px); inset-inline: -2px -4px;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: -2px; inset-inline: -2px -4px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system6.css",
+      "change": "added",
+      "rule": ":where(label > input:is([type=\"checkbox\"], [type=\"radio\"]), input:is([type=\"checkbox\"], [type=\"radio\"]):has(+ label))::before { inset-block: calc(50% - 13px);",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -20240,7 +20513,14 @@
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after { inset-block: 0;",
+      "rule": ".disclosure:not(:first-child)::after { inset-inline-start: -2px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system6.css",
+      "change": "added",
+      "rule": ".list-view .disclosure::after, .list-view :is(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -21304,7 +21584,14 @@
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:calc(50% - 13px);inset-inline:-2px -4px",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:-2px;inset-inline:-2px -4px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system6.min.css",
+      "change": "added",
+      "rule": ":where(label>input:is([type=\"checkbox\"],[type=\"radio\"]),input:is([type=\"checkbox\"],[type=\"radio\"]):has(+ label))::before{inset-block:calc(50% - 13px)",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -21318,7 +21605,14 @@
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after{inset-block:0",
+      "rule": ".disclosure:not(:first-child)::after{inset-inline-start:-2px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system6.min.css",
+      "change": "added",
+      "rule": ".list-view .disclosure::after,.list-view :is(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -22403,7 +22697,14 @@
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: calc(50% - 13px); inset-inline: -2px -4px;",
+      "rule": ":where(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: -2px; inset-inline: -2px -4px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system7.css",
+      "change": "added",
+      "rule": ":where(label > input:is([type=\"checkbox\"], [type=\"radio\"]), input:is([type=\"checkbox\"], [type=\"radio\"]):has(+ label))::before { inset-block: calc(50% - 13px);",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -22417,7 +22718,14 @@
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after { inset-block: 0;",
+      "rule": ".disclosure:not(:first-child)::after { inset-inline-start: -2px;",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system7.css",
+      "change": "added",
+      "rule": ".list-view .disclosure::after, .list-view :is(input[type=\"checkbox\"], input[type=\"radio\"])::before { inset-block: 0;",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -23502,7 +23810,14 @@
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:calc(50% - 13px);inset-inline:-2px -4px",
+      "rule": ":where(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:-2px;inset-inline:-2px -4px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system7.min.css",
+      "change": "added",
+      "rule": ":where(label>input:is([type=\"checkbox\"],[type=\"radio\"]),input:is([type=\"checkbox\"],[type=\"radio\"]):has(+ label))::before{inset-block:calc(50% - 13px)",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },
@@ -23516,7 +23831,14 @@
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ".list-view .disclosure::after{inset-block:0",
+      "rule": ".disclosure:not(:first-child)::after{inset-inline-start:-2px",
+      "reason": "Touch: larger touch areas; the art keeps its size",
+      "changelog": "2.2.0"
+    },
+    {
+      "file": "clio.system7.min.css",
+      "change": "added",
+      "rule": ".list-view .disclosure::after,.list-view :is(input[type=\"checkbox\"],input[type=\"radio\"])::before{inset-block:0",
       "reason": "Touch: larger touch areas; the art keeps its size",
       "changelog": "2.2.0"
     },

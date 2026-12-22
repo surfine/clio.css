@@ -43,8 +43,8 @@
   "page": "checkbox.html",
   "segs": 8,
   "gifBytes": 1734,
-  "html": 8925,
-  "total": 13659,
+  "html": 8968,
+  "total": 13702,
   "imgs": 4
  },
  {
@@ -59,48 +59,48 @@
   "page": "combo-box.html",
   "segs": 8,
   "gifBytes": 1162,
-  "html": 6868,
-  "total": 11030,
+  "html": 7053,
+  "total": 11215,
   "imgs": 4
  },
  {
   "page": "control-strip.html",
   "segs": 12,
-  "gifBytes": 2857,
+  "gifBytes": 2883,
   "html": 10006,
-  "total": 15863,
+  "total": 15889,
   "imgs": 5
  },
  {
   "page": "desktop.html",
   "segs": 8,
-  "gifBytes": 1412,
+  "gifBytes": 1486,
   "html": 8877,
-  "total": 13289,
+  "total": 13363,
   "imgs": 4
  },
  {
   "page": "dialog.html",
   "segs": 13,
-  "gifBytes": 3945,
-  "html": 12040,
-  "total": 18985,
+  "gifBytes": 4128,
+  "html": 12066,
+  "total": 19194,
   "imgs": 5
  },
  {
   "page": "disclosure.html",
   "segs": 8,
   "gifBytes": 1719,
-  "html": 7093,
-  "total": 11812,
+  "html": 7113,
+  "total": 11832,
   "imgs": 4
  },
  {
   "page": "dock.html",
   "segs": 8,
-  "gifBytes": 1775,
+  "gifBytes": 1784,
   "html": 6057,
-  "total": 10832,
+  "total": 10841,
   "imgs": 4
  },
  {
@@ -138,9 +138,9 @@
  {
   "page": "index.html",
   "segs": 30,
-  "gifBytes": 5254,
+  "gifBytes": 5407,
   "html": 17241,
-  "total": 25495,
+  "total": 25648,
   "imgs": 4
  },
  {
@@ -178,9 +178,9 @@
  {
   "page": "miniwindow.html",
   "segs": 8,
-  "gifBytes": 1839,
+  "gifBytes": 2271,
   "html": 5149,
-  "total": 9988,
+  "total": 10420,
   "imgs": 4
  },
  {
@@ -219,8 +219,8 @@
   "page": "radio.html",
   "segs": 8,
   "gifBytes": 2122,
-  "html": 7432,
-  "total": 12554,
+  "html": 7475,
+  "total": 12597,
   "imgs": 4
  },
  {
@@ -250,9 +250,9 @@
  {
   "page": "shelf.html",
   "segs": 8,
-  "gifBytes": 1583,
+  "gifBytes": 1645,
   "html": 5257,
-  "total": 9840,
+  "total": 9902,
   "imgs": 4
  },
  {
@@ -282,9 +282,9 @@
  {
   "page": "standard-file.html",
   "segs": 12,
-  "gifBytes": 10700,
+  "gifBytes": 10707,
   "html": 14939,
-  "total": 28639,
+  "total": 28646,
   "imgs": 5
  },
  {
@@ -298,9 +298,9 @@
  {
   "page": "text-field.html",
   "segs": 8,
-  "gifBytes": 2429,
+  "gifBytes": 2399,
   "html": 12199,
-  "total": 17628,
+  "total": 17598,
   "imgs": 4
  },
  {

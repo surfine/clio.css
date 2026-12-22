@@ -114,7 +114,7 @@ const encodeOut = (s, enc) => {
 };
 
 // ---- Renderer --------------------------------------------------------------------------------
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ["--disable-gpu-rasterization"] });   // the GPU can draw a pixel one shade off, now and then
 const ctxB = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1400, height: 1000 } });
 const chrome = await ctxB.newPage();
 const reading = `

@@ -1568,18 +1568,43 @@ ${["checkbox", "radio"].map((t) => `<div>${[1, 2].map((n) => `<input type="${t}"
   await load("platinum", win("left:50px;top:50px;width:240px;transition-property:opacity;transition-duration:.5s")); await key("ArrowRight");
   ok(await page.evaluate(() => { const c = getComputedStyle(document.querySelector("#w")!); return `${c.transitionProperty} ${c.transitionDuration}`; }) === "opacity 0.5s", "moving a window keeps its own transition");
 
+  await load("platinum", `<style>:root { --d: .4s }</style>${win("left:50px;top:50px;width:240px;transition:opacity var(--d)")}`); await key("ArrowRight");
+  ok(await page.evaluate(() => getComputedStyle(document.querySelector("#w")!).transitionProperty) === "opacity", "moving a window keeps a transition written with var()");
+  await load("platinum", win("right:20px;bottom:20px;width:200.5px;height:100.5px"));
+  for (let i = 0; i < 4; i++) { await key("ArrowRight"); await key("ArrowDown"); }
+  const past = await page.evaluate(() => { const r = document.querySelector("#w")!.getBoundingClientRect(), d = document.documentElement; return [r.right - d.clientWidth, r.bottom - innerHeight]; });
+  ok(past.every((n) => n <= 0), `a window half a pixel wide of whole stays on the page (${past})`);
+  await load("platinum", `<div style="zoom:.5;position:relative;width:601px;height:401px">${win("left:40px;right:1px;top:40px;height:100px")}</div>`);
+  const wide = await box(); for (let i = 0; i < 4; i++) await key("Shift+ArrowRight");
+  ok((await box())[2] === wide[2], `zoom .5: a stretched window at the end of its room keeps its width (${wide} ${await box()})`);
+  // The shade a frame throws is not room to move in.
+  for (const era of ["platinum", "drawingboard"]) for (const dir of ["ltr", "rtl"]) {
+    const side = dir === "rtl" ? "left" : "right";
+    await load(era, `<script>document.documentElement.dir = "${dir}"</script>${win(`${side}:20px;bottom:20px;width:200px;height:120px`)}`);
+    for (let i = 0; i < 5; i++) { await key(dir === "rtl" ? "ArrowLeft" : "ArrowRight"); await key("ArrowDown"); }
+    const out = await page.evaluate(() => { const r = document.querySelector("#w")!.getBoundingClientRect(); return [-r.left, r.right - document.documentElement.clientWidth, r.bottom - innerHeight].map(Math.round); });
+    ok(out.every((n) => n <= 0), `${era}, ${dir}: a window moved by key stops at the page's edge (${out})`);
+  }
+
   await load("drawingboard", `<dialog class="modal-dialog" id="t" style="margin:0;top:50%;left:50%;translate:-50% -50%"><p>Some words</p><button>OK</button></dialog>`);
-  const frame = await page.evaluate(() => { const t = document.querySelector<HTMLDialogElement>("#t")!; t.showModal(); return parseFloat(getComputedStyle(t, "::before").width) - t.offsetWidth; });
-  ok(Math.abs(frame - 8) < 1, `Drawing Board: a modal dialog with a transform keeps its frame (${frame})`);
+  const edge = await page.evaluate(() => { const t = document.querySelector<HTMLDialogElement>("#t")!; t.showModal(); const c = getComputedStyle(t); return `${c.borderTopWidth} ${c.borderTopColor} ${t.scrollWidth - t.clientWidth} ${t.scrollHeight - t.clientHeight}`; });
+  ok(/^1px rgb\(\d+, \d+, \d+\) 0 0$/.test(edge), `Drawing Board: a modal dialog with a transform has a line for an edge, and nothing to scroll (${edge})`);
+  for (const era of ["platinum", "drawingboard", "nextstep"]) {
+    const body = `<select size="3" id="on"><option selected>A</option></select><select size="3" id="off" disabled><option selected>A</option></select><div class="combo-box"><input type="text" disabled><button type="button" aria-label="Choose" disabled id="cb"></button></div>`;
+    await (era === "nextstep" ? loadNx(body) : load(era, body));
+    const [on, off] = await page.evaluate(() => ["#on", "#off"].map((s) => getComputedStyle(document.querySelector(`${s} option`)!).color));
+    ok(on !== off, `${era}: the chosen row of a disabled list box is dimmed (${off})`);
+    if (era === "nextstep") ok(await page.evaluate(() => getComputedStyle(document.querySelector(".combo-box")!, "::after").filter) !== "none", "nextstep: a disabled combo box has a dimmed arrow");
+  }
 
   const phone = ENGINE === "firefox" ? null : await browser.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
   if (phone) {
     const tap = await phone.newPage();
     for (const era of ["system6", "system7", "drawingboard", "platinum"]) {
-      await load(era, `<input type="checkbox" id="c" aria-label="x"> <input type="text" id="f"><p><label for="a">Bold</label> <input type="checkbox" id="a"> <label for="b" id="l">Italic</label> <input type="checkbox" id="b"></p><div><button class="disclosure" id="h1" aria-label="1"></button> One</div><div><button class="disclosure" id="h2" aria-label="2"></button> Two</div>`);
+      await load(era, `<input type="checkbox" id="c" aria-label="x"> <input type="text" id="f"><p><label for="a">Bold</label> <input type="checkbox" id="a"> <label for="b" id="l">Italic</label> <input type="checkbox" id="b"></p><div><button class="disclosure" id="h1" aria-label="1"></button> One</div><div><button class="disclosure" id="h2" aria-label="2"></button> Two</div><table class="list-view">${[1, 2].map((n) => `<tr><td><input type="checkbox" id="r${n}" aria-label="r"> <button class="disclosure" id="t${n}" aria-label="t"></button> Row</td></tr>`).join("")}</table>`);
       await tap.goto(page.url());
-      const hit = await tap.evaluate(() => ([["f", 6, .5], ["l", 6, .5], ["h1", 5, .8]] as const).map(([id, x, y]) => { const r = document.getElementById(id)!.getBoundingClientRect(); return document.elementFromPoint(r.left + x, r.top + r.height * y)!.id; }).join());
-      ok(hit === "f,l,h1", `${era}: on touch screens a check box or triangle leaves its neighbours their taps (${hit})`);
+      const hit = await tap.evaluate(() => ([["f", 6, .5], ["l", 6, .5], ["h1", 5, .8], ["r1", 6, .95], ["r1", 2, .5], ["r1", 11, .5], ["t1", 5, .9]] as const).map(([id, x, y]) => { const r = document.getElementById(id)!.getBoundingClientRect(); return document.elementFromPoint(r.left + x, r.top + r.height * y)!.id; }).join());
+      ok(hit === "f,l,h1,r1,r1,r1,t1", `${era}: on touch screens a check box or triangle leaves its neighbours their taps (${hit})`);
     }
     await phone.close();
   }

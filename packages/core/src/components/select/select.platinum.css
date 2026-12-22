@@ -31,6 +31,11 @@
   border-image-source: var(--clio-art-frame-p9-popup-disabled);
 }
 
+/* The chosen row of a disabled list box is dimmed with the others. */
+:is([data-era="platinum"], [data-era="drawingboard"]) select:disabled option:checked {
+  color: #888888;
+}
+
 /* The face stays inside the frame, so the rounded corners show what is behind. */
 :is([data-era="platinum"], [data-era="drawingboard"]) select {
   background-clip: padding-box;

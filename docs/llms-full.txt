@@ -6017,6 +6017,11 @@ Accessibility: Body and control text keeps at least 4.5:1 on its ground, except 
   border-image-source: var(--clio-art-frame-p9-popup-disabled);
 }
 
+/* The chosen row of a disabled list box is dimmed with the others. */
+:is([data-era="platinum"], [data-era="drawingboard"]) select:disabled option:checked {
+  color: #888888;
+}
+
 /* The face stays inside the frame, so the rounded corners show what is behind. */
 :is([data-era="platinum"], [data-era="drawingboard"]) select {
   background-clip: padding-box;
@@ -7575,6 +7580,7 @@ Accessibility: Body and control text keeps at least 4.5:1 on its ground, except 
 [data-era="drawingboard"] :is(.alert-box, .modal-dialog, dialog.modal) {
   --db-tl: url("art/drawingboard/modal-tl.png");
   --db-top: url("art/drawingboard/modal-top.png");
+  --db-line: #5a5a5a;   /* the top edge's average */
   --db-tr: url("art/drawingboard/modal-tr.png");
   --db-right: url("art/drawingboard/modal-right.png");
   --db-right-h: 150px;
@@ -7602,18 +7608,23 @@ Accessibility: Body and control text keeps at least 4.5:1 on its ground, except 
 }
 
 /* An alert or modal dialog keeps the scrolling: its pictures hang round it by anchor
-   positioning, as a fixed box is outside what the dialog scrolls and cuts. A dialog
-   with a transform holds fixed boxes itself: there the usual insets apply. */
+   positioning, as a fixed box is outside what the dialog scrolls and cuts. A dialog with
+   a transform holds and cuts fixed boxes too; there a plain pencil line, otherwise under
+   the pictures, is its edge. */
+[data-era="drawingboard"] :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window)) {
+  border-color: var(--db-line);
+}
+
 @supports (top: anchor(top)) {
   [data-era="drawingboard"] :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::before {
     position: fixed;
-    inset: anchor(top, -1px) calc(anchor(right, -1px) - 7px) calc(anchor(bottom, -1px) - 8px) calc(anchor(left, -1px) - 1px);
+    inset: anchor(top) calc(anchor(right) - 7px) calc(anchor(bottom) - 8px) calc(anchor(left) - 1px);
     position-anchor: auto;
   }
 
   [data-era="drawingboard"] :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::after {
     position: fixed;
-    inset: calc(anchor(top, -1px) - 10px) calc(anchor(right, -1px) - 11px) calc(anchor(bottom, -1px) - 18px) calc(anchor(left, -1px) - 8px);
+    inset: calc(anchor(top) - 10px) calc(anchor(right) - 11px) calc(anchor(bottom) - 18px) calc(anchor(left) - 8px);
     position-anchor: auto;
   }
 }
@@ -7621,6 +7632,7 @@ Accessibility: Body and control text keeps at least 4.5:1 on its ground, except 
 [data-era="drawingboard"] :is(.alert-box, dialog.alert-box) {
   --db-tl: url("art/drawingboard/alert-tl.png");
   --db-top: url("art/drawingboard/alert-top.png");
+  --db-line: #8d250e;
   --db-tr: url("art/drawingboard/alert-tr.png");
   --db-right: url("art/drawingboard/alert-right.png");
   --db-right-h: 43px;
@@ -8383,10 +8395,15 @@ Accessibility: Body and control text keeps at least 4.5:1 on its ground, except 
     inset: -8px;
   }
 
-  /* Over its own label, and clear of the labels before it and above it. */
+  /* Over its own label, and clear of the labels before it and above it. A bare one keeps
+     to its line. */
   :where(input[type="checkbox"], input[type="radio"])::before {
-    inset-block: calc(50% - 13px);
+    inset-block: -2px;
     inset-inline: -2px -4px;
+  }
+
+  :where(label > input:is([type="checkbox"], [type="radio"]), input:is([type="checkbox"], [type="radio"]):has(+ label))::before {
+    inset-block: calc(50% - 13px);
   }
 
   .disclosure::after {
@@ -8394,8 +8411,13 @@ Accessibility: Body and control text keeps at least 4.5:1 on its ground, except 
     inset-inline: -14px -4px;
   }
 
-  /* The rows of a list touch: each triangle keeps to its own. */
-  .list-view .disclosure::after {
+  .disclosure:not(:first-child)::after {
+    inset-inline-start: -2px;   /* clear of the control before it */
+  }
+
+  /* The rows of a list touch: each control keeps to its own. */
+  .list-view .disclosure::after,
+  .list-view :is(input[type="checkbox"], input[type="radio"])::before {
     inset-block: 0;
   }
 

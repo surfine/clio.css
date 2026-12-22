@@ -367,6 +367,8 @@ function docNumbers(): void {
   const rt = readme.match(/\((\d+) specimens? compared\)/);
   if (rt && Number(rt[1]) !== all) bad.push(`README says ${rt[1]} specimens, FIDELITY.md has ${all}`);
   const dg = JSON.parse(read("test/fidelity-digests.json"));
+  const ran = need("FIDELITY.md run date", fidelity.match(/`npm run fidelity` on (\d{4}-\d\d-\d\d)/));
+  if (ran && !readme.includes(`(run of ${ran[1]})`)) bad.push(`README does not name FIDELITY.md's run of ${ran[1]}`);
   const pub = need("README public-check sentence", readme.match(/(\d+) of (\d+) specimens are publicly checkable/));
   const nv = Object.keys(dg.verifiable).length, nn = Object.keys(dg.notVerifiable).length;
   if (pub && (Number(pub[1]) !== nv || Number(pub[2]) !== nv + nn)) bad.push(`README: ${pub[0]}; digests: ${nv} of ${nv + nn}`);

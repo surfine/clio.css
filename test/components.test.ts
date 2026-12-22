@@ -97,7 +97,8 @@ describe(`components (${framework})`, () => {
       import * as C from "./packages/components/src/index.ts";
       const log = window.log = [];
       function App() {
-        const [folded, fold] = useState(false), [palette, foldPalette] = useState(true), [inactive, setInactive] = useState(false), [clicks, click] = useState(0);
+        const [folded, fold] = useState(false), [palette, foldPalette] = useState(true), [inactive, setInactive] = useState(false), [clicks, click] = useState(0), [some, setSome] = useState(true);
+        window.setSome = setSome;
         window.setInactive = setInactive;
         return <form onSubmit={(e) => { e.preventDefault(); log.push("submit"); }}>
           <C.Window id="win" title="A" shade collapsed={folded} inactive={inactive} onShade={() => fold(!folded)} />
@@ -106,6 +107,7 @@ describe(`components (${framework})`, () => {
           <C.Disclosure aria-label="D" /><C.DesktopIcon label="E" /><C.ColorWell aria-label="F" /><C.PullDown>G</C.PullDown>
           <ul className="menu" role="menu"><C.MenuItem id="off" disabled onClick={() => log.push("disabled item")}>Print</C.MenuItem><C.MenuItem id="on" onClick={() => log.push("item")}>Open</C.MenuItem></ul>
           <C.Checkbox id="mixed" label="All" indeterminate checked={false} onChange={() => click(clicks + 1)} />
+          <C.Checkbox id="some" label="Some" indeterminate={some || undefined} />
           <C.TextField label="Name" name="name" />
           <C.Button id="send">Send</C.Button>
         </form>;
@@ -138,6 +140,11 @@ describe(`components (${framework})`, () => {
 
     await page.locator("#mixed").click();
     expect(await page.locator("#mixed").evaluate((e: HTMLInputElement) => e.indeterminate), "a click leaves a controlled mixed box mixed").toBe(true);
+    const some = () => page.locator("#some").evaluate((e: HTMLInputElement) => e.indeterminate);
+    const before = await some();
+    await page.evaluate(() => (window as unknown as { setSome(on: boolean): void }).setSome(false));
+    await page.waitForTimeout(50);
+    expect([before, await some()], "a mixed box whose prop goes away is no longer mixed").toEqual([true, false]);
     await page.getByText("Name").click();
     expect(await page.evaluate(() => (document.activeElement as HTMLInputElement).name), "a label without an id focuses its field").toBe("name");
     await page.close();

@@ -18,7 +18,8 @@ and layouts real pages need. Existing markup keeps working.
 - **Window title icons:** an image at the start of a title is drawn as a 16px icon.
 - **New entries:** `clio.css/drawingboard` and `clio.css/drawingboard.min`.
 - **React and Preact:** a new `ListViewRow`; `collapsed`, `closable` and `zoomable` on `Window`;
-  `collapsed`, `closable` and `collapsible` on `UtilityWindow`; `indeterminate` on `Checkbox`.
+  `collapsed`, `closable` and `collapsible` on `UtilityWindow`; `indeterminate` on `Checkbox`
+  in React (in Preact it now also survives a click and hydration).
 
 **Menus and pop-ups**
 
@@ -100,12 +101,12 @@ and layouts real pages need. Existing markup keeps working.
 - The documented title-bar boxes, tabs, menu items and other chrome buttons carry
   `type="button"`, so they no longer submit the form around them. Add it to markup you copied
   earlier.
-- React and Preact: `ComboBox` passes `value`, `onChange`, `name`, `disabled`, `id` and `ref` to
+- React and Preact: `ComboBox` passes `onChange`, `name`, `disabled`, `id` and `ref` to
   its input. It is no longer named "Font" by default: set `inputLabel` or use a label. `label` on
   `TextField`, `TextArea` and `Select` works without an `id`. A disabled `MenuItem` no longer runs
   its `onClick`. In Preact, `class` adds to a component's own classes.
 - `clio.version` reports the installed release.
-- `clio.min.css` is about 22 kB larger (3 kB gzipped). The single-era files are about 16 to 24 kB
+- `clio.min.css` is about 22 kB larger (3 kB gzipped). The single-era files are about 13 to 24 kB
   larger (3 to 7 kB gzipped), as some carry their small pictures inside. `clio.min.js` is about
   11 kB larger.
 
