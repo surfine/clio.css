@@ -170,6 +170,7 @@
   padding: 0;
   border: 0;
   float: none;
+  direction: ltr;   /* clio.js places the parts from their left edges */
 }
 
 .clio-sb-anchor > :is(.clio-sb, .clio-sb-corner) {

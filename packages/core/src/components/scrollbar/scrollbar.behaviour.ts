@@ -5,7 +5,7 @@ interface Part {
   bar: HTMLDivElement; axis: string; track: HTMLDivElement; dec: HTMLDivElement; inc: HTMLDivElement; thumb: HTMLDivElement; ghost: HTMLDivElement | null;
   length: number; thumbLength: number; range: number; at: number; max: number; dragging?: boolean; onmove?: ((ev: PointerEvent) => void) | null;
 }
-interface Metrics { cw: number; ch: number; sw: number; sh: number; sl: number; st: number; size: number; len: number; live: boolean; delay: number; smart: boolean; left: boolean; together: boolean; arrow: number; gap: number; overlap: number; ox: number; oy: number }
+interface Metrics { cw: number; ch: number; sw: number; sh: number; sl: number; st: number; size: number; len: number; live: boolean; delay: number; smart: boolean; left: boolean; rtl: boolean; at: number; together: boolean; arrow: number; gap: number; overlap: number; ox: number; oy: number }
 
 /* ---- Scroll bars -------------------------------------------------------- */
 const HOSTS = ".window-pane, div.listbox, div[role=listbox], ul[role=listbox], .clio-scroll";
@@ -59,6 +59,7 @@ class Bars {
 
   read(): Metrics {
     const h = this.host, cs = getComputedStyle(h); let r: DOMRect;
+    const left = cs.getPropertyValue("--clio-scrollbar-side").trim() === "left", rtl = cs.direction === "rtl";
     return {
       cw: h.clientWidth, ch: h.clientHeight, sw: h.scrollWidth, sh: h.scrollHeight, sl: h.scrollLeft, st: h.scrollTop,
       size: px(cs.getPropertyValue("--clio-scrollbar-size")) || 15,
@@ -68,7 +69,7 @@ class Bars {
       smart: !!h.closest('[data-clio-scrolling="smart"]'),
       // NeXTSTEP: the vertical bar on the left, both arrows together (at the bottom, and
       // at the left of a horizontal bar that runs under it); unset in the Classic eras
-      left: cs.getPropertyValue("--clio-scrollbar-side").trim() === "left",
+      left,
       together: cs.getPropertyValue("--clio-scrollbar-arrows").trim() === "together",
       // an arrow's cell along the bar when it is not the bar's width, and the lane left after
       // the last arrow (NeXTSTEP: 17 and 1); unset, the arrows are square
@@ -77,11 +78,15 @@ class Bars {
       overlap: px(cs.getPropertyValue("--clio-scrollbar-thumb-overlap")),
       // the padding box's place on the page: QuickDraw aligned a lane's pattern with the
       // screen, so the lanes are aligned with the page (System 6.0.8, System 7.5.3)
+      // where the anchor stands, from the padding box's left edge: the content box's left corner,
+      // or its right one in right-to-left content, which scrolls to the left from there
+      rtl, at: rtl ? h.clientWidth - px(cs.paddingRight) : px(cs.paddingLeft),
       ox: (r = h.getBoundingClientRect()).left + h.clientLeft + scrollX, oy: r.top + h.clientTop + scrollY,
     };
   }
 
   layout() {
+    if (this.anchor.parentNode !== this.host) this.host.prepend(this.anchor);   // the page replaced the host's content
     let m = this.read();
     const want = {
       y: this.overflow.y === "scroll" || (this.overflow.y === "auto" && m.sh > m.ch),
@@ -94,29 +99,31 @@ class Bars {
       m = this.read();   // the padding changed: measure again, once
     }
     this.m = m;
+    this.anchor.style.cssText = m.rtl ? "left:auto;right:0" : "";
     const { cw, ch, size } = m, smart = m.smart && m.live;   // Smart Scrolling is Mac OS 8/9's
-    if (m.left) {
-      const l = this.pad.l + (this.need.y ? size : 0);   // the bar sits in the left padding, which grew by its width
-      this.place(this.v, this.need.y, -l, -this.pad.t, ch - (this.need.x ? size : 0), m.st, m.sh - ch, ch / m.sh, smart || m.together);
-      this.place(this.h, this.need.x, -l, ch - size - this.pad.t, cw, m.sl, m.sw - cw, cw / m.sw, smart, m.together);
+    const sl = m.rtl ? m.sl + m.sw - cw : m.sl;   // right to left, scrollLeft counts down from 0
+    if (m.left) {   // the bar sits in the left padding, which grew by its width
+      this.place(this.v, this.need.y, 0, -this.pad.t, ch - (this.need.x ? size : 0), m.st, m.sh - ch, ch / m.sh, smart || m.together);
+      this.place(this.h, this.need.x, 0, ch - size - this.pad.t, cw, sl, m.sw - cw, cw / m.sw, smart, m.together);
     } else {
-      this.place(this.v, this.need.y, cw - size - this.pad.l, -this.pad.t, ch - (this.need.x ? size : 0), m.st, m.sh - ch, ch / m.sh, smart || m.together);
-      this.place(this.h, this.need.x, -this.pad.l, ch - size - this.pad.t, cw - (this.need.y ? size : 0), m.sl, m.sw - cw, cw / m.sw, smart, m.together);
+      this.place(this.v, this.need.y, cw - size, -this.pad.t, ch - (this.need.x ? size : 0), m.st, m.sh - ch, ch / m.sh, smart || m.together);
+      this.place(this.h, this.need.x, 0, ch - size - this.pad.t, cw - (this.need.y ? size : 0), sl, m.sw - cw, cw / m.sw, smart, m.together);
     }
     const c = this.corner.style;
     c.display = this.need.x && this.need.y && !m.left ? "block" : "none";
-    c.left = `${cw - size - this.pad.l}px`; c.top = `${ch - size - this.pad.t}px`; c.width = c.height = `${size}px`;
+    c.left = `${cw - size - m.at}px`; c.top = `${ch - size - this.pad.t}px`; c.width = c.height = `${size}px`;
   }
 
   place(p: Part, on: boolean, x: number, y: number, length: number, pos: number, max: number, visible: number, smart: boolean, near = false) {
     const s = p.bar.style, { size } = this.m, vertical = p.axis === "v";
     s.display = on ? "block" : "none";
     if (!on) return;
-    s.left = `${x}px`; s.top = `${y}px`;
+    s.left = `${x - this.m.at}px`; s.top = `${y}px`;
     s.width = `${vertical ? size : length}px`; s.height = `${vertical ? length : size}px`;
-    // The lane's origin on the page (its line is the track's first pixel), as a pattern offset.
+    // The lane's origin on the page (its line is the track's first pixel,
+    // but the last on NeXTSTEP's left bar), as a pattern offset.
     const mod = (v: number, n: number) => ((Math.round(-v) % n) + n) % n;
-    const tx = this.m.ox + this.pad.l + x + (vertical ? 1 : size), ty = this.m.oy + this.pad.t + y + (vertical ? size : 1);
+    const tx = this.m.ox + x + (vertical ? (this.m.left ? 0 : 1) : size), ty = this.m.oy + this.pad.t + y + (vertical ? size : 1);
     s.setProperty("--clio-sb-px", `${mod(tx, 8)}px`); s.setProperty("--clio-sb-py", `${mod(ty, 8)}px`);
     p.bar.classList.toggle("clio-sb-smart", smart);
     p.bar.classList.toggle("clio-sb-near", near);   // both arrows at the near end (NeXTSTEP's horizontal bar)
@@ -140,7 +147,7 @@ class Bars {
   }
 
   scrollBy(p: Part, d: number) { this.host.scrollBy(p.axis === "v" ? { top: d, behavior: "instant" } : { left: d, behavior: "instant" }); }
-  scrollToThumb(p: Part, at: number) { const v = p.range > 0 ? Math.round(at / p.range * p.max) : 0; if (p.axis === "v") this.host.scrollTop = v; else this.host.scrollLeft = v; }
+  scrollToThumb(p: Part, at: number) { const v = p.range > 0 ? Math.round(at / p.range * p.max) : 0; if (p.axis === "v") this.host.scrollTop = v; else this.host.scrollLeft = this.m.rtl ? v - p.max : v; }
 
   press(p: Part, e: PointerEvent) {
     if (e.button !== 0 || p.bar.classList.contains("clio-sb-off")) return;
@@ -153,11 +160,11 @@ class Bars {
     const near = p.bar.classList.contains("clio-sb-near");
     const trackStart = smart ? -m.overlap : near ? (m.arrow ? 2 * m.arrow + m.gap : 2 * m.size - m.overlap) : m.size - m.overlap;
     const target = e.target;
-    let timer = 0, stop: ((ev: PointerEvent) => void) | undefined;
+    let timer = 0, stop: ((released: boolean) => void) | undefined;
 
     const repeat = (fn: () => void, test: () => boolean) => {
       fn();
-      timer = setTimeout(function again() { if (test()) fn(); timer = setTimeout(again, REPEAT_EVERY); }, m.delay || REPEAT_EVERY);
+      timer = setTimeout(function again() { if (!p.bar.isConnected) return end(false); if (test()) fn(); timer = setTimeout(again, REPEAT_EVERY); }, m.delay || REPEAT_EVERY);
     };
 
     if (target === p.dec || target === p.inc) {
@@ -169,7 +176,7 @@ class Bars {
       let held = 0;   // the arrow held: its drag loop, after the first repeat
       p.onmove = (ev: PointerEvent) => { const now = inButton(ev); if (now !== over) play(now ? "sbae" : "sbax", this.host); over = now; button.classList.toggle("clio-held", over); };
       repeat(() => { this.scrollBy(p, sign * LINE); if (++held === 2) beginDrag(sign > 0 ? "sbai" : "sbad", this.host); }, () => over);
-      stop = (ev: PointerEvent) => { button.classList.remove("clio-held"); if (held > 1) endDrag(true); if (over && ev.type === "pointerup") play("sbar", this.host); };
+      stop = (released) => { button.classList.remove("clio-held"); if (held > 1) endDrag(true); if (over && released) play("sbar", this.host); };
     } else if (target === p.thumb) {
       const grab = along(e) - trackStart - p.at;
       const live = m.live;
@@ -208,19 +215,20 @@ class Bars {
       repeat(() => { const d = beyond(); if (d) { this.scrollBy(p, d * page); reached = false; } else if (!reached) { reached = true; play("sbte", this.host); } }, () => !!beyond() || !reached);
     }
 
-    const up = (ev: PointerEvent) => {
-      if (ev.pointerId !== e.pointerId) return;
+    const end = (released: boolean) => {
       clearTimeout(timer);
-      p.bar.removeEventListener("pointermove", move);
-      p.bar.removeEventListener("pointerup", up);
-      p.bar.removeEventListener("pointercancel", up);
+      document.removeEventListener("pointermove", move, true);
+      document.removeEventListener("pointerup", up, true);
+      document.removeEventListener("pointercancel", up, true);
       p.onmove = null;
-      if (stop) stop(ev);
+      if (stop) stop(released);
     };
+    const up = (ev: PointerEvent) => { if (ev.pointerId === e.pointerId) end(ev.type === "pointerup"); };
     const move = (ev: PointerEvent) => { if (ev.pointerId === e.pointerId && p.onmove) p.onmove(ev); };
-    p.bar.addEventListener("pointermove", move);
-    p.bar.addEventListener("pointerup", up);
-    p.bar.addEventListener("pointercancel", up);
+    // on the document: a bar taken out of the page hears nothing more
+    document.addEventListener("pointermove", move, true);
+    document.addEventListener("pointerup", up, true);
+    document.addEventListener("pointercancel", up, true);
   }
 
   destroy() {

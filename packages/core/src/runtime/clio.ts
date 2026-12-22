@@ -44,11 +44,17 @@ function start() {
   claimBars(document);   // clio.js opens these menus; focus alone no longer does
   queueCentre();
   new MutationObserver((records) => {
+    for (const r of records) if (r.target instanceof Element && r.target.hasAttribute("data-clio-menus")) claimBars(r.target);   // its titles changed: one of them is the Tab stop
     for (const r of records) for (const n of r.addedNodes) if (n instanceof Element && !n.classList.contains("clio-sb-anchor") && !n.closest(".clio-sb-anchor")) { scrollbars(n); claimBars(n); if (!n.classList.contains("clio-move-menu") && !n.classList.contains("clio-outline") && !n.classList.contains("clio-live")) claimWindows(n); }
+    // A scroller that left the page is let go; put back, it is an added node like any other.
+    if (records.some((r) => r.removedNodes.length)) for (const b of live) if (!b.host.isConnected) unscroll(b.host);
   }).observe(document.documentElement, { childList: true, subtree: true });
-  // An era or Smart Scrolling switched anywhere: the bars' sizes come from the era.
-  new MutationObserver(() => { queueCentre(); for (const b of live) if (b.host.isConnected) b.schedule(); })
-    .observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ["data-era", "data-clio-scrolling"] });
+  // An era, Smart Scrolling or the writing direction switched anywhere: the bars' sizes and
+  // places follow. An opened dialog's window can be measured, and moved, only now.
+  new MutationObserver((records) => {
+    for (const r of records) if (r.attributeName === "open") claimWindows(r.target as Element);
+    queueCentre(); for (const b of live) if (b.host.isConnected) b.schedule();
+  }).observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ["data-era", "data-clio-scrolling", "dir", "open"] });
 }
 
 export function install(): void {
