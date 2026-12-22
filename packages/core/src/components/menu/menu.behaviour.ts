@@ -14,7 +14,7 @@ interface Track {
 // lights. Leaving the item towards the submenu keeps it as the Menu Manager
 // did (System 6, 7 and Mac OS 9 ROMs: MenuDelay 8 ticks, MenuDrag 60 ticks).
 const BAR = ".menu-bar, [role=menubar], [role=menu-bar]";
-const MENU = ".menu, [role=menu]";
+const MENU = ".menu:not(.bevel), [role=menu]";
 const TITLE = ":scope > li > :is(button, a, span)";
 export const BLINK = "data-clio-blink";
 const SUBMENU_DELAY = 9 * TICK;
