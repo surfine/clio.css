@@ -95,6 +95,10 @@
       outline: none;
     }
 
+    :where(select) option[hidden] {
+      display: none;
+    }
+
     :where(select) option:is(:hover, :focus-visible):not(:disabled) {
       background: var(--clio-menu-item-active-bg);
       box-shadow: var(--clio-menu-item-active-shadow);
