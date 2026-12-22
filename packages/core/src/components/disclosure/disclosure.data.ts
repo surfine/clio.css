@@ -12,7 +12,7 @@ const component: Component = {
   <summary>Control Panels &amp; Extensions</summary>
   <p style="margin: 4px 0 0 17px">Appearance</p>
 </details>
-<button class="disclosure" aria-expanded="false" aria-label="Show Developer"></button> Developer`,
+<button type="button" class="disclosure" aria-expanded="false" aria-label="Show Developer"></button> Developer`,
   evidence: [
     { era: "system7", claim: "11px, a black outline with a blue and white checker inside, closed and open", status: "measured", source: "clio.css capture, System 7.5.3 in Infinite Mac (frames in .fidelity/hig/system7), frames list and list-open (Finder, View by Name)", upstream: "Control Panels & Extensions" },
     { era: "system6", claim: "System 6 had no disclosure triangle; it uses System 7's", status: "adapted", source: "clio.css", upstream: "Macintosh Human Interface Guidelines (1992), ch. 7 (outline triangles)" },

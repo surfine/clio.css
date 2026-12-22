@@ -10,9 +10,9 @@ const component: Component = {
   accessibility: "Use role=tablist, role=tab with aria-selected and aria-controls, and role=tabpanel; arrow keys between tabs are up to your script.",
   html: `<div style="width: 320px">
   <div role="tablist" aria-label="Appearance">
-    <button role="tab" aria-selected="true">Appearance</button>
-    <button role="tab" aria-selected="false">Fonts</button>
-    <button role="tab" aria-selected="false">Sound</button>
+    <button type="button" role="tab" aria-selected="true">Appearance</button>
+    <button type="button" role="tab" aria-selected="false">Fonts</button>
+    <button type="button" role="tab" aria-selected="false">Sound</button>
   </div>
   <div role="tabpanel">
     <div class="field-row"><label for="clio-theme">Theme:</label>

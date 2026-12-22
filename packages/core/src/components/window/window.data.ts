@@ -15,9 +15,9 @@ const component: Component = {
   accessibility: "Give each box an aria-label (Close, Zoom, Collapse). The title is a real heading; pick the level that fits your page (h1 for a full-screen app window). Buttons keep a visible focus ring. On touch screens each box gets a 45px hit area while its art stays 11px.",
   html: `<div class="window" style="width: 300px">
   <div class="title-bar">
-    <button class="close" aria-label="Close"></button>
+    <button type="button" class="close" aria-label="Close"></button>
     <h3 class="title">Macintosh HD</h3>
-    <button class="resize" aria-label="Zoom"></button>
+    <button type="button" class="resize" aria-label="Zoom"></button>
   </div>
   <div class="details-bar">
     <span>12 items</span>
@@ -34,9 +34,9 @@ const component: Component = {
       note: "A background window keeps its title but erases its stripes and boxes.",
       html: `<div class="window inactive" style="width: 300px">
   <div class="title-bar">
-    <button class="close" aria-label="Close"></button>
+    <button type="button" class="close" aria-label="Close"></button>
     <h3 class="title">Untitled</h3>
-    <button class="resize" aria-label="Zoom"></button>
+    <button type="button" class="resize" aria-label="Zoom"></button>
   </div>
   <div class="window-pane" style="height: 48px"></div>
 </div>`,
@@ -46,10 +46,10 @@ const component: Component = {
       note: "Platinum draws the collapse box at the far right. System 6 had none, so the box is hidden there.",
       html: `<div class="window" style="width: 300px">
   <div class="title-bar">
-    <button class="close" aria-label="Close"></button>
+    <button type="button" class="close" aria-label="Close"></button>
     <h3 class="title">Appearance</h3>
-    <button class="resize" aria-label="Zoom"></button>
-    <button class="shade" aria-label="Collapse"></button>
+    <button type="button" class="resize" aria-label="Zoom"></button>
+    <button type="button" class="shade" aria-label="Collapse"></button>
   </div>
   <div class="window-pane" style="height: 48px"></div>
 </div>`,

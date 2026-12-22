@@ -10,9 +10,9 @@ const component: Component = {
   accessibility: "The title is not drawn but stays in the markup for assistive technology; label both boxes.",
   html: `<div class="window utility side" style="width: 200px; height: 80px">
   <div class="title-bar">
-    <button class="close" aria-label="Close"></button>
+    <button type="button" class="close" aria-label="Close"></button>
     <h3 class="title">Tools</h3>
-    <button class="collapse" aria-label="Collapse"></button>
+    <button type="button" class="collapse" aria-label="Collapse"></button>
   </div>
   <div class="window-pane"></div>
 </div>`,

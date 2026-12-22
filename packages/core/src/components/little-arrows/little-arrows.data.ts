@@ -10,7 +10,7 @@ const component: Component = {
   accessibility: "Two real buttons with labels; keep the field itself editable and announce the new value.",
   html: `<input type="text" value="32K" style="width: 60px" aria-label="Cache size">
 <span class="little-arrows" role="group" aria-label="Cache size">
-  <button class="up" aria-label="Increase"></button><button class="down" aria-label="Decrease"></button>
+  <button type="button" class="up" aria-label="Increase"></button><button type="button" class="down" aria-label="Decrease"></button>
 </span>`,
   evidence: [
     { era: "system7", claim: "15x25, an outlined rounded box with two outlined arrows", status: "measured", source: "clio.css capture, System 7.5.3 in Infinite Mac (frames in .fidelity/hig/system7), frame memory (Cache Size)", upstream: "held and dimmed states not on screen; they keep the normal picture" },

@@ -5,9 +5,9 @@ const files = `<div class="nav-files clio-scroll">
       <table class="list-view">
         <thead><tr><th aria-sort="ascending">Name</th><th>Date Modified</th><th class="sort-direction" aria-label="Sort direction"></th></tr></thead>
         <tbody>
-          <tr><td class="sorted"><button class="disclosure" aria-expanded="false" aria-label="Show"></button> Documents</td><td colspan="2">3/16/23</td></tr>
-          <tr><td class="sorted"><button class="disclosure" aria-expanded="false" aria-label="Show"></button> Pictures</td><td colspan="2">3/16/23</td></tr>
-          <tr><td class="sorted"><button class="disclosure" aria-expanded="false" aria-label="Show"></button> Projects</td><td colspan="2">3/16/23</td></tr>
+          <tr><td class="sorted"><button type="button" class="disclosure" aria-expanded="false" aria-label="Show"></button> Documents</td><td colspan="2">3/16/23</td></tr>
+          <tr><td class="sorted"><button type="button" class="disclosure" aria-expanded="false" aria-label="Show"></button> Pictures</td><td colspan="2">3/16/23</td></tr>
+          <tr><td class="sorted"><button type="button" class="disclosure" aria-expanded="false" aria-label="Show"></button> Projects</td><td colspan="2">3/16/23</td></tr>
         </tbody>
       </table>
     </div>`;
@@ -15,9 +15,9 @@ const files = `<div class="nav-files clio-scroll">
 const location = (where: string) => `<div class="nav-location">
       <select aria-label="Location"><option>${where}</option></select>
       <div class="nav-shortcuts">
-        <button class="bevel menu" aria-haspopup="menu" aria-label="Shortcuts">☞</button>
-        <button class="bevel menu" aria-haspopup="menu" aria-label="Favorites">★</button>
-        <button class="bevel menu" aria-haspopup="menu" aria-label="Recent" disabled>◷</button>
+        <button type="button" class="bevel menu" aria-haspopup="menu" aria-label="Shortcuts">☞</button>
+        <button type="button" class="bevel menu" aria-haspopup="menu" aria-label="Favorites">★</button>
+        <button type="button" class="bevel menu" aria-haspopup="menu" aria-label="Recent" disabled>◷</button>
       </div>
     </div>`;
 
@@ -36,7 +36,7 @@ const component: Component = {
     <div class="nav-options"><button>Show Preview</button></div>
     <hr class="separator">
     <div class="dialog-buttons">
-      <button class="help-button" aria-label="Help"></button>
+      <button type="button" class="help-button" aria-label="Help"></button>
       <button>Cancel</button>
       <button class="default">Open</button>
     </div>
@@ -54,7 +54,7 @@ const component: Component = {
     <div class="nav-name"><label for="clio-nav-name">Name:</label><input id="clio-nav-name" type="text" value="untitled"></div>
     <hr class="separator">
     <div class="dialog-buttons">
-      <button class="help-button" aria-label="Help"></button>
+      <button type="button" class="help-button" aria-label="Help"></button>
       <button>Cancel</button>
       <button class="default">Save</button>
     </div>

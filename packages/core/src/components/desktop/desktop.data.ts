@@ -10,11 +10,11 @@ const component: Component = {
   tokens: ["--clio-desktop", "--clio-label-bg", "--clio-label-selected-bg", "--clio-icon-selected-filter"],
   accessibility: "Make each icon a <button> (or give it role=button and tabindex=0) with its name as the label.",
   html: `<div class="desktop" style="min-height: 0; padding: 16px; display: flex; gap: 12px">
-  <button class="icon" aria-pressed="false">
+  <button type="button" class="icon" aria-pressed="false">
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" fill="#fff" stroke="#000"/><rect x="7" y="9" width="18" height="11" fill="#000"/></svg>
     <span>Macintosh HD</span>
   </button>
-  <button class="icon selected" aria-pressed="true">
+  <button type="button" class="icon selected" aria-pressed="true">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h9l2 2h11v15H5z" fill="#fff" stroke="#000"/></svg>
     <span>Documents</span>
   </button>
