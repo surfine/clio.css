@@ -6648,7 +6648,7 @@
     {
       "file": "clio.css",
       "change": "added",
-      "rule": ":where(select)::picker-icon { content: \"\"; position: absolute; inset: -1px; box-sizing: border-box; padding: inherit; border: inherit; background: inherit; mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;",
+      "rule": ":where(select)::picker-icon { content: \"\"; position: absolute; inset: auto -1px -1px; height: calc(100% + 2px); box-sizing: border-box; padding: inherit; border: inherit; background: inherit; mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -8643,7 +8643,7 @@
     {
       "file": "clio.drawingboard.css",
       "change": "added",
-      "rule": ":where(select)::picker-icon { content: \"\"; position: absolute; inset: -1px; box-sizing: border-box; padding: inherit; border: inherit; background: inherit; mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;",
+      "rule": ":where(select)::picker-icon { content: \"\"; position: absolute; inset: auto -1px -1px; height: calc(100% + 2px); box-sizing: border-box; padding: inherit; border: inherit; background: inherit; mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -10519,7 +10519,7 @@
     {
       "file": "clio.drawingboard.min.css",
       "change": "added",
-      "rule": ":where(select)::picker-icon{content:\"\";position:absolute;inset:-1px;box-sizing:border-box;padding:inherit;border:inherit;background:inherit;mask:linear-gradient(#000 0 0) exclude,linear-gradient(#000 0 0) content-box",
+      "rule": ":where(select)::picker-icon{content:\"\";position:absolute;inset:auto -1px -1px;height:calc(100% + 2px);box-sizing:border-box;padding:inherit;border:inherit;background:inherit;mask:linear-gradient(#000 0 0) exclude,linear-gradient(#000 0 0) content-box",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -12458,7 +12458,7 @@
     {
       "file": "clio.min.css",
       "change": "added",
-      "rule": ":where(select)::picker-icon{content:\"\";position:absolute;inset:-1px;box-sizing:border-box;padding:inherit;border:inherit;background:inherit;mask:linear-gradient(#000 0 0) exclude,linear-gradient(#000 0 0) content-box",
+      "rule": ":where(select)::picker-icon{content:\"\";position:absolute;inset:auto -1px -1px;height:calc(100% + 2px);box-sizing:border-box;padding:inherit;border:inherit;background:inherit;mask:linear-gradient(#000 0 0) exclude,linear-gradient(#000 0 0) content-box",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -14271,7 +14271,7 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ":where(select)::picker-icon { content: \"\"; position: absolute; inset: -1px; box-sizing: border-box; padding: inherit; border: inherit; background: inherit; mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;",
+      "rule": ":where(select)::picker-icon { content: \"\"; position: absolute; inset: auto -1px -1px; height: calc(100% + 2px); box-sizing: border-box; padding: inherit; border: inherit; background: inherit; mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -14691,7 +14691,7 @@
     {
       "file": "clio.nextstep.css",
       "change": "added",
-      "rule": ":root select::picker-icon { inset: 0; box-shadow: inherit;",
+      "rule": ":root select::picker-icon { inset: auto 0 0; height: 100%; box-shadow: inherit;",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -15706,7 +15706,7 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ":where(select)::picker-icon{content:\"\";position:absolute;inset:-1px;box-sizing:border-box;padding:inherit;border:inherit;background:inherit;mask:linear-gradient(#000 0 0) exclude,linear-gradient(#000 0 0) content-box",
+      "rule": ":where(select)::picker-icon{content:\"\";position:absolute;inset:auto -1px -1px;height:calc(100% + 2px);box-sizing:border-box;padding:inherit;border:inherit;background:inherit;mask:linear-gradient(#000 0 0) exclude,linear-gradient(#000 0 0) content-box",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -16126,7 +16126,7 @@
     {
       "file": "clio.nextstep.min.css",
       "change": "added",
-      "rule": ":root select::picker-icon{inset:0;box-shadow:inherit",
+      "rule": ":root select::picker-icon{inset:auto 0 0;height:100%;box-shadow:inherit",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -17183,7 +17183,7 @@
     {
       "file": "clio.platinum.css",
       "change": "added",
-      "rule": ":where(select)::picker-icon { content: \"\"; position: absolute; inset: -1px; box-sizing: border-box; padding: inherit; border: inherit; background: inherit; mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;",
+      "rule": ":where(select)::picker-icon { content: \"\"; position: absolute; inset: auto -1px -1px; height: calc(100% + 2px); box-sizing: border-box; padding: inherit; border: inherit; background: inherit; mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -18673,7 +18673,7 @@
     {
       "file": "clio.platinum.min.css",
       "change": "added",
-      "rule": ":where(select)::picker-icon{content:\"\";position:absolute;inset:-1px;box-sizing:border-box;padding:inherit;border:inherit;background:inherit;mask:linear-gradient(#000 0 0) exclude,linear-gradient(#000 0 0) content-box",
+      "rule": ":where(select)::picker-icon{content:\"\";position:absolute;inset:auto -1px -1px;height:calc(100% + 2px);box-sizing:border-box;padding:inherit;border:inherit;background:inherit;mask:linear-gradient(#000 0 0) exclude,linear-gradient(#000 0 0) content-box",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -20002,7 +20002,7 @@
     {
       "file": "clio.system6.css",
       "change": "added",
-      "rule": ":where(select)::picker-icon { content: \"\"; position: absolute; inset: -1px; box-sizing: border-box; padding: inherit; border: inherit; background: inherit; mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;",
+      "rule": ":where(select)::picker-icon { content: \"\"; position: absolute; inset: auto -1px -1px; height: calc(100% + 2px); box-sizing: border-box; padding: inherit; border: inherit; background: inherit; mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -21087,7 +21087,7 @@
     {
       "file": "clio.system6.min.css",
       "change": "added",
-      "rule": ":where(select)::picker-icon{content:\"\";position:absolute;inset:-1px;box-sizing:border-box;padding:inherit;border:inherit;background:inherit;mask:linear-gradient(#000 0 0) exclude,linear-gradient(#000 0 0) content-box",
+      "rule": ":where(select)::picker-icon{content:\"\";position:absolute;inset:auto -1px -1px;height:calc(100% + 2px);box-sizing:border-box;padding:inherit;border:inherit;background:inherit;mask:linear-gradient(#000 0 0) exclude,linear-gradient(#000 0 0) content-box",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -22179,7 +22179,7 @@
     {
       "file": "clio.system7.css",
       "change": "added",
-      "rule": ":where(select)::picker-icon { content: \"\"; position: absolute; inset: -1px; box-sizing: border-box; padding: inherit; border: inherit; background: inherit; mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;",
+      "rule": ":where(select)::picker-icon { content: \"\"; position: absolute; inset: auto -1px -1px; height: calc(100% + 2px); box-sizing: border-box; padding: inherit; border: inherit; background: inherit; mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },
@@ -23285,7 +23285,7 @@
     {
       "file": "clio.system7.min.css",
       "change": "added",
-      "rule": ":where(select)::picker-icon{content:\"\";position:absolute;inset:-1px;box-sizing:border-box;padding:inherit;border:inherit;background:inherit;mask:linear-gradient(#000 0 0) exclude,linear-gradient(#000 0 0) content-box",
+      "rule": ":where(select)::picker-icon{content:\"\";position:absolute;inset:auto -1px -1px;height:calc(100% + 2px);box-sizing:border-box;padding:inherit;border:inherit;background:inherit;mask:linear-gradient(#000 0 0) exclude,linear-gradient(#000 0 0) content-box",
       "reason": "Pop-up menus: long titles clip before the arrow, hidden options stay hidden, list boxes take the list's type, positions follow the text direction",
       "changelog": "2.2.0"
     },

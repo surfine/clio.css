@@ -218,7 +218,7 @@ Drawing Board 用 128px 的图案画铅笔线。Mac OS 有时会根据窗口位�
 <script src="https://unpkg.com/clio.css@2.2.0/dist/clio.js" defer></script>
 ```
 
-没有依赖；90.4 kB，`dist/clio.min.js` 为 59.1 kB。不加载它，clio.css 也能用。作为模块使用：`import { install } from "clio.css/js.esm"; install();`（只 import 不会安装任何东西；`api` 和 `window.clio` 是同一个对象）。加载后：
+没有依赖；90.7 kB，`dist/clio.min.js` 为 59.4 kB。不加载它，clio.css 也能用。作为模块使用：`import { install } from "clio.css/js.esm"; install();`（只 import 不会安装任何东西；`api` 和 `window.clio` 是同一个对象）。加载后：
 
 - 按钮、复选框、单选按钮和标题栏按钮像当年的 Mac 控件一样跟随指针；Return 键按下对话框的 `.default` 按钮，Esc 或 Cmd-. 按下取消按钮。
 - 菜单支持按住拖动、打开子菜单，并能像应用程序菜单栏一样用键盘操作。比浏览器窗口还长的菜单会用当年的箭头行滚动。
