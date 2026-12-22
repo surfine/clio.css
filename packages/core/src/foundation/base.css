@@ -74,9 +74,26 @@
   color: var(--clio-selection-fg);
 }
 
-/* Closed and hidden things stay hidden: the parts set display themselves, and any
-   author display beats the browser's own rules for these three. */
-:where([hidden]:not([hidden="until-found"])),
+/* Closed and hidden things stay hidden: these parts set display themselves, and any
+   author display beats the browser's own rules for these three. What is not a part keeps
+   its page's rules; a bare control is hidden without !important, so they win there too. */
+:where(button, .btn, .btn-default, .standard-button, .disclosure, input, select, textarea, label, summary)[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+
+:where([hidden]:not([hidden="until-found"])):where(
+  .window, .title-bar, .inactive-title-bar, .title-bar > :is(button, .shade, .shade-box, .collapse), .details-bar, .status-bar, .miniwindow, .rounded-window, .rounded-title,
+  .menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"],
+  :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) > :is(li, hr, [role="menu-item"]),
+  :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) > li > :is(a, button, span),
+  .alert-box, .alert-icon, .dialog-buttons, .alert-buttons, [role="tablist"], .tabs, [role="tablist"] > *, .tabs > *,
+  .icon, .bevel, .placard, .image-well, .combo-box, .little-arrows, .chasing-arrows, .color-well, .list-view .name,
+  .field-row, .field-row-stacked, .form, label:has(> :is(input[type="checkbox"], input[type="radio"])),
+  .split-view, .browser, .shelf, .dock, .dock > *,
+  .control-strip, .control-strip-modules, .control-strip-module-track, .control-strip-module,
+  .nav-dialog, .nav-dialog > .window-pane, .nav-location, .nav-shortcuts, .nav-name, .nav-options,
+  .standard-file, .sf-browse, .sf-side, .sf-disk, .sf-option, .sf-new-folder
+),
 :where(dialog:not([open])):where(.window, .modal-dialog, .alert-box, .standard-dialog, .modal, .rounded-window) {
   display: none !important;
 }

@@ -378,13 +378,19 @@
   --clio-font-window-title: Helvetica, "Clio Sans NX", var(--clio-font-cjk), sans-serif;
 }
 
-/* An invalid field keeps its well (a pop-up its bevel) inside the red line: it has no border. */
-[data-era="nextstep"] :is(input, textarea)[aria-invalid]:not([aria-invalid="false"]) {
+/* An invalid field or list keeps its well (a pop-up its bevel) inside the red line: it has no
+   border. Check boxes, radio buttons and sliders draw nothing, as in the other eras. */
+[data-era="nextstep"] :is(input:where(:not([type="checkbox"], [type="radio"], [type="range"])), textarea)[aria-invalid]:not([aria-invalid="false"]) {
   box-shadow: var(--clio-field-shadow), 0 0 0 2px var(--clio-invalid);
 }
 
 [data-era="nextstep"] select[aria-invalid]:not([aria-invalid="false"]) {
   box-shadow: var(--clio-popup-shadow), 0 0 0 2px var(--clio-invalid);
+}
+
+[data-era="nextstep"] select:is([multiple], [size]:not([size="1"]))[aria-invalid]:not([aria-invalid="false"]) {
+  border-color: transparent;   /* the list's background draws its well there */
+  box-shadow: 0 0 0 2px var(--clio-invalid);
 }
 
 /* A pop-up has no border here for its art to clear, and a bevel inside (select.css). */

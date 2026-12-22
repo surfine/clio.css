@@ -1460,6 +1460,51 @@ for (const era of ["system6", "platinum"]) for (const dir of ["ltr", "rtl"]) {
   ok(front === "c pc", `tabs: closing the tab in front shows the next usable one (${front})`);
 }
 
+// States and hiding, in all five eras: a control that is no push button or pop-up does not
+// take their dimmed, held or invalid look, and only clio's own parts are hidden for the page.
+for (const era of ["system6", "system7", "drawingboard", "platinum", "nextstep"]) {
+  const show = (body: string) => era === "nextstep" ? loadNx(body) : load(era, body);
+  const list = (attrs: string) => `<select multiple size="3" ${attrs}><option>A</option></select>`;
+  await show(`<style>.drawer[hidden] { display: block; }</style><div class="drawer" hidden>a</div><button class="drawer" hidden>a</button>
+<div id="parts"><div class="window" hidden>a</div><div class="field-row" hidden>a</div><button hidden>a</button><label hidden><input type="checkbox"> a</label></div>
+<input type="file" id="file" disabled><button id="ok" disabled>OK</button>${list('id="list"')}${list('id="off" disabled')}${list('id="bad" aria-invalid="true"')}
+${["checkbox", "radio", "range"].map((t) => `<input type="${t}"><input type="${t}" class="bad" aria-invalid="true">`).join("")}<button class="disclosure" id="d" aria-label="d"></button>`);
+  const r = await page.evaluate(() => {
+    const of = (el: Element | null, pseudo?: string) => { const c = getComputedStyle(el!, pseudo); return { display: c.display, bg: c.backgroundImage, color: c.backgroundColor, art: c.borderImageSource, slice: c.borderImageSlice, shadow: c.boxShadow }; };
+    const all = (sel: string) => [...document.querySelectorAll(sel)];
+    const file = of(document.querySelector("#file"), "::file-selector-button"), ok = of(document.querySelector("#ok"));
+    return {
+      drawers: all(".drawer").every((el) => of(el).display === "block"), parts: all("#parts > *").every((el) => of(el).display === "none"),
+      file: file.color === ok.color && (file.art === "none" || file.slice === ok.slice), off: of(document.querySelector("#off")).bg === of(document.querySelector("#list")).bg,
+      ring: of(document.querySelector("#bad")).shadow.split("rgb").length - 1, marks: all(".bad").filter((el) => of(el).shadow !== of(el.previousElementSibling).shadow).length,
+    };
+  });
+  ok(r.drawers, `${era}: a page's own rule for its [hidden] elements wins`);
+  ok(r.parts, `${era}: hidden parts are not drawn`);
+  ok(r.file, `${era}: a disabled file input's button has the dimmed push button's face`);
+  ok(r.off, `${era}: a disabled list box keeps the list's background`);
+  ok(r.ring === 1, `${era}: an invalid list box has the frame alone, no pop-up's edge (${r.ring} shadows)`);
+  ok(r.marks === 0, `${era}: check boxes, radio buttons and sliders draw nothing for aria-invalid (${r.marks} do)`);
+  const triangle = () => page.evaluate(() => { const c = getComputedStyle(document.querySelector("#d")!); return [c.backgroundImage, c.backgroundColor, c.boxShadow].join("|"); });
+  const idle = await triangle(), [x, y] = await center("#d");
+  await page.mouse.move(x, y); await page.mouse.down();
+  ok(await triangle() === idle, `${era}: a held disclosure button keeps its triangle`);
+  await page.mouse.up();
+
+  for (const cls of ["modal-dialog", "alert-box"]) {
+    await show(`<style>.u.u.u { position: absolute; }</style><dialog class="${cls} u" open>a</dialog><dialog class="${cls}" id="tall">${"<p>Text</p>".repeat(60)}<button id="end">OK</button></dialog>`);
+    const t = await page.evaluate(() => {
+      const d = document.querySelector<HTMLDialogElement>("#tall")!, end = document.querySelector("#end")!;
+      d.showModal(); end.scrollIntoView();
+      const r = end.getBoundingClientRect(), frame = getComputedStyle(d, "::before");
+      return { seen: r.top >= 0 && r.bottom <= innerHeight, frame: frame.position === "fixed" ? parseFloat(frame.width) - d.getBoundingClientRect().width : 8, placed: getComputedStyle(document.querySelector(".u")!).position };
+    });
+    ok(t.seen, `${era}: a tall modal .${cls} scrolls to its button`);
+    ok(era !== "drawingboard" || t.frame === 8, `${era}: the .${cls}'s frame is drawn round it (${t.frame}px wider, not 8)`);
+    ok(t.placed === "absolute", `${era}: a page's three-class rule places a .${cls} (${t.placed})`);
+  }
+}
+
 ok(errors.length === 0, "no page errors: " + errors.join("; "));
 await browser.close();
 console.log(failed ? `FAIL ${failed} of ${passed + failed} behaviour checks (${ENGINE})` : `ok ${passed} behaviour checks (${ENGINE})`);

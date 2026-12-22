@@ -16,7 +16,7 @@
   background-clip: padding-box, padding-box, border-box, border-box, border-box, border-box, padding-box;
 }
 
-[data-era="drawingboard"] select:disabled {
+[data-era="drawingboard"] select:where(:not([multiple], [size]:not([size="1"]))):disabled {
   border-image: url("art/drawingboard/pens/popup-disabled-corners.png") 5 / 5px stretch;
   border-color: transparent;
   background:

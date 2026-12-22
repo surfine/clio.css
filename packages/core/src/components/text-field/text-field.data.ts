@@ -33,7 +33,7 @@ const component: Component = {
     { era: "both", claim: "A number field hides the browser's own spinner; .little-arrows is the era's control and the arrow keys still step the value", status: "adapted", source: "clio.css", upstream: "Cache Size and Date & Time set their little arrows beside the field" },
     { era: "both", claim: "A colour field is a plain framed swatch, 44px wide and as tall as a field", status: "adapted", source: "clio.css", upstream: "the Mac chose colours in the Color Picker dialog" },
     { era: "both", claim: "A field, text area or pop-up menu marked aria-invalid=\"true\" has a 2px frame in --clio-invalid: ink in System 6, #cc0000 in the later eras", status: "adapted", source: "clio.css", upstream: "the Mac reported a bad entry in an alert; check boxes, radio buttons and sliders draw nothing" },
-    { era: "nextstep", claim: "A field marked aria-invalid=\"true\" keeps its well and has a 2px #990000 frame outside it", status: "adapted", source: "clio.css", upstream: "NeXT reported a bad entry in a panel" },
+    { era: "nextstep", claim: "A field or list box marked aria-invalid=\"true\" keeps its well and has a 2px #990000 frame outside it", status: "adapted", source: "clio.css", upstream: "NeXT reported a bad entry in a panel" },
     { era: "drawingboard", claim: "A focused text field draws no ring: the insertion point is the mark, as in the theme", status: "adapted", source: "clio.css", upstream: "date and time fields are the same; controls without an insertion point take the ring" },
   ],
 };

@@ -37,6 +37,7 @@ const component: Component = {
     { era: "nextstep", claim: "Pop-up list: a 20px push button with the raised 11x8 bar mark 4px from its right and 5px from its top; no frame of its own", status: "measured", source: "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame prefs-dock (Workspace Manager Preferences, Dock), the Dock pop-up, 130x20); tooling/nx-art.py check", upstream: "fidelity nx-popup" },
     { era: "both", claim: "A title too long for the pop-up menu is cut before the arrow, with no ellipsis where the browser draws it with base-select", status: "adapted", source: "clio.css", upstream: "the Mac made its pop-up menus as wide as their longest item" },
     { era: "platinum", claim: "A list box (multiple, or size over 1) has the list's font and indent, not the menu's", status: "inferred", source: "clio.css", upstream: "the list box component (class listbox)" },
+    { era: "platinum", claim: "A disabled list box keeps the list's frame and face, its rows in the dimmed pop-up's grey (Drawing Board the same)", status: "adapted", source: "clio.css", upstream: "no dimmed list was captured" },
     { era: "both", claim: "On touch screens the pop-up menu grows to 36px and its arrow stays centred", status: "adapted", source: "clio.css", upstream: "the measured arrow, moved down with the taller box" },
   ],
 };
