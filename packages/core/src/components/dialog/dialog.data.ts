@@ -46,6 +46,8 @@ const component: Component = {
     { era: "nextstep", claim: "Attention panel: #aaaaaa, the 1px black frame, the key window's title bar with no title and no buttons, no shadow; a groove (#555555 over white) 86 rows in; the buttons 8px from the lower right and 8px apart", status: "measured", source: "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame logout-alert (Workspace's Log Out panel, 364x185)", upstream: "fidelity nx-alert-titlebar, nx-alert-groove, nx-alert-buttons" },
     { era: "nextstep", claim: "Above the groove the application's 48px icon and the panel's title (its aria-label) in Helvetica 18; the message centred below", status: "inferred", source: "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame logout-alert (positions read from the frame; text and icon are not compared)", upstream: "NeXTSTEP User Interface Guidelines, Release 3 p.84-87" },
     { era: "nextstep", claim: "The application's icon, not a symbol: without one the slot stays empty", status: "inferred", source: "NeXTSTEP User Interface Guidelines, Release 3 p.84", upstream: "AI System 6 shows none either" },
+    { era: "both", claim: "A closed <dialog>, a closed popover and anything with the hidden attribute are not drawn, whatever the class on them (hidden=\"until-found\" stays searchable)", status: "adapted", source: "clio.css", upstream: "the class's display would otherwise override the browser's" },
+    { era: "both", claim: "A dialog opened with showModal() sits in the middle of the window, wherever the page is scrolled", status: "adapted", source: "clio.css", upstream: "the browser's own placing; the Dialog Manager's alert position is a third of the way down" },
   ],
 };
 
