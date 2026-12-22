@@ -400,6 +400,8 @@ export function install(): void {
     if (e.defaultPrevented || e.isComposing || e.keyCode === 229) return;   // 229: an input method's key (dialog.behaviour.ts)
     const f = document.activeElement instanceof Element ? document.activeElement : null;
     if (e.metaKey || e.ctrlKey) return shortcut(e);
+    // a menu the pointer opened leaves the focus in the page, and Esc still closes it
+    if (e.key === "Escape" && track && track.mode !== "blink" && !(f && track.bar.contains(f))) { e.preventDefault(); e.stopPropagation(); return closeAll(); }
     if (!f) return;
     const tli = f.closest<HTMLElement>(`:is(${BAR}) > li`);
     if (!tli || optedOut(tli)) return;

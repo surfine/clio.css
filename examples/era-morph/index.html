@@ -60,7 +60,8 @@
   </div>
 
   <script type="module">
-    import { setEra, snapped, tour } from "./era-morph.js";
+    import { preload, setEra, snapped, tour } from "./era-morph.js";
+    preload("../../dist/clio.css");   // the other eras' pictures, before the first drag
     const slider = document.getElementById("era");
     const label = document.getElementById("era-label");
     const mixLabel = document.getElementById("era-mix");

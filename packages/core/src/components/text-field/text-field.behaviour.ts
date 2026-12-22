@@ -39,13 +39,18 @@ function caretUpdate() {
   m.textContent = text.slice(0, f.selectionStart);
   const mark = document.createElement("span"); mark.textContent = "​"; m.appendChild(mark);
   document.body.appendChild(m);
-  const mx = mark.offsetLeft, my = mark.offsetTop, glyph = mark.offsetHeight;
+  const my = mark.offsetTop, glyph = mark.offsetHeight;
+  // where the next character starts, from the field's outer edge, in the field's own pixels
+  const pen = (mark.getBoundingClientRect().left - m.getBoundingClientRect().left) / scaleOf(m);
   m.remove();
   // the caret is a line tall, and TextEdit drew it in the pixel left of the character
   const h = px(cs.getPropertyValue("--clio-caret-height")) || Math.round(parseFloat(cs.lineHeight)) || glyph;
   const bt = parseFloat(cs.borderTopWidth) || 0, bb = parseFloat(cs.borderBottomWidth) || 0;
   const y = area ? my - Math.round((h - glyph) / 2) - f.scrollTop : bt + Math.floor((r.height / k - bt - bb - h) / 2);
-  const x = mx - 1 - f.scrollLeft, left = r.left + x * k;
+  // A line's first caret is a pixel further out (System 7.5.3's Find File: the field's third column),
+  // and a width that ends inside a pixel takes the next whole one, clear of the letter before.
+  const start = px(cs.borderLeftWidth) + px(cs.paddingLeft) + px(cs.textIndent);
+  const x = (pen - start < .5 ? Math.round(pen) - 2 : Math.ceil(pen - .05) - 1) - f.scrollLeft, left = r.left + x * k;
   let inside = x >= 0 && x <= r.width / k && y + h > 0 && y < r.height / k, top = r.top + y * k, bottom = top + h * k;
   // only the rows the field's scrollers show (each containing block up to the page or a fixed box)
   let position = cs.position;

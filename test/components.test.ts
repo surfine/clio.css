@@ -15,6 +15,7 @@ const done = readdirSync(join(root, "packages/components/examples")).filter((f) 
 
 let browser: Browser;
 let compare: (a: string, b: string) => Promise<string | null>;
+// the browser's start is slow on a busy machine: that is not a failure
 beforeAll(async () => {
   browser = await chromium.launch();
   const page = await browser.newPage();
@@ -42,7 +43,7 @@ beforeAll(async () => {
     const drop = (n: Node) => { for (const c of [...n.childNodes]) { if (c.nodeType === 8) c.remove(); else drop(c); } return n; };
     return same(parse(a), drop(parse(b)));
   }, [want, got] as const);
-});
+}, 60_000);
 afterAll(async () => { await browser?.close(); }, 60_000); // closing Chromium can take over 10 s on a loaded machine
 
 const react = String(framework) === "react";   // each tsconfig knows its own framework only

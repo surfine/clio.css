@@ -962,6 +962,11 @@
 			if (e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
 			const f = document.activeElement instanceof Element ? document.activeElement : null;
 			if (e.metaKey || e.ctrlKey) return shortcut(e);
+			if (e.key === "Escape" && track$1 && track$1.mode !== "blink" && !(f && track$1.bar.contains(f))) {
+				e.preventDefault();
+				e.stopPropagation();
+				return closeAll();
+			}
 			if (!f) return;
 			const tli = f.closest(`:is(${BAR}) > li`);
 			if (!tli || optedOut(tli)) return;
@@ -2272,12 +2277,13 @@
 		mark.textContent = "​";
 		m.appendChild(mark);
 		document.body.appendChild(m);
-		const mx = mark.offsetLeft, my = mark.offsetTop, glyph = mark.offsetHeight;
+		const my = mark.offsetTop, glyph = mark.offsetHeight;
+		const pen = (mark.getBoundingClientRect().left - m.getBoundingClientRect().left) / scaleOf(m);
 		m.remove();
 		const h = px(cs.getPropertyValue("--clio-caret-height")) || Math.round(parseFloat(cs.lineHeight)) || glyph;
 		const bt = parseFloat(cs.borderTopWidth) || 0, bb = parseFloat(cs.borderBottomWidth) || 0;
 		const y = area ? my - Math.round((h - glyph) / 2) - f.scrollTop : bt + Math.floor((r.height / k - bt - bb - h) / 2);
-		const x = mx - 1 - f.scrollLeft, left = r.left + x * k;
+		const x = (pen - (px(cs.borderLeftWidth) + px(cs.paddingLeft) + px(cs.textIndent)) < .5 ? Math.round(pen) - 2 : Math.ceil(pen - .05) - 1) - f.scrollLeft, left = r.left + x * k;
 		let inside = x >= 0 && x <= r.width / k && y + h > 0 && y < r.height / k, top = r.top + y * k, bottom = top + h * k;
 		let position = cs.position;
 		for (let p = f.parentElement; p && p !== document.body && position !== "fixed"; p = p.parentElement) {

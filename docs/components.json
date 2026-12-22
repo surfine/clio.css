@@ -1542,6 +1542,13 @@
         },
         {
           "era": "both",
+          "claim": "clio.js: after text the insertion point is in the last pixel before the next character, clear of the letter before it; at the start of a line it is a pixel further out, where Find File's was measured",
+          "status": "adapted",
+          "source": "clio.css; tooling/behaviour.ts",
+          "upstream": "the measurement is of an empty field"
+        },
+        {
+          "era": "both",
           "claim": "clio.js: right-aligned, centred and right-to-left fields keep the browser's insertion point, and a field scrolled out of its pane shows none",
           "status": "adapted",
           "source": "clio.css; tooling/behaviour.ts",
