@@ -8,32 +8,25 @@
 import { TICK } from "./shared.ts";
 
 export function install(): void {
-  const root = document.documentElement;
-  let frames: string[] | null = null, timer = 0, at = 0;
-  const base = () => getComputedStyle(root).getPropertyValue("--clio-cursor-wait");
-  const count = () => parseInt(getComputedStyle(root).getPropertyValue("--clio-cursor-watch-count"), 10) || 7;
-  const build = () => {
-    const v = base();
-    const m = v.match(/watch(6?)\.png/);
-    if (!m) return null;
-    const stem = `watch${m[1]}`;
-    const n = m[1] ? count() : 7;
-    return Array.from({ length: n }, (_, i) => v.replace(`${stem}.png`, `${stem}-${i + 1}.png`).replace(`${stem}-2x.png`, `${stem}-${i + 1}-2x.png`).replace(`${stem}-3x.png`, `${stem}-${i + 1}-3x.png`));
+  const NAME = "--clio-cursor-wait";
+  const busy = () => [...document.querySelectorAll<HTMLElement>('[aria-busy="true"]')];
+  const spinning = new Map<HTMLElement, string[]>();   // each busy element's frames, in its own era
+  let timer = 0, at = 0;
+  const frames = (el: HTMLElement) => {
+    const cs = getComputedStyle(el), v = cs.getPropertyValue(NAME), first = /watch6?(?=(-[23]x)?\.png)/g;
+    if (!first.test(v)) return [];
+    const n = parseInt(cs.getPropertyValue("--clio-cursor-watch-count"), 10) || 7;
+    return Array.from({ length: n }, (_, i) => v.replace(first, `$&-${i + 1}`));
   };
-  const busy = () => document.querySelectorAll<HTMLElement>('[aria-busy="true"]');
-  const stop = () => { clearInterval(timer); timer = 0; };
-  const step = () => {
+  const step = () => { at++; for (const [el, f] of spinning) if (f.length) el.style.setProperty(NAME, f[at % f.length]!); };
+  new MutationObserver((records) => {
     const els = busy();
-    if (!els.length) { stop(); return; }
-    if (!frames) frames = build();
-    if (!frames) { stop(); return; }
-    at = (at + 1) % frames.length;
-    for (const el of els) el.style.setProperty("--clio-cursor-wait", frames[at]!);
-  };
-  const kick = () => {
-    const on = busy().length > 0;
-    if (on && !timer) { if (!frames) frames = build(); if (!frames) return; timer = setInterval(step, 4 * TICK); }
-    else if (!on) { stop(); for (const el of document.querySelectorAll<HTMLElement>("[style*='--clio-cursor-wait']")) el.style.removeProperty("--clio-cursor-wait"); }
-  };
-  new MutationObserver(kick).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["aria-busy"] });
+    if (els.length === spinning.size && els.every((el) => spinning.has(el)) && !records.some((r) => r.attributeName === "data-era")) return;
+    clearInterval(timer);
+    for (const el of spinning.keys()) el.style.removeProperty(NAME);
+    spinning.clear();
+    for (const el of els) spinning.set(el, frames(el));
+    step();
+    if (els.length) timer = setInterval(step, 4 * TICK);
+  }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["aria-busy", "data-era"] });
 }
