@@ -11,3 +11,11 @@
   border-image: none;
   background: url("art/drawingboard/slider-track.png") calc(0px - var(--clio-db-phase, 0px)) 0 / 64px 1px repeat-x;
 }
+
+[data-era="drawingboard"] input[type="range"].vertical::-webkit-slider-runnable-track {
+  background: url("art/drawingboard/slider-track-vertical.png") 0 calc(0px - var(--clio-db-phase, 0px)) / 1px 64px repeat-y;
+}
+
+[data-era="drawingboard"] input[type="range"].vertical::-moz-range-track {
+  background: url("art/drawingboard/slider-track-vertical.png") 0 calc(0px - var(--clio-db-phase, 0px)) / 1px 64px repeat-y;
+}

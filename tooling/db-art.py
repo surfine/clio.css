@@ -83,10 +83,10 @@ art = {
 # The menu check mark is no pixmap: Mac OS 8.5 draws the menu font's check glyph in the
 # menu's ink, #313131 (popup-open.png: the mark's solid pixels are 49,49,49 and its edges
 # that ink's coverage over the paper). The glyph is Platinum's (tooling/p9-art.py, kept in
-# src/90-platinum.css as --clio-art-p9-menucheck), recoloured.
+# foundation/platinum.css as --clio-art-p9-menucheck), recoloured.
 def _menucheck():
     import re
-    css = open(os.path.join(HERE, '..', 'src', '90-platinum.css')).read()
+    css = open(os.path.join(HERE, '..', 'packages', 'core', 'src', 'foundation', 'platinum.css')).read()
     b64 = re.search(r'--clio-art-p9-menucheck: url\("data:image/png;base64,([^"]+)"\)', css).group(1)
     im = Image.open(io.BytesIO(base64.b64decode(b64))).convert('RGBA')
     im.putdata([(0x31, 0x31, 0x31, a) if a else (0, 0, 0, 0) for (_, _, _, a) in im.getdata()])
@@ -122,6 +122,8 @@ for k in [k for k in art if k.startswith(('db-thumb-', 'db-collapse'))]: art[k] 
 art['db-disclosure'] = pxm[340][0]; art['db-disclosure-open'] = five_bit(pxm[343][0])
 # Slider thumb pointing down (Keyboard, Key Repeat Rate), through 16 bits.
 art['db-slider-thumb'] = five_bit(pxm[1106][0])
+# A vertical slider's (inferred): the thumb turned over its diagonal, pointing right.
+art['db-slider-thumb-vertical'] = art['db-slider-thumb'].transpose(Image.TRANSPOSE)
 # Little arrows (Date & Time): normal, up held, down held, dimmed; through 16 bits.
 for i, st in enumerate(('', '-up', '-down', '-disabled')): art['db-little-arrows' + st] = five_bit(pxm[350][i])
 # Chasing arrows: the theme's six 16x16 frames side by side.
@@ -265,6 +267,7 @@ if '--files' in sys.argv:
     # which Mac OS drew half a tile along): edges ppat 7049 / 7046, the double
     # centre line ppat 7048 / 7045.
     save(rows(ppats[7024], 0), 'slider-track')   # the slider's 1px pencil track (Keyboard)
+    save(rows(ppats[7024], 0).transpose(Image.TRANSPOSE), 'slider-track-vertical')
     save(rows(ppats[7049], 0), 'track-h-top'); save(rows(ppats[7049], 1), 'track-h-bottom')
     save(rows(ppats[7048], 0), 'track-h-mid1'); save(rows(ppats[7048], 1), 'track-h-mid2')
     save(cols(ppats[7046], 0), 'track-v-left'); save(cols(ppats[7046], 1), 'track-v-right')

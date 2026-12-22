@@ -172,6 +172,11 @@ ART = {
     ('system7', 'little-arrows'): fixed(s_memory, 429, 70, 15, 25, (W,)),
 }
 
+# A vertical slider (not captured): the track and thumb turned over their diagonal, so the
+# light stays at the top left and the thumb points right (inferred).
+for part in ('slider-track', 'slider-thumb'):
+    ART[(P, part + '-vertical')] = ART[(P, part)].transpose(Image.TRANSPOSE)
+
 if __name__ == '__main__':
     for (era, name), im in ART.items():
         save(im, era, name)

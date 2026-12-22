@@ -185,6 +185,7 @@
   --clio-field-shadow: none;
   /* Edit text: 1px frame, text inset 3px (Control Panel RAM cache field). */
   --clio-field-padding: 3px;
+  --clio-invalid: var(--clio-ink);   /* [A] an aria-invalid field; the eras in colour have a red */
   --clio-field-focus-shadow: none;
   --clio-field-focus-outline: var(--clio-focus-outline);
 
@@ -374,6 +375,9 @@
   --clio-slider-thumb-height: 16px;
   --clio-art-slider-track: url("art/platinum/slider-track.png");
   --clio-art-slider-thumb: url("art/platinum/slider-thumb.png");
+  --clio-art-slider-track-vertical: url("art/platinum/slider-track-vertical.png");
+  --clio-art-slider-thumb-vertical: url("art/platinum/slider-thumb-vertical.png");
+  --clio-slider-disabled-filter: none;   /* System 6 and 7 dim it through the 50% gray, as a pop-up menu */
   --clio-slider-tick-gap: 0px;
   --clio-slider-tick-count: 5;
   --clio-slider-tick-offset: 9px;
