@@ -122,7 +122,7 @@ jsDelivr 的地址用法相同（`https://cdn.jsdelivr.net/npm/clio.css@2.1.1/di
 | `dist/clio.platinum.css` | 以 Platinum 为页面默认 | 162 kB | 29.4 kB |
 | `dist/clio.nextstep.css` | NeXTSTEP 3.3（单独文件，不会进入 `clio.css`） | 164 kB | 28.2 kB |
 
-大小按本版本的 `*.min.css` 计算（gzip 级别 9）。字体和图像另外加载，用相对地址指向 `dist/fonts/` 和 `dist/art/`，所以要把整个 `dist` 文件夹一起部署（CDN 就是这样做的）。`dist/components.json` 是给程序读的索引，列出每个组件的选择器、token、HTML 和证据。
+大小按本版本的 `*.min.css` 计算（gzip 级别 9）。字体和图像另外加载，用相对地址指向 `dist/fonts/` 和 `dist/art/`，所以要把整个 `dist` 文件夹一起部署（CDN 就是这样做的）。Vite 默认的 CSS 处理和 esbuild 可以构建每个文件。Lightning CSS 能构建 System 6、System 7、Platinum 和 NeXTSTEP 的文件，但不能构建 `clio.css` 和 `clio.drawingboard.css`，因为它不接受自定义属性里的相对 `url()`。在服务端渲染的 React 或 Preact 应用里，要等 hydration 之后在 effect 中调用 `install()`（[示例](packages/react/README.md)）。`dist/components.json` 是给程序读的索引，列出每个组件的选择器、token、HTML 和证据。
 
 ## 单文件范例
 
@@ -198,6 +198,18 @@ Drawing Board 用 128px 的图案画铅笔线。Mac OS 有时会根据窗口位�
 
 某个年代从来没有的控件（比如 System 6 的标签页和滑块），会借用后来年代的样子，这样页面切换年代后照样能用。[dev/COVERAGE.md](dev/COVERAGE.md) 按年代逐一核对了 Apple 1987 年、1992 年和 Mac OS 8 界面规范里的每个控件和窗口。
 
+下面这些状态和布局，写在 HTML 里就会生效：
+
+| 写法 | 效果 |
+| --- | --- |
+| `<input type="range" class="vertical">` | 竖直滑块，可以配 `.ticks` 刻度 |
+| 在输入框、多行文本框或 `select` 上写 `aria-invalid="true"` | 红色外框，用 `--clio-invalid` 改颜色 |
+| 在按钮、标签页或菜单项上写 `aria-disabled="true"` | 变灰，但仍可用 Tab 键聚焦 |
+| 在 `.list-view` 的行上写 `aria-selected="true"` | 选中的行；把名称放进 `<span class="name">`，就只有名称高亮 |
+| 在 `.list-view` 的行或 `<details>` 上写 `style="--clio-level: 1"` | 大纲缩进一级，24px |
+| 在 `role="tablist"` 上写 `data-clio-tabs` | clio.js 负责切换 `aria-controls` 指定的面板 |
+| `dir="rtl"` | 菜单、组合框和打开、存储对话框左右互换；窗口边框保持 Mac 原来的样子 |
+
 **从 [system.css](https://github.com/sakofchit/system.css) 迁移过来？** 它的 HTML 不用改：`.title-bar button.close`、`button.resize`、`.inactive-title-bar`、`.window-pane`、`.details-bar`、`.separator`、`.btn`、`.btn-default`、`.standard-dialog`、`.modal-dialog`、`.alert-box`、`.outer-border`、`.inner-border`、`.field-row`，以及 `role="menu-bar"` / `role="menu-item"` 菜单都能直接用。
 
 ## clio.js（可选）
@@ -209,10 +221,10 @@ Drawing Board 用 128px 的图案画铅笔线。Mac OS 有时会根据窗口位�
 没有依赖；71.9 kB，`dist/clio.min.js` 为 47.6 kB。不加载它，clio.css 也能用。作为模块使用：`import { install } from "clio.css/js.esm"; install();`（只 import 不会安装任何东西；`api` 和 `window.clio` 是同一个对象）。加载后：
 
 - 按钮、复选框、单选按钮和标题栏按钮像当年的 Mac 控件一样跟随指针；Return 键按下对话框的 `.default` 按钮，Esc 或 Cmd-. 按下取消按钮。
-- 菜单支持按住拖动、打开子菜单，并能像应用程序菜单栏一样用键盘操作。
+- 菜单支持按住拖动、打开子菜单，并能像应用程序菜单栏一样用键盘操作。比浏览器窗口还长的菜单会用当年的箭头行滚动。
 - `<select>` 打开时是当年的弹出菜单（触屏设备保留系统的选择器）。
 - 可滚动区域换成当年的滚动条元素。
-- 用 `absolute` 或 `fixed` 定位的窗口可以拖动标题栏移动，也有键盘方式；收起框把窗口折叠成只剩标题栏。
+- 用 `absolute` 或 `fixed` 定位的窗口可以拖动标题栏移动，也有键盘方式；用 `showModal()` 打开的 `<dialog>` 窗口也一样。收起框把窗口折叠成只剩标题栏。
 - `.window` 里的文本框使用 TextEdit 那种闪烁的插入点。
 - 可选的界面音效，音效包需要自己制作。
 
@@ -225,7 +237,7 @@ Drawing Board 用 128px 的图案画铅笔线。Mac OS 有时会根据窗口位�
 - 菜单：在菜单项上松开就选中它（像 Mac OS 9 一样先闪三下），拖过菜单标题可以切换菜单；子菜单在 9 个 tick 后打开，指针移向它时不会关闭。Mac OS 8 和 9 中，点一下菜单会保持打开。用键盘时整个菜单栏只占一个 Tab 位置，聚焦标题时预览它的菜单，方向键、Home/End 和 Esc 每次只作用一层，按 Tab 离开会全部关闭。在标了 `data-clio-shortcuts` 的菜单栏上，写成 `<kbd>⌘N</kbd>` 的 Command 快捷键会执行对应的菜单项。
 - 在支持 `appearance: base-select` 的浏览器（Chrome 135、Safari 27）里、用鼠标或触控板时，`<select>` 由浏览器绘制；其他情况由 clio.js 绘制。Drawing Board 的弹出菜单带铅笔阴影，浏览器的选择器画不出来，所以在所有浏览器里都由 clio.js 绘制。
 - 拖动窗口时显示当年的灰色轮廓，松开后窗口才移动（其他窗口可标 `data-clio-drag`）。每个可移动的窗口都有一个移动按钮，获得键盘焦点前是隐藏的：方向键每次移动 16px（按住 Shift 为 1px），Return 打开移动菜单（在标题栏上右键也能打开），并由一个礼貌型实时区域播报窗口移到了哪里。`data-clio-shade="dblclick"` 加上双击收起。`clio.zoomRects(from, to)` 画出 Finder 的缩放矩形。
-- 插入点是一条 1px 的线，把下面的内容反色，按当年的频率闪烁（System 6 和 7 为 32 个 tick，Mac OS 8 和 9 为 48 个；减少动态效果时常亮不闪）。选中文字或输入法正在组字时，换回浏览器的光标；`data-clio-caret="off"` 则在所有地方都用浏览器光标。
+- 插入点是一条 1px 的线，把下面的内容反色，按当年的频率闪烁（System 6 和 7 为 32 个 tick，Mac OS 8 和 9 为 48 个；减少动态效果时常亮不闪）。选中文字或输入法正在组字时，换回浏览器的光标；右对齐、居中和从右到左的输入框也用浏览器的光标；`data-clio-caret="off"` 则在所有地方都用浏览器光标。
 - 居中的标签如果文字会从半个像素处开始，就在末尾补一个像素，这样各个浏览器引擎都落在 Mac 的 `floor(spare / 2)` 上。只在字体加载完成和窗口大小改变时测量，不逐帧测量（`data-clio-centre="off"` 关闭）。
 - 滚动条保持当年固定的滑块长度，按住箭头会连续滚动，点击轨道会翻页；System 6 和 7 拖动的是滑块轮廓，Mac OS 8 和 9 实时滚动。`data-clio-scrolling="smart"` 开启 Smart Scrolling。滚动容器会变成 `box-sizing: border-box`，并多一个第一个子元素 `.clio-sb-anchor`；flex 和 grid 滚动容器、`textarea` 和 `select` 保留浏览器的滚动条。
 
@@ -356,7 +368,7 @@ npm run fidelity:public    # 渲染每个样本，与它的摘要比较
 
 ### 当年没有的东西
 
-当年系统里没有的东西，做的是改编而不是模仿，并在 EVIDENCE.md 中标为**改编**：键盘焦点框；`pointer: coarse` 下更大的控件（标题栏按钮的点击范围是 45px，图像仍是 11px）；停用状态用纯灰而不是抖动点阵；强制颜色模式下用系统控件。转圈箭头、菜单闪烁、缩放矩形和插入点闪烁都遵循 `prefers-reduced-motion`。
+当年系统里没有的东西，做的是改编而不是模仿，并在 EVIDENCE.md 中标为**改编**：键盘焦点框；`pointer: coarse` 下更大的控件（标题栏按钮的点击范围是 45px，图像仍是 11px）；停用状态用纯灰而不是抖动点阵；强制颜色模式下用系统控件；无效输入框的外框；NeXTSTEP 以外的竖直滑块；从右到左排列的菜单；打印时保留每个控件的状态。转圈箭头、菜单闪烁、缩放矩形和插入点闪烁都遵循 `prefers-reduced-motion`。
 
 ## 版本和维护
 

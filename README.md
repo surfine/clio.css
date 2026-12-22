@@ -130,7 +130,11 @@ jsDelivr works identically (`https://cdn.jsdelivr.net/npm/clio.css@2.1.1/dist/cl
 
 Sizes are the `*.min.css` builds of this version (gzip level 9); fonts and art load
 separately, by relative URL from `dist/fonts/` and `dist/art/`, so serve the `dist` folder
-whole (the CDNs do). `dist/components.json` is the machine-readable index: selectors, tokens,
+whole (the CDNs do). Vite's default pipeline and esbuild build every file. Lightning CSS builds
+the System 6, System 7, Platinum and NeXTSTEP files, but not `clio.css` or
+`clio.drawingboard.css`: it refuses relative `url()`s in custom properties. In a server-rendered
+React or Preact app, call `install()` from an effect, after hydration
+([example](packages/react/README.md)). `dist/components.json` is the machine-readable index: selectors, tokens,
 markup and evidence for each component.
 
 ## Single-File Examples
@@ -225,6 +229,18 @@ Where an era never had a control (tabs or sliders in System 6, for example), it 
 later era's so a page keeps working when it switches era; [dev/COVERAGE.md](dev/COVERAGE.md)
 checks every control and window in Apple's 1987, 1992 and Mac OS 8 guidelines, era by era.
 
+States and layouts you ask for in the markup:
+
+| Write | Get |
+| --- | --- |
+| `<input type="range" class="vertical">` | An upright slider, with or without `.ticks` |
+| `aria-invalid="true"` on a field, text area or `select` | A red frame; change it with `--clio-invalid` |
+| `aria-disabled="true"` on a button, tab or menu item | The dimmed look, for a control that should keep its place in the Tab order |
+| `aria-selected="true"` on a `.list-view` row | A selected row; put the name in `<span class="name">` to light the name alone |
+| `style="--clio-level: 1"` on a `.list-view` row or a `<details>` | One outline level, 24px in |
+| `data-clio-tabs` on a `role="tablist"` | clio.js switches the panels named by `aria-controls` |
+| `dir="rtl"` | Menus, the combo box and the Open and Save dialogs change sides; window frames stay as the Mac drew them |
+
 **Coming from [system.css](https://github.com/sakofchit/system.css)?** Its markup works
 unchanged: `.title-bar button.close`, `button.resize`, `.inactive-title-bar`,
 `.window-pane`, `.details-bar`, `.separator`, `.btn`, `.btn-default`, `.standard-dialog`,
@@ -245,11 +261,12 @@ With it:
 - Buttons, check boxes, radio buttons and title-bar boxes track the pointer as the Mac's
   controls did; Return clicks a dialog's `.default` button, Esc or Cmd-. its cancel button.
 - Menus track a press-and-drag, open submenus, and work from the keyboard as an
-  application menu bar.
+  application menu bar. A menu longer than the window scrolls with the era's arrow rows.
 - `<select>` opens as the era's pop-up menu (touch screens keep the system picker).
 - Scroll areas get the era's scroll bars as elements.
 - Windows positioned `absolute` or `fixed` drag by the title bar, with a keyboard
-  alternative; the collapse box folds a window to its title bar.
+  alternative; so do `<dialog>` windows opened with `showModal()`. The collapse box folds a
+  window to its title bar.
 - Text fields in a `.window` get TextEdit's blinking insertion point.
 - Optional interface sounds, from packs you build yourself.
 
@@ -281,7 +298,8 @@ leaves it alone.
 - The insertion point is a 1px line that inverts what is under it, blinking at the era's
   rate (32 ticks in System 6 and 7, 48 in Mac OS 8 and 9; lit and still under reduced
   motion). The browser's caret returns while text is selected or an input method is
-  composing; `data-clio-caret="off"` keeps it everywhere.
+  composing, and stays in right-aligned, centred and right-to-left fields;
+  `data-clio-caret="off"` keeps it everywhere.
 - Centred labels whose text would start on a half pixel get one more pixel at their end,
   so every engine lands on the Mac's `floor(spare / 2)`; measured when fonts load and on
   resize, never per frame (`data-clio-centre="off"`).
@@ -480,7 +498,9 @@ Mac pixel becomes a solid block; at fractional ratios the browser's smoothing st
 What the era never had is adapted, not imitated, and labelled **adapted** in EVIDENCE.md:
 keyboard focus rings, larger controls on `pointer: coarse` (title-bar boxes get a 45px hit
 area while their art stays 11px), solid grey instead of a dithered disabled state, and
-system controls in forced-colours mode. The chasing arrows, menu blinks, zoom rectangles
+system controls in forced-colours mode, a frame round invalid fields, upright sliders outside
+NeXTSTEP, mirrored right-to-left menus, and printed pages that keep the state of each control.
+The chasing arrows, menu blinks, zoom rectangles
 and caret blink honour `prefers-reduced-motion`.
 
 ## Versions and support
