@@ -10,11 +10,11 @@ const component: Component = {
   tokens: ["--clio-desktop", "--clio-label-bg", "--clio-label-selected-bg", "--clio-icon-selected-filter"],
   accessibility: "Make each icon a <button> (or give it role=button and tabindex=0) with its name as the label.",
   html: `<div class="desktop" style="min-height: 0; padding: 16px; display: flex; gap: 12px">
-  <button class="icon" aria-pressed="false">
+  <button type="button" class="icon" aria-pressed="false">
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" fill="#fff" stroke="#000"/><rect x="7" y="9" width="18" height="11" fill="#000"/></svg>
     <span>Macintosh HD</span>
   </button>
-  <button class="icon selected" aria-pressed="true">
+  <button type="button" class="icon selected" aria-pressed="true">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h9l2 2h11v15H5z" fill="#fff" stroke="#000"/></svg>
     <span>Documents</span>
   </button>
@@ -31,6 +31,7 @@ const component: Component = {
     { era: "nextstep", claim: "On touch screens the menu cells grow to 32px, buttons to 36px, fields to 40px; the arrows and marks stay centred", status: "adapted", source: "clio.css (95-adapt.css's coarse-pointer sizes)", upstream: "checked at 375px wide: no sideways scroll" },
     { era: "nextstep", claim: "Workspace background #555577, flat", status: "measured", source: "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame boot1 (the desktop round the File Viewer)", upstream: "chosen 2026-11-26 over AI System 6's #555555, the 2-bit grey" },
     { era: "nextstep", claim: "Icon labels: Helvetica 12, black on the window's grey; a selected label on white", status: "measured", source: "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame boot1 (the File Viewer's shelf, \"me\" selected)", upstream: "the label's padding is inferred" },
+    { era: "both", claim: "An icon's name wraps under it, inside its 80px, and a long word breaks", status: "adapted", source: "clio.css", upstream: "the Finder keeps a name on one line; a web page's icons sit on a fixed column" },
   ],
 };
 

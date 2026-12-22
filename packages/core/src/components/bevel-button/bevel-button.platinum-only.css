@@ -2,7 +2,7 @@
    Mac OS 9.0, frame hig/platinum9/nav): flat and square, #aaa above and left, #999
    right and below, on the #ddd face; its menu arrow is #777. Three classes outrank
    the dimmed push button's frame (menu.platinum.css). */
-[data-era="platinum"] .bevel.bevel.bevel:is(:disabled, .disabled) {
+[data-era="platinum"] .bevel.bevel.bevel:is(:disabled, .disabled, [aria-disabled="true"]) {
   border-color: transparent;
   border-image: none;
   background:
@@ -16,7 +16,7 @@
   color: #777777;
 }
 
-[data-era="platinum"] .bevel.bevel.bevel:is(.menu, [aria-haspopup]):is(:disabled, .disabled)::after {
+[data-era="platinum"] .bevel.bevel.bevel:is(.menu, [aria-haspopup]):is(:disabled, .disabled, [aria-disabled="true"])::after {
   right: calc(var(--clio-bevel-arrow-right) - 1px);
   bottom: calc(var(--clio-bevel-arrow-bottom) - 1px);
   background: var(--clio-art-bevel-menu-arrow-dimmed) 0 0 / 100% 100% no-repeat;

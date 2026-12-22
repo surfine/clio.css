@@ -8,7 +8,8 @@
 :where(.standard-file) {
   --sf-w: 364px;
   --sf-h: 216px;
-  --sf-pad: 24px 0 8px 19px;
+  --sf-pad: 24px 8px;
+  --sf-pad-x: 19px 0;
   --sf-list-w: 218px;
   --sf-list-h: 146px;
   --sf-row: 16px;
@@ -51,7 +52,8 @@
   box-sizing: border-box;
   width: var(--sf-w);
   min-height: var(--sf-h);
-  padding: var(--sf-pad);
+  padding-block: var(--sf-pad);
+  padding-inline: var(--sf-pad-x);
   font-family: var(--clio-font-chrome);
 }
 
@@ -59,7 +61,8 @@
 :where(.standard-file:has(> .sf-browse > input[type="text"])) {
   --sf-w: 320px;
   --sf-h: 200px;
-  --sf-pad: 14px 8px 8px 21px;
+  --sf-pad: 14px 8px;
+  --sf-pad-x: 21px 8px;
   --sf-list-w: 183px;
   --sf-list-h: 98px;
   --sf-side-gap: 1px;
@@ -97,7 +100,7 @@
 .standard-file > .sf-browse > .listbox > li {
   position: relative;
   min-height: var(--sf-row);
-  padding-left: var(--sf-li-pad);
+  padding-inline-start: var(--sf-li-pad);
   overflow: hidden;
   line-height: var(--sf-row);
   text-overflow: ellipsis;
@@ -124,7 +127,7 @@
 :where(.standard-file) > :where(.sf-browse) > :where(.listbox) > :where(li.sf-folder)::before {
   --sf-icon: var(--sf-folder);
   top: 3px;
-  left: 5px;
+  inset-inline-start: 5px;
   width: 12px;
   height: 9px;
 }
@@ -132,7 +135,7 @@
 :where(.standard-file) > :where(.sf-browse) > :where(.listbox) > :where(li.sf-document)::before {
   --sf-icon: var(--sf-document);
   top: 2px;
-  left: 6px;
+  inset-inline-start: 6px;
   width: 9px;
   height: 12px;
 }
@@ -148,7 +151,7 @@
 /* Save: the prompt, the name field and an option (System 7's Save As Stationery). */
 :where(.standard-file) > :where(.sf-browse) > :where(label) {
   margin-top: var(--sf-prompt-top);
-  padding-left: var(--sf-prompt-x);
+  padding-inline-start: var(--sf-prompt-x);
   line-height: 16px;
   white-space: nowrap;
 }
@@ -163,7 +166,7 @@
   display: flex;
   gap: 4px;
   margin-top: var(--sf-option-top);
-  padding-left: 5px;
+  padding-inline-start: 5px;
 }
 
 :where(.standard-file) > :where(.sf-side) {
@@ -172,7 +175,7 @@
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  margin-left: var(--sf-side-gap);
+  margin-inline-start: var(--sf-side-gap);
 }
 
 :where(.standard-file) > :where(.sf-side) > :where(.sf-disk) {
@@ -181,8 +184,9 @@
   box-sizing: border-box;
   max-width: 100%;
   margin-top: var(--sf-disk-top);
-  /* 1px on the right keeps the last letter's ink, which the tracking pulls past its advance. */
-  padding: 0 1px 0 19px;
+  /* 1px at the end keeps the last letter's ink, which the tracking pulls past its advance. */
+  padding: 0;
+  padding-inline: 19px 1px;
   overflow: hidden;
   letter-spacing: var(--sf-disk-tracking);
   line-height: 16px;
@@ -193,7 +197,7 @@
 :where(.standard-file) > :where(.sf-side) > :where(.sf-disk)::before {
   --sf-icon: var(--sf-drive);
   top: 5px;
-  left: 0;
+  inset-inline-start: 0;
   width: 16px;
   height: 6px;
 }
@@ -204,7 +208,8 @@
   min-width: 0;
   height: var(--sf-button-h);
   min-height: 0;
-  margin: var(--sf-step) 0 0 var(--sf-button-in);
+  margin: var(--sf-step) 0 0;
+  margin-inline-start: var(--sf-button-in);
 }
 
 .standard-file > .sf-side > .sf-disk + button {
@@ -214,7 +219,8 @@
 .standard-file > .sf-side > hr {
   width: var(--sf-rule-w);
   height: 1px;
-  margin: var(--sf-rule-before) 0 var(--sf-rule-after) var(--sf-rule-x);
+  margin: var(--sf-rule-before) 0 var(--sf-rule-after);
+  margin-inline-start: var(--sf-rule-x);
   border: 0;
   background: var(--sf-rule) var(--sf-rule-phase) 0;
 }
@@ -238,7 +244,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  padding-left: var(--sf-new-pad);
+  padding-inline-start: var(--sf-new-pad);
 }
 
 :where(.standard-file) > :where(.sf-side) > :where(.sf-new-folder)::after {
@@ -246,5 +252,5 @@
   position: static;
   width: 12px;
   height: 9px;
-  margin-left: 10px;
+  margin-inline-start: 10px;
 }

@@ -9,7 +9,7 @@ const component: Component = {
   selectors: [".color-well", ".color-well[aria-pressed=true]"],
   tokens: ["--clio-button-bg", "--clio-button-shadow"],
   accessibility: "A real <button class=\"color-well\" aria-label=\"...\">; toggle aria-pressed=\"true\" while the well is active for colour picking.",
-  html: `<button class="color-well" aria-label="Highlight colour" style="--clio-color: #ffffff"></button>`,
+  html: `<button type="button" class="color-well" aria-label="Highlight colour" style="--clio-color: #ffffff"></button>`,
   evidence: [
     { era: "nextstep", claim: "Raised button frame with a sunken colour swatch inside (--clio-color); active well turns white", status: "inferred", source: "NeXTSTEP User Interface Guidelines, Release 3, ch. 7 (color wells)", upstream: "not captured in .fidelity/ns30" },
   ],

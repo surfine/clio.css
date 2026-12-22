@@ -7,9 +7,9 @@
 <p><img src="/retro/zh-hans/g/d89225fbbd28508b.gif" width=658 height=119 alt="Ê¾Àý£ºtabs" border=0></p>
 <a name="code-tabs"></a><pre><code>&lt;div style="width: 320px"&gt;
   &lt;div role="tablist" aria-label="Appearance"&gt;
-    &lt;button role="tab" aria-selected="true"&gt;Appearance&lt;/button&gt;
-    &lt;button role="tab" aria-selected="false"&gt;Fonts&lt;/button&gt;
-    &lt;button role="tab" aria-selected="false"&gt;Sound&lt;/button&gt;
+    &lt;button type="button" role="tab" aria-selected="true"&gt;Appearance&lt;/button&gt;
+    &lt;button type="button" role="tab" aria-selected="false"&gt;Fonts&lt;/button&gt;
+    &lt;button type="button" role="tab" aria-selected="false"&gt;Sound&lt;/button&gt;
   &lt;/div&gt;
   &lt;div role="tabpanel"&gt;
     &lt;div class="field-row"&gt;&lt;label for="clio-theme"&gt;Theme:&lt;/label&gt;
@@ -17,5 +17,24 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-<a name="info"></a><a name="h-info"></a><img src="/retro/zh-hans/g/a7d0e494cbefe62d.gif" width=662 height=320 alt="Tabs ¼ò½é Ñ¡ÔñÆ÷[role=tablist] [role=tab] [aria-selected=true] [r" border=0><br><img src="/retro/zh-hans/g/c389332c6a0bed08.gif" width=662 height=273 alt="Tabs ¼ò½é Ñ¡ÔñÆ÷[role=tablist] [role=tab] [aria-selected=true] [r" border=0><br><img src="/retro/zh-hans/art/sp.gif" width=1 height=12 alt=""><br><!--/B--></td><td width=8><img src="/retro/zh-hans/art/sp.gif" width=8 height=1 alt=""></td></tr><tr><td colspan=3><img src="/retro/zh-hans/art/sp.gif" width=1 height=8 alt=""></td></tr></table></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" colspan=3><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td colspan=4><table border=0 cellspacing=0 cellpadding=0><tr><td width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000"><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td></tr></table></td></tr></table><!--/W--></td></tr></table><!--/P--><!--/L-->
+<img src="/retro/zh-hans/g/582bc7324ecc80b8.gif" width=648 height=60 alt="ÓÉ clio.js ÇÐ»»Ãæ°å ÔÚ tablist ÉÏ¼Ó data-clio-tabs£¬clio.js ¾Í»áÇÐ»»Ãæ°å£ºÃ¿¸ö" border=0><br><img src="/retro/zh-hans/art/sp.gif" width=1 height=12 alt=""><br>
+<p><img src="/retro/zh-hans/g/bc6f8bebaed02348.gif" width=658 height=117 alt="Ê¾Àý£ºtabs-0" border=0></p>
+<a name="code-tabs-0"></a><pre>&lt;div style="width: 320px"&gt;
+  &lt;div role="tablist" aria-label="Sound" data-clio-tabs&gt;
+    &lt;button type="button" role="tab" id="clio-tab-alerts" aria-selected="true"
+        aria-controls="clio-pane-alerts"&gt;Alerts&lt;/button&gt;
+    &lt;button type="button" role="tab" id="clio-tab-volumes"
+        aria-selected="false"
+        aria-controls="clio-pane-volumes"&gt;Volumes&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div role="tabpanel" id="clio-pane-alerts"
+      aria-labelledby="clio-tab-alerts"&gt;
+    &lt;p style="margin: 0"&gt;Choose an alert sound.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div role="tabpanel" id="clio-pane-volumes"
+      aria-labelledby="clio-tab-volumes" hidden&gt;
+    &lt;p style="margin: 0"&gt;Set the volume of each output.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+<a name="info"></a><a name="h-info"></a><img src="/retro/zh-hans/g/886573950f7eb5cc.gif" width=662 height=320 alt="Tabs ¼ò½é Ñ¡ÔñÆ÷[role=tablist] [role=tab] [aria-selected=true] [r" border=0><br><img src="/retro/zh-hans/g/3334f63aee55cf72.gif" width=662 height=320 alt="Tabs ¼ò½é Ñ¡ÔñÆ÷[role=tablist] [role=tab] [aria-selected=true] [r" border=0><br><img src="/retro/zh-hans/g/6226fc915559f2e8.gif" width=662 height=313 alt="Tabs ¼ò½é Ñ¡ÔñÆ÷[role=tablist] [role=tab] [aria-selected=true] [r" border=0><br><img src="/retro/zh-hans/art/sp.gif" width=1 height=12 alt=""><br><!--/B--></td><td width=8><img src="/retro/zh-hans/art/sp.gif" width=8 height=1 alt=""></td></tr><tr><td colspan=3><img src="/retro/zh-hans/art/sp.gif" width=1 height=8 alt=""></td></tr></table></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td bgcolor="#000000" colspan=3><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td><td bgcolor="#000000" width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td></tr><tr><td colspan=4><table border=0 cellspacing=0 cellpadding=0><tr><td width=1><img src="/retro/zh-hans/art/sp.gif" width=1 height=1 alt=""></td><td bgcolor="#000000"><img src="/retro/zh-hans/art/sp.gif" width=680 height=1 alt=""></td></tr></table></td></tr></table><!--/W--></td></tr></table><!--/P--><!--/L-->
 </body></html>

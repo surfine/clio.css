@@ -15,7 +15,7 @@
   line-height: 20px;
 }
 
-[data-era="drawingboard"] :is([role="tablist"], .tabs) > :is([role="tab"], li, button):not(:disabled):active:where(:not([data-clio-off])) {
+[data-era="drawingboard"] :is([role="tablist"], .tabs) > :is([role="tab"], li, button):not(:disabled, .disabled, [aria-disabled="true"]):active:where(:not([data-clio-off])) {
   border-image-source: var(--clio-art-db-tab-pressed);
   color: #313131;
 }
@@ -30,6 +30,11 @@
 }
 /* clio:segment */
 
+
+[data-era="drawingboard"] :is([role="tablist"], .tabs) > :is([role="tab"], li, button):is(:disabled, .disabled, [aria-disabled="true"]) {
+  color: var(--clio-disabled);
+  font-palette: --clio-aa-8c8c8c;
+}
 
 [data-era="drawingboard"] :is([role="tabpanel"], .tab-panel) {
   border-top: 1px solid #666666;

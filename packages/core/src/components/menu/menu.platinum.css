@@ -1,10 +1,11 @@
 
 
-:is([data-era="platinum"], [data-era="drawingboard"]) :is(.default, .btn-default):is(:disabled, .disabled)::before {
+:is([data-era="platinum"], [data-era="drawingboard"]) :is(.default, .btn-default):is(:disabled, .disabled, [aria-disabled="true"])::before {
   box-shadow: 0 0 0 1px #888888;
 }
 
-:is([data-era="platinum"], [data-era="drawingboard"]) :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):is(:disabled, .disabled) {
+:is([data-era="platinum"], [data-era="drawingboard"]) :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :where(.placard[aria-disabled])):is(:disabled, .disabled, [aria-disabled="true"]),
+:is([data-era="platinum"], [data-era="drawingboard"]) input[type="file"]:disabled::file-selector-button {
   background: transparent;
   box-shadow: none;
   border-image: var(--clio-button-frame-disabled) var(--clio-button-frame-slice) fill / calc(var(--clio-button-frame-slice) * 1px) stretch;
@@ -19,11 +20,16 @@
 
 :is([data-era="platinum"], [data-era="drawingboard"]) :is(.menu, [role="menu"]) > li:is(.checked, [aria-checked="true"])::before,
 :is([data-era="platinum"], [data-era="drawingboard"]) :is(.menu, [role="menu"]) > li > :is([aria-checked="true"], .checked)::before {
-  left: 8px;   /* the art's first column is the glyph's (it used to start a column early) */
+  inset-inline-start: 8px;   /* the art's first column is the glyph's (it used to start a column early) */
   width: 10px;
   height: 8px;
   margin-top: -4px;
   background: var(--clio-art-p-check) 0 0 / 10px 8px no-repeat;
+}
+
+/* Right to left, the check mark's column is on the right. */
+:is([data-era="platinum"], [data-era="drawingboard"]) :is(.menu, [role="menu"], select):dir(rtl) {
+  --clio-menu-item-padding: 0 21px 0 10px;
 }
 /* clio:segment */
 
@@ -42,7 +48,7 @@
 /* clio:segment */
 
 
-:is([data-era="platinum"], [data-era="drawingboard"]) :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):is(:disabled, .disabled) {
+:is([data-era="platinum"], [data-era="drawingboard"]) :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :where(.placard[aria-disabled])):is(:disabled, .disabled, [aria-disabled="true"]) {
   font-palette: --clio-aa-p9-button-disabled;
 }
 /* clio:segment */

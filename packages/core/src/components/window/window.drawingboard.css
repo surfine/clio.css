@@ -77,6 +77,54 @@
     var(--db-bl) left 0 bottom 0 / 64px 32px no-repeat;
 }
 
+/* Movable modal dialog (Navigation Services' "Choose a File", frame nav; the theme's
+   layo 134, every frame pixel equal by tooling/theme-layout.py --check): the modal
+   dialog's right, foot and left pictures, with a title bar's top and top left corner.
+   The outline is the box's edge, the paper starts 1px in and 22px down. */
+[data-era="drawingboard"] .window.movable-modal {
+  --db-tl: url("art/drawingboard/movable-tl.png");
+  --db-top: url("art/drawingboard/movable-top.png");
+  --db-tr: url("art/drawingboard/modal-tr.png");
+  --db-right: url("art/drawingboard/modal-right.png");
+  --db-br: url("art/drawingboard/modal-br.png");
+  --db-bottom: url("art/drawingboard/modal-bottom.png");
+  --db-bl: url("art/drawingboard/modal-bl.png");
+  --db-left: url("art/drawingboard/modal-left.png");
+  --clio-titlebar-padding: 3px 0 0;
+  padding: 0 1px 1px;
+  background: url("art/drawingboard/paper.png") calc(1px - var(--clio-db-phase, 0px)) 22px / 128px 128px;
+}
+
+[data-era="drawingboard"] .window.movable-modal.inactive {
+  --db-tl: url("art/drawingboard/movable-tl-inactive.png");
+  --db-top: url("art/drawingboard/movable-top-inactive.png");
+  --db-tr: url("art/drawingboard/modal-tr-inactive.png");
+  --db-right: url("art/drawingboard/modal-right-inactive.png");
+  --db-br: url("art/drawingboard/modal-br-inactive.png");
+  --db-bottom: url("art/drawingboard/modal-bottom-inactive.png");
+  --db-bl: url("art/drawingboard/modal-bl-inactive.png");
+  --db-left: url("art/drawingboard/modal-left-inactive.png");
+}
+
+[data-era="drawingboard"] .window.movable-modal::before {
+  background:
+    var(--db-top) 20px 0 / 256px 22px repeat-x,
+    var(--db-left) 0 22px / 2px 214px repeat-y,
+    var(--db-right) right 0 top 54px / 8px 150px repeat-y,
+    var(--db-bottom) left 57px bottom 0 / 183px 9px repeat-x;
+  clip-path: polygon(20px 0, calc(100% - 8px) 0, calc(100% - 8px) 54px, 100% 54px,
+    100% calc(100% - 54px), calc(100% - 59px) calc(100% - 54px), calc(100% - 59px) 100%,
+    57px 100%, 57px calc(100% - 22px), 0 calc(100% - 22px), 0 22px, 20px 22px);
+}
+
+[data-era="drawingboard"] .window.movable-modal::after {
+  background:
+    var(--db-tl) 5px 5px / 22px 27px no-repeat,
+    var(--db-tr) right 1px top 0 / 11px 64px no-repeat,
+    var(--db-br) right 0 bottom 2px / 63px 62px no-repeat,
+    var(--db-bl) left 0 bottom 0 / 64px 32px no-repeat;
+}
+
 /* Collapsed (Infinite HD's collapse box, Mac OS 8.5 with the theme; frame
    collapsed): the theme draws the frame as for an empty window, the bottom
    corners and the foot's shadow under the title bar, which is drawn last. The
@@ -187,6 +235,13 @@
 [data-era="drawingboard"] .window.inactive > .title-bar,
 [data-era="drawingboard"] .inactive-title-bar {
   background: transparent;
+}
+
+/* Forced colours take the frame pictures from under the title: a plate in their colour. */
+@media (forced-colors: active) {
+  [data-era="drawingboard"] :is(.title-bar, .inactive-title-bar) {
+    background: var(--clio-window-bg) !important;
+  }
 }
 
 [data-era="drawingboard"] .title-bar > :is(.title, h1, h2, h3) {

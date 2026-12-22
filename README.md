@@ -66,7 +66,7 @@ Paste this block into `CLAUDE.md`, `.cursor/rules`, or Antigravity Rules so agen
 
 | Library | Era Coverage | Multi-Era Switching | Preact / React | Native `llms.txt` / Agent Spec | Measured Evidence |
 | --- | --- | --- | --- | --- | --- |
-| **clio.css** | System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum, NeXTSTEP 3.3 | Yes (`data-era` on any element) | Yes (`clio.css-preact`, `clio.css-react`) | Yes (`llms.txt`, `llms-full.txt`, `components.json`) | 271 of 384 rows measured in [EVIDENCE.md](EVIDENCE.md); pixel check in [FIDELITY.md](FIDELITY.md) |
+| **clio.css** | System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum, NeXTSTEP 3.3 | Yes (`data-era` on any element) | Yes (`clio.css-preact`, `clio.css-react`) | Yes (`llms.txt`, `llms-full.txt`, `components.json`) | 286 of 472 rows measured in [EVIDENCE.md](EVIDENCE.md); pixel check in [FIDELITY.md](FIDELITY.md) |
 | [system.css](https://github.com/sakofchit/system.css) | System 6 | No (single era) | No | No | Not stated |
 | [98.css](https://github.com/jdan/98.css) | Windows 98 | No (single era) | No | No | Not stated |
 | [7.css](https://github.com/khang-nd/7.css) | Windows 7 | No (single era) | No | No | Not stated |
@@ -76,14 +76,14 @@ Paste this block into `CLAUDE.md`, `.cursor/rules`, or Antigravity Rules so agen
 No other NeXTSTEP CSS library was found (searched 2026-11-27). "Not stated" means no per-value evidence table was found in the project's README or repository root.
 
 - Every value has a row in [EVIDENCE.md](EVIDENCE.md) with a source and a status:
-  271 of 384 rows are **measured** from real pixels of the era, 53 **inferred**, 56 **adapted**
+  286 of 472 rows are **measured** from real pixels of the era, 71 **inferred**, 111 **adapted**
   for the web and 4 **third-party**.
 - Controls are styled on `button`, `input`, `select`, `textarea`, `fieldset` and `progress`,
   so keyboard, forms and screen readers keep the browser's behaviour. Focus rings,
   forced-colours mode and a 45px touch hit area on title-bar boxes are
   [labelled adaptations](#what-the-era-did-not-have).
-- Every rule uses `:where()` or a single class, and every value is a `--clio-*` custom
-  property, so your CSS wins without `!important` ([Theming](#theming)).
+- Every value is a `--clio-*` custom property. Import clio.css into a cascade layer and any
+  class of yours wins without `!important` ([Theming](#theming)).
 - You can re-run the pixel check yourself with `npm run fidelity:public` ([Fidelity](#fidelity)).
 
 ## Install & Bundles
@@ -121,16 +121,20 @@ jsDelivr works identically (`https://cdn.jsdelivr.net/npm/clio.css@2.1.1/dist/cl
 
 | File | Draws | Minified | gzip |
 | --- | --- | ---: | ---: |
-| `dist/clio.css` | The four Classic eras; System 6 by default, `data-era` switches any subtree | 235 kB | 39.5 kB |
-| `dist/clio.system6.css` | System 6 only | 107 kB | 19.4 kB |
-| `dist/clio.system7.css` | System 7 (colour) as the page default | 122 kB | 22.0 kB |
-| `dist/clio.drawingboard.css` | Drawing Board as the page default | 202 kB | 35.7 kB |
-| `dist/clio.platinum.css` | Platinum as the page default | 162 kB | 29.4 kB |
-| `dist/clio.nextstep.css` | NeXTSTEP 3.3 (its own file, never in `clio.css`) | 164 kB | 28.2 kB |
+| `dist/clio.css` | The four Classic eras; System 6 by default, `data-era` switches any subtree | 257 kB | 42.9 kB |
+| `dist/clio.system6.css` | System 6 only | 127 kB | 25.2 kB |
+| `dist/clio.system7.css` | System 7 (colour) as the page default | 142 kB | 27.8 kB |
+| `dist/clio.drawingboard.css` | Drawing Board as the page default | 222 kB | 38.8 kB |
+| `dist/clio.platinum.css` | Platinum as the page default | 186 kB | 36.0 kB |
+| `dist/clio.nextstep.css` | NeXTSTEP 3.3 (its own file, never in `clio.css`) | 178 kB | 34.0 kB |
 
 Sizes are the `*.min.css` builds of this version (gzip level 9); fonts and art load
 separately, by relative URL from `dist/fonts/` and `dist/art/`, so serve the `dist` folder
-whole (the CDNs do). `dist/components.json` is the machine-readable index: selectors, tokens,
+whole (the CDNs do). Vite's default pipeline and esbuild build every file. Lightning CSS builds
+the System 6, System 7, Platinum and NeXTSTEP files, but not `clio.css` or
+`clio.drawingboard.css`: it refuses relative `url()`s in custom properties. In a server-rendered
+React or Preact app, call `install()` from an effect, after hydration
+([example](packages/react/README.md)). `dist/components.json` is the machine-readable index: selectors, tokens,
 markup and evidence for each component.
 
 ## Single-File Examples
@@ -225,6 +229,18 @@ Where an era never had a control (tabs or sliders in System 6, for example), it 
 later era's so a page keeps working when it switches era; [dev/COVERAGE.md](dev/COVERAGE.md)
 checks every control and window in Apple's 1987, 1992 and Mac OS 8 guidelines, era by era.
 
+States and layouts you ask for in the markup:
+
+| Write | Get |
+| --- | --- |
+| `<input type="range" class="vertical">` | An upright slider, with or without `.ticks` |
+| `aria-invalid="true"` on a field, text area or `select` | A red frame; change it with `--clio-invalid` |
+| `aria-disabled="true"` on a button, tab or menu item | The dimmed look, for a control that should keep its place in the Tab order |
+| `aria-selected="true"` on a `.list-view` row | A selected row; put the name in `<span class="name">` to light the name alone |
+| `style="--clio-level: 1"` on a `.list-view` row or a `<details>` | One outline level, 24px in |
+| `data-clio-tabs` on a `role="tablist"` | clio.js switches the panels named by `aria-controls` |
+| `dir="rtl"` | Menus, the combo box and the Open and Save dialogs change sides; window frames stay as the Mac drew them |
+
 **Coming from [system.css](https://github.com/sakofchit/system.css)?** Its markup works
 unchanged: `.title-bar button.close`, `button.resize`, `.inactive-title-bar`,
 `.window-pane`, `.details-bar`, `.separator`, `.btn`, `.btn-default`, `.standard-dialog`,
@@ -237,7 +253,7 @@ unchanged: `.title-bar button.close`, `button.resize`, `.inactive-title-bar`,
 <script src="https://unpkg.com/clio.css@2.1.1/dist/clio.js" defer></script>
 ```
 
-No dependencies; 71.9 kB, or 47.6 kB as `dist/clio.min.js`. clio.css works without it.
+No dependencies; 90.4 kB, or 59.1 kB as `dist/clio.min.js`. clio.css works without it.
 As a module: `import { install } from "clio.css/js.esm"; install();` (importing alone
 installs nothing; `api` is the same object as `window.clio`).
 With it:
@@ -245,11 +261,12 @@ With it:
 - Buttons, check boxes, radio buttons and title-bar boxes track the pointer as the Mac's
   controls did; Return clicks a dialog's `.default` button, Esc or Cmd-. its cancel button.
 - Menus track a press-and-drag, open submenus, and work from the keyboard as an
-  application menu bar.
+  application menu bar. A menu longer than the window scrolls with the era's arrow rows.
 - `<select>` opens as the era's pop-up menu (touch screens keep the system picker).
 - Scroll areas get the era's scroll bars as elements.
 - Windows positioned `absolute` or `fixed` drag by the title bar, with a keyboard
-  alternative; the collapse box folds a window to its title bar.
+  alternative; so do `<dialog>` windows opened with `showModal()`. The collapse box folds a
+  window to its title bar.
 - Text fields in a `.window` get TextEdit's blinking insertion point.
 - Optional interface sounds, from packs you build yourself.
 
@@ -281,7 +298,8 @@ leaves it alone.
 - The insertion point is a 1px line that inverts what is under it, blinking at the era's
   rate (32 ticks in System 6 and 7, 48 in Mac OS 8 and 9; lit and still under reduced
   motion). The browser's caret returns while text is selected or an input method is
-  composing; `data-clio-caret="off"` keeps it everywhere.
+  composing, and stays in right-aligned, centred and right-to-left fields;
+  `data-clio-caret="off"` keeps it everywhere.
 - Centred labels whose text would start on a half pixel get one more pixel at their end,
   so every engine lands on the Mac's `floor(spare / 2)`; measured when fonts load and on
   resize, never per frame (`data-clio-centre="off"`).
@@ -365,6 +383,21 @@ block, then overrides it). Override any of them on any element:
 }
 ```
 
+To restyle a part with a class of your own, import clio.css into a layer. Styles outside a
+layer beat styles inside one, so your class wins in every era:
+
+```css
+@import "clio.css" layer(clio);            /* before any other rule */
+
+.my-window { background: ivory; }
+```
+
+Without the layer a plain class wins almost everywhere in System 6 and 7, but it loses to many
+of the Drawing Board, Platinum and NeXTSTEP rules, which are scoped by `data-era`. The layer
+works both ways: an unlayered reset (`* { padding: 0 }`) then beats clio.css too, so put a reset
+in an earlier layer. With Tailwind 4, name the order first:
+`@layer theme, base, clio, components, utilities;`.
+
 The full list is in the docs under [Type and tokens](https://clio-css.aaronlau.me/typography.html)
 and in each component's `tokens` in `dist/components.json`.
 
@@ -383,7 +416,7 @@ Chinese Language Kits draw CJK at the Roman geometry. Override the stack with
 
 [![npm](https://img.shields.io/npm/v/clio.css)](https://www.npmjs.com/package/clio.css)
 [![licence](https://img.shields.io/npm/l/clio.css)](LICENSE)
-[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-39.5%20kB%20gzip-blue)](#install--bundles)
+[![clio.min.css gzip](https://img.shields.io/badge/clio.min.css-42.9%20kB%20gzip-blue)](#install--bundles)
 [![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
 
 <img src="assets/eras@2x.png" width="760" alt="The same window and alert drawn by clio.css in System 6, System 7, Drawing Board, Platinum and NeXTSTEP">
@@ -418,20 +451,20 @@ the real screen shows; if you recolour them, set `--clio-font-window-title` or
 ## Fidelity
 
 `npm run fidelity` renders specimens in Chromium at 1x and compares them pixel by pixel
-with captures of each era. From [FIDELITY.md](FIDELITY.md) (run of 2026-12-03):
+with captures of each era. From [FIDELITY.md](FIDELITY.md) (run of 2026-12-22):
 
 | Era | Reference | Specimens at 100.0% same |
 | --- | --- | ---: |
-| System 6 | System 6.0.8 in Infinite Mac (1-bit) | 25 of 25 |
-| System 7 | System 7.5.3 in Infinite Mac | 28 of 28 |
-| Drawing Board | Mac OS 8.5 + 8.5b6 theme in Infinite Mac | 54 of 56 |
-| Platinum | Mac OS 9.0 in Infinite Mac | 59 of 59 |
+| System 6 | System 6.0.8 in Infinite Mac (1-bit) | 26 of 26 |
+| System 7 | System 7.5.3 in Infinite Mac | 30 of 30 |
+| Drawing Board | Mac OS 8.5 + 8.5b6 theme in Infinite Mac | 59 of 61 |
+| Platinum | Mac OS 9.0 in Infinite Mac | 61 of 61 |
 | Platinum | GUIdebook Mac OS 9.0 captures | 7 of 7 |
-| NeXTSTEP | NeXTStep 3.0 in Infinite Mac | 40 of 40 |
+| NeXTSTEP | NeXTStep 3.0 in Infinite Mac | 41 of 41 |
 
 The two Drawing Board specimens below 100% are the open pop-up menu (97.3%), whose text is
 antialiased over the paper. NeXTSTEP is measured on 3.0 because Infinite Mac runs no 3.3. The
-same file has the WebKit, Firefox, 2x and 3x results (220 specimens compared). Its five
+same file has the WebKit, Firefox, 2x and 3x results (231 specimens compared). Its five
 `nx-ais6-*` rows compare with AI System 6's own drawn tiles, a check of agreement rather than
 fidelity, and are left out above. The three CJK specimens were not compared in that run: their
 frames were not on the machine that ran it.
@@ -441,7 +474,7 @@ frames were not on the machine that ran it.
 The captures are Apple's pixels, so they are not in this repository. What is committed instead is
 [`test/fidelity-digests.json`](test/fidelity-digests.json): for each specimen, the SHA-256 of
 its reference crop (thresholded to 1-bit where the comparison is, masked pixels left out).
-214 of 223 specimens are publicly checkable:
+225 of 234 specimens are publicly checkable:
 
 ```bash
 git clone https://github.com/surfine/clio.css && cd clio.css
@@ -465,7 +498,9 @@ Mac pixel becomes a solid block; at fractional ratios the browser's smoothing st
 What the era never had is adapted, not imitated, and labelled **adapted** in EVIDENCE.md:
 keyboard focus rings, larger controls on `pointer: coarse` (title-bar boxes get a 45px hit
 area while their art stays 11px), solid grey instead of a dithered disabled state, and
-system controls in forced-colours mode. The chasing arrows, menu blinks, zoom rectangles
+system controls in forced-colours mode, a frame round invalid fields, upright sliders outside
+NeXTSTEP, mirrored right-to-left menus, and printed pages that keep the state of each control.
+The chasing arrows, menu blinks, zoom rectangles
 and caret blink honour `prefers-reduced-motion`.
 
 ## Versions and support

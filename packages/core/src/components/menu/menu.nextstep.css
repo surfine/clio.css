@@ -14,7 +14,7 @@
   border-bottom: 0;
 }
 
-[data-era="nextstep"] :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]):is([aria-label], .torn-off)::before {
+[data-era="nextstep"] :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu:where(:not(.bevel)), [role="menu"]):is([aria-label], .torn-off)::before {
   content: attr(aria-label);
   display: block;
   flex: none;
@@ -57,13 +57,19 @@
 [data-era="nextstep"] :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) > li > :is(button, a)[aria-haspopup="true"] {
   background: var(--clio-art-nx-submenu) right 5px center / 7px 7px no-repeat;
 }
+
+/* so the other eras' arrow, placed from the item, is not drawn as well */
+[data-era="nextstep"] :is(.menu, [role="menu"]) > li::after,
+[data-era="nextstep"] :is(.menu, [role="menu"]) > li > [aria-haspopup="true"]::after {
+  content: none;
+}
 /* clio:segment */
 
 
 /* A submenu opens right against its menu, level with that menu's top (whichever
    cell opened it): the cells do not position it, the menu does. */
 [data-era="nextstep"] :is(.menu-bar, [role="menubar"], [role="menu-bar"]),
-[data-era="nextstep"] :is(.menu, [role="menu"]):not(li > *) {
+[data-era="nextstep"] :is(.menu:where(:not(.bevel)), [role="menu"]):not(li > *) {
   position: relative;
 }
 
@@ -73,11 +79,11 @@
 
 [data-era="nextstep"] :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) li > :is(.menu, ul[role="menu"]) {
   top: 0;
-  left: 100%;
-  margin-left: 1px;
+  inset-inline-start: 100%;
+  margin-inline-start: 1px;
 }
 
-[data-era="nextstep"] :is(.menu, ul[role="menu"]) {
+[data-era="nextstep"] :is(.menu:where(:not(.bevel)), ul[role="menu"]) {
   min-width: 93px;
   border-left: 1px solid #555555;
   border-right: 1px solid #000000;
@@ -135,6 +141,26 @@
   content: none;
 }
 
+/* The pop-up list, too: the browser's check mark covered the item's first letter. */
+[data-era="nextstep"] select option::checkmark {
+  display: none;
+}
+
+/* The pop-up list clio.js draws holds text, not buttons: the cell itself takes the padding. */
+[data-era="nextstep"] .clio-popup-menu > li {
+  padding: var(--clio-menu-item-padding);
+  line-height: calc(var(--clio-menu-item-height) - 1px);
+}
+
+/* Scroll arrow rows are cells too. */
+[data-era="nextstep"] :is(.menu, [role="menu"]) > li.scroll-down {
+  background: #aaaaaa var(--clio-art-menu-scroll-down) var(--clio-menu-scroll-left) 50% / auto no-repeat;
+}
+
+[data-era="nextstep"] :is(.menu, [role="menu"]) > li.scroll-up {
+  background: #aaaaaa var(--clio-art-menu-scroll-up) var(--clio-menu-scroll-left) 50% / auto no-repeat;
+}
+
 [data-era="nextstep"] :is(.menu, [role="menu"]) > li:is(.disabled, [aria-disabled="true"]),
 [data-era="nextstep"] :is(.menu, [role="menu"]) > li > :is(a, button):is(:disabled, [aria-disabled="true"]) {
   color: var(--clio-disabled);
@@ -143,14 +169,14 @@
 }
 
 [data-era="nextstep"] :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) :is(kbd, .shortcut) {
-  margin-left: auto;
-  padding-left: 12px;
+  margin-inline-start: auto;
+  padding-inline-start: 12px;
   font: inherit;
 }
 /* clio:segment */
 
 
-[data-era="nextstep"] :is(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):is(:disabled, .disabled, .is-disabled) {
+[data-era="nextstep"] :is(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):not(:where([role="tab"], .tabs > *, [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .disclosure, .help-button, .little-arrows > *)):is(:disabled, .disabled, .is-disabled, [aria-disabled="true"]:where(:not(.icon, .title-bar > *, .rounded-title > *, .control-strip *, .placard))) {
   background: var(--clio-button-bg);
   color: var(--clio-button-disabled-fg);
   -webkit-text-fill-color: var(--clio-button-disabled-fg);
@@ -160,7 +186,7 @@
 
 
 @media (forced-colors: active) {
-  [data-era="nextstep"] :is(.menu-bar, [role="menubar"], .menu, [role="menu"])::before {
+  [data-era="nextstep"] :is(.menu-bar, [role="menubar"], .menu:where(:not(.bevel)), [role="menu"])::before {
     forced-color-adjust: none;
   }
 }

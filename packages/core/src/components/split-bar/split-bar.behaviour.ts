@@ -1,11 +1,11 @@
-import { optedOut } from "../../runtime/shared.ts";
+import { layerFor, make, optedOut, place } from "../../runtime/shared.ts";
 
 /* ---- Split bar drag ----------------------------------------------------- */
 // While a split bar is dragged, the split line's place is shown as a 3-row grey
 // band across the split view (Inside Macintosh: Windows; HIG 1992, "Splitting a
 // Window"). The application's own splitter still owns the actual split.
 
-let band: HTMLDivElement | null = null;
+let band: HTMLDivElement | null = null, pointer = 0, left = 0;
 const start = (e: PointerEvent) => {
   if (e.button !== 0 || !(e.target instanceof Element)) return;
   const bar = e.target.closest(".split-bar");
@@ -13,18 +13,21 @@ const start = (e: PointerEvent) => {
   const view = bar.closest(".split-view") || bar.parentElement;
   if (!view) return;
   const r = view.getBoundingClientRect();
-  band = document.createElement("div");
-  band.className = "clio-split-outline";
+  end();
+  pointer = e.pointerId;
+  band = make("clio-split-outline", layerFor(bar));
   band.setAttribute("aria-hidden", "true");
-  Object.assign(band.style, { left: `${Math.round(r.left)}px`, width: `${Math.round(r.width)}px`, top: `${Math.round(e.clientY - 1)}px` });
-  document.body.appendChild(band);
+  band.style.width = `${Math.round(r.width / place(band, r.left, e.clientY - 1))}px`;
+  left = r.left;
   e.preventDefault();
 };
-const move = (e: PointerEvent) => { if (band) band.style.top = `${Math.round(e.clientY - 1)}px`; };
-const end = () => { if (band) { band.remove(); band = null; } };
+const move = (e: PointerEvent) => { if (band && e.pointerId === pointer) place(band, left, e.clientY - 1); };
+const end = () => { band?.remove(); band = null; };
+const up = (e: PointerEvent) => { if (e.pointerId === pointer) end(); };
 
 export function install(): void {
   document.addEventListener("pointerdown", start, true);
   window.addEventListener("pointermove", move, true);
-  window.addEventListener("pointerup", end, true);
+  window.addEventListener("pointerup", up, true);
+  window.addEventListener("pointercancel", up, true);
 }

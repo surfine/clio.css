@@ -6,7 +6,26 @@
   background: var(--clio-button-bg);
 }
 
-[data-era="drawingboard"] .bevel:is(:active:where(:not([data-clio-off])), .active, [aria-pressed="true"]):not(:disabled) {
+[data-era="drawingboard"] .bevel:is(:active:where(:not([data-clio-off])), .active, [aria-pressed="true"]):not(:disabled, [aria-disabled="true"]) {
   border-image-source: url("art/drawingboard/pens/button-held-corners.png");
   background: var(--clio-button-active-bg);
+}
+
+/* Navigation Services' bevel buttons (frame nav) have none of a push button's pencil
+   overruns; a menu's arrow stands 4px from the right and 4px up, over the hatch, and
+   is #777 on a dimmed button. */
+[data-era="drawingboard"] .bevel.bevel.bevel::after {
+  content: none;
+}
+
+[data-era="drawingboard"] .bevel.bevel.bevel:is(.menu, [aria-haspopup])::after {
+  content: "";
+  inset: auto 3px 3px auto;
+  width: 5px;
+  height: 3px;
+  background: var(--clio-art-bevel-menu-arrow);
+}
+
+[data-era="drawingboard"] .bevel.bevel.bevel:is(.menu, [aria-haspopup]):is(:disabled, .disabled)::after {
+  background: var(--clio-art-bevel-menu-arrow-dimmed);
 }

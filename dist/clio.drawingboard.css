@@ -588,6 +588,7 @@
   --clio-field-shadow: none;
   /* Edit text: 1px frame, text inset 3px (Control Panel RAM cache field). */
   --clio-field-padding: 3px;
+  --clio-invalid: var(--clio-ink);   /* [A] an aria-invalid field; the eras in colour have a red */
   --clio-field-focus-shadow: none;
   --clio-field-focus-outline: var(--clio-focus-outline);
 
@@ -759,11 +760,15 @@
   --clio-list-view-bg: var(--clio-paper);
   --clio-list-view-row: 16px;
   --clio-list-view-header-height: 20px;
-  --clio-list-view-header-padding: 0 4px 3px;
-  --clio-list-view-header-bg: linear-gradient(var(--clio-ink), var(--clio-ink)) 0 calc(100% - 2px) / 100% 1px no-repeat, linear-gradient(var(--clio-ink), var(--clio-ink)) 0 100% / 100% 1px no-repeat;
+  --clio-list-view-header-padding: 2px 4px 1px;
+  --clio-list-view-header-bg: linear-gradient(var(--clio-ink), var(--clio-ink)) 0 calc(100% - 2px) / 100% 1px no-repeat, linear-gradient(var(--clio-ink), var(--clio-ink)) 0 100% / 100% 1px no-repeat, var(--clio-list-view-bg);
   --clio-list-view-sorted-header-bg: var(--clio-list-view-header-bg);
   --clio-list-view-sorted-decoration: underline;
   --clio-list-view-sorted-bg: transparent;
+  --clio-list-view-selection-bg: var(--clio-selection-bg);
+  --clio-list-view-selection-fg: var(--clio-selection-fg);
+  /* An outline's level: 0 for a flat list; set 1, 2... on a row (list view) */
+  --clio-level: 0;
   --clio-list-view-sort-width: 0;
 
   /* Slider: System 6 had none; it takes Platinum's (Mouse control panel,
@@ -777,6 +782,9 @@
   --clio-slider-thumb-height: 16px;
   --clio-art-slider-track: url("art/platinum/slider-track.png");
   --clio-art-slider-thumb: url("art/platinum/slider-thumb.png");
+  --clio-art-slider-track-vertical: url("art/platinum/slider-track-vertical.png");
+  --clio-art-slider-thumb-vertical: url("art/platinum/slider-thumb-vertical.png");
+  --clio-slider-disabled-filter: none;   /* System 6 and 7 dim it through the 50% gray, as a pop-up menu */
   --clio-slider-tick-gap: 0px;
   --clio-slider-tick-count: 5;
   --clio-slider-tick-offset: 9px;
@@ -946,6 +954,34 @@
 :where(.window, .modal-dialog, .alert-box, .standard-dialog, .clio) ::selection {
   background: var(--clio-selection-bg);
   color: var(--clio-selection-fg);
+}
+
+/* Closed and hidden things stay hidden: these parts set display themselves, and any
+   author display beats the browser's own rules for these three. What is not a part keeps
+   its page's rules; a bare control is hidden without !important, so they win there too. */
+:where(button, .btn, .btn-default, .standard-button, .disclosure, input, select, textarea, label, summary)[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+
+:where([hidden]:not([hidden="until-found"])):where(
+  .window, .title-bar, .inactive-title-bar, .title-bar > :is(button, .shade, .shade-box, .collapse), .details-bar, .status-bar, .miniwindow, .rounded-window, .rounded-title,
+  .menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"],
+  :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) > :is(li, hr, [role="menu-item"]),
+  :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) > li > :is(a, button, span),
+  .alert-box, .alert-icon, .dialog-buttons, .alert-buttons, [role="tablist"], .tabs, [role="tablist"] > *, .tabs > *,
+  .icon, .bevel, .placard, .image-well, .combo-box, .little-arrows, .chasing-arrows, .color-well, .list-view .name,
+  .field-row, .field-row-stacked, .form, label:has(> :is(input[type="checkbox"], input[type="radio"])),
+  .split-view, .browser, .shelf, .dock, .dock > *,
+  .control-strip, .control-strip-modules, .control-strip-module-track, .control-strip-module,
+  .nav-dialog, .nav-dialog > .window-pane, .nav-location, .nav-shortcuts, .nav-name, .nav-options,
+  .standard-file, .sf-browse, .sf-side, .sf-disk, .sf-option, .sf-new-folder
+),
+:where(dialog:not([open])):where(.window, .modal-dialog, .alert-box, .standard-dialog, .modal, .rounded-window) {
+  display: none !important;
+}
+
+:where([popover]:not(:popover-open, dialog[open])):where(.menu, [role="menu"], .window, .modal-dialog, .alert-box, .standard-dialog, .rounded-window, .balloon) {
+  display: none !important;
 }
 
 /* A row of controls with their label (system.css name kept). */
@@ -1205,6 +1241,13 @@
   white-space: nowrap;
 }
 
+:where(.details-bar) > :where(span) {
+  min-width: 0;
+  overflow: clip;
+  overflow-clip-margin: 1px;   /* the first letter's ink can start before its box */
+  text-overflow: ellipsis;
+}
+
 /* A separator line between groups in a window or dialog (Mac OS 8 HIG:
    "Separator Lines"): <hr class="separator"> or <div class="separator">. */
 :where(.separator) {
@@ -1311,7 +1354,7 @@
 
 /* ---- Menu panel ----------------------------------------------------------
    System 6: paper, a 1px ink frame and a 1px ink drop shadow. */
-:where(.menu, ul[role="menu"]) {
+:where(.menu:not(.bevel), ul[role="menu"]) {   /* .bevel.menu is a button */
   z-index: 10;
   touch-action: none;
   -webkit-touch-callout: none;
@@ -1334,13 +1377,13 @@
 :where(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) li > :is(.menu, ul[role="menu"]) {
   position: absolute;
   top: calc(100% + 1px);
-  left: 0;
+  inset-inline-start: 0;
   display: none;
 }
 
 :where(.menu, [role="menu"]) li > :is(.menu, ul[role="menu"]) {
   top: -1px;
-  left: 100%;
+  inset-inline-start: 100%;
 }
 
 :where(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) li:is(.open, :focus-within) > :is(.menu, ul[role="menu"]),
@@ -1386,14 +1429,14 @@
   box-shadow: none;
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   appearance: none;
   -webkit-appearance: none;
   cursor: var(--clio-cursor-arrow);
 }
 
-:where(.menu, [role="menu"]) > li:not(.disabled, [aria-disabled="true"], .separator, [role="separator"], :has(> :is(:disabled, [aria-disabled="true"]))):is(:hover, :focus-within, .active):where(:not([data-clio-blink])),
+:where(.menu, [role="menu"]) > li:not(.disabled, [aria-disabled="true"], .separator, [role="separator"], .scroll-up, .scroll-down, :has(> :is(:disabled, [aria-disabled="true"]))):is(:hover, :focus-within, .active):where(:not([data-clio-blink])),
 :where(.menu, [role="menu"]) > li > :is(a, button):not([aria-disabled="true"], :disabled):is(:hover, :focus-visible, .active):where(:not([data-clio-blink])) {
   background: var(--clio-menu-item-active-bg);
   box-shadow: var(--clio-menu-item-active-shadow);
@@ -1412,10 +1455,10 @@
   -webkit-text-fill-color: var(--clio-disabled-fill);
 }
 
-/* Keyboard shortcut column, right-aligned. */
+/* Keyboard shortcut column, at the line's end. */
 :where(.menu, [role="menu"]) :is(kbd, .shortcut) {
-  margin-left: auto;
-  padding-left: 24px;
+  margin-inline-start: auto;
+  padding-inline-start: 24px;
   font: inherit;
 }
 
@@ -1425,7 +1468,7 @@
   content: "";
   position: absolute;
   top: 50%;
-  left: 3px;
+  inset-inline-start: 3px;
   width: 9px;
   height: 8px;
   margin-top: -4px;
@@ -1443,11 +1486,15 @@
   content: "";
   position: absolute;
   top: 50%;
-  right: 4px;
+  inset-inline-end: 4px;
   width: 6px;
   height: 11px;
   margin-top: -5.5px;
   background: var(--clio-art-s6-submenu) 0 0 / 6px 11px no-repeat;
+}
+
+:where(.menu, [role="menu"]) :where(li, [aria-haspopup="true"]):dir(rtl)::after {
+  scale: -1 1;   /* it points the way the submenu opens */
 }
 
 :where(.menu, [role="menu"]) > li:has(> :is(.menu, ul[role="menu"])):is(:hover, :focus-within, .active):where(:not([data-clio-blink]))::after {
@@ -1486,13 +1533,22 @@
 }
 
 :where(.menu-bar, [role="menubar"]) > :where(li.menu-extras) {
-  margin-left: auto;
+  margin-inline-start: auto;
+}
+
+/* Their menus hang from the title's far edge and open inwards, so they stay on screen. */
+:where(.menu-bar, [role="menubar"]) > li:where(.menu-extras) > :is(.menu, ul[role="menu"]) {
+  inset-inline: auto 0;
+}
+
+:where(li.menu-extras) li > :is(.menu, ul[role="menu"]) {
+  inset-inline: auto 100%;
 }
 
 :where(.menu-bar, [role="menubar"], .menu, [role="menu"]) :where(img) {
   width: 16px;
   height: 16px;
-  margin-right: 4px;
+  margin-inline-end: 4px;
   vertical-align: -3px;
   image-rendering: pixelated;
 }
@@ -1503,7 +1559,8 @@
    Enter (:active) or from the .active class; disabled keeps full geometry. */
 
 /* ---- Push buttons -------------------------------------------------------- */
-:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]) {
+:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]),
+:where(input[type="file"])::file-selector-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1535,11 +1592,23 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled, .disabled):is(:active:where(:not([data-clio-off])), .active) {
+:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled, .disabled, [aria-disabled="true"], :where(.disclosure)):is(:active:where(:not([data-clio-off])), .active),
+:where(input[type="file"]:not(:disabled))::file-selector-button:active {
   background: var(--clio-button-active-bg);
   box-shadow: var(--clio-button-active-shadow);
   border-image-source: var(--clio-button-frame-held);
   color: var(--clio-button-active-fg);
+}
+
+/* A file input: its button is the era's push button, the file name in the chrome font. */
+:where(input[type="file"]) {
+  color: var(--clio-ink);
+  font-family: var(--clio-font-chrome);
+  font-size: var(--clio-font-size);
+}
+
+:where(input[type="file"])::file-selector-button {
+  margin-inline-end: 8px;
 }
 
 /* Default button: the ring that says Return will press it. Drawn as its own
@@ -1560,7 +1629,9 @@
   pointer-events: none;
 }
 
-:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):is(:disabled, .disabled) {
+/* Not the buttons that are no push buttons: tabs, menu items and the small art buttons dim their own way. */
+:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):not(:where([role="tab"], .tabs > *, [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .disclosure, .help-button, .little-arrows > *)):is(:disabled, .disabled, [aria-disabled="true"]:where(:not(.icon, .title-bar > *, .rounded-title > *, .control-strip *, .placard))),
+:where(input[type="file"]:disabled)::file-selector-button {
   border: var(--clio-button-disabled-border);
   color: var(--clio-button-disabled-fg);
   /* System 6: the label through the 50% pattern, the frame left solid. */
@@ -1681,7 +1752,7 @@
 /* ---- Text fields ---------------------------------------------------------- */
 :where(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="password"],
   input[type="number"], input[type="url"], input[type="tel"], input[type="date"], input[type="time"],
-  input[type="datetime-local"], input[type="month"], input[type="week"], textarea) {
+  input[type="datetime-local"], input[type="month"], input[type="week"], input[type="color"], textarea) {
   box-sizing: border-box;
   min-height: var(--clio-field-height);
   margin: 0;
@@ -1697,6 +1768,41 @@
   line-height: 14px;
   appearance: none;
   -webkit-appearance: none;
+}
+
+/* .little-arrows is the era's stepper; the arrow keys step the value all the same. */
+:where(input[type="number"]) {
+  appearance: textfield;
+}
+
+:where(input[type="number"])::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+/* Chrome's own parts stand taller than the 14px line. */
+:where(input)::-webkit-datetime-edit-fields-wrapper,
+:where(input)::-webkit-calendar-picker-indicator {
+  padding-block: 0;
+}
+
+/* A colour input: the swatch alone, sunk in the era's field frame. */
+:where(input[type="color"]) {
+  width: 44px;
+  height: var(--clio-field-height);
+}
+
+:where(input[type="color"])::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+:where(input[type="color"])::-webkit-color-swatch {
+  border: 0;
+  border-radius: 0;
+}
+
+:where(input[type="color"])::-moz-color-swatch {
+  border: 0;
+  border-radius: 0;
 }
 
 :where(textarea) {
@@ -1744,7 +1850,7 @@
   -webkit-font-smoothing: var(--clio-font-smoothing);
   -moz-osx-font-smoothing: grayscale;   /* Firefox on macOS otherwise thickens the pixel squares with a grey fringe */
   line-height: 16px;
-  white-space: nowrap;   /* one line, cut short with an ellipsis, as the Mac truncated a pop-up's title */
+  white-space: nowrap;   /* one line, cut short before the arrow: with an ellipsis, as the Mac truncated a pop-up's title, unless the browser draws base-select */
   overflow: hidden;
   text-overflow: ellipsis;
   appearance: none;
@@ -1781,14 +1887,32 @@
     /* keep the closed button laid out as before (the base-select default is a
        centred inline-flex box, a pixel off the measured text) */
     :where(select:not([multiple], [size]:not([size="1"]))) {
+      position: relative;
       display: inline-block;
       align-items: normal;
       gap: normal;
       text-align: start;
     }
 
+    /* The era's arrow is the button's own art, and base-select takes no ellipsis: a long
+       title would run across it. This lays the button's background over the title again,
+       in the padding only, so the title is cut there and nothing moves. */
     :where(select)::picker-icon {
-      display: none;   /* the era's arrow is the button's own art */
+      content: "";
+      position: absolute;
+      inset: -1px;   /* the frame's width: the art is placed from the same edges */
+      box-sizing: border-box;
+      padding: inherit;
+      border: inherit;
+      background: inherit;
+      mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;
+    }
+
+    /* Chrome prints it without the mask, over the whole title. */
+    @media print {
+      :where(select)::picker-icon {
+        content: none;
+      }
     }
 
     :where(select)::picker(select) {
@@ -1820,6 +1944,10 @@
       outline: none;
     }
 
+    :where(select) option[hidden] {
+      display: none;
+    }
+
     :where(select) option:is(:hover, :focus-visible):not(:disabled) {
       background: var(--clio-menu-item-active-bg);
       box-shadow: var(--clio-menu-item-active-shadow);
@@ -1834,7 +1962,7 @@
       content: "";
       position: absolute;
       top: 50%;
-      left: 3px;
+      inset-inline-start: 3px;
       width: 9px;
       height: 8px;
       margin-top: -4px;
@@ -1856,16 +1984,25 @@
   background: var(--clio-list-bg);
   box-shadow: var(--clio-list-shadow);
   font-family: var(--clio-font-text);
+  font-weight: 400;
 }
 
 :where(select[multiple], select[size]:not([size="1"])) option {
   min-height: var(--clio-list-row);
   padding: 0 4px;
+  font-weight: inherit;
 }
 
 :where(select[multiple], select[size]:not([size="1"])) option:checked {
   background: var(--clio-selection-bg) linear-gradient(var(--clio-selection-bg), var(--clio-selection-bg));
   color: var(--clio-selection-fg);
+}
+
+/* An invalid field or pop-up: a 2px frame, its own pixel and one more outside it. */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select):where([aria-invalid]):not([aria-invalid="false"]) {
+  border-color: var(--clio-invalid);
+  border-image: none;
+  box-shadow: 0 0 0 1px var(--clio-invalid);
 }
 
 /* Combo box (Appearance Manager): an editable field with an attached 20px arrow button.
@@ -1896,7 +2033,7 @@
   position: absolute;
   z-index: 1;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
   width: 20px;
   background-image: var(--clio-combo-arrow, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h11v1H0zM1 1h9v1H1zM2 2h7v1H2zM3 3h5v1H3zM4 4h3v1H4zM5 5h1v1H5z'/%3E%3C/svg%3E"));
@@ -1908,6 +2045,10 @@
 
 :where(.combo-box):has(> button:is(:active:where(:not([data-clio-off])), .active))::after {
   filter: var(--clio-combo-arrow-held, invert(1));
+}
+
+:where(.combo-box):has(> button:disabled)::after {
+  mask: var(--clio-popup-disabled-mask);
 }
 
 /* ---- List boxes ------------------------------------------------------------ */
@@ -1941,6 +2082,13 @@
   outline: var(--clio-focus-outline);
   outline-offset: -2px;
 }
+
+:where(.listbox, [role="listbox"]) :where(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 
 /* ---- Group boxes (fieldset) ---------------------------------------------- */
 :where(fieldset) {
@@ -1991,6 +2139,7 @@
    boxed label that joins its panel). Platinum draws the real Mac OS 9 tab. */
 :where([role="tablist"], .tabs) {
   display: flex;
+  flex-wrap: wrap;   /* a second row rather than labels over each other */
   align-items: flex-end;
   gap: 0;
   margin: 0;
@@ -2025,6 +2174,16 @@
   color: var(--clio-ink);
 }
 
+:where([role="tablist"], .tabs) > :is([role="tab"], li, button):is(:disabled, .disabled, [aria-disabled="true"]) {
+  background-image: var(--clio-disabled-dither), none;   /* the second layer lets the tab's colour fill its box */
+  background-size: 2px 2px;
+  background-attachment: fixed;
+  -webkit-background-clip: text, border-box;
+  background-clip: text, border-box;
+  color: var(--clio-disabled);
+  -webkit-text-fill-color: var(--clio-disabled-fill);
+}
+
 :where([role="tabpanel"], .tab-panel) {
   padding: 10px;
   border: var(--clio-tab-panel-border);
@@ -2051,6 +2210,8 @@
   font-family: var(--clio-font-small);
   font-size: var(--clio-font-size-small);
   text-align: center;
+  white-space: normal;   /* a <button> would keep a long name on one line */
+  overflow-wrap: anywhere;
   cursor: var(--clio-cursor-arrow);
 }
 
@@ -2131,6 +2292,13 @@
   background-image: var(--clio-art-disclosure-open);
 }
 
+/* An outline: --clio-level: 1 on the outer <details> moves each one inside it in
+   by the Finder's 24px. Without it they are not moved. */
+:where(details details) {
+  margin-inline-start: calc(var(--clio-level) * 24px);
+}
+
+
 /* ---- List view --------------------------------------------------------------
    The Finder's list view: column headers, the sorted column marked, rows of
    name and details. Markup: <table class="list-view"> with <th aria-sort> on
@@ -2164,7 +2332,7 @@
 :where(.list-view) :where(th[aria-sort]:not([aria-sort="none"])) {
   background: var(--clio-list-view-sorted-header-bg);
   text-decoration: var(--clio-list-view-sorted-decoration);
-  text-underline-offset: 2px;
+  text-underline-offset: 1px;
 }
 
 :where(.list-view) :where(td) {
@@ -2183,6 +2351,55 @@
   padding: 0;
 }
 
+/* In a scroller the headers stay in view and the rows pass under them. */
+:where(.clio-scroll, .window-pane, .nav-files) :where(.list-view > thead) :where(th) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* A selected row lights its name alone (Finder, Navigation Services):
+   <tr aria-selected="true"> with the name in <span class="name">. */
+:where(.list-view) :where(.name) {
+  display: inline-block;
+  line-height: 13px;
+}
+
+:where(.list-view) :where(tr:is([aria-selected="true"], .selected)) :where(.name) {
+  background: var(--clio-list-view-selection-bg);
+  box-shadow: -2px 0 var(--clio-list-view-selection-bg), 2px 0 var(--clio-list-view-selection-bg);
+  color: var(--clio-list-view-selection-fg);
+}
+
+:where(.list-view) :where(tr:is([aria-selected="true"], .selected)) :where(.name a, td.sorted:not(:has(.name)) a) {
+  color: inherit;
+}
+
+:where(.list-view) :where(tr:is([aria-selected="true"], .selected)) :where(img, svg) {
+  filter: var(--clio-icon-selected-filter, invert(1));
+}
+
+/* With no .name the sorted cell is lit; its triangle keeps the list's colour behind it. */
+:where(.list-view) :where(tr:is([aria-selected="true"], .selected):not(:has(.name)) > td.sorted) {
+  background: var(--clio-list-view-selection-bg);
+  color: var(--clio-list-view-selection-fg);
+}
+
+:where(.list-view) :where(tr:is([aria-selected="true"], .selected):not(:has(.name)) .disclosure) {
+  background-color: var(--clio-list-view-bg);
+}
+
+/* An outline: --clio-level: 1, 2... on a row moves its icon and name in by 24px a
+   level; the triangles stay in one column. */
+:where(.list-view) :where(td:first-child) {
+  padding-inline-start: calc(4px + var(--clio-level) * 24px);
+}
+
+:where(.list-view) :where(td:first-child > .disclosure) {
+  margin-inline: calc(var(--clio-level) * -24px) calc(var(--clio-level) * 24px);
+}
+
+
 /* ---- Slider ------------------------------------------------------------------
    <input type="range">, the Appearance slider (Mac OS 8 HIG: "Sliders and Tick
    Marks"). Add class "ticks" and --clio-slider-tick-count for tick marks under
@@ -2190,11 +2407,12 @@
    control panels drew their own (see the System 7 layer). */
 :where(input[type="range"]) {
   box-sizing: border-box;
-  height: var(--clio-slider-height);
+  block-size: var(--clio-slider-height);
   margin: 0;
   /* Chrome centres the track in the content box: the padding puts it
      --clio-slider-track-top below the thumb's top. */
-  padding: 0 0 calc(var(--clio-slider-height) - var(--clio-slider-track-height) - 2 * var(--clio-slider-track-top));
+  padding: 0;
+  padding-block-end: calc(var(--clio-slider-height) - var(--clio-slider-track-height) - 2 * var(--clio-slider-track-top));
   background: transparent;
   appearance: none;
   -webkit-appearance: none;
@@ -2204,15 +2422,35 @@
 :where(input[type="range"].ticks) {
   /* A whole number of pixels: each engine rounds a fractional period its own way. */
   --clio-slider-tick-spacing: round((100% - var(--clio-slider-tick-run)) / (var(--clio-slider-tick-count) - 1), 1px);
-  height: calc(var(--clio-slider-height) + var(--clio-slider-tick-gap) + 4px);
+  block-size: calc(var(--clio-slider-height) + var(--clio-slider-tick-gap) + 4px);
   background:
     repeating-linear-gradient(to right, var(--clio-slider-tick-light) 0 1px, var(--clio-slider-tick-ink) 1px 2px, var(--clio-slider-tick-shade) 2px 3px, transparent 3px var(--clio-slider-tick-spacing)) var(--clio-slider-tick-offset) 100% / 100% 3px no-repeat,
     repeating-linear-gradient(to right, var(--clio-slider-tick-light) 0 2px, transparent 2px var(--clio-slider-tick-spacing)) var(--clio-slider-tick-offset) calc(100% - 3px) / 100% 1px no-repeat;
 }
 
+/* Upright, the most at the top: the parts are sized along the control, so only the
+   direction, the art and the tick marks turn. The thumb points right, to the marks. */
+:where(input[type="range"].vertical) {
+  --clio-art-slider-track: var(--clio-art-slider-track-vertical);
+  --clio-art-slider-thumb: var(--clio-art-slider-thumb-vertical);
+  writing-mode: vertical-lr;
+  direction: rtl;
+}
+
+:where(input[type="range"].ticks.vertical) {
+  background:
+    repeating-linear-gradient(var(--clio-slider-tick-light) 0 1px, var(--clio-slider-tick-ink) 1px 2px, var(--clio-slider-tick-shade) 2px 3px, transparent 3px var(--clio-slider-tick-spacing)) 100% var(--clio-slider-tick-offset) / 3px 100% no-repeat,
+    repeating-linear-gradient(var(--clio-slider-tick-light) 0 2px, transparent 2px var(--clio-slider-tick-spacing)) calc(100% - 3px) var(--clio-slider-tick-offset) / 1px 100% no-repeat;
+}
+
+:where(input[type="range"]:disabled) {
+  filter: var(--clio-slider-disabled-filter);
+  mask: var(--clio-popup-disabled-mask);
+}
+
 :where(input[type="range"])::-webkit-slider-runnable-track {
   box-sizing: border-box;
-  height: var(--clio-slider-track-height);
+  block-size: var(--clio-slider-track-height);
   border-style: solid;
   border-width: var(--clio-slider-track-slice);
   border-color: transparent;
@@ -2220,10 +2458,10 @@
 }
 
 :where(input[type="range"])::-webkit-slider-thumb {
-  width: var(--clio-slider-thumb-width);
-  height: var(--clio-slider-thumb-height);
+  inline-size: var(--clio-slider-thumb-width);
+  block-size: var(--clio-slider-thumb-height);
   /* the thumb sits in the track's content box, inside the border-image slice */
-  margin-top: calc(-1 * (var(--clio-slider-track-top) + var(--clio-slider-track-slice)));
+  margin-block-start: calc(-1 * (var(--clio-slider-track-top) + var(--clio-slider-track-slice)));
   border: 0;
   background: var(--clio-art-slider-thumb) 0 0 / 100% 100% no-repeat;
   appearance: none;
@@ -2246,7 +2484,7 @@
 
 :where(input[type="range"])::-moz-range-track {
   box-sizing: border-box;
-  height: var(--clio-slider-track-height);
+  block-size: var(--clio-slider-track-height);
   border-style: solid;
   border-width: var(--clio-slider-track-slice);
   border-color: transparent;
@@ -2255,8 +2493,8 @@
 
 :where(input[type="range"])::-moz-range-thumb {
   box-sizing: border-box;
-  width: var(--clio-slider-thumb-width);
-  height: var(--clio-slider-thumb-height);
+  inline-size: var(--clio-slider-thumb-width);
+  block-size: var(--clio-slider-thumb-height);
   border: 0;
   border-radius: 0;
   background: var(--clio-art-slider-thumb) 0 0 / 100% 100% no-repeat;
@@ -2264,6 +2502,11 @@
      above, then on the pixel below); this brings its top to the content box's. */
   translate: 0 round(down, (var(--clio-slider-thumb-height) - var(--clio-slider-track-height) - 2 * var(--clio-slider-track-top)) / 2, 1px);
 }
+
+:where(input[type="range"].vertical)::-moz-range-thumb {
+  translate: round(down, (var(--clio-slider-thumb-height) - var(--clio-slider-track-height) - 2 * var(--clio-slider-track-top)) / 2, 1px) 0;
+}
+
 
 /* ---- Little arrows -----------------------------------------------------------
    The up/down pair beside a number or clock field (Mac OS 8 HIG: "Little
@@ -2338,7 +2581,7 @@
   cursor: var(--clio-cursor-arrow);
 }
 
-:where(.bevel):is(:active:where(:not([data-clio-off])), .active, [aria-pressed="true"]):not(:disabled) {
+:where(.bevel):is(:active:where(:not([data-clio-off])), .active, [aria-pressed="true"]):not(:disabled, [aria-disabled="true"]) {
   border-image-source: var(--clio-art-bevel-held);
 }
 
@@ -2475,6 +2718,22 @@
 
 :where(.window.utility) > :where(.title-bar) > :is(.title, h1, h2, h3) {
   font-size: var(--clio-utility-title-size);
+}
+
+/* A window's icon before its name: <h2 class="title"><img src="…" alt=""> Games</h2>,
+   16px, its foot 4px under the baseline and 4px from the text (Mac OS 9.0, frame
+   collapsed); the row stays as tall as it was. */
+:where(.title-bar > :is(.title, h1, h2, h3)) > :where(img) {
+  width: 16px;
+  height: 16px;
+  margin: -4px 4px -4px 0;
+  vertical-align: baseline;
+  image-rendering: pixelated;
+}
+
+/* the icon is taller than the row: only the title's ends are cut */
+.title-bar.title-bar > :is(.title, h1, h2, h3):has(> img) {
+  overflow: clip visible;
 }
 
 /* ---- Help balloon ------------------------------------------------------------------
@@ -2639,6 +2898,7 @@
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
+  max-width: 100%;
   min-height: 16px;
   margin: 0;
   padding: 0 4px;
@@ -2651,6 +2911,7 @@
   font-size: var(--clio-font-size-small);
   line-height: 12px;
   white-space: nowrap;
+  overflow: hidden;
 }
 
 /* While a split bar is dragged the split line's place shows as a 3-row grey band
@@ -2690,6 +2951,7 @@
   height: var(--clio-split-bar-height, 5px);
   background: var(--clio-split-ink, var(--clio-ink));
   cursor: row-resize;
+  touch-action: none;   /* a finger on it drags the split, not the page */
 }
 
 :where(.split-line) {
@@ -2733,6 +2995,11 @@
   background: var(--clio-dialog-bg);
   box-shadow: var(--clio-plain-dialog-shadow);
   color: var(--clio-ink);
+}
+
+/* Opened with showModal(): centred, as the browser centres its own. */
+:where(dialog:modal):where(.modal-dialog, .alert-box, .standard-dialog, .modal) {
+  margin: auto;
 }
 
 :where(dialog):is(.modal-dialog, .alert-box, .standard-dialog, .modal)::backdrop {
@@ -2850,12 +3117,6 @@
   width: 100%;
 }
 
-:where(.nav-files) > :where(.list-view) > :where(thead) :where(th) {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-}
-
 :where(.nav-name) {
   display: flex;
   flex: none;
@@ -2907,7 +3168,8 @@
 :where(.standard-file) {
   --sf-w: 364px;
   --sf-h: 216px;
-  --sf-pad: 24px 0 8px 19px;
+  --sf-pad: 24px 8px;
+  --sf-pad-x: 19px 0;
   --sf-list-w: 218px;
   --sf-list-h: 146px;
   --sf-row: 16px;
@@ -2950,7 +3212,8 @@
   box-sizing: border-box;
   width: var(--sf-w);
   min-height: var(--sf-h);
-  padding: var(--sf-pad);
+  padding-block: var(--sf-pad);
+  padding-inline: var(--sf-pad-x);
   font-family: var(--clio-font-chrome);
 }
 
@@ -2958,7 +3221,8 @@
 :where(.standard-file:has(> .sf-browse > input[type="text"])) {
   --sf-w: 320px;
   --sf-h: 200px;
-  --sf-pad: 14px 8px 8px 21px;
+  --sf-pad: 14px 8px;
+  --sf-pad-x: 21px 8px;
   --sf-list-w: 183px;
   --sf-list-h: 98px;
   --sf-side-gap: 1px;
@@ -2996,7 +3260,7 @@
 .standard-file > .sf-browse > .listbox > li {
   position: relative;
   min-height: var(--sf-row);
-  padding-left: var(--sf-li-pad);
+  padding-inline-start: var(--sf-li-pad);
   overflow: hidden;
   line-height: var(--sf-row);
   text-overflow: ellipsis;
@@ -3023,7 +3287,7 @@
 :where(.standard-file) > :where(.sf-browse) > :where(.listbox) > :where(li.sf-folder)::before {
   --sf-icon: var(--sf-folder);
   top: 3px;
-  left: 5px;
+  inset-inline-start: 5px;
   width: 12px;
   height: 9px;
 }
@@ -3031,7 +3295,7 @@
 :where(.standard-file) > :where(.sf-browse) > :where(.listbox) > :where(li.sf-document)::before {
   --sf-icon: var(--sf-document);
   top: 2px;
-  left: 6px;
+  inset-inline-start: 6px;
   width: 9px;
   height: 12px;
 }
@@ -3047,7 +3311,7 @@
 /* Save: the prompt, the name field and an option (System 7's Save As Stationery). */
 :where(.standard-file) > :where(.sf-browse) > :where(label) {
   margin-top: var(--sf-prompt-top);
-  padding-left: var(--sf-prompt-x);
+  padding-inline-start: var(--sf-prompt-x);
   line-height: 16px;
   white-space: nowrap;
 }
@@ -3062,7 +3326,7 @@
   display: flex;
   gap: 4px;
   margin-top: var(--sf-option-top);
-  padding-left: 5px;
+  padding-inline-start: 5px;
 }
 
 :where(.standard-file) > :where(.sf-side) {
@@ -3071,7 +3335,7 @@
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  margin-left: var(--sf-side-gap);
+  margin-inline-start: var(--sf-side-gap);
 }
 
 :where(.standard-file) > :where(.sf-side) > :where(.sf-disk) {
@@ -3080,8 +3344,9 @@
   box-sizing: border-box;
   max-width: 100%;
   margin-top: var(--sf-disk-top);
-  /* 1px on the right keeps the last letter's ink, which the tracking pulls past its advance. */
-  padding: 0 1px 0 19px;
+  /* 1px at the end keeps the last letter's ink, which the tracking pulls past its advance. */
+  padding: 0;
+  padding-inline: 19px 1px;
   overflow: hidden;
   letter-spacing: var(--sf-disk-tracking);
   line-height: 16px;
@@ -3092,7 +3357,7 @@
 :where(.standard-file) > :where(.sf-side) > :where(.sf-disk)::before {
   --sf-icon: var(--sf-drive);
   top: 5px;
-  left: 0;
+  inset-inline-start: 0;
   width: 16px;
   height: 6px;
 }
@@ -3103,7 +3368,8 @@
   min-width: 0;
   height: var(--sf-button-h);
   min-height: 0;
-  margin: var(--sf-step) 0 0 var(--sf-button-in);
+  margin: var(--sf-step) 0 0;
+  margin-inline-start: var(--sf-button-in);
 }
 
 .standard-file > .sf-side > .sf-disk + button {
@@ -3113,7 +3379,8 @@
 .standard-file > .sf-side > hr {
   width: var(--sf-rule-w);
   height: 1px;
-  margin: var(--sf-rule-before) 0 var(--sf-rule-after) var(--sf-rule-x);
+  margin: var(--sf-rule-before) 0 var(--sf-rule-after);
+  margin-inline-start: var(--sf-rule-x);
   border: 0;
   background: var(--sf-rule) var(--sf-rule-phase) 0;
 }
@@ -3137,7 +3404,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  padding-left: var(--sf-new-pad);
+  padding-inline-start: var(--sf-new-pad);
 }
 
 :where(.standard-file) > :where(.sf-side) > :where(.sf-new-folder)::after {
@@ -3145,7 +3412,7 @@
   position: static;
   width: 12px;
   height: 9px;
-  margin-left: 10px;
+  margin-inline-start: 10px;
 }
 
 /* Scroll bars, for scroll areas clio.css owns (.window-pane, .listbox,
@@ -3408,6 +3675,7 @@
   padding: 0;
   border: 0;
   float: none;
+  direction: ltr;   /* clio.js places the parts from their left edges */
 }
 
 .clio-sb-anchor > :is(.clio-sb, .clio-sb-corner) {
@@ -3778,6 +4046,8 @@
   --clio-paper: #dddddd;
   --clio-face: #dddddd;
   --clio-disabled: #6f6f6f;
+  --clio-invalid: #cc0000;
+  --clio-slider-disabled-filter: invert(1) brightness(0.47) invert(1);   /* black to #888, white kept */
   --clio-disabled-dither: none;
   --clio-popup-disabled-mask: none;
   --clio-caret-ticks: 48;   /* Mac OS 9.0 General Controls' middle setting: about 795 ms (measured) */
@@ -3810,7 +4080,10 @@
   --clio-list-view-header-padding: 3px 4px 0;
   --clio-list-view-sorted-decoration: none;
   --clio-list-view-sorted-bg: #dddddd;
+  --clio-list-view-selection-bg: #000000;
+  --clio-list-view-selection-fg: #ffffff;
   --clio-list-view-sort-width: 15px;
+  --clio-art-sort-direction: url("art/platinum/sort-direction.png"); /* 8x7 */
   /* Separator (Mouse control panel, Mac OS 9.0): etched, #888 then white one
      row lower and one column further right. */
   --clio-separator-height: 2px;
@@ -3962,8 +4235,9 @@
   --clio-popup-height: 20px;
   --clio-popup-padding: 0 28px 0 7px;
   --clio-popup-weight: 700;
+  --clio-popup-arrow-top: 4px;
   --clio-popup-arrow:
-    var(--clio-art-p-dropdown) right 7px top 4px / 7px 10px no-repeat,
+    var(--clio-art-p-dropdown) right 7px top var(--clio-popup-arrow-top) / 7px 10px no-repeat,
     linear-gradient(#777777, #777777) right 0 top 1px / 1px calc(100% - 1px) no-repeat,
     linear-gradient(#777777, #777777) right 0 bottom 0 / 19px 1px no-repeat,
     linear-gradient(#aaaaaa, #aaaaaa) right 1px top 1px / 1px calc(100% - 2px) no-repeat,
@@ -4288,7 +4562,7 @@
   box-shadow: var(--clio-button-shadow);
 }
 
-:root :is(.default, .btn-default):not(:disabled, .disabled):is(:active:where(:not([data-clio-off])), .active) {
+:root :is(.default, .btn-default):not(:disabled, .disabled, [aria-disabled="true"]):is(:active:where(:not([data-clio-off])), .active) {
   box-shadow: var(--clio-button-active-shadow);
 }
 
@@ -4304,11 +4578,12 @@
   pointer-events: none;
 }
 
-:root :is(.default, .btn-default):is(:disabled, .disabled)::before {
+:root :is(.default, .btn-default):is(:disabled, .disabled, [aria-disabled="true"])::before {
   box-shadow: 0 0 0 1px #888888;
 }
 
-:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):is(:disabled, .disabled) {
+:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :where(.placard[aria-disabled])):is(:disabled, .disabled, [aria-disabled="true"]),
+:root input[type="file"]:disabled::file-selector-button {
   background: transparent;
   box-shadow: none;
   border-image: var(--clio-button-frame-disabled) var(--clio-button-frame-slice) fill / calc(var(--clio-button-frame-slice) * 1px) stretch;
@@ -4361,6 +4636,11 @@
   box-shadow: none;
 }
 
+/* Keyboard focus: the round button takes no field ring (a shadow), so it gets the frame. */
+:root :where(input[type="radio"]):focus-visible {
+  outline: var(--clio-focus-outline);
+}
+
 :root :is(input[type="checkbox"], input[type="radio"]):disabled {
   border-color: #888888;
   opacity: 0.6;
@@ -4373,11 +4653,16 @@
 
 :root :is(.menu, [role="menu"]) > li:is(.checked, [aria-checked="true"])::before,
 :root :is(.menu, [role="menu"]) > li > :is([aria-checked="true"], .checked)::before {
-  left: 8px;   /* the art's first column is the glyph's (it used to start a column early) */
+  inset-inline-start: 8px;   /* the art's first column is the glyph's (it used to start a column early) */
   width: 10px;
   height: 8px;
   margin-top: -4px;
   background: var(--clio-art-p-check) 0 0 / 10px 8px no-repeat;
+}
+
+/* Right to left, the check mark's column is on the right. */
+:root :is(.menu, [role="menu"], select):dir(rtl) {
+  --clio-menu-item-padding: 0 21px 0 10px;
 }
 
 :root :is(.menu, [role="menu"]) > li:is(.checked, [aria-checked="true"]):is(:hover, :focus-within, .active):where(:not([data-clio-blink]))::before,
@@ -4388,7 +4673,7 @@
 /* The same check mark in an open pop-up menu drawn by the browser (base-select). */
 @supports (appearance: base-select) {
   :root select option::checkmark {
-    left: 8px;
+    inset-inline-start: 8px;
     width: 10px;
     background: var(--clio-art-p-check) 0 0 / 10px 8px no-repeat;
   }
@@ -4435,7 +4720,7 @@
   line-height: 18px;
 }
 
-:root :is([role="tablist"], .tabs) > :is([role="tab"], li, button):not(:disabled):active:where(:not([data-clio-off])) {
+:root :is([role="tablist"], .tabs) > :is([role="tab"], li, button):not(:disabled, .disabled, [aria-disabled="true"]):active:where(:not([data-clio-off])) {
   border-image-source: var(--clio-art-p-tab-pressed);
   background: transparent;
   color: #ffffff;
@@ -4447,6 +4732,11 @@
   border-image-source: var(--clio-art-p-tab-selected);
   background: transparent;
   color: #000000;
+}
+
+:root :is([role="tablist"], .tabs) > :is([role="tab"], li, button):is(:disabled, .disabled, [aria-disabled="true"]) {
+  color: var(--clio-disabled);
+  font-palette: --clio-aa-6f6f6f;
 }
 
 :root :is([role="tabpanel"], .tab-panel) {
@@ -4512,10 +4802,10 @@
 /* Disabled pop-up menu: #888 frame, flat face, the #aaa divider and a grey
    arrow (Mac OS 9.0 Appearance, "Position Automatically"). Browsers also fade
    a disabled <select>; Mac OS did not. */
-:root select:disabled {
+:root select:where(:not([multiple], [size]:not([size="1"]))):disabled {
   border-color: #888888;
   background:
-    var(--clio-art-p-dropdown-off) right 7px top 4px / 7px 10px no-repeat,
+    var(--clio-art-p-dropdown-off) right 7px top var(--clio-popup-arrow-top) / 7px 10px no-repeat,
     linear-gradient(#aaaaaa, #aaaaaa) right 20px top 0 / 1px 100% no-repeat,
     #dddddd;
   background-clip: padding-box;
@@ -4523,6 +4813,11 @@
   color: #888888;
   opacity: 1;
   border-image-source: var(--clio-art-frame-p9-popup-disabled);
+}
+
+/* The chosen row of a disabled list box is dimmed with the others. */
+:root select:disabled option:checked {
+  color: #888888;
 }
 
 /* The face stays inside the frame, so the rounded corners show what is behind. */
@@ -4534,6 +4829,10 @@
   --clio-combo-arrow: var(--clio-art-p-dropdown);
   --clio-combo-arrow-size: 7px 10px;
   --clio-combo-arrow-held: none;
+}
+
+:root .combo-box:has(> button:disabled) {
+  --clio-combo-arrow: var(--clio-art-p-dropdown-off);
 }
 
 :root .combo-box > button {
@@ -4575,16 +4874,16 @@
   font-palette: --clio-aa-p9-title-inactive;
 }
 
-:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button) {
+:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button) {
   font-family: var(--clio-font-button);
   font-palette: --clio-aa-p9-button;
 }
 
-:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):not(:disabled, .disabled):is(:active:where(:not([data-clio-off])), .active) {
+:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):not(:disabled, .disabled, [aria-disabled="true"]):is(:active:where(:not([data-clio-off])), .active) {
   font-palette: --clio-aa-p9-button-held;
 }
 
-:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):is(:disabled, .disabled) {
+:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :where(.placard[aria-disabled])):is(:disabled, .disabled, [aria-disabled="true"]) {
   font-palette: --clio-aa-p9-button-disabled;
 }
 
@@ -4635,11 +4934,16 @@
     linear-gradient(#ffffff, #ffffff) 1px 1px / 100% 1px no-repeat,
     linear-gradient(#ffffff, #ffffff) 1px 1px / 1px calc(100% - 3px) no-repeat,
     linear-gradient(#888888, #888888) 2px calc(100% - 1px) / 100% 1px no-repeat,
-    url("art/platinum/sort-direction.png") 4px 6px / 8px 7px no-repeat,
+    var(--clio-art-sort-direction) 4px 6px / 8px 7px no-repeat,
     #cccccc;
 }
 
-:root :is(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="password"], input[type="number"], input[type="tel"], textarea):focus-visible {
+:where(tr:has(> th[aria-sort="descending"]) > .sort-direction) {
+  --clio-art-sort-direction: url("art/platinum/sort-direction-descending.png");
+}
+
+
+:root :is(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="password"], input[type="number"], input[type="tel"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"], input[type="week"], input[type="color"], textarea):focus-visible {
   box-shadow: var(--clio-field-focus-shadow);
 }
 
@@ -4729,8 +5033,7 @@
   right: 0;
 }
 
-:root .window.utility > .title-bar > :is(button, .close, .resize, .zoom, .shade, .collapse)::before,
-:root .window.utility > .title-bar > :is(button, .close, .resize, .zoom, .shade, .collapse)::after {
+:root .window.utility > .title-bar > :is(button, .close, .resize, .zoom, .shade, .collapse)::before {
   content: none;
 }
 
@@ -4747,41 +5050,7 @@
   z-index: 1;
 }
 
-/* ---- Movable modal window (Navigation Services "Open", Mac OS 9.0) --------------
-   A title bar with no close box over a dialog body: no frame band, the black
-   rule under the title bar runs the whole width, and the body has the modal
-   dialog's white light and #999/#555 shade inside the outline, right and below. */
-:root .window.movable-modal {
-  padding: 2px 0 0;
-  background:
-    linear-gradient(#555555, #555555) left 1px bottom 0 / calc(100% - 1px) 1px no-repeat,
-    linear-gradient(#999999, #999999) left 2px bottom 1px / calc(100% - 3px) 1px no-repeat,
-    linear-gradient(#ffffff, #ffffff) 1px 22px / calc(100% - 3px) 1px no-repeat,
-    linear-gradient(#ffffff, #ffffff) 1px 22px / 1px calc(100% - 24px) no-repeat,
-    linear-gradient(#999999, #999999) right 0 top 1px / 1px 20px no-repeat,
-    linear-gradient(#999999, #999999) right 1px top 23px / 1px calc(100% - 24px) no-repeat,
-    linear-gradient(#555555, #555555) 100% 22px / 1px calc(100% - 22px) no-repeat,
-    linear-gradient(#ffffff, #ffffff) 0 0 / 100% 1px no-repeat,
-    linear-gradient(#ffffff, #ffffff) 0 0 / 1px 19px no-repeat,
-    linear-gradient(#cccccc, #cccccc) 0 19px / 1px 1px no-repeat,
-    linear-gradient(#000000, #000000) 0 20px / 1px 1px no-repeat,
-    linear-gradient(#cccccc, #cccccc) 1px 1px / 100% 1px no-repeat,
-    #dddddd;
-}
-
-:root .window.movable-modal > .title-bar {
-  --clio-tb-close: 3px;
-  --clio-tb-shade: 3px;
-  margin: 0 1px 0 1px;
-  border-bottom: 1px solid #000000;
-  box-shadow: none;
-}
-
-/* the frame's light down the title bar's first column, above its #999 row */
-:root .window.movable-modal {
-  --clio-mm-light: linear-gradient(#ffffff, #ffffff) 1px 1px / 1px 19px no-repeat;
-}
-
+/* Movable modal dialog: the frames are in 91-platinum-only.css and 92-drawingboard.css. */
 :root .window.movable-modal > .window-pane {
   border: 0;
   background: transparent;
@@ -4790,7 +5059,7 @@
 /* Safari's COLRv0 edge levels in white and dimmed text (foundation/fonts.css). */
 :root :is(.menu-bar, [role="menubar"], [role="menu-bar"]) > li > :is(button, a, span):is([aria-expanded="true"], .active),
 :root :is(.menu-bar, [role="menubar"], [role="menu-bar"]) > li.open > :is(button, a, span),
-:root :is(.menu, [role="menu"]) > li:not(.disabled, [aria-disabled="true"], .separator, [role="separator"], :has(> :is(:disabled, [aria-disabled="true"]))):is(:hover, :focus-within, .active):where(:not([data-clio-blink])),
+:root :is(.menu, [role="menu"]) > li:not(.disabled, [aria-disabled="true"], .separator, [role="separator"], .scroll-up, .scroll-down, :has(> :is(:disabled, [aria-disabled="true"]))):is(:hover, :focus-within, .active):where(:not([data-clio-blink])),
 :root :is(.menu, [role="menu"]) > li > :is(a, button):not([aria-disabled="true"], :disabled):is(:hover, :focus-visible, .active):where(:not([data-clio-blink])),
 :root .icon:is(.selected, [aria-selected="true"], [aria-pressed="true"]) > :is(figcaption, span, .icon-label) {
   font-palette: --clio-aa-white;
@@ -4881,7 +5150,8 @@
 :root .standard-file {
   --sf-w: 356px;
   --sf-h: 178px;
-  --sf-pad: 11px 0 8px 17px;
+  --sf-pad: 11px 8px;
+  --sf-pad-x: 17px 0;
   --sf-list-w: 218px;
   --sf-list-h: 128px;
   --sf-row: 18px;
@@ -4987,6 +5257,7 @@
   --clio-slider-track-slice: 0px;
   --clio-slider-thumb-width: 9px;
   --clio-art-slider-thumb: url("art/drawingboard/parts/slider-thumb.png");
+  --clio-art-slider-thumb-vertical: url("art/drawingboard/parts/slider-thumb-vertical.png");
   /* Tick marks (Keyboard, Key Repeat): 2px of the theme's ink, 3px tall, under
      the track at the same spacing as Platinum's (the Keyboard capture: five
      marks 22px apart, the first 9px in). */
@@ -5121,7 +5392,7 @@
   --clio-popup-shadow: none;
   --clio-popup-padding: 0 30px 0 7px;
   --clio-popup-arrow:
-    var(--clio-art-db-popup-arrow) right 5px top 4px / 7px 9px no-repeat,
+    var(--clio-art-db-popup-arrow) right 5px top var(--clio-popup-arrow-top) / 7px 9px no-repeat,
     var(--clio-art-db-popup-corner) right 19px bottom / 24px 24px no-repeat;
 
   /* Check boxes and radio buttons are the theme's own pictures. */
@@ -5188,6 +5459,9 @@
   /* List boxes (Desktop tab pattern list): a 2px olive #9c9c63 line, 1px of
      whatever is behind (the pane's paper) inside it, then white; the chosen
      row #ccf. */
+  --clio-list-view-bg: #e7ded6;
+  --clio-list-view-sorted-bg: #d6c6b5;
+  --clio-list-view-selection-bg: #29394a;
   --clio-list-border: 2px solid #9c9c63;
   --clio-list-shadow: none;
   --clio-list-bg: #ffffff;
@@ -5355,6 +5629,54 @@
     var(--db-bl) left 0 bottom 0 / 64px 32px no-repeat;
 }
 
+/* Movable modal dialog (Navigation Services' "Choose a File", frame nav; the theme's
+   layo 134, every frame pixel equal by tooling/theme-layout.py --check): the modal
+   dialog's right, foot and left pictures, with a title bar's top and top left corner.
+   The outline is the box's edge, the paper starts 1px in and 22px down. */
+:root .window.movable-modal {
+  --db-tl: url("art/drawingboard/movable-tl.png");
+  --db-top: url("art/drawingboard/movable-top.png");
+  --db-tr: url("art/drawingboard/modal-tr.png");
+  --db-right: url("art/drawingboard/modal-right.png");
+  --db-br: url("art/drawingboard/modal-br.png");
+  --db-bottom: url("art/drawingboard/modal-bottom.png");
+  --db-bl: url("art/drawingboard/modal-bl.png");
+  --db-left: url("art/drawingboard/modal-left.png");
+  --clio-titlebar-padding: 3px 0 0;
+  padding: 0 1px 1px;
+  background: url("art/drawingboard/paper.png") calc(1px - var(--clio-db-phase, 0px)) 22px / 128px 128px;
+}
+
+:root .window.movable-modal.inactive {
+  --db-tl: url("art/drawingboard/movable-tl-inactive.png");
+  --db-top: url("art/drawingboard/movable-top-inactive.png");
+  --db-tr: url("art/drawingboard/modal-tr-inactive.png");
+  --db-right: url("art/drawingboard/modal-right-inactive.png");
+  --db-br: url("art/drawingboard/modal-br-inactive.png");
+  --db-bottom: url("art/drawingboard/modal-bottom-inactive.png");
+  --db-bl: url("art/drawingboard/modal-bl-inactive.png");
+  --db-left: url("art/drawingboard/modal-left-inactive.png");
+}
+
+:root .window.movable-modal::before {
+  background:
+    var(--db-top) 20px 0 / 256px 22px repeat-x,
+    var(--db-left) 0 22px / 2px 214px repeat-y,
+    var(--db-right) right 0 top 54px / 8px 150px repeat-y,
+    var(--db-bottom) left 57px bottom 0 / 183px 9px repeat-x;
+  clip-path: polygon(20px 0, calc(100% - 8px) 0, calc(100% - 8px) 54px, 100% 54px,
+    100% calc(100% - 54px), calc(100% - 59px) calc(100% - 54px), calc(100% - 59px) 100%,
+    57px 100%, 57px calc(100% - 22px), 0 calc(100% - 22px), 0 22px, 20px 22px);
+}
+
+:root .window.movable-modal::after {
+  background:
+    var(--db-tl) 5px 5px / 22px 27px no-repeat,
+    var(--db-tr) right 1px top 0 / 11px 64px no-repeat,
+    var(--db-br) right 0 bottom 2px / 63px 62px no-repeat,
+    var(--db-bl) left 0 bottom 0 / 64px 32px no-repeat;
+}
+
 /* Collapsed (Infinite HD's collapse box, Mac OS 8.5 with the theme; frame
    collapsed): the theme draws the frame as for an empty window, the bottom
    corners and the foot's shadow under the title bar, which is drawn last. The
@@ -5505,8 +5827,9 @@
    The shade: 2px of pencil (ppat 130, 131) down the right from 3px below the
    menu's top and along the foot from 4px in. A menu that is not a drop-down
    becomes the shade's containing block. --clio-db-phase shifts the pens
-   along the menu (Mac OS drew the Finder's File menu 64px further along). */
-:root :is(.menu, ul[role="menu"]):not(li > *) {
+   along the menu (Mac OS drew the Finder's File menu 64px further along).
+   A .bevel.menu is a button, not a panel. */
+:root :is(.menu:where(:not(.bevel)), ul[role="menu"]):not(li > *) {
   position: relative;
 }
 
@@ -5514,7 +5837,7 @@
    pens (ppat 129-132), each tiled from the menu's own corner: the left pen
    and the top from the top-left, the right pen from 4px lower, the foot from
    4px in. Rules, not tokens: the pens read this menu's own top line and phase. */
-:root :is(.menu, ul[role="menu"]) {
+:root :is(.menu:where(:not(.bevel)), ul[role="menu"]) {
   background:
     url("art/drawingboard/menu-top.png") 0 calc(var(--clio-menu-border-top-width) - 1px) / 128px 1px repeat-x border-box,
     url("art/drawingboard/menu-left.png") 0 calc(var(--clio-menu-border-top-width) - 1px) / 1px 128px repeat-y border-box,
@@ -5533,7 +5856,7 @@
   --clio-menu-border-top-width: 0px;
 }
 
-:root :is(.menu, ul[role="menu"])::before {
+:root :is(.menu:where(:not(.bevel)), ul[role="menu"])::before {
   content: "";
   position: absolute;
   top: 3px;      /* from the padding box: 4px below the top line */
@@ -5547,7 +5870,7 @@
 }
 
 /* The fixed pencil pixels where the pens meet (File and Edit menus agree). */
-:root :is(.menu, ul[role="menu"])::after {
+:root :is(.menu:where(:not(.bevel)), ul[role="menu"])::after {
   content: "";
   position: absolute;
   top: 1px;      /* from the padding box: 2px below the top line */
@@ -5575,6 +5898,13 @@
 :root .window.inactive > .title-bar,
 :root .inactive-title-bar {
   background: transparent;
+}
+
+/* Forced colours take the frame pictures from under the title: a plate in their colour. */
+@media (forced-colors: active) {
+  :root :is(.title-bar, .inactive-title-bar) {
+    background: var(--clio-window-bg) !important;
+  }
 }
 
 :root .title-bar > :is(.title, h1, h2, h3) {
@@ -5640,7 +5970,7 @@
    column from its top, the right column from 1px higher (both of Date & Time's
    fields agree), and the corner pixels they leave (tooling/db-pens.py). A rule,
    not a token: the rows read the field's own --clio-db-phase. */
-:root :is(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="password"], input[type="number"], input[type="tel"], textarea) {
+:root :is(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="password"], input[type="number"], input[type="tel"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"], input[type="week"], input[type="color"], textarea) {
   border-image: url("art/drawingboard/pens/field-corners.png") 5 / 5px stretch;
   background:
     url("art/drawingboard/pens/field-left.png") left 0 top 2px / 1px 32px repeat-y border-box,
@@ -5649,6 +5979,13 @@
     url("art/drawingboard/pens/field-bottom.png") calc(2px - var(--clio-db-phase, 0px)) 100% / 128px 1px repeat-x border-box,
     #ffffff padding-box;
 }
+
+/* An invalid field: the pencil line gives way to the 2px frame in its own two pixels. */
+:root :is(input, textarea)[aria-invalid]:not([aria-invalid="false"]) {
+  border-image: none;
+  box-shadow: none;
+}
+
 
 /* ---- Dialogs -----------------------------------------------------------------
    Alerts and modal dialogs are framed like windows: eight pictures round the
@@ -5659,6 +5996,7 @@
 :root :is(.alert-box, .modal-dialog, dialog.modal) {
   --db-tl: url("art/drawingboard/modal-tl.png");
   --db-top: url("art/drawingboard/modal-top.png");
+  --db-line: #5a5a5a;   /* the top edge's average */
   --db-tr: url("art/drawingboard/modal-tr.png");
   --db-right: url("art/drawingboard/modal-right.png");
   --db-right-h: 150px;
@@ -5667,14 +6005,50 @@
   --db-bl: url("art/drawingboard/modal-bl.png");
   --db-left: url("art/drawingboard/modal-left.png");
   --db-left-h: 214px;
-  position: relative;
   isolation: isolate;
   background: url("art/drawingboard/paper.png") calc(4px - var(--clio-db-phase, 0px)) 4px / 128px 128px border-box;
+}
+
+/* The frame is placed on the box; one opened with showModal() keeps the browser's
+   fixed position. */
+:root :is(.alert-box, .modal-dialog, dialog.modal):where(:not(:modal)) {
+  position: relative;
+}
+
+/* The browser scrolls a modal dialog's overflow, which would cut a window's frame off. A
+   short screen keeps the scrolling, so the buttons stay in reach. */
+@media (min-height: 480px) {
+  :root .window:modal {
+    overflow: visible;
+  }
+}
+
+/* An alert or modal dialog keeps the scrolling: its pictures hang round it by anchor
+   positioning, as a fixed box is outside what the dialog scrolls and cuts. A dialog with
+   a transform holds and cuts fixed boxes too; there a plain pencil line, otherwise under
+   the pictures, is its edge. */
+:root :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window)) {
+  border-color: var(--db-line);
+}
+
+@supports (top: anchor(top)) {
+  :root :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::before {
+    position: fixed;
+    inset: anchor(top) calc(anchor(right) - 7px) calc(anchor(bottom) - 8px) calc(anchor(left) - 1px);
+    position-anchor: auto;
+  }
+
+  :root :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::after {
+    position: fixed;
+    inset: calc(anchor(top) - 10px) calc(anchor(right) - 11px) calc(anchor(bottom) - 18px) calc(anchor(left) - 8px);
+    position-anchor: auto;
+  }
 }
 
 :root :is(.alert-box, dialog.alert-box) {
   --db-tl: url("art/drawingboard/alert-tl.png");
   --db-top: url("art/drawingboard/alert-top.png");
+  --db-line: #8d250e;
   --db-tr: url("art/drawingboard/alert-tr.png");
   --db-right: url("art/drawingboard/alert-right.png");
   --db-right-h: 43px;
@@ -5729,7 +6103,8 @@
 
 /* Disabled push button: not captured; the plain button's frame and face with
    the theme's grey label (inferred). */
-:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):is(:disabled, .disabled) {
+:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :where(.placard[aria-disabled])):is(:disabled, .disabled, [aria-disabled="true"]),
+:root input[type="file"]:disabled::file-selector-button {
   background: var(--clio-button-bg);
   color: #9f9a94;
   -webkit-text-fill-color: #9f9a94;
@@ -5804,6 +6179,13 @@
   opacity: 1;
 }
 
+/* Keyboard focus: the theme's fields draw no ring (the caret marks them), so the controls
+   without a caret get the frame. */
+:root :where(input:is([type="checkbox"], [type="range"], [type="color"], [type="file"])):focus-visible {
+  outline: var(--clio-focus-outline);
+}
+
+
 /* ---- Menus ------------------------------------------------------------------ */
 :root :is(.menu, [role="menu"]) > li:has(> :is(.menu, ul[role="menu"]))::after,
 :root :is(.menu, [role="menu"]) > li > [aria-haspopup="true"]::after,
@@ -5835,7 +6217,7 @@
   line-height: 20px;
 }
 
-:root :is([role="tablist"], .tabs) > :is([role="tab"], li, button):not(:disabled):active:where(:not([data-clio-off])) {
+:root :is([role="tablist"], .tabs) > :is([role="tab"], li, button):not(:disabled, .disabled, [aria-disabled="true"]):active:where(:not([data-clio-off])) {
   border-image-source: var(--clio-art-db-tab-pressed);
   color: #313131;
 }
@@ -5861,6 +6243,11 @@
   bottom: -1px;
   height: 1px;
   background: #e7ded6;
+}
+
+:root :is([role="tablist"], .tabs) > :is([role="tab"], li, button):is(:disabled, .disabled, [aria-disabled="true"]) {
+  color: var(--clio-disabled);
+  font-palette: --clio-aa-8c8c8c;
 }
 
 :root :is([role="tabpanel"], .tab-panel) {
@@ -5964,11 +6351,11 @@
   background-clip: padding-box, padding-box, border-box, border-box, border-box, border-box, padding-box;
 }
 
-:root select:disabled {
+:root select:where(:not([multiple], [size]:not([size="1"]))):disabled {
   border-image: url("art/drawingboard/pens/popup-disabled-corners.png") 5 / 5px stretch;
   border-color: transparent;
   background:
-    var(--clio-art-db-popup-arrow-off) right 5px top 4px / 7px 9px no-repeat padding-box,
+    var(--clio-art-db-popup-arrow-off) right 5px top var(--clio-popup-arrow-top) / 7px 9px no-repeat padding-box,
     var(--clio-art-db-popup-corner-off) right 19px bottom / 24px 24px no-repeat padding-box,
     url("art/drawingboard/pens/popup-disabled-left.png") left 0 bottom 1px / 1px 16px repeat-y border-box,
     url("art/drawingboard/pens/popup-disabled-right.png") right 0 bottom 1px / 1px 16px repeat-y border-box,
@@ -5983,7 +6370,7 @@
    rows; held: 7127, 7126, tiled from the second column and row). A default
    button instead wears a 3px pencil band (ppat 7085 rows, 7086 columns) whose
    inner line is the box's edge, 2px outside it. Insets are from the padding box. */
-:root :is(button, .btn, .btn-default):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button)::before {
+:root :is(button, .btn, .btn-default):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button)::before {
   content: "";
   position: absolute;
   top: 0;
@@ -5999,14 +6386,14 @@
   pointer-events: none;
 }
 
-:root :is(button, .btn, .btn-default):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :disabled, .disabled):is(:active:where(:not([data-clio-off])), .active)::before {
+:root :is(button, .btn, .btn-default):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :disabled, .disabled, [aria-disabled="true"]):is(:active:where(:not([data-clio-off])), .active)::before {
   left: 0;
   background:
     url("art/drawingboard/pens/button-held-shade-right.png") right 0 top 0 / 1px 16px repeat-y,
     url("art/drawingboard/pens/button-held-shade-bottom.png") left 0 bottom 0 / 32px 1px repeat-x;
 }
 
-:root :is(button, .btn, .btn-default):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):is(.default, .btn-default)::before {
+:root :is(button, .btn, .btn-default):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):is(.default, .btn-default)::before {
   inset: -3px;
   background:
     url("art/drawingboard/pens/button-default-left-3.png") left 0 bottom 3px / 1px 16px repeat-y,
@@ -6025,11 +6412,11 @@
 
 /* The pencil overruns at a push button's corners, outside its box: Button*
    pieces round a plain button, *Default pieces round the default one. */
-:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button) {
+:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button) {
   position: relative;
 }
 
-:root :is(button, .btn, .btn-default):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button)::after {
+:root :is(button, .btn, .btn-default):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button)::after {
   content: "";
   position: absolute;
   inset: -6px;   /* from the padding box: 5px outside the frame */
@@ -6041,7 +6428,7 @@
   pointer-events: none;
 }
 
-:root :is(button, .btn, .btn-default):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :disabled, .disabled):is(:active:where(:not([data-clio-off])), .active)::after {
+:root :is(button, .btn, .btn-default):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :disabled, .disabled, [aria-disabled="true"]):is(:active:where(:not([data-clio-off])), .active)::after {
   background:
     var(--clio-art-db-btn-tl) left 3px top 3px / 7px 3px no-repeat,
     var(--clio-art-db-btn-tr) right 2px top 3px / 4px 3px no-repeat,
@@ -6049,11 +6436,11 @@
     var(--clio-art-db-btn-bl) left 3px bottom 2px / 7px 4px no-repeat;
 }
 
-:root :is(button, .btn, .btn-default):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):is(.default, .btn-default) {
+:root :is(button, .btn, .btn-default):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):is(.default, .btn-default) {
   border-image-source: none;
 }
 
-:root :is(button, .btn, .btn-default):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):is(.default, .btn-default)::after {
+:root :is(button, .btn, .btn-default):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):is(.default, .btn-default)::after {
   background:
     url("art/drawingboard/pens/button-default-corner-tl.png") left 5px top 5px / 5px 5px no-repeat,
     url("art/drawingboard/pens/button-default-corner-tr.png") right 5px top 5px / 5px 5px no-repeat,
@@ -6084,12 +6471,12 @@
 
 /* ---- Antialiasing as Mac OS blends it: #333 labels on #cec6b5 (their solid
    pixels #313131, from a 16-bit buffer); grey when disabled. */
-:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button),
-:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):not(:disabled, .disabled):is(:active:where(:not([data-clio-off])), .active) {
+:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button),
+:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):not(:disabled, .disabled, [aria-disabled="true"]):is(:active:where(:not([data-clio-off])), .active) {
   font-palette: --clio-aa-db-button;
 }
 
-:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):is(:disabled, .disabled) {
+:root :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :where(.placard[aria-disabled])):is(:disabled, .disabled, [aria-disabled="true"]) {
   font-palette: --clio-aa-db-button-disabled;
 }
 
@@ -6117,17 +6504,13 @@
 
 :root .list-view th.sort-direction {
   background:
+    var(--clio-art-sort-direction) 4px 6px / 8px 7px no-repeat,
     linear-gradient(#555555, #555555) 100% 1px / 1px calc(100% - 2px) no-repeat,
     linear-gradient(#9f9a94, #9f9a94) 0 0 / 100% 1px no-repeat,
     linear-gradient(#9f9a94, #9f9a94) 0 100% / 100% 1px no-repeat,
     linear-gradient(#555555, #555555) 0 calc(100% - 1px) / 100% 1px no-repeat,
     linear-gradient(#888888, #888888) 0 1px / 1px calc(100% - 2px) no-repeat,
     #cdc6bd;
-}
-
-:root .list-view {
-  --clio-list-view-bg: #e7ded6;
-  --clio-list-view-sorted-bg: #d6c6b5;
 }
 
 :root input[type="range"]::-webkit-slider-runnable-track {
@@ -6141,6 +6524,15 @@
   border-image: none;
   background: url("art/drawingboard/slider-track.png") calc(0px - var(--clio-db-phase, 0px)) 0 / 64px 1px repeat-x;
 }
+
+:root input[type="range"].vertical::-webkit-slider-runnable-track {
+  background: url("art/drawingboard/slider-track-vertical.png") 0 calc(0px - var(--clio-db-phase, 0px)) / 1px 64px repeat-y;
+}
+
+:root input[type="range"].vertical::-moz-range-track {
+  background: url("art/drawingboard/slider-track-vertical.png") 0 calc(0px - var(--clio-db-phase, 0px)) / 1px 64px repeat-y;
+}
+
 
 /* Bevel buttons: drawn as the theme's push button (its pens, corner pixels,
    hatch and shade); the Navigation Services bevel buttons were not matched
@@ -6158,10 +6550,30 @@
   background: var(--clio-button-bg);
 }
 
-:root .bevel:is(:active:where(:not([data-clio-off])), .active, [aria-pressed="true"]):not(:disabled) {
+:root .bevel:is(:active:where(:not([data-clio-off])), .active, [aria-pressed="true"]):not(:disabled, [aria-disabled="true"]) {
   border-image-source: url("art/drawingboard/pens/button-held-corners.png");
   background: var(--clio-button-active-bg);
 }
+
+/* Navigation Services' bevel buttons (frame nav) have none of a push button's pencil
+   overruns; a menu's arrow stands 4px from the right and 4px up, over the hatch, and
+   is #777 on a dimmed button. */
+:root .bevel.bevel.bevel::after {
+  content: none;
+}
+
+:root .bevel.bevel.bevel:is(.menu, [aria-haspopup])::after {
+  content: "";
+  inset: auto 3px 3px auto;
+  width: 5px;
+  height: 3px;
+  background: var(--clio-art-bevel-menu-arrow);
+}
+
+:root .bevel.bevel.bevel:is(.menu, [aria-haspopup]):is(:disabled, .disabled)::after {
+  background: var(--clio-art-bevel-menu-arrow-dimmed);
+}
+
 
 /* Drawing Board's chosen items stay #313131 (underlined, not inverted) and its
    dimmed text is #8c8c8c. Browsers with COLRv1 draw the edge levels in the text
@@ -6229,13 +6641,13 @@
 
 :root .clio-popup-menu > li {
   min-height: 16px;
-  padding-left: 18px;
+  padding-inline-start: 18px;
   padding-bottom: 2px;
   line-height: 16px;
 }
 
 :root .clio-popup-menu > li:is(.checked, [aria-checked="true"])::before {
-  left: 1px;
+  inset-inline-start: 1px;
   margin-top: -5px;
 }
 
@@ -6254,6 +6666,10 @@
 :root .combo-box {
   --clio-combo-arrow: var(--clio-art-db-popup-arrow);
   --clio-combo-arrow-size: 7px 9px;
+}
+
+:root .combo-box:has(> button:disabled) {
+  --clio-combo-arrow: var(--clio-art-db-popup-arrow-off);
 }
 
 /* The dragged outline: the plain band round the frame and shadow (inside the
@@ -6282,12 +6698,17 @@
   background: #cdc6bd;
   color: #9f9a94;
 }
+/* Drawing Board's frame is 2px thinner round the same contents (frame nav). */
+:root .nav-dialog > .window-pane {
+  padding: 8px 13px 12px 12px;
+}
 /* Drawing Board (frames drawingboard/sf-open and sf-save): the modal frame's outline is the
    dialog's edge, 4px nearer the content than System 7's, on white rather than the paper. */
 :root .standard-file {
   --sf-w: 352px;
   --sf-h: 174px;
-  --sf-pad: 9px 0 8px 15px;
+  --sf-pad: 9px 8px;
+  --sf-pad-x: 15px 0;
   --clio-modal-frame: none;
 }
 
@@ -6322,7 +6743,15 @@
   margin-top: -1px;
 }
 
-/* Drawing Board draws its button frames in ::after: New keeps its label alone. */
+/* Drawing Board draws its button frames in ::after: New's folder lies on its face. */
+:root .standard-file > .sf-side > .sf-new-folder.sf-new-folder {
+  background: var(--sf-folder) 46px 5px / 12px 9px no-repeat, var(--clio-button-bg);
+}
+
+:root .standard-file > .sf-side > .sf-new-folder.sf-new-folder:is(:active:where(:not([data-clio-off])), .active):not(:disabled) {
+  background: var(--sf-folder) 46px 5px / 12px 9px no-repeat, var(--clio-button-active-bg);
+}
+
 :root .standard-file > .sf-side > .sf-new-folder::after {
   width: auto;
   height: auto;
@@ -6343,6 +6772,7 @@
     --clio-menu-item-height: 32px;
     --clio-list-row: 32px;
     --clio-tab-height: 32px;
+    --clio-popup-arrow-top: round(down, 50%, 1px);   /* Mac OS 8 and 9's arrow, centred again */
   }
 
   /* The title-bar boxes keep their 11px art; their hit area grows to 44px. */
@@ -6350,6 +6780,76 @@
     content: "";
     position: absolute;
     inset: -17px;
+  }
+
+  /* The zoom and collapse boxes stand side by side: each stops short of the other. */
+  .title-bar:has(> :is(.shade, .shade-box, .collapse)) > :is(.resize, .resize-box, .zoom)::after {
+    inset-inline-end: -2px;
+  }
+
+  .title-bar:has(> :is(.resize, .resize-box, .zoom)) > :is(.shade, .shade-box, .collapse)::after {
+    inset-inline-start: -2px;
+  }
+
+  .rounded-window > .rounded-title > :is(button.close, .close)::after {
+    content: "";
+    position: absolute;
+    inset: -17px;
+  }
+
+  /* The small controls take a little space round their art, and no more: what stands
+     beside, above or below keeps its own taps. A labelled check box or radio button has the height of its line. */
+  :where(.disclosure, .little-arrows > button, input[type="radio"]) {
+    position: relative;
+  }
+
+  .disclosure::after,
+  .little-arrows > button::after,
+  :where(input[type="checkbox"], input[type="radio"])::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+  }
+
+  /* Over its own label, and clear of the labels before it and above it. A bare one keeps
+     to its line. */
+  :where(input[type="checkbox"], input[type="radio"])::before {
+    inset-block: -2px;
+    inset-inline: -2px -4px;
+  }
+
+  :where(label > input:is([type="checkbox"], [type="radio"]), input:is([type="checkbox"], [type="radio"]):has(+ label))::before {
+    inset-block: calc(50% - 12px);
+  }
+
+  .disclosure::after {
+    inset-inline-end: -4px;
+  }
+
+  .little-arrows > .up::after {
+    inset-block-end: 0;
+  }
+
+  .little-arrows > .down::after {
+    inset-block-start: 0;
+  }
+
+  /* The rows of a list touch: each control keeps to its own. */
+  .list-view :is(.disclosure, .little-arrows > button)::after,
+  .list-view :is(input[type="checkbox"], input[type="radio"])::before {
+    inset-block: 0;
+  }
+
+  :where(input[type="checkbox"], input[type="radio"]) + label,
+  :where(label):has(> :is(input[type="checkbox"], input[type="radio"])),
+  :where(details) > :where(summary) {
+    min-height: 28px;
+  }
+
+  :where(input[type="checkbox"], input[type="radio"]) + label {
+    padding-block: 2px;   /* the line's whole height, wrapped text included */
+    line-height: max(24px, 1.3em);
+    unicode-bidi: isolate;   /* its box stays on its own side in a right-to-left page */
   }
 }
 
@@ -6370,6 +6870,27 @@
 @media print {
   :where(.window, .modal-dialog, .alert-box, .standard-dialog) {
     box-shadow: none;
+  }
+
+  /* Browsers print no backgrounds unless asked. Asked for here: the pictures that say
+     something is ticked, chosen, set or open, and those laid over a label (Drawing
+     Board's pencil lines), which Chrome otherwise prints as a white sheet across it.
+     Faces and frames stay the reader's choice. */
+  :where(input[type="checkbox"], input[type="radio"], input[type="range"], progress, .disclosure, option:checked),
+  :where(.listbox > li, [role="option"], [role="tab"]):where([aria-selected="true"], .selected),
+  :where(.list-view tr:is([aria-selected="true"], .selected)) :where(.name),
+  :where(.list-view tr:is([aria-selected="true"], .selected):not(:has(.name)) > td.sorted),
+  :where(summary, .menu, [role="menu"], .menu > li, [role="menu"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::before,
+  :where(.menu, [role="menu"], .menu > li, [role="menu"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::after {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* System 6's dimmed text is a background showing through clear letters. */
+  :root,
+  [data-era] {
+    --clio-disabled-dither: none;
+    --clio-disabled-fill: currentcolor;
   }
 }
 
@@ -6502,4 +7023,128 @@
 /* Drawing Board's own title stack (92-drawingboard.css), CJK first. */
 :is(:root :is(:lang(zh), :lang(ja), :lang(ko)), :root:is(:lang(zh), :lang(ja), :lang(ko))) {
   --clio-font-window-title: var(--clio-font-cjk), Charcoal, "Charcoal CY", "Clio Sans '97 Title", "Clio Sans '97", "Clio Asap", Geneva, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Forced colours, the last layer: every era's faces, frames and highlights are pictures,
+   gradients and shadows, which this mode drops or leaves in the wrong colour. The
+   declarations are !important because an era's own rules carry up to five classes. */
+@media (forced-colors: active) {
+  :root,
+  [data-era] {
+    --clio-font-button: var(--clio-font-chrome);   /* the "Exact" face carries its own colours */
+    --clio-disabled: GrayText;
+    --clio-disabled-dither: none;
+    --clio-disabled-fill: currentcolor;
+    --clio-popup-disabled-mask: none;
+    --clio-selection-bg: Highlight;
+    --clio-selection-fg: HighlightText;
+    --clio-list-view-selection-bg: Highlight;
+    --clio-list-view-selection-fg: HighlightText;
+    --clio-menu-title-active-bg: Highlight;
+    --clio-menu-title-active-fg: HighlightText;
+    --clio-menu-item-active-bg: Highlight;
+    --clio-menu-item-active-fg: HighlightText;
+    --clio-button-bg: ButtonFace;
+    --clio-button-active-bg: Highlight;
+    --clio-focus-outline: 2px solid Highlight;
+  }
+
+  .clio-popup-menu > li,
+  .rounded-title > *,
+  select option {
+    font-family: var(--clio-font-chrome) !important;
+  }
+
+  /* The system draws the pop-up's arrow and the slider's thumb. */
+  select,
+  input[type="range"],
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: auto !important;
+    -webkit-appearance: auto !important;
+  }
+
+  :is(.window, .menu-bar, [role="menubar"], .menu, [role="menu"], .modal-dialog, .alert-box, dialog.modal, [role="tabpanel"], .tab-panel, .listbox, [role="listbox"], select, fieldset),
+  :is(.window, .menu, [role="menu"], .modal-dialog, .alert-box, dialog.modal)::before,
+  :is(.window, .menu, [role="menu"], .modal-dialog, .alert-box, dialog.modal)::after {
+    border-image: none !important;
+    background-image: none !important;
+  }
+
+  :is(.window, input, textarea, select, button, .btn, .btn-default, [role="tab"], .tabs > *, progress, .image-well, .miniwindow, .dock > *):where(:not([type="checkbox"], [type="radio"], [type="range"], [role^="menuitem"], .menu-bar button, .icon, .disclosure, .help-button, .title-bar > *, .rounded-title > *, .little-arrows > *, .control-strip *)) {
+    border: 1px solid !important;
+  }
+
+  :is(button, .btn, .btn-default):where(:not([role^="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .color-well))::before,
+  :is(button, .btn, .btn-default):where(:not([role^="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *))::after {
+    content: none !important;
+  }
+
+  .color-well {
+    forced-color-adjust: none;   /* its colour is its value */
+  }
+
+  :is(.default, .btn-default) {
+    border-width: 3px !important;
+  }
+
+  :is([role="tab"], .tabs > li) {
+    padding-inline: 12px !important;
+  }
+
+  :is(button, .btn, .btn-default, input):is(:disabled, .disabled, [aria-disabled="true"]) {
+    color: GrayText !important;
+  }
+
+  :is(button, .btn, input, select, textarea, .listbox, [role="listbox"]):focus-visible {
+    outline: var(--clio-focus-outline) !important;
+  }
+
+  /* What is selected, open or held. */
+  :is([role="option"], .listbox > li, [role="tab"], .tabs > *):is([aria-selected="true"], .selected, .active),
+  .list-view tr:is([aria-selected="true"], .selected) .name,
+  .list-view tr:is([aria-selected="true"], .selected):not(:has(.name)) > td.sorted,
+  .icon:is([aria-selected="true"], [aria-pressed="true"], .selected) > :is(figcaption, span, .icon-label),
+  :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled, [aria-disabled="true"])):is(:active, .active, [aria-pressed="true"], [aria-expanded="true"]),
+  :is(.menu-bar, [role="menubar"], [role="menu-bar"]) > li.open > :is(button, a, span),
+  :is(.menu, [role="menu"]) > li:not(.disabled, [aria-disabled="true"], .separator, [role="separator"], :has(> :is(:disabled, [aria-disabled="true"]))):is(:hover, :focus-within, .active) {
+    --clio-mark: HighlightText;
+    forced-color-adjust: none;
+    background-color: Highlight !important;
+    color: HighlightText !important;
+  }
+
+  progress::-webkit-progress-value {
+    background: Highlight !important;
+  }
+
+  progress::-moz-progress-bar {
+    background: Highlight !important;
+  }
+
+  :is(.menu, [role="menu"]) {
+    --clio-mark: CanvasText;
+    forced-color-adjust: auto;
+  }
+
+  /* Check marks and arrows, in the colour of the text beside them. */
+  :is(.menu, [role="menu"]) > li:is(.checked, [aria-checked="true"])::before,
+  :is(.menu, [role="menu"]) > li > :is([aria-checked="true"], .checked)::before,
+  :is(.menu, [role="menu"]) > li:has(> :is(.menu, [role="menu"]))::after,
+  :is(.menu, [role="menu"]) > li > [aria-haspopup="true"]::after,
+  .combo-box::after {
+    background: var(--clio-mark, ButtonText) !important;
+    mask: var(--clio-art-s6-menucheck) 0 0 / 9px 8px no-repeat;
+    filter: none !important;
+  }
+
+  :is(.menu, [role="menu"]) > li::after,
+  :is(.menu, [role="menu"]) > li > [aria-haspopup="true"]::after {
+    mask-image: var(--clio-art-s6-submenu);
+    mask-size: 6px 11px;
+  }
+
+  .combo-box::after {
+    mask: var(--clio-art-s6-submenu) center / 6px 11px no-repeat;
+    rotate: 90deg;
+  }
 }

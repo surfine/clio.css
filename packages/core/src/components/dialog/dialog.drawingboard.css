@@ -9,6 +9,7 @@
 [data-era="drawingboard"] :is(.alert-box, .modal-dialog, dialog.modal) {
   --db-tl: url("art/drawingboard/modal-tl.png");
   --db-top: url("art/drawingboard/modal-top.png");
+  --db-line: #5a5a5a;   /* the top edge's average */
   --db-tr: url("art/drawingboard/modal-tr.png");
   --db-right: url("art/drawingboard/modal-right.png");
   --db-right-h: 150px;
@@ -17,14 +18,50 @@
   --db-bl: url("art/drawingboard/modal-bl.png");
   --db-left: url("art/drawingboard/modal-left.png");
   --db-left-h: 214px;
-  position: relative;
   isolation: isolate;
   background: url("art/drawingboard/paper.png") calc(4px - var(--clio-db-phase, 0px)) 4px / 128px 128px border-box;
+}
+
+/* The frame is placed on the box; one opened with showModal() keeps the browser's
+   fixed position. */
+[data-era="drawingboard"] :is(.alert-box, .modal-dialog, dialog.modal):where(:not(:modal)) {
+  position: relative;
+}
+
+/* The browser scrolls a modal dialog's overflow, which would cut a window's frame off. A
+   short screen keeps the scrolling, so the buttons stay in reach. */
+@media (min-height: 480px) {
+  [data-era="drawingboard"] .window:modal {
+    overflow: visible;
+  }
+}
+
+/* An alert or modal dialog keeps the scrolling: its pictures hang round it by anchor
+   positioning, as a fixed box is outside what the dialog scrolls and cuts. A dialog with
+   a transform holds and cuts fixed boxes too; there a plain pencil line, otherwise under
+   the pictures, is its edge. */
+[data-era="drawingboard"] :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window)) {
+  border-color: var(--db-line);
+}
+
+@supports (top: anchor(top)) {
+  [data-era="drawingboard"] :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::before {
+    position: fixed;
+    inset: anchor(top) calc(anchor(right) - 7px) calc(anchor(bottom) - 8px) calc(anchor(left) - 1px);
+    position-anchor: auto;
+  }
+
+  [data-era="drawingboard"] :is(.alert-box, .modal-dialog, dialog.modal):modal:where(:not(.window))::after {
+    position: fixed;
+    inset: calc(anchor(top) - 10px) calc(anchor(right) - 11px) calc(anchor(bottom) - 18px) calc(anchor(left) - 8px);
+    position-anchor: auto;
+  }
 }
 
 [data-era="drawingboard"] :is(.alert-box, dialog.alert-box) {
   --db-tl: url("art/drawingboard/alert-tl.png");
   --db-top: url("art/drawingboard/alert-top.png");
+  --db-line: #8d250e;
   --db-tr: url("art/drawingboard/alert-tr.png");
   --db-right: url("art/drawingboard/alert-right.png");
   --db-right-h: 43px;

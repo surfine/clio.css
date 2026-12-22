@@ -28,18 +28,20 @@ P = Mac OS 8/9 Platinum. 0.10.0 added every row marked new in CHANGELOG.md.
 | Utility (floating) window | HIG92 ch. 5; HIG8 ch. 5; `kWindowFloat*` | `.window.utility` | inferred | inferred | inferred | yes |
 | Side-title utility window (`kWindowFloatSide*`) | Toolbox Ref. | `.window.utility.side` | adapted | adapted | yes | yes |
 | Modal dialog (`dBoxProc`), plain box, shadowed box | HIG87 p.58; IM-TE ch. 4/6 | `.modal-dialog`, `.standard-dialog` | yes | yes | yes | yes |
-| Movable modal dialog (`movableDBoxProc`) | HIG92 ch. 6; HIG8 ch. 3 | `.window.movable-modal` | inferred | inferred | inferred | yes |
+| Movable modal dialog (`movableDBoxProc`) | HIG92 ch. 6; HIG8 ch. 3 | `.window.movable-modal` | inferred | inferred | yes | yes |
 | Alert: note, caution, stop | HIG87 p.60; IM-TE ch. 6 | `.alert-box`, `.alert-icon.note/.caution/.stop` | yes | yes | yes | yes |
 | Modeless dialog | HIG92 ch. 6; HIG8 ch. 2 | `.modeless-dialog` | yes | yes | yes | yes |
-| Standard File Open and Save (`SFGetFile`, `SFPutFile`) | IM-I, The Standard File Package | `.standard-file` | yes | yes | inferred | inferred |
+| Standard File Open and Save (`SFGetFile`, `SFPutFile`) | IM-I, The Standard File Package | `.standard-file` | yes | yes | yes | yes |
+| Navigation Services Open and Save | Mac OS 8.5 Navigation Services | `.nav-dialog` | adapted | adapted | yes | yes |
 | Push button, default button | HIG87 p.56; IM-TE `pushButProc` | `button`, `.default` | yes | yes | yes | yes |
 | Check box (incl. mixed), radio button | HIG87 p.56; HIG8 ch. 2 | `input[type=checkbox]`, `input[type=radio]` | yes | yes | yes | yes |
 | Pop-up menu button | HIG92 ch. 4; IM-TE `popupMenuProc` | `select` | yes | yes | yes | yes |
+| Editable pop-up menu (combo box) | HIG8 ch. 2 | `.combo-box` | adapted | adapted | inferred | inferred |
 | Scroll bar, scroll arrows, scroll box, size box | HIG87 p.49; IM-TE `scrollBarProc` | `::-webkit-scrollbar`, `.clio-scroll` | yes | yes | yes | yes |
 | Text field (edit text), static text, password | HIG87 p.120; HIG8 ch. 2 | `input`, `textarea`, `label` | yes | yes | yes | yes |
 | Keyboard focus ring | HIG8 ch. 3 | `:focus-visible` on fields and lists | inferred | inferred | inferred | yes |
 | List box | HIG92 ch. 7; HIG8 ch. 2 | `.listbox`, `select[multiple]` | yes | yes | yes | yes |
-| List view: column headers, sorted column, sort direction | HIG8 (window headers); Finder | `.list-view` | inferred | yes | adapted | yes |
+| List view: column headers, sorted column, sort direction | HIG8 (window headers); Finder | `.list-view` | yes | yes | yes | yes |
 | Disclosure (outline) triangle | HIG92 ch. 7; HIG8 ch. 2 | `.disclosure`, `details > summary` | adapted | yes | yes | yes |
 | Slider and tick marks | HIG92 ch. 7; HIG8 ch. 2 | `input[type=range]`, `.ticks` | adapted | adapted | yes | yes |
 | Little arrows | HIG92 ch. 7; HIG8 ch. 2 | `.little-arrows` | adapted | yes | yes | yes |
@@ -66,7 +68,7 @@ P = Mac OS 8/9 Platinum. 0.10.0 added every row marked new in CHANGELOG.md.
 | Split window: split bar, split line, panes (panels) | HIG87 p.53-57; HIG92 ch. 5 | `.split-view`, `.split-bar`, `.split-line` | inferred | inferred | inferred | yes |
 | Dial (HIG92: "a slider (sometimes called a dial)") | HIG87 p.53-57; HIG92 ch. 7 | `input[type=range]` | adapted | adapted | yes | yes |
 | Cursors: arrow, I-beam | HIG87 p.93 | `--clio-cursor-arrow`, `--clio-cursor-text` (on by default) | inferred | yes | inferred | yes |
-| Cursor: watch | HIG87 p.93 | — (the browser's busy cursor) | — | — | — | — |
+| Cursor: watch | HIG87 p.93 | `aria-busy="true"` (clio.js spins it) | yes | yes | inferred | yes |
 | Window dragging (grey outline), zoom rects, collapse | HIG92 ch. 5; HIG8 ch. 5 | clio.js | inferred | yes | inferred | yes |
 | Chinese, Japanese, Korean text (WorldScript, Language Kits) | *Inside Macintosh: Text* (Script Manager, WorldScript) | `:lang()` font stacks (96-cjk.css), stand-in fonts | inferred | yes (ja) | inferred | yes (zh) |
 
@@ -75,8 +77,8 @@ rounded-corner window in all four eras, the Appearance SDK's sample application 
 side-title window and placards (Mac OS 8.5 and 9.0), BBEdit 5.1's split bar (Mac OS 9.0).
 No System 6 or 7 application with a split bar was found, so there it is drawn from HIG92;
 side-title windows and placards came with the Appearance Manager, so the earlier eras
-adapt them. A dial is the guidelines' other name for a slider. Not drawn (—): the watch
-cursor never stayed on screen long enough in the emulator to be captured. Evidence for every row is
+adapt them. A dial is the guidelines' other name for a slider. The watch
+cursors are redrawn from the System files' cursor resources. Evidence for every row is
 in EVIDENCE.md; the pixel checks are in FIDELITY.md.
 
 ## NeXTSTEP 3.3
@@ -115,6 +117,10 @@ change), **—** (not in clio.css).
 | Pop-up list | NXUG3 p.136, 141 | `select` | yes |
 | Pull-down list | NXUG3 p.137, 141 | `.pull-down` | inferred (none found in NeXTStep 3.0's Workspace, Edit, Preferences or Print panel) |
 | Workspace dock (application icons) | NXUG3 p.6, 54, 169 | `.dock` | yes (the tile face adapted) |
+| Shelf (File Viewer) | not in NXUG3 (Workspace Manager) | `.shelf` | yes |
+| Miniwindow | NXUG3 ch. 4 | `.miniwindow` | inferred |
+| Color well | NXUG3 ch. 7 | `.color-well` | inferred |
+| Form (labelled fields) | NXUG3 ch. 7 | `.form` | inferred |
 | Icon view (File Viewer) | not in NXUG3 (Workspace Manager, p.161) | `.icon` | inferred (selected label measured) |
 | Key-window and focus states | NXUG3 p.59-66, 79-80 | `.window` / `.window.main` / `.window.inactive`; dotted focus frame | yes (dotted keyboard focus adapted) |
 

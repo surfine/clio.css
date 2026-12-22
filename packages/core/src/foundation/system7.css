@@ -56,6 +56,7 @@
   /* Menus: disabled items and the separator are solid #888 (System 6 used a
      50% dither); the separator is still a full 16px row, ruled on its ninth line. */
   --clio-disabled: #888888;
+  --clio-invalid: #cc0000;
   --clio-disabled-dither: none;
 
   /* Control Strip, measured from System 7.5.3 (frame folder-window): the

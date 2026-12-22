@@ -6,24 +6,24 @@
 <a name="control-strip"></a><a name="main"></a><p><a name="control-strip"></a>System 7.5 到 Mac OS 9 的 Control Strip：带菜单三角的模块按钮、滚动箭头，以及把它收起来的拉柄。标记和 AI System 6 的一致。</p>
 <p><img src="/retro/zh-hans/g/8f4c2de949209610.gif" width=658 height=84 alt="示例：control-strip" border=0></p>
 <a name="code-control-strip"></a><pre>&lt;div class="control-strip"&gt;
-  &lt;button class="control-strip-scroll control-strip-scroll-back" disabled
-      aria-label="Scroll back"&gt;&lt;/button&gt;
+  &lt;button type="button" class="control-strip-scroll control-strip-scroll-back"
+      disabled aria-label="Scroll back"&gt;&lt;/button&gt;
   &lt;div class="control-strip-modules" role="toolbar" aria-label="Control
       Strip"&gt;
     &lt;div class="control-strip-module-track"&gt;
-      &lt;button class="control-strip-module" aria-haspopup="menu"
+      &lt;button type="button" class="control-strip-module" aria-haspopup="menu"
           aria-expanded="false" aria-label="Monitor bit depth"&gt;&lt;svg viewBox='0
           0 16 16' aria-hidden='true'&gt;&lt;rect x='2' y='3' width='12' height='9'
           fill='none' stroke='currentColor'/&gt;&lt;rect x='4' y='5' width='8'
           height='5' fill='#ff0000'/&gt;&lt;rect x='6' y='12' width='4' height='2'
           fill='currentColor'/&gt;&lt;/svg&gt;&lt;/button&gt;
-      &lt;button class="control-strip-module" aria-haspopup="menu"
+      &lt;button type="button" class="control-strip-module" aria-haspopup="menu"
           aria-expanded="false" aria-label="Sound volume"&gt;&lt;svg viewBox='0 0 16
           16' aria-hidden='true'&gt;&lt;rect x='2' y='3' width='12' height='9'
           fill='none' stroke='currentColor'/&gt;&lt;rect x='4' y='5' width='8'
           height='5' fill='currentColor'/&gt;&lt;rect x='6' y='12' width='4'
           height='2' fill='currentColor'/&gt;&lt;/svg&gt;&lt;/button&gt;
-      &lt;button class="control-strip-module" aria-haspopup="menu"
+      &lt;button type="button" class="control-strip-module" aria-haspopup="menu"
           aria-expanded="false" aria-label="File sharing"&gt;&lt;svg viewBox='0 0 16
           16' aria-hidden='true'&gt;&lt;rect x='2' y='3' width='12' height='9'
           fill='none' stroke='currentColor'/&gt;&lt;rect x='4' y='5' width='8'
@@ -31,16 +31,18 @@
           fill='currentColor'/&gt;&lt;/svg&gt;&lt;/button&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-  &lt;button class="control-strip-scroll control-strip-scroll-forward" disabled
-      aria-label="Scroll forward"&gt;&lt;/button&gt;
-  &lt;button class="control-strip-handle" aria-label="Collapse Control
-      Strip"&gt;&lt;/button&gt;
+  &lt;button type="button" class="control-strip-scroll
+      control-strip-scroll-forward" disabled aria-label="Scroll
+      forward"&gt;&lt;/button&gt;
+  &lt;button type="button" class="control-strip-handle" aria-label="Collapse
+      Control Strip"&gt;&lt;/button&gt;
 &lt;/div&gt;</pre>
 <h2>收起</h2>
 <p>加上 .is-collapsed 后只显示拉柄。</p>
 <p><img src="/retro/zh-hans/g/6952b7b83856d047.gif" width=658 height=84 alt="示例：control-strip-0" border=0></p>
-<a name="code-control-strip-0"></a><pre>&lt;div class="control-strip is-collapsed"&gt;&lt;button class="control-strip-handle"
-    aria-label="Expand Control Strip"&gt;&lt;/button&gt;&lt;/div&gt;</pre>
+<a name="code-control-strip-0"></a><pre>&lt;div class="control-strip is-collapsed"&gt;&lt;button type="button"
+    class="control-strip-handle" aria-label="Expand Control
+    Strip"&gt;&lt;/button&gt;&lt;/div&gt;</pre>
 <a name="info"></a><a name="h-info"></a><h2><a name="info"></a>Control Strip 简介</h2>
 <dl><dt>选择器</dt><dd><code>.control-strip</code> <code>.control-strip.is-collapsed</code> <code>.control-strip-scroll</code> <code>.control-strip-scroll-back</code> <code>.control-strip-scroll-forward</code> <code>.control-strip-modules</code> <code>.control-strip-module-track</code> <code>.control-strip-module</code> <code>.control-strip-handle</code></dd><dt>Token</dt><dd><code>--clio-strip-height</code> <code>--clio-strip-bg</code> <code>--clio-strip-line</code> <code>--clio-strip-cell-shadow</code> <code>--clio-strip-sunken-shadow</code> <code>--clio-strip-pressed-bg</code> <code>--clio-strip-pressed-shadow</code> <code>--clio-strip-module-width</code> <code>--clio-strip-handle</code></dd><dt>无障碍</dt><dd>在 .control-strip-modules 上用 role=toolbar，并加 aria-label。每个模块和箭头都是带 aria-label 的 &lt;button&gt;。会打开菜单的模块要带 aria-haspopup="menu" 和 aria-expanded。没有内容可滚动时，停用滚动箭头。收起（.is-collapsed）和定位由你的脚本来做。</dd></dl>
 <p><b>证据（7）</b></p>

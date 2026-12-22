@@ -6,7 +6,7 @@ const component: Component = {
   bare: true,
   name: "Window",
   summary: "A document window: frame, title bar with close and zoom boxes (plus the WindowShade box in Platinum), an optional details bar and a scrolling pane. System 7 adds colour to the frame and title bar.",
-  selectors: [".window", ".window.inactive", ".title-bar", ".title-bar > .title", ".title-bar > .close", ".title-bar > .resize", ".title-bar > .shade", ".details-bar", ".window-pane", ".status-bar", ".separator", ".inactive-title-bar"],
+  selectors: [".window", ".window.inactive", ".title-bar", ".title-bar > .title", ".title-bar > .title > img", ".title-bar > .close", ".title-bar > .resize", ".title-bar > .shade", ".details-bar", ".window-pane", ".status-bar", ".separator", ".inactive-title-bar"],
   aliases: {
     "system.css": [".title-bar button.close", ".title-bar button.resize", ".inactive-title-bar", ".window-pane", ".details-bar", ".separator"],
     "AI System 6": [".close-box", ".resize-box", ".shade-box", ".title-bar h1", ".title-bar h2"],
@@ -15,9 +15,9 @@ const component: Component = {
   accessibility: "Give each box an aria-label (Close, Zoom, Collapse). The title is a real heading; pick the level that fits your page (h1 for a full-screen app window). Buttons keep a visible focus ring. On touch screens each box gets a 45px hit area while its art stays 11px.",
   html: `<div class="window" style="width: 300px">
   <div class="title-bar">
-    <button class="close" aria-label="Close"></button>
+    <button type="button" class="close" aria-label="Close"></button>
     <h3 class="title">Macintosh HD</h3>
-    <button class="resize" aria-label="Zoom"></button>
+    <button type="button" class="resize" aria-label="Zoom"></button>
   </div>
   <div class="details-bar">
     <span>12 items</span>
@@ -34,9 +34,9 @@ const component: Component = {
       note: "A background window keeps its title but erases its stripes and boxes.",
       html: `<div class="window inactive" style="width: 300px">
   <div class="title-bar">
-    <button class="close" aria-label="Close"></button>
+    <button type="button" class="close" aria-label="Close"></button>
     <h3 class="title">Untitled</h3>
-    <button class="resize" aria-label="Zoom"></button>
+    <button type="button" class="resize" aria-label="Zoom"></button>
   </div>
   <div class="window-pane" style="height: 48px"></div>
 </div>`,
@@ -46,16 +46,29 @@ const component: Component = {
       note: "Platinum draws the collapse box at the far right. System 6 had none, so the box is hidden there.",
       html: `<div class="window" style="width: 300px">
   <div class="title-bar">
-    <button class="close" aria-label="Close"></button>
+    <button type="button" class="close" aria-label="Close"></button>
     <h3 class="title">Appearance</h3>
-    <button class="resize" aria-label="Zoom"></button>
-    <button class="shade" aria-label="Collapse"></button>
+    <button type="button" class="resize" aria-label="Zoom"></button>
+    <button type="button" class="shade" aria-label="Collapse"></button>
+  </div>
+  <div class="window-pane" style="height: 48px"></div>
+</div>`,
+    },
+    {
+      name: "With an icon in the title",
+      note: "An <img alt=\"\"> at the start of the title is drawn 16px square, as the Mac OS 8 and 9 Finder drew a folder window's icon.",
+      html: `<div class="window" style="width: 300px">
+  <div class="title-bar">
+    <button type="button" class="close" aria-label="Close"></button>
+    <h3 class="title"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M1 3h6v2h8v9H1z' fill='%23000'/%3E%3Cpath d='M2 4h4v2h8v7H2z' fill='%23fff'/%3E%3C/svg%3E">Projects</h3>
+    <button type="button" class="resize" aria-label="Zoom"></button>
   </div>
   <div class="window-pane" style="height: 48px"></div>
 </div>`,
     },
   ],
   evidence: [
+    { era: "platinum", claim: "Without a close box the title bar's ridges run to its left end, as they run to the right end without a zoom box", status: "inferred", source: "clio.css", upstream: "no window without a close box was captured, movable modals apart" },
     { era: "system7", claim: "clio.js: dragging the title bar moves a 1px grey outline around the window and its 1px shadow (the structure region); the gray inverts the pixels whose x + y is odd, kept to the page as QuickDraw kept it to the screen, and the window follows on release", status: "measured", source: "clio.css capture, System 7.5.3 in Infinite Mac, Infinite HD dragged by 80,116 (frames before and during, diffed); tooling/outline-check.ts: the same 614 pixels inverted in Chromium, WebKit and Firefox", upstream: "QuickDraw DragGrayRgn of the window's structure region" },
     { era: "system6", claim: "clio.js: as System 7: a 1px grey outline around the window and its shadow, the gray on the odd pixels", status: "measured", source: "clio.css capture, System 6.0.8 in Infinite Mac, Macintosh HD dragged by 80,113 (frames before and during, diffed); tooling/outline-check.ts: the same 365 pixels in all three engines", upstream: "QuickDraw DragGrayRgn" },
     { era: "platinum", claim: "clio.js: the dragged outline is a 2px band of the grey pattern (the odd pixels) round the window and its shadow; the shadow starts 2px in from the top-right and bottom-left corners, so the band steps in there", status: "measured", source: "clio.css capture, Mac OS 9.0 in Infinite Mac, Infinite HD dragged by 80,116 (frames before and during, diffed); tooling/outline-check.ts: the same 1260 pixels in Chromium, WebKit and Firefox", upstream: "Drawing Board assumed the same (inferred)" },
@@ -73,12 +86,14 @@ const component: Component = {
     { era: "both", claim: "clio.js sounds: one-shots overlap, one drag loop at a time, off until a page loads a set, silent while hidden or muted", status: "adapted", source: "Appearance.h: PlayThemeSound plays asynchronously, BeginThemeDragSound/EndThemeDragSound one at a time; tooling/behaviour.ts (35 checks, three engines); tooling/sound-proof.ts records clio.js playing Platinum Sounds: tabp and mnuo at their manifest gains, correlation 0.99998 in Chromium and WebKit", upstream: "the Mac had no hidden page; the web's autoplay policy needs a press or key before the first sound" },
     { era: "both", claim: "clio.js: on a touch screen a finger on a movable window's title bar drags the window (touch-action: none there), and a tapped menu item runs once", status: "adapted", source: "iOS Simulator (iPhone 18 Pro, Safari), driven by touch events", upstream: "not checked on a physical iPhone" },
     { era: "both", claim: "clio.js: a movable window can be moved without dragging: a move button at the start of the title bar (hidden until it has keyboard focus, the title bar then ringed) takes arrow keys (16px, Shift 1px) and opens a menu of moves, as does a right click on the title bar; moves stay inside the page and a polite live region names them", status: "adapted", source: "modern-web-guidance drag guide; WCAG 2.5.7 Dragging Movements", upstream: "the Mac moved windows only by dragging" },
+    { era: "both", claim: "clio.js: when the page or its container shrinks, only a window that no longer fits is brought back; one still in view, hidden, or further down a long page stays. A native <dialog class=\"window\"> moves like any window and opens in its own place again after it closes", status: "adapted", source: "clio.css; tooling/behaviour.ts", upstream: "the Mac's screen did not change size under its windows; that the Dialog Manager placed a dialog anew each time is inferred" },
     { era: "platinum", claim: "clio.js: the collapse box folds the window to its title bar; a double click on the title bar does only with data-clio-shade=\"dblclick\"", status: "measured", source: "Mac OS 9.0 in Infinite Mac, Appearance > Options: \"Double-click title bar to collapse windows\" off", upstream: "the collapsed look: the title bar, then the frame's #999 shade and black line across the whole width (frame collapsed; specimen p9-collapsed 100% identical in all three engines, the title and the desktop beside the shadow masked)" },
     { era: "system7", claim: "clio.js, data-clio-shade=\"dblclick\": WindowShade folds the window to its title bar, closed by the frame and shadow; there is no collapse box", status: "measured", source: "clio.css capture, System 7.5.3 in Infinite Mac: WindowShade control panel set to 2 clicks, Infinite HD double-clicked (frame shaded); specimen s7-collapsed 100% identical in Chromium, WebKit and Firefox", upstream: "Infinite Mac's WindowShade is set to Off clicks with sounds off, so the double click stays opt-in; the control panel's factory setting was not checked" },
     { era: "drawingboard", claim: "Collapsed: the box is the title bar and the foot's black line; the bottom corners and the shadow lie under the title bar, which is drawn last", status: "measured", source: "clio.css capture, Mac OS 8.5 with the theme in Infinite Mac, Infinite HD's collapse box clicked (frame collapsed)", upstream: "specimens db-collapsed-left and db-collapsed-right 100% identical in all three engines (the box and its shadow; a window behind is masked)" },
-    { era: "both", claim: "Cursors: the arrow (11x16, white outline, hot spot 1,1) and the I-beam (7x16, black, no cross bar, hot spot 3,4), redrawn at 1x, 2x and 3x; links and buttons in clio.css windows keep the arrow (the Mac had no pointing hand)", status: "measured", source: "clio.css capture, System 7.5.3 and Mac OS 9.0 in Infinite Mac (identical arrows), Mac OS 9.0 Stickies (I-beam), System 6.0.8 (the same arrow on the desktop and the same I-beam in Find File); tooling/cursor-art.py", upstream: "System 6 assumed the same (inferred); Drawing Board has the theme's own arrow (next row); the watch was not captured" },
+    { era: "both", claim: "Cursors: the arrow (11x16, white outline, hot spot 1,1) and the I-beam (7x16, black, no cross bar, hot spot 3,4), redrawn at 1x, 2x and 3x; links and buttons in clio.css windows keep the arrow (the Mac had no pointing hand)", status: "measured", source: "clio.css capture, System 7.5.3 and Mac OS 9.0 in Infinite Mac (identical arrows), Mac OS 9.0 Stickies (I-beam), System 6.0.8 (the same arrow on the desktop and the same I-beam in Find File); tooling/cursor-art.py", upstream: "Drawing Board has the theme's own arrow (next row); the watch has its own rows" },
     { era: "drawingboard", claim: "Cursors: the theme's own arrow, 16x16 in greys, hot spot 0,0 (crsr 128); 129-131 are the same arrow with a drag badge", status: "measured", source: "the Drawing Board theme file's crsr resources (Mac OS 8.5b6 Beta Themes), decoded by tooling/db-cursor.py into art/cursors/db-arrow{,-2x,-3x}.png; --check: every pixel of 1x, 2x and 3x equals the resource; tooling/behaviour.ts: the page and buttons use it in Chromium, WebKit and Firefox", upstream: "the theme's drag badges (copy, alias, a document) are not used, clio.css has one arrow; it ships no I-beam or watch of its own, so text and busy keep the measured System 7/Mac OS 9 ones" },
-    { era: "both", claim: "Cursors: the watch (11x16, first frame of the spinning watch, hot spot 8,8) for aria-busy=\"true\", redrawn at 1x, 2x and 3x; its crown's two inverting pixels drawn black", status: "measured", source: "clio.css capture, System 7.5.3 and Mac OS 9.0 in Infinite Mac opening a Finder folder (identical frames; four of eight hand positions seen); tooling/cursor-art.py", upstream: "the animation is not drawn; System 6's watch not captured" },
+    { era: "both", claim: "Cursors: the watch (11x16, hot spot 8,8) for aria-busy=\"true\", redrawn at 1x, 2x and 3x; its crown's two inverting pixels drawn black. clio.js spins its hand through the System file's seven frames, one every 4 ticks", status: "measured", source: "clio.css capture, System 7.5.3 and Mac OS 9.0 in Infinite Mac opening a Finder folder (identical frames); Mac OS 9.0's 'acur' -6078 and its 'CURS' frames; tooling/cursor-art.py", upstream: "CSS cannot animate a cursor: without clio.js the first frame stays" },
+    { era: "system6", claim: "Cursors: System 6's watch is another drawing, a square face on a band, in six frames", status: "measured", source: "System 6.0.8's System file, 'CURS' 258-263; tooling/s6-watch-art.py", upstream: "clio.js spins it as the other watch; the 4 ticks between frames are Mac OS 9's (inferred)" },
     { era: "system7", claim: "Title bar: System 6's rows on #eee with six #777 stripes, #ccf light on the top and left inside edges and #99c shade on the bottom and right (the shade owns the corners)", status: "measured", source: "clio.css capture, System 7.5.3 in Infinite Mac (npm run capture:system7), frame hd-window", upstream: "99.1% identical; agrees with AI System 6 internal/evidence/drafts/system-7-reference" },
     { era: "system7", claim: "Close and zoom boxes: 11px, sunk #336/#ccf outer ring, raised #ccf/#336 inner ring, #aaa centre, 1px #eee gap; zoom adds a 5px #336 square; held: black square, #99c face and the starburst", status: "measured", source: "clio.css capture, System 7.5.3 in Infinite Mac (npm run capture:system7), frames hd-window, held-close, held-zoom", upstream: "System 7.5.3 Finder window Infinite HD" },
     { era: "system7", claim: "Background window: #555 frame, plain white title bar, #888 title, black drop shadow", status: "measured", source: "clio.css capture, System 7.5.3 in Infinite Mac (npm run capture:system7), frame folder-window", upstream: "99.98% identical" },
@@ -109,6 +124,11 @@ const component: Component = {
     { era: "drawingboard", claim: "In the background ('layo' 137) the same frame and no boxes; a pressed box shows its second picture", status: "inferred", source: "clio.css — the theme's 'layo' 137 and the pxm# pairs (normal, pressed) of 200-221", upstream: "the 8.5 captures have no background or pressed utility window drawn whole" },
     { era: "system7", claim: "Utility windows are the document window's parts at a 13px title bar", status: "inferred", source: "clio.css", upstream: "Macintosh Human Interface Guidelines (1992), ch. 5: floating windows; none on the captured screens" },
     { era: "platinum", claim: "Movable modal window (.window.movable-modal): no close box, ridges from the fourth column, a black rule across the whole width, a dialog body (white light, #999/#555 shade) with no frame band", status: "measured", source: "clio.css capture, Mac OS 9.0 in Infinite Mac (frames in .fidelity/hig/platinum9), frame nav (Navigation Services Open)", upstream: "left end 100% identical; the right end not compared" },
+    { era: "drawingboard", claim: "Movable modal window: the modal dialog's right, foot and left pictures (pxm 6136-6142) with a title bar's own top left corner and top (6168, 6169): 20 title rows between two pencil lines, the paper from 1px in and 22px down", status: "measured", source: "clio.css capture, Mac OS 8.5 with Drawing Board in Infinite Mac (frames in .fidelity/hig/drawingboard), frame nav (\"Choose a File\"); the theme file's layo 134", upstream: "tooling/theme-layout.py --check: all 15311 of the frame's pixels equal, the title left out; specimen db-movable-modal-top" },
+    { era: "drawingboard", claim: "A movable modal window behind another: the same pictures' second set, as the theme's layo 135 names them", status: "inferred", source: "the theme file's layo and pxm#", upstream: "not on screen in any frame" },
+    { era: "platinum", claim: "An icon in a title: 16px square, 4px before the name, its foot 4px under the baseline", status: "measured", source: "clio.css capture, Mac OS 9.0 in Infinite Mac (npm run capture:platinum), frame collapsed (Games)", upstream: "specimen p9-title-icon (the icon itself masked)" },
+    { era: "drawingboard", claim: "An icon in a title: 16px square, 4px before the name", status: "measured", source: "clio.css capture, Mac OS 8.5 with Drawing Board in Infinite Mac (frames in .fidelity/hig/drawingboard), frame nav (the DrawingBoard and Infinite HD windows behind)", upstream: "read from the frame's pixels; its height on the row is Platinum's" },
+    { era: "both", claim: "An icon in a title in System 6, System 7 and NeXTSTEP: placed as in Platinum", status: "adapted", source: "clio.css", upstream: "their windows had none" },
     { era: "platinum", claim: "A movable modal window's body below the rule: a #ddd ring inside the outline, white light top and left, then #999 and #555 right and below (the #555 outermost); the title bar's rows keep their #999 right column", status: "measured", source: "clio.css capture, Mac OS 9.0 in Infinite Mac (frames in .fidelity/hig/platinum9), frame nav (Navigation Services Open, the window 429x287)", upstream: "columns 426-427 and rows 284-285 of the frame; earlier releases drew the #999 over the #555 and no shade below" },
     { era: "nextstep", claim: "Title bar: 22 rows inside the 1px black frame: a 1px highlight on the top and left, 19 rows of face, a #555555 row and column on the bottom and right, a black line", status: "measured", source: "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame boot1 (File Viewer)", upstream: "agrees with AI System 6's P12" },
     { era: "nextstep", claim: "Key window: black face, #aaaaaa highlight, white Helvetica Bold 12 title centred on the bar", status: "measured", source: "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame boot1 (File Viewer, the key window)", upstream: "NeXTSTEP User Interface Guidelines, Release 3, ch. 4 (key and main windows)" },
@@ -124,6 +144,7 @@ const component: Component = {
     { era: "nextstep", claim: "No window shadow: the window is its 1px black frame", status: "inferred", source: "AI System 6 69-nextstep-appearance.css (P18)", upstream: "NeXTSTEP User Interface Guidelines, Release 3, ch. 4" },
     { era: "nextstep", claim: "Window and pane background #aaaaaa", status: "measured", source: "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame boot1", upstream: "File Viewer" },
     { era: "nextstep", claim: "On touch screens each title-bar button gets a 45px hit area; its art stays 15px", status: "adapted", source: "clio.css", upstream: "AI System 6's coarse-pointer rule" },
+    { era: "both", claim: "Counts that do not fit the info strip end in an ellipsis", status: "adapted", source: "clio.css", upstream: "the Finder's own truncation of the strip was not captured" },
   ],
 };
 

@@ -12,6 +12,8 @@ import { optedOut } from "./shared.ts";
 const CENTRED = "button, .btn, .btn-default, .standard-button, .bevel, [role=tab], .title-bar > :is(.title, h1, h2, h3)";
 const nudged = new Map<HTMLElement, string>();   // element -> the inline value it had
 const isTitle = (el: Element) => el.matches(".title-bar > *");
+// What clio.js adds to the page itself holds no label to centre.
+const OWN = ".clio-sb-anchor, .clio-outline, .clio-split-outline, .clio-popup-menu, .clio-live, .clio-caret, .clio-caret-measure";
 let centreQueued = false;
 export function centre() {
   centreQueued = false;
@@ -38,9 +40,10 @@ export const queueCentre = () => { if (!centreQueued) { centreQueued = true; req
 
 export function install(): void {
   document.fonts.ready.then(queueCentre);
+  document.fonts.addEventListener("loadingdone", queueCentre);   // an era chosen later brings its own
   addEventListener("resize", queueCentre);
   new MutationObserver((records) => {
-    for (const r of records) for (const n of r.addedNodes) if (n.nodeType === 3 || (n instanceof Element && !n.closest(".clio-sb-anchor, .clio-outline, .clio-popup-menu, .clio-live"))) return queueCentre();
+    for (const r of records) for (const n of r.addedNodes) if (n.nodeType === 3 || (n instanceof Element && !n.closest(OWN))) return queueCentre();
     for (const r of records) if (r.type === "characterData") return queueCentre();
   }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
 }

@@ -16,7 +16,7 @@ export function install(): void {
   document.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 || !(e.target instanceof Element)) return;
     const el = e.target.closest<Ctl>(PRESSABLE);
-    if (!el || el.disabled || optedOut(el) || el.closest(".clio-sb-anchor, .menu-bar, [role=menubar], [role=menu-bar], .menu, [role=menu]")) return;
+    if (!el || el.matches(":disabled, [aria-disabled=true]") || optedOut(el) || el.closest(".clio-sb-anchor, .menu-bar, [role=menubar], [role=menu-bar], .menu, [role=menu]")) return;
     const r = el.getBoundingClientRect();   // once per press; the control does not move while held
     const inside = (ev: PointerEvent) => ev.clientX >= r.left && ev.clientX < r.right && ev.clientY >= r.top && ev.clientY < r.bottom;
     // the Appearance sounds: press, exit and enter while held, release inside

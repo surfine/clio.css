@@ -4,7 +4,8 @@
 //      docs/, llms.txt and EVIDENCE.md are what the sources build);
 //   2. npm pack for clio.css, clio.css-preact and clio.css-react, installed as tarballs into a
 //      scratch project: every exports entry resolves to a file, the ES entries import, and both
-//      component packages render with their own peer framework to components.json's markup;
+//      component packages render with their own peer framework to components.json's markup; the
+//      READMEs' TypeScript snippets type-check there and a bundle of clio.css/js keeps the script;
 //   3. dist/*.css rules against the 1.1.1 baseline from npm, headers and comments stripped:
 //      any difference not listed in dev/css-rule-allowlist.json fails;
 //   4. the numbers and versions quoted in README.md, EVIDENCE.md and FIDELITY.md;
@@ -84,7 +85,7 @@ mkdirSync(consumer);
 const dev = pkg.devDependencies;
 writeFileSync(join(consumer, "package.json"), JSON.stringify({ name: "clio-verify-consumer", private: true, type: "module", dependencies: {
   ...Object.fromEntries(Object.entries(tarballs).map(([n, f]) => [n, "file:" + f])),
-  preact: dev.preact, "preact-render-to-string": dev["preact-render-to-string"], react: dev.react, "react-dom": dev["react-dom"],
+  preact: dev.preact, "preact-render-to-string": dev["preact-render-to-string"], react: dev.react, "react-dom": dev["react-dom"], "@types/react": dev["@types/react"],
 } }, null, 2));
 if (Object.keys(tarballs).length === 3) {
   const inst = run("consumer install", "npm", ["install", "--no-audit", "--no-fund"], consumer);
@@ -98,6 +99,8 @@ if (Object.keys(tarballs).length === 3) {
       if (m) record(m[2]!, m[1] === "PASS" ? "pass" : m[1] === "FAIL" ? "fail" : "skipped", (m[3] || "").replace(/\\n/g, "\n"));
     }
     if (!r.ok && !/^FAIL /m.test(r.out)) record("consumer check", "fail", tail(r.out));
+    consumerTypes();
+    consumerBundle();
   }
 }
 
@@ -136,6 +139,29 @@ function finish(): never {
   process.exit(fails.length ? 1 : 0);
 }
 
+// The READMEs' import snippets and every stylesheet entry, as a strict TypeScript project sees them.
+function consumerTypes(): void {
+  const snippets = (f: string): string[] => [...readFileSync(join(repo, f), "utf8").matchAll(/^```(?:tsx|js)\n([\s\S]*?)^```/gm)].map((m) => m[1]!).filter((s) => /^import .*clio\.css/m.test(s));
+  const sheets = Object.entries(pkg.exports as Record<string, { style?: string }>).filter(([k, t]) => t.style && !k.includes("*")).map(([k]) => `import "clio.css${k.slice(1)}";`);
+  const files: Record<string, string> = { "sheets.ts": sheets.concat('import "clio.css/dist/clio.css";', 'import "clio.css/js";', 'import "clio.css/js.min";', 'import "clio.css/sounds-panel";').join("\n") };
+  for (const f of ["README.md", "packages/react/README.md", "packages/preact/README.md"]) snippets(f).forEach((s, i) => { files[`${f.replace(/\W/g, "-")}-${i}.tsx`] = (f.includes("/preact/") ? "/** @jsxImportSource preact */\n" : "") + s; });
+  for (const [f, s] of Object.entries(files)) writeFileSync(join(consumer, f), s);
+  const bad: string[] = [];
+  for (const [module, resolution] of [["esnext", "bundler"], ["nodenext", "nodenext"]] as const) {
+    const r = run(`consumer types ${resolution}`, join(repo, "node_modules/.bin/tsc"), ["--noEmit", "--strict", "--module", module, "--moduleResolution", resolution, "--target", "es2022", "--lib", "dom,dom.iterable,es2022", "--jsx", "react-jsx", ...Object.keys(files)], consumer);
+    if (!r.ok) bad.push(`${resolution}:`, ...tail(r.out).split("\n"));
+  }
+  record("README snippets type-check", bad.length ? "fail" : "pass", bad.length ? `tsc --strict\n${bad.join("\n")}` : `${Object.keys(files).length} files, bundler and nodenext`);
+}
+
+// `import "clio.css/js"` has no bindings: a bundler keeps it only because package.json lists it in sideEffects.
+function consumerBundle(): void {
+  writeFileSync(join(consumer, "bundle.js"), 'import "clio.css/js";');
+  const r = run("consumer bundle", join(repo, "node_modules/.bin/esbuild"), ["bundle.js", "--bundle"], consumer);
+  const kept = r.ok && r.out.includes("clio-sb-anchor");
+  record('bundled import "clio.css/js"', kept ? "pass" : "fail", kept ? "the script is in the bundle" : "the bundle is empty\n" + tail(r.out));
+}
+
 // The scratch project's check: resolve every export, import the ES ones, render components.
 function consumerCheck(playwrightDir: string): string {
   return `import { existsSync, readFileSync } from "node:fs";
@@ -143,7 +169,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 const out = (s, name, d = "") => console.log(s + " " + name + (d ? ": " + d.replace(/\\n/g, "\\\\n") : ""));
 let failed = false;
-const samples = { "./dist/*": "./dist/clio.css", "./tokens/*": "./tokens/system6.json" };
+const samples = { "./dist/*.css": "./dist/clio.css", "./dist/*": "./dist/components.json", "./tokens/*": "./tokens/system6.json" };
 const esm = new Set(["clio.css/js.esm", "clio.css/contract", "clio.css-preact", "clio.css-react"]);
 for (const name of ["clio.css", "clio.css-preact", "clio.css-react"]) {
   const dir = fileURLToPath(new URL("./node_modules/" + name + "/", import.meta.url));
@@ -160,6 +186,7 @@ for (const name of ["clio.css", "clio.css-preact", "clio.css-react"]) {
       if (esm.has(spec)) await import(spec);
     } catch (e) { bad.push(spec + ": " + String(e.message || e).split("\\n")[0]); }
   }
+  if (name === "clio.css-react" && !/^"use client";/.test(readFileSync(dir + "dist/index.js", "utf8"))) bad.push('index.js does not start with "use client"');
   for (const f of [pj.main, pj.style, pj.types].filter(Boolean)) if (!existsSync(dir + f)) bad.push("field file missing: " + f);
   if (bad.length) { failed = true; out("FAIL", name + " exports", bad.join("\\n")); } else out("PASS", name + " exports", n + " entries resolve" + (name === "clio.css" ? "; js.esm and contract import" : "; index imports"));
 }
@@ -227,6 +254,13 @@ function cssBaseline(): void {
   const oldDist = join(base, "package/dist"), newDist = join(repo, "dist");
   const changelog = readFileSync(join(repo, "CHANGELOG.md"), "utf8");
   const used = new Set<number>();
+  // The single-era files carry their token art as data: URIs (tooling/build.ts). Put the file names back:
+  // the baseline and the allowlist name the files, and the pictures ship under those names too.
+  const artName = new Map<string, string>();
+  for (const f of git(["ls-files", "packages/core/src/*.css"], repo).split("\n"))
+    for (const token of readFileSync(join(repo, f), "utf8").matchAll(/--clio-[\w-]+\s*:[^;{}]*/g))
+      for (const [art] of token[0].matchAll(/art\/[\w/-]+\.png/g)) artName.set(`data:image/png;base64,${readFileSync(join(repo, art), "base64")}`, art);
+  const byName = (css: string): string => css.replace(/data:image\/png;base64,[\w+/=]+/g, (uri) => artName.get(uri) ?? uri);
   const unexplained: string[] = [];
   const match = (file: string, change: string, rule?: string): boolean => {
     const i = allow.entries.findIndex((e) => (e.file === file || e.file === "*") && e.change === change && (rule === undefined || e.rule === rule));
@@ -237,7 +271,7 @@ function cssBaseline(): void {
   for (const f of readdirSync(newDist).filter((x) => x.endsWith(".css")).sort()) {
     files++;
     if (!existsSync(join(oldDist, f))) { if (!match(f, "new-file")) unexplained.push(`${f}: new file`); continue; }
-    const a = rules(readFileSync(join(oldDist, f), "utf8")), b = rules(readFileSync(join(newDist, f), "utf8"));
+    const a = rules(readFileSync(join(oldDist, f), "utf8")), b = rules(byName(readFileSync(join(newDist, f), "utf8")));
     total += b.length;
     const count = (xs: string[]) => { const m = new Map<string, number>(); for (const x of xs) m.set(x, (m.get(x) || 0) + 1); return m; };
     const ca = count(a), cb = count(b);
@@ -297,6 +331,15 @@ function docNumbers(): void {
   const rows = [...readme.slice(readme.indexOf("| Component | Selectors |")).matchAll(/^\| \[[^\]]+\]\(https:\/\/clio-css\.aaronlau\.me\/([\w-]+)\.html\)/gm)].map((m) => m[1]);
   const missing = cj.components.filter((c: { id: string }) => !rows.includes(c.id)).map((c: { id: string }) => c.id);
   if (missing.length) bad.push(`README components table lacks ${missing.join(", ")}`);
+  // The component packages' READMEs: the count, and every component they export.
+  const exported = [...read("packages/components/src/index.ts").replace(/^\/\/.*$/gm, "").matchAll(/(?<!type )\b([A-Z]\w+)\b(?!\.tsx)/g)].map((m) => m[1]!);
+  for (const f of ["packages/preact/README.md", "packages/react/README.md"]) {
+    const text = read(f), n = need(`${f} component count`, text.match(/clio\.css's (\d+) components/));
+    if (n && Number(n[1]) !== cj.components.length) bad.push(`${f} says ${n[1]} components, components.json has ${cj.components.length}`);
+    const listed = [...(text.match(/^## Components\n\n(.*)$/m)?.[1] ?? "").matchAll(/`(\w+)`/g)].map((m) => m[1]!);
+    const lacks = exported.filter((x) => !listed.includes(x)), extra = listed.filter((x) => !exported.includes(x));
+    if (lacks.length || extra.length) bad.push(`${f} component list: lacks ${lacks.join(", ") || "none"}; names ${extra.join(", ") || "none"} that the package does not export`);
+  }
   // Sizes: README's table and clio.js figures against dist/.
   const kb = (n: number) => n / 1000;
   const fmt = (x: number) => (x >= 100 ? x.toFixed(0) : x.toFixed(1));
@@ -324,6 +367,8 @@ function docNumbers(): void {
   const rt = readme.match(/\((\d+) specimens? compared\)/);
   if (rt && Number(rt[1]) !== all) bad.push(`README says ${rt[1]} specimens, FIDELITY.md has ${all}`);
   const dg = JSON.parse(read("test/fidelity-digests.json"));
+  const ran = need("FIDELITY.md run date", fidelity.match(/`npm run fidelity` on (\d{4}-\d\d-\d\d)/));
+  if (ran && !readme.includes(`(run of ${ran[1]})`)) bad.push(`README does not name FIDELITY.md's run of ${ran[1]}`);
   const pub = need("README public-check sentence", readme.match(/(\d+) of (\d+) specimens are publicly checkable/));
   const nv = Object.keys(dg.verifiable).length, nn = Object.keys(dg.notVerifiable).length;
   if (pub && (Number(pub[1]) !== nv || Number(pub[2]) !== nv + nn)) bad.push(`README: ${pub[0]}; digests: ${nv} of ${nv + nn}`);

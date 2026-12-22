@@ -181,6 +181,13 @@
   white-space: nowrap;
 }
 
+:where(.details-bar) > :where(span) {
+  min-width: 0;
+  overflow: clip;
+  overflow-clip-margin: 1px;   /* the first letter's ink can start before its box */
+  text-overflow: ellipsis;
+}
+
 /* A separator line between groups in a window or dialog (Mac OS 8 HIG:
    "Separator Lines"): <hr class="separator"> or <div class="separator">. */
 :where(.separator) {
@@ -222,6 +229,22 @@
 
 :where(.window.utility) > :where(.title-bar) > :is(.title, h1, h2, h3) {
   font-size: var(--clio-utility-title-size);
+}
+
+/* A window's icon before its name: <h2 class="title"><img src="…" alt=""> Games</h2>,
+   16px, its foot 4px under the baseline and 4px from the text (Mac OS 9.0, frame
+   collapsed); the row stays as tall as it was. */
+:where(.title-bar > :is(.title, h1, h2, h3)) > :where(img) {
+  width: 16px;
+  height: 16px;
+  margin: -4px 4px -4px 0;
+  vertical-align: baseline;
+  image-rendering: pixelated;
+}
+
+/* the icon is taller than the row: only the title's ends are cut */
+.title-bar.title-bar > :is(.title, h1, h2, h3):has(> img) {
+  overflow: clip visible;
 }
 /* clio:segment */
 

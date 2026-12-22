@@ -124,6 +124,8 @@ ART = {
     (P, 'disclosure-open'): fixed(p_list_open, 34, 120, 13, 13, (DDD,)),
     # The sort-direction button's mark (the header's last cell), on #ccc.
     (P, 'sort-direction'): fixed(p_list, 393, 101, 8, 7, ((0xcc, 0xcc, 0xcc),)),
+    # ...descending: not on screen, the same mark turned over (inferred).
+    (P, 'sort-direction-descending'): fixed(p_list, 393, 101, 8, 7, ((0xcc, 0xcc, 0xcc),)).transpose(Image.FLIP_TOP_BOTTOM),
     # Slider (Mouse, "Mouse Tracking"): the track as a 3x3-corner nine-slice
     # (53..208 x 130..136), the 15x16 thumb pointing down, a tick mark (2px of
     # white and black on #ddd with a #888 shade, 4 rows).
@@ -171,6 +173,11 @@ ART = {
     # Little arrows (Memory, Cache Size): 15x25, an outlined rounded box.
     ('system7', 'little-arrows'): fixed(s_memory, 429, 70, 15, 25, (W,)),
 }
+
+# A vertical slider (not captured): the track and thumb turned over their diagonal, so the
+# light stays at the top left and the thumb points right (inferred).
+for part in ('slider-track', 'slider-thumb'):
+    ART[(P, part + '-vertical')] = ART[(P, part)].transpose(Image.TRANSPOSE)
 
 if __name__ == '__main__':
     for (era, name), im in ART.items():

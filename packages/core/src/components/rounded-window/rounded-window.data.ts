@@ -10,7 +10,7 @@ const component: Component = {
   accessibility: "Label the close box (aria-label=\"Close\") and keep the title a real heading. The corners are a mask: keep content 6px clear of them.",
   html: `<div class="rounded-window" style="width: 160px; height: 90px">
   <div class="rounded-title">
-    <button class="close" aria-label="Close"></button>
+    <button type="button" class="close" aria-label="Close"></button>
     <h3>Calculator</h3>
   </div>
 </div>`,
@@ -20,6 +20,7 @@ const component: Component = {
     { era: "platinum", claim: "Mac OS 9.0 draws the old window unchanged, its title in the system font antialiased (white on black; black on white in the background)", status: "measured", source: "clio.css capture, Mac OS 9.0 in Infinite Mac (frames in .fidelity, see tooling/fidelity.ts): the Calculator, frames rdoc-calc and rdoc-calc-inactive; levels in tooling/aa-palettes.py", upstream: "specimens p9-rdoc-title and -title-inactive 100% identical but for ten faint title pixels the font lacks (masked); the title's place fitted to this capture" },
     { era: "drawingboard", claim: "Drawing Board leaves it as Platinum does", status: "measured", source: "clio.css capture, Mac OS 8.5 with the 8.5b6 Drawing Board theme in Infinite Mac (frames in .fidelity, see tooling/fidelity.ts): the Calculator, frame rdoc-calc", upstream: "specimen db-rdoc-title 100% identical (the same ten pixels masked)" },
     { era: "both", claim: "The Calculator's heavy right and bottom edge (3px) is its own drawing, not the window's", status: "inferred", source: "Inside Macintosh: Macintosh Toolbox Essentials (1992), ch. 4 (rDocProc drawn with a plain frame)", upstream: "the left edge is 1px in the same frames; no other rDocProc window was found" },
+    { era: "both", claim: "On touch screens the close box takes taps up to 17px round its art", status: "adapted", source: "clio.css", upstream: "as the title bar's boxes do" },
   ],
 };
 

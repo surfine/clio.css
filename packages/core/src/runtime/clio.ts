@@ -14,8 +14,9 @@
 
 import { install as installButton } from "../components/button/button.behaviour.ts";
 import { install as installDialog } from "../components/dialog/dialog.behaviour.ts";
-import { claimBars, install as installMenu } from "../components/menu/menu.behaviour.ts";
+import { claimBars, install as installMenu, letGo } from "../components/menu/menu.behaviour.ts";
 import { install as installSelect } from "../components/select/select.behaviour.ts";
+import { install as installTabs } from "../components/tabs/tabs.behaviour.ts";
 import { live, refresh, scrollbars, unscroll } from "../components/scrollbar/scrollbar.behaviour.ts";
 import { claimWindows, collapse, createLiveRegion, install as installWindow, zoomRects } from "../components/window/window.behaviour.ts";
 import { install as installSplitBar } from "../components/split-bar/split-bar.behaviour.ts";
@@ -26,7 +27,7 @@ import { install as installWatch } from "./watch.ts";
 
 /* The API, as window.clio. Importing this module installs nothing: call install(). */
 export const api = {
-  version: "1.0.2",
+  version: "0.0.0-source",   // the build puts package.json's version here
   zoomRects,
   collapse,
   sounds: soundsApi,
@@ -44,11 +45,17 @@ function start() {
   claimBars(document);   // clio.js opens these menus; focus alone no longer does
   queueCentre();
   new MutationObserver((records) => {
+    for (const r of records) if (r.target instanceof Element && r.target.hasAttribute("data-clio-menus")) claimBars(r.target);   // its titles changed: one of them is the Tab stop
     for (const r of records) for (const n of r.addedNodes) if (n instanceof Element && !n.classList.contains("clio-sb-anchor") && !n.closest(".clio-sb-anchor")) { scrollbars(n); claimBars(n); if (!n.classList.contains("clio-move-menu") && !n.classList.contains("clio-outline") && !n.classList.contains("clio-live")) claimWindows(n); }
+    // A scroller that left the page is let go; put back, it is an added node like any other.
+    if (records.some((r) => r.removedNodes.length)) { letGo(); for (const b of live) if (!b.host.isConnected) unscroll(b.host); }
   }).observe(document.documentElement, { childList: true, subtree: true });
-  // An era or Smart Scrolling switched anywhere: the bars' sizes come from the era.
-  new MutationObserver(() => { queueCentre(); for (const b of live) if (b.host.isConnected) b.schedule(); })
-    .observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ["data-era", "data-clio-scrolling"] });
+  // An era, Smart Scrolling or the writing direction switched anywhere: the bars' sizes and
+  // places follow. An opened dialog's window can be measured, and moved, only now.
+  new MutationObserver((records) => {
+    for (const r of records) if (r.attributeName === "open") claimWindows(r.target as Element);
+    queueCentre(); for (const b of live) if (b.host.isConnected) b.schedule();
+  }).observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ["data-era", "data-clio-scrolling", "dir", "open"] });
 }
 
 export function install(): void {
@@ -64,6 +71,7 @@ export function install(): void {
   installTextField();
   installSounds();
   installWatch();
+  installTabs();
   window.clio = api;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();

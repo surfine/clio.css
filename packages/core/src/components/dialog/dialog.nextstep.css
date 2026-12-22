@@ -6,8 +6,11 @@
    application's 48px icon and the panel's title (its aria-label) in Helvetica 18,
    a groove (#555555 over white) 86 rows into the panel, the message centred, the
    buttons 8px from the lower right, 8px apart. */
+[data-era="nextstep"] :is(.modal-dialog, .alert-box, dialog.modal):where(:not(:modal)) {
+  position: relative;   /* a modal one keeps the browser's fixed position */
+}
+
 [data-era="nextstep"] :is(.modal-dialog, .alert-box, dialog.modal) {
-  position: relative;
   min-width: 300px;
   padding-top: calc(var(--clio-titlebar-height) + 12px);
 }

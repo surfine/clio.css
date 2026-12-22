@@ -21,6 +21,20 @@
 	const DEFAULT = ".default:not(:disabled), .btn-default:not(:disabled), [data-clio-default]:not(:disabled)";
 	const CANCEL = "[data-clio-cancel]:not(:disabled), button[value=cancel]:not(:disabled), .cancel:not(:disabled)";
 	const isUtility = (el) => !!el.closest(".window.utility");
+	const layerFor = (el) => el.closest("[data-era], dialog[open], [popover]") ?? document.body;
+	const scaleOf = (el) => {
+		const { width } = el.getBoundingClientRect();
+		return Math.abs(width - el.offsetWidth) < 1 ? 1 : width / el.offsetWidth;
+	};
+	const place$1 = (el, x, y) => {
+		el.style.left = el.style.top = "0";
+		const r = el.getBoundingClientRect();
+		el.style.left = "100px";
+		const k = (el.getBoundingClientRect().left - r.left) / 100 || 1;
+		el.style.left = `${Math.round((x - r.left) / k)}px`;
+		el.style.top = `${Math.round((y - r.top) / k)}px`;
+		return k;
+	};
 	const px = (v) => parseFloat(v) || 0;
 	const make = (cls, parent) => {
 		const d = document.createElement("div");
@@ -290,7 +304,7 @@
 		if (el.matches(".window.modal-dialog, .window.movable-modal")) return open ? "dopn" : "dlgc";
 		return (isUtility(el) ? "u" : "w") + (open ? "opn" : "cls");
 	}
-	function opened(el) {
+	function opened$1(el) {
 		if (optedOut(el)) return;
 		if (el.matches(".alert-box, [role=alertdialog]") || el.querySelector && el.querySelector(".alert-box, [role=alertdialog]")) play("alert", el);
 		play(openKind(el, true), el);
@@ -351,7 +365,7 @@
 			return k in t ? t[k] : legacy[k];
 		}
 	});
-	function install$10() {
+	function install$11() {
 		new MutationObserver((records) => {
 			if (!snd.ctx && !Object.keys(legacy).length) return;
 			for (const r of records) {
@@ -363,13 +377,13 @@
 						continue;
 					}
 					const now = visible(el) && !el.hidden, was = r.attributeName === "open" ? r.oldValue !== null : r.oldValue === null;
-					if (now && !was) opened(el);
+					if (now && !was) opened$1(el);
 					else if (!now && was) gone(el, el);
 					continue;
 				}
 				for (const n of r.addedNodes) if (n instanceof Element && !n.closest(".clio-sb-anchor, .clio-outline, .clio-live, .clio-popup-menu, .clio-move-menu")) {
 					const el = n.matches(OPENABLE) ? n : n.querySelector(OPENABLE);
-					if (el && visible(el)) opened(el);
+					if (el && visible(el)) opened$1(el);
 				}
 				for (const n of r.removedNodes) if (n instanceof Element && n.matches(OPENABLE) && !n.hidden) gone(n, r.target instanceof Element ? r.target : null);
 			}
@@ -427,11 +441,11 @@
 		".control-strip-module",
 		".control-strip-scroll"
 	].join(",");
-	function install$9() {
+	function install$10() {
 		document.addEventListener("pointerdown", (e) => {
 			if (e.button !== 0 || !(e.target instanceof Element)) return;
 			const el = e.target.closest(PRESSABLE);
-			if (!el || el.disabled || optedOut(el) || el.closest(".clio-sb-anchor, .menu-bar, [role=menubar], [role=menu-bar], .menu, [role=menu]")) return;
+			if (!el || el.matches(":disabled, [aria-disabled=true]") || optedOut(el) || el.closest(".clio-sb-anchor, .menu-bar, [role=menubar], [role=menu-bar], .menu, [role=menu]")) return;
 			const r = el.getBoundingClientRect();
 			const inside = (ev) => ev.clientX >= r.left && ev.clientX < r.right && ev.clientY >= r.top && ev.clientY < r.bottom;
 			controlSound(el, "p");
@@ -454,45 +468,139 @@
 			document.addEventListener("pointercancel", end, true);
 		}, true);
 	}
-	// packages/core/src/components/dialog/dialog.behaviour.ts
-	const DIALOG = ".modal-dialog, .alert-box, .standard-dialog, .modeless-dialog, .window.movable-modal, dialog, [role=dialog], [role=alertdialog]";
-	const flash = (button) => {
-		const had = button.classList.contains("active");
-		button.classList.add("active");
-		controlSound(button, "p");
-		setTimeout(() => {
-			if (!had) button.classList.remove("active");
-			controlSound(button, "r");
-			button.click();
-		}, 8 * TICK);
-	};
-	function install$8() {
-		document.addEventListener("keydown", (e) => {
-			if (e.defaultPrevented || e.isComposing || e.repeat) return;
-			const enter = e.key === "Enter" && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey;
-			const cancel = e.key === "Escape" || e.key === "." && (e.metaKey || e.ctrlKey);
-			if (!enter && !cancel) return;
-			const focus = document.activeElement instanceof Element ? document.activeElement : null;
-			const scope = focus && focus.closest(DIALOG) || [...document.querySelectorAll("dialog[open]")].pop();
-			if (!scope || optedOut(scope)) return;
-			if (enter && focus && (focus.matches("textarea, button, select, [role=button], [contenteditable], a[href], summary") || focus.isContentEditable)) return;
-			const button = scope.querySelector(enter ? DEFAULT : CANCEL);
-			if (!button) return;
-			e.preventDefault();
-			flash(button);
-		});
-	}
 	// packages/core/src/components/menu/menu.behaviour.ts
 	const BAR = ".menu-bar, [role=menubar], [role=menu-bar]";
-	const MENU = ".menu, [role=menu]";
+	const MENU = ".menu:not(.bevel), [role=menu]";
 	const BLINK = "data-clio-blink";
 	const SUBMENU_DELAY = 9 * TICK;
 	const DRAG_HOLD = 60 * TICK;
 	const sticky = (el) => getComputedStyle(el).getPropertyValue("--clio-menu-sticky").trim() === "1";
-	const usable = (li) => li && li.matches(`:is(${MENU}) > li`) && !li.matches(".disabled, [aria-disabled=true], .separator, [role=separator], .scroll-up, .scroll-down") && !li.querySelector(":scope > :is(a, button):is(:disabled, [aria-disabled=true])");
+	const usable$1 = (li) => li && li.matches(`:is(${MENU}) > li`) && !li.matches(".disabled, [aria-disabled=true], .separator, [role=separator], .scroll-up, .scroll-down") && !li.querySelector(":scope > :is(a, button):is(:disabled, [aria-disabled=true])");
+	const command = (e) => /^(Mac|iP)/.test(navigator.platform) ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey;
 	const submenuOf = (li) => li && li.querySelector(`:scope > :is(${MENU})`);
 	const control = (li) => li.querySelector(":scope > :is(a, button)") || li;
-	let track = null;
+	const SCROLL_STEP = 3 * TICK;
+	const LEAST = 4;
+	const placed = /* @__PURE__ */ new Map();
+	const scrolls = /* @__PURE__ */ new Map();
+	const isArrow = (li) => !!li?.matches(".scroll-up, .scroll-down");
+	const total = (heights) => heights.reduce((a, b) => a + b, 0);
+	function draw(s, first) {
+		s.first = Math.max(0, Math.min(first, s.top));
+		let left = s.room - (s.first ? s.arrow : 0);
+		s.end = s.first;
+		const keep = total(s.tall.slice(s.first)) <= left ? 0 : s.arrow;
+		while (left - s.tall[s.end] >= keep) left -= s.tall[s.end++];
+		s.rows.forEach((row, i) => {
+			row.style.display = i >= s.first && i < s.end ? s.shown[i] : "none";
+		});
+		s.up.style.display = s.first ? "" : "none";
+		s.down.style.display = s.end < s.rows.length ? "" : "none";
+		s.down.style.height = `${left}px`;
+		s.up.style.height = s.end < s.rows.length ? "" : `${s.arrow + left}px`;
+	}
+	const step = (s, d) => draw(s, s.first + d === 1 ? 1 + d : s.first + d);
+	function keepFocus(s) {
+		const at = s.rows.findIndex((row) => row.contains(document.activeElement));
+		if (at < 0 || at >= s.first && at < s.end) return;
+		const view = s.rows.slice(s.first, s.end).filter(usable$1), li = at < s.first ? view[0] : view.at(-1);
+		if (li) focusItem(li);
+	}
+	function scrollMenu(menu, height, first = 0) {
+		const rows = [...menu.children], tall = rows.map((r) => r.getBoundingClientRect().height);
+		const box = menu.getBoundingClientRect();
+		const arrowRow = (cls) => {
+			const li = document.createElement("li");
+			li.className = cls;
+			li.setAttribute("aria-hidden", "true");
+			return li;
+		};
+		const up = arrowRow("scroll-up"), down = arrowRow("scroll-down");
+		menu.prepend(up);
+		menu.append(down);
+		const room = height - (box.height - total(tall)), arrow = down.getBoundingClientRect().height;
+		let top = rows.length;
+		for (let left = room - arrow; top && left >= tall[top - 1];) left -= tall[--top];
+		let turned = 0;
+		const s = {
+			rows,
+			tall,
+			shown: rows.map((r) => r.style.display),
+			room,
+			arrow,
+			first,
+			end: 0,
+			top,
+			up,
+			down,
+			wheel: (e) => {
+				if (e.target.closest(MENU) !== menu) return;
+				e.preventDefault();
+				for (turned += e.deltaY; Math.abs(turned) >= arrow; turned -= Math.sign(turned) * arrow) step(s, turned > 0 ? 1 : -1);
+				keepFocus(s);
+			}
+		};
+		menu.style.width = `${box.width}px`;
+		menu.style.height = `${height}px`;
+		menu.addEventListener("wheel", s.wheel, { passive: false });
+		scrolls.set(menu, s);
+		draw(s, first);
+	}
+	function reveal(li) {
+		const s = scrolls.get(li.parentElement);
+		const i = s ? s.rows.indexOf(li) : -1;
+		if (!s || i < 0) return;
+		while (i < s.first) step(s, -1);
+		while (i >= s.end) step(s, 1);
+	}
+	let resting = null;
+	let rolling = 0;
+	function rest(li, done) {
+		if (li === resting) return;
+		clearInterval(rolling);
+		resting = li;
+		const s = li && scrolls.get(li.parentElement);
+		if (!s) return;
+		rolling = setInterval(() => {
+			step(s, li === s.up ? -1 : 1);
+			keepFocus(s);
+			if (li.style.display === "none") {
+				rest(null);
+				done?.();
+			}
+		}, SCROLL_STEP);
+	}
+	function place(menu, submenu) {
+		if (placed.has(menu) || !menu.offsetParent) return;
+		placed.set(menu, menu.style.cssText);
+		const r = menu.getBoundingClientRect(), from = menu.offsetParent.getBoundingClientRect(), width = document.documentElement.clientWidth;
+		const cs = getComputedStyle(menu), shift = (side, by) => {
+			menu.style[side] = `${px(cs[side]) - Math.ceil(by)}px`;
+		};
+		if (r.right > width) shift("marginLeft", submenu && from.left >= r.width ? r.right - from.left : Math.max(0, Math.min(r.left, r.right + 3 - width)));
+		else if (r.left < 0) shift("marginRight", submenu && from.right + r.width <= width ? from.right - r.left : -r.left);
+		if (r.bottom <= innerHeight) return;
+		if (submenu) shift("marginTop", Math.max(0, Math.min(r.top, r.bottom + 3 - innerHeight)));
+		const room = innerHeight - 3 - menu.getBoundingClientRect().top;
+		if (r.height > room && room >= LEAST * px(cs.getPropertyValue("--clio-menu-item-height")) && ![...menu.children].some(isArrow)) scrollMenu(menu, room);
+	}
+	function unplace(root) {
+		for (const [menu, s] of scrolls) if (root.contains(menu)) {
+			if (resting?.parentElement === menu) rest(null);
+			s.rows.forEach((row, i) => {
+				row.style.display = s.shown[i];
+			});
+			s.up.remove();
+			s.down.remove();
+			menu.removeEventListener("wheel", s.wheel);
+			scrolls.delete(menu);
+		}
+		for (const [menu, was] of placed) if (root.contains(menu)) {
+			menu.style.cssText = was;
+			placed.delete(menu);
+		}
+	}
+	let track$1 = null;
 	function titleOf(li) {
 		return li.querySelector(":scope > :is(button, a, span)");
 	}
@@ -503,26 +611,36 @@
 		const t = titleOf(li);
 		if (t && t.hasAttribute("aria-expanded")) t.setAttribute("aria-expanded", "true");
 		t?.removeAttribute(OFF);
+		const menu = menuOf(li);
+		if (menu) place(menu, vertical(bar));
+	}
+	function openSub(li) {
+		li.classList.add("open");
+		place(submenuOf(li), true);
 	}
 	function closeTitle(li) {
-		if (li.classList.contains("open") && menuOf(li) && !(track && track.mode === "blink")) play("mnuc", li);
+		if (li.classList.contains("open") && menuOf(li) && !(track$1 && track$1.mode === "blink")) play("mnuc", li);
 		li.classList.remove("open");
 		const t = titleOf(li);
 		if (t && t.hasAttribute("aria-expanded")) t.setAttribute("aria-expanded", "false");
 		t?.setAttribute(OFF, "");
 		for (const x of li.querySelectorAll("li.open, li.active")) x.classList.remove("open", "active");
+		unplace(li);
 	}
 	function closeAll() {
-		if (!track) return;
-		clearTimeout(track.timer);
-		clearTimeout(track.hold);
-		for (const li of track.bar.querySelectorAll(":scope > li.open")) closeTitle(li);
-		for (const li of track.bar.querySelectorAll(":scope > li")) titleOf(li)?.removeAttribute(OFF);
-		if (document.activeElement && track.bar.contains(document.activeElement)) document.activeElement.blur();
-		track = null;
+		if (!track$1) return;
+		clearTimeout(track$1.timer);
+		clearTimeout(track$1.hold);
+		for (const li of track$1.bar.querySelectorAll(":scope > li.open")) closeTitle(li);
+		for (const li of track$1.bar.querySelectorAll(":scope > li")) titleOf(li)?.removeAttribute(OFF);
+		if (document.activeElement && track$1.bar.contains(document.activeElement)) document.activeElement.blur();
+		track$1 = null;
 	}
+	const letGo = () => {
+		if (track$1 && !track$1.bar.isConnected) closeAll();
+	};
 	function light(li) {
-		if (!track || track.hot === li) return;
+		if (!track$1 || track$1.hot === li) return;
 		const menu = li ? li.parentElement : null;
 		if (menu) {
 			for (const sib of menu.children) if (sib !== li) {
@@ -530,19 +648,18 @@
 				if (sib.classList.contains("open")) closeSub(sib);
 			}
 		}
-		if (track.hot && track.hot !== li && (!li || !track.hot.contains(li))) track.hot.classList.remove("active");
-		track.hot = li;
-		clearTimeout(track.timer);
-		if (!li || !usable(li)) return;
+		if (track$1.hot && track$1.hot !== li && (!li || !track$1.hot.contains(li))) track$1.hot.classList.remove("active");
+		track$1.hot = li;
+		clearTimeout(track$1.timer);
+		if (!li || !usable$1(li)) return;
 		li.classList.add("active");
 		play("mnui", li);
-		if (submenuOf(li)) track.timer = setTimeout(() => {
-			li.classList.add("open");
-		}, SUBMENU_DELAY);
+		if (submenuOf(li)) track$1.timer = setTimeout(() => openSub(li), SUBMENU_DELAY);
 	}
 	function closeSub(li) {
 		li.classList.remove("open", "active");
 		for (const x of li.querySelectorAll("li.open, li.active")) x.classList.remove("open", "active");
+		unplace(li);
 	}
 	const degrees = (dx, dy) => Math.round(Math.atan2(Math.abs(dx), -dy) * 180 / Math.PI);
 	function inWedge(parent, anchor, to) {
@@ -568,7 +685,7 @@
 			play("menu");
 			c.click();
 		};
-		track.mode = "blink";
+		track$1.mode = "blink";
 		play("mnus", li);
 		const c = control(li);
 		if (reduced()) return done();
@@ -582,12 +699,13 @@
 		};
 		step();
 	}
-	const items = (menu) => [...menu.children].filter(usable);
+	const items = (menu) => [...menu.children].filter(usable$1);
 	const focusItem = (li) => {
 		const c = control(li);
 		if (c === li && !li.hasAttribute("tabindex")) li.tabIndex = -1;
+		reveal(li);
 		c.focus();
-		if (track) light(li);
+		if (track$1) light(li);
 	};
 	const titlesOf = (bar) => [...bar.children].filter((li) => titleOf(li));
 	const vertical = (bar) => {
@@ -612,7 +730,7 @@
 		}
 	}
 	function toTitle(bar, tli, opts = {}) {
-		if (track) closeAll();
+		if (track$1) closeAll();
 		rove(bar, tli);
 		quiet = !!opts.quiet;
 		const t = titleOf(tli);
@@ -620,9 +738,9 @@
 		quiet = false;
 	}
 	function enter(bar, tli, last) {
-		if (!track || track.li !== tli) {
+		if (!track$1 || track$1.li !== tli) {
 			closeAll();
-			track = {
+			track$1 = {
 				bar,
 				li: tli,
 				mode: "sticky",
@@ -638,12 +756,12 @@
 		if (list.length) focusItem(list[last ? list.length - 1 : 0]);
 	}
 	function shortcut(e) {
-		if (e.altKey || e.key.length !== 1) return;
+		if (e.altKey || e.key.length !== 1 || !command(e)) return;
 		const key = e.key.toLowerCase();
 		for (const bar of document.querySelectorAll(`:is(${BAR})[data-clio-shortcuts]`)) for (const kbd of bar.querySelectorAll(`:is(${MENU}) > li kbd`)) {
 			const m = kbd.textContent.trim().match(/^(⇧?)\s*⌘\s*(.)$/u);
 			const li = kbd.closest(`:is(${MENU}) > li`);
-			if (!m || m[2].toLowerCase() !== key || !!m[1] !== e.shiftKey || !usable(li)) continue;
+			if (!m || m[2].toLowerCase() !== key || !!m[1] !== e.shiftKey || !usable$1(li)) continue;
 			e.preventDefault();
 			const t = titleOf(li.closest(`:is(${BAR}) > li`));
 			if (t) t.classList.add("active");
@@ -654,59 +772,83 @@
 			return;
 		}
 	}
-	const claimBar = (b) => {
-		if (optedOut(b) || b.hasAttribute("data-clio-menus")) return;
-		b.setAttribute("data-clio-menus", "");
-		vertical(b);
+	const roveBar = (b) => {
 		const ts = titlesOf(b), cur = ts.find((li) => titleOf(li).tabIndex === 0 && titleOf(li).hasAttribute("tabindex")) || ts[0];
 		if (cur) rove(b, cur);
+	};
+	const claimBar = (b) => {
+		if (optedOut(b)) return;
+		b.setAttribute("data-clio-menus", "");
+		vertical(b);
+		roveBar(b);
 		for (const c of b.querySelectorAll(`:is(${MENU}) > li > :is(a, button)`)) if (!c.hasAttribute("tabindex")) c.tabIndex = -1;
 	};
 	const claimBars = (root) => {
 		for (const b of root.querySelectorAll(BAR)) claimBar(b);
 		if (root instanceof Element && root.matches(BAR)) claimBar(root);
 	};
-	function install$7() {
+	function dropClick(which) {
+		const wait = new AbortController(), opts = {
+			capture: true,
+			signal: wait.signal
+		};
+		document.addEventListener("click", (c) => {
+			if (!c.isTrusted) return;
+			wait.abort();
+			if (which(c.target)) {
+				c.preventDefault();
+				c.stopPropagation();
+			}
+		}, opts);
+		for (const t of ["pointerdown", "pointercancel"]) document.addEventListener(t, () => wait.abort(), opts);
+	}
+	const itemUnder = () => {
+		if (track$1) light(itemAt(track$1.last.x, track$1.last.y));
+	};
+	function install$9() {
 		document.addEventListener("pointerdown", (e) => {
 			if (e.button !== 0 || !(e.target instanceof Element)) return;
 			const target = e.target;
-			if (track && track.mode === "sticky") {
+			if (track$1 && track$1.mode === "sticky") {
 				const li = target.closest(`:is(${MENU}) > li`);
 				const tli = target.closest(`:is(${BAR}) > li`);
-				if (li && track.bar.contains(li)) {
-					track.mode = "press";
+				if (isArrow(li) && track$1.bar.contains(li)) {
+					e.preventDefault();
+					track$1.last = {
+						x: e.clientX,
+						y: e.clientY
+					};
+					rest(li, itemUnder);
+					return;
+				}
+				if (li && track$1.bar.contains(li)) {
+					track$1.mode = "press";
 					e.preventDefault();
 					return;
 				}
-				if (tli && tli.parentElement === track.bar && !li) {
+				if (tli && tli.parentElement === track$1.bar && !li) {
 					e.preventDefault();
 					if (tli.classList.contains("open")) {
 						closeAll();
 						return;
 					}
-					openTitle(track.bar, tli);
-					track.li = tli;
-					track.mode = "press";
-					track.fresh = false;
+					openTitle(track$1.bar, tli);
+					track$1.li = tli;
+					track$1.mode = "press";
+					track$1.fresh = false;
 					return;
 				}
 				closeAll();
 				e.preventDefault();
 				e.stopPropagation();
-				document.addEventListener("click", (c) => {
-					c.preventDefault();
-					c.stopPropagation();
-				}, {
-					capture: true,
-					once: true
-				});
+				dropClick(() => true);
 				return;
 			}
 			const tli = target.closest(`:is(${BAR}) > li`);
 			if (!tli || optedOut(tli) || target.closest(MENU)) return;
 			e.preventDefault();
 			const bar = tli.parentElement;
-			track = {
+			track$1 = {
 				bar,
 				li: tli,
 				mode: "press",
@@ -720,68 +862,72 @@
 			openTitle(bar, tli);
 		}, true);
 		document.addEventListener("pointermove", (e) => {
-			if (!track || track.mode === "blink") return;
+			if (!track$1 || track$1.mode === "blink") return;
 			const at = {
 				x: e.clientX,
 				y: e.clientY
 			};
-			const from = track.last;
-			track.last = at;
+			const from = track$1.last;
+			track$1.last = at;
 			const el = document.elementFromPoint(at.x, at.y);
 			if (!el) return;
 			const tli = el.closest(`:is(${BAR}) > li`);
-			if (tli && tli.parentElement === track.bar && !el.closest(MENU) && tli !== track.li && (track.mode === "press" || track.mode === "sticky")) {
-				openTitle(track.bar, tli);
-				track.li = tli;
-				track.fresh = false;
+			if (tli && tli.parentElement === track$1.bar && !el.closest(MENU) && tli !== track$1.li && (track$1.mode === "press" || track$1.mode === "sticky")) {
+				openTitle(track$1.bar, tli);
+				track$1.li = tli;
+				track$1.fresh = false;
 				light(null);
 				return;
 			}
 			const li = el.closest(`:is(${MENU}) > li`);
-			if (li && !track.bar.contains(li)) return;
-			const parent = track.hot && submenuOf(track.hot) ? track.hot : null;
+			if (li && !track$1.bar.contains(li)) return;
+			rest(isArrow(li) ? li : null, itemUnder);
+			const parent = track$1.hot && submenuOf(track$1.hot) ? track$1.hot : null;
 			if (parent && li !== parent && !(li && parent.contains(li)) && parent.classList.contains("open")) {
 				const now = performance.now();
-				if (track.left == null) {
-					track.left = now;
-					track.hold = setTimeout(() => {
-						if (track) {
-							track.left = null;
-							light(itemAt(track.last.x, track.last.y));
+				if (track$1.left == null) {
+					track$1.left = now;
+					track$1.hold = setTimeout(() => {
+						if (track$1) {
+							track$1.left = null;
+							light(itemAt(track$1.last.x, track$1.last.y));
 						}
 					}, DRAG_HOLD);
 				}
-				if (now - track.left < DRAG_HOLD && inWedge(parent, track.anchor || from, at)) return;
+				if (now - track$1.left < DRAG_HOLD && inWedge(parent, track$1.anchor || from, at)) return;
 			}
-			clearTimeout(track.hold);
-			track.left = null;
-			if (li) track.anchor = at;
+			clearTimeout(track$1.hold);
+			track$1.left = null;
+			if (li) track$1.anchor = at;
 			if (li) light(li);
-			else if (track.hot && !submenuOf(track.hot)) light(null);
+			else if (track$1.hot && !submenuOf(track$1.hot)) light(null);
 		}, true);
 		document.addEventListener("pointerup", (e) => {
-			if (!track || track.mode !== "press" || e.button !== 0) return;
+			if (e.pointerType === "touch") rest(null);
+			if (!track$1 || track$1.mode !== "press" || e.button !== 0) return;
 			const el = document.elementFromPoint(e.clientX, e.clientY);
 			const li = el && el.closest(`:is(${MENU}) > li`);
-			if (li && track.bar.contains(li) && usable(li) && !submenuOf(li)) {
-				document.addEventListener("click", (c) => {
-					if (c.isTrusted && c.target instanceof Node && li.contains(c.target)) {
-						c.preventDefault();
-						c.stopPropagation();
-					}
-				}, {
-					capture: true,
-					once: true
-				});
+			if (li && track$1.bar.contains(li) && usable$1(li) && submenuOf(li) && e.pointerType !== "mouse") {
+				light(li);
+				openSub(li);
+				track$1.mode = "sticky";
+				return;
+			}
+			if (li && track$1.bar.contains(li) && usable$1(li) && !submenuOf(li)) {
+				dropClick((t) => t instanceof Node && li.contains(t));
 				e.preventDefault();
 				choose(li);
 				return;
 			}
-			if ((el && el.closest(`:is(${BAR}) > li`)) === track.li && track.fresh && !el.closest(MENU) && sticky(track.bar)) {
-				track.mode = "sticky";
+			if ((el && el.closest(`:is(${BAR}) > li`)) === track$1.li && track$1.fresh && !el.closest(MENU) && (sticky(track$1.bar) || e.pointerType !== "mouse")) {
+				track$1.mode = "sticky";
 				return;
 			}
 			closeAll();
+		}, true);
+		document.addEventListener("pointercancel", () => {
+			rest(null);
+			if (track$1 && track$1.mode === "press") closeAll();
 		}, true);
 		document.addEventListener("click", (e) => {
 			if (e.isTrusted && e.target instanceof Element && e.target.closest(`:is(${BAR}) > li > :is(button, a, span)`) && !optedOut(e.target)) e.preventDefault();
@@ -790,11 +936,11 @@
 			const t = e.target instanceof Element ? e.target : null;
 			const tli = t && t.matches(`:is(${BAR}) > li > :is(button, a, span)`) ? t.parentElement : null;
 			if (!tli || optedOut(tli) || quiet || e.relatedTarget instanceof Node && tli.contains(e.relatedTarget)) return;
-			if (track && track.mode !== "preview") return;
+			if (track$1 && track$1.mode !== "preview") return;
 			const bar = tli.parentElement;
-			if (track) closeAll();
+			if (track$1) closeAll();
 			rove(bar, tli);
-			track = {
+			track$1 = {
 				bar,
 				li: tli,
 				mode: "preview",
@@ -807,13 +953,13 @@
 			openTitle(bar, tli);
 		});
 		document.addEventListener("focusout", (e) => {
-			if (!track || track.mode === "blink") return;
+			if (!track$1 || track$1.mode === "blink") return;
 			const to = e.relatedTarget;
-			if (to instanceof Node && track.bar.contains(to)) return;
-			if (track.mode === "preview" || track.mode === "sticky") closeAll();
+			if (to instanceof Node && track$1.bar.contains(to)) return;
+			if (track$1.mode === "preview" || track$1.mode === "sticky") closeAll();
 		});
 		document.addEventListener("keydown", (e) => {
-			if (e.defaultPrevented || e.isComposing) return;
+			if (e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
 			const f = document.activeElement instanceof Element ? document.activeElement : null;
 			if (e.metaKey || e.ctrlKey) return shortcut(e);
 			if (!f) return;
@@ -836,7 +982,7 @@
 					"Enter",
 					" "
 				].includes(e.key) && menuOf(tli)) return go(() => enter(bar, tli, false));
-				if (e.key === "Escape" && track) return go(() => toTitle(bar, tli, { quiet: true }));
+				if (e.key === "Escape" && track$1) return go(() => toTitle(bar, tli, { quiet: true }));
 				return;
 			}
 			if (!inMenu) {
@@ -848,10 +994,10 @@
 				].includes(e.key)) return go(() => enter(bar, tli, false));
 				if (e.key === "End" || e.key === "ArrowUp") return go(() => enter(bar, tli, true));
 				if (e.key === "ArrowRight" || e.key === "ArrowLeft") return go(() => toTitle(bar, next(e.key === "ArrowRight" ? 1 : -1)));
-				if (e.key === "Escape" && track) return go(() => toTitle(bar, tli, { quiet: true }));
+				if (e.key === "Escape" && track$1) return go(() => toTitle(bar, tli, { quiet: true }));
 				return;
 			}
-			if (!track) track = {
+			if (!track$1) track$1 = {
 				bar,
 				li: tli,
 				mode: "sticky",
@@ -861,13 +1007,13 @@
 					y: 0
 				}
 			};
-			track.mode = track.mode === "preview" ? "sticky" : track.mode;
+			track$1.mode = track$1.mode === "preview" ? "sticky" : track$1.mode;
 			const menu = inMenu.parentElement, list = items(menu), i = list.indexOf(inMenu);
 			const parentItem = menu.parentElement.closest(`:is(${MENU}) > li`);
 			if (e.key === "ArrowDown" || e.key === "ArrowUp") return go(() => focusItem(list[(i + (e.key === "ArrowDown" ? 1 : list.length - 1)) % list.length]));
 			if (e.key === "Home" || e.key === "End") return go(() => focusItem(list[e.key === "Home" ? 0 : list.length - 1]));
 			if (e.key === "ArrowRight" && submenuOf(inMenu)) return go(() => {
-				inMenu.classList.add("open");
+				openSub(inMenu);
 				const s = items(submenuOf(inMenu));
 				if (s[0]) focusItem(s[0]);
 			});
@@ -878,15 +1024,45 @@
 			});
 			if (e.key === "ArrowLeft") return go(() => toTitle(bar, down ? tli : next(-1), { quiet: down }));
 			if (e.key === "Escape") return go(() => toTitle(bar, tli, { quiet: true }));
-			if ((e.key === "Enter" || e.key === " ") && usable(inMenu) && !submenuOf(inMenu)) return go(() => choose(inMenu, () => toTitle(bar, tli, { quiet: true })));
+			if ((e.key === "Enter" || e.key === " ") && usable$1(inMenu) && !submenuOf(inMenu)) return go(() => choose(inMenu, () => toTitle(bar, tli, { quiet: true })));
 		}, true);
+	}
+	// packages/core/src/components/dialog/dialog.behaviour.ts
+	const DIALOG = ".modal-dialog, .alert-box, .standard-dialog, .modeless-dialog, .window.movable-modal, dialog, [role=dialog], [role=alertdialog]";
+	let flashing = null;
+	const flash = (button, dialog) => {
+		flashing = dialog;
+		const had = button.classList.contains("active");
+		button.classList.add("active");
+		controlSound(button, "p");
+		setTimeout(() => {
+			flashing = null;
+			if (!had) button.classList.remove("active");
+			controlSound(button, "r");
+			button.click();
+		}, 8 * TICK);
+	};
+	function install$8() {
+		document.addEventListener("keydown", (e) => {
+			if (e.defaultPrevented || e.isComposing || e.keyCode === 229 || e.repeat) return;
+			const enter = e.key === "Enter" && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey;
+			const cancel = e.key === "Escape" || e.key === "." && command(e);
+			if (!enter && !cancel) return;
+			const focus = document.activeElement instanceof Element ? document.activeElement : null;
+			const scope = focus && focus.closest(DIALOG) || [...document.querySelectorAll("dialog[open]")].pop();
+			if (!scope || optedOut(scope)) return;
+			if (CSS.supports("selector(:open)") && scope.querySelector(":is(select, input):open")) return;
+			if (enter && focus && (focus.matches("textarea, button, select, [role=button], [contenteditable], a[href], summary") || focus.isContentEditable)) return;
+			const button = [...scope.querySelectorAll(enter ? DEFAULT : CANCEL)].find((b) => b.getClientRects().length && !b.matches("[aria-disabled=true]"));
+			if (!button) return;
+			e.preventDefault();
+			if (flashing !== scope) flash(button, scope);
+		});
 	}
 	// packages/core/src/components/select/select.behaviour.ts
 	const POPUP = "select:not([multiple]):not([size]), select[size='1']";
 	let baseSelect = false;
 	const drawn = (sel) => baseSelect && getComputedStyle(sel).appearance === "base-select";
-	const rowOf = (el) => px(getComputedStyle(el).getPropertyValue("--clio-menu-item-height")) || 16;
-	const borderTop = (el) => px(getComputedStyle(el).getPropertyValue("--clio-menu-border-top-width")) || 1;
 	const blink = (li, done) => {
 		if (reduced()) return done();
 		let n = 0;
@@ -900,100 +1076,169 @@
 		};
 		step();
 	};
+	const rowTop = (sel, h) => {
+		const r = sel.getBoundingClientRect();
+		return getComputedStyle(sel).getPropertyValue("--clio-popup-menu-align").trim() === "top" ? Math.round(r.top) + 1 : Math.round(r.top + (r.height - h) / 2);
+	};
 	const alignPicker = (sel) => {
-		const h = rowOf(sel), r = sel.getBoundingClientRect(), atTop = getComputedStyle(sel).getPropertyValue("--clio-popup-menu-align").trim() === "top";
-		sel.style.setProperty("--clio-picker-shift", `${(atTop ? 0 : Math.round((r.height - h) / 2) - borderTop(sel)) - Math.max(0, sel.selectedIndex) * h}px`);
+		if (sel.matches(":open")) return;
+		sel.style.setProperty("--clio-picker-shift", "0px");
+		requestAnimationFrame(() => {
+			const row = [...sel.selectedOptions, ...sel.options].find((o) => o.getClientRects().length)?.getBoundingClientRect();
+			if (row) sel.style.setProperty("--clio-picker-shift", `${Math.round(Math.max(-sel.getBoundingClientRect().top, Math.min(0, rowTop(sel, row.height) - row.top)))}px`);
+		});
 	};
 	let popup = null;
-	function openPopup(sel) {
-		const r = sel.getBoundingClientRect(), h = rowOf(sel);
-		const menu = document.createElement("ul");
+	function openPopup(sel, x, y) {
+		const menu = document.createElement("ul"), options = /* @__PURE__ */ new Map();
 		menu.className = "menu clio-popup-menu";
-		menu.setAttribute("role", "menu");
-		for (const o of sel.options) {
+		menu.setAttribute("aria-hidden", "true");
+		let current;
+		for (const o of sel.querySelectorAll("option, optgroup, hr")) {
+			if (o.closest("[hidden]")) continue;
 			const li = document.createElement("li");
-			li.textContent = o.label || o.text;
 			const lang = o.closest("[lang]");
 			if (lang) li.lang = lang.lang;
-			li.dataset.index = o.index;
-			if (o.disabled || o.parentElement && o.parentElement.disabled) li.classList.add("disabled");
-			if (o.selected) li.classList.add("checked");
+			if (o instanceof HTMLOptionElement) {
+				li.textContent = o.label || o.text;
+				if (!o.matches(":disabled")) options.set(li, o);
+				if (o.selected) {
+					li.classList.add("checked");
+					current = li;
+				}
+			} else if (o instanceof HTMLOptGroupElement) li.textContent = o.label;
+			li.classList.toggle("separator", o instanceof HTMLHRElement);
+			li.classList.toggle("disabled", !options.has(li));
 			menu.appendChild(li);
 		}
-		const host = sel.closest("[data-era]") || document.body;
-		const cs = getComputedStyle(sel), trim = px(cs.getPropertyValue("--clio-popup-menu-trim"));
-		const row = cs.getPropertyValue("--clio-popup-menu-align").trim() === "top" ? Math.round(r.top) : Math.round(r.top + (r.height - h) / 2) - borderTop(sel);
+		const rows = [...menu.children], at = current ?? rows[0];
+		if (!at) return;
+		const r = sel.getBoundingClientRect(), cs = getComputedStyle(sel), trim = px(cs.getPropertyValue("--clio-popup-menu-trim"));
 		Object.assign(menu.style, {
 			position: "fixed",
-			left: `${Math.round(r.left)}px`,
-			top: `${row - Math.max(0, sel.selectedIndex) * h}px`,
+			left: "0",
+			top: "0",
 			minWidth: `${Math.round(r.width) - trim}px`,
 			zIndex: "2147483000"
 		});
 		const phase = cs.getPropertyValue("--clio-db-phase").trim();
 		if (phase) menu.style.setProperty("--clio-db-phase", phase);
-		host.appendChild(menu);
+		layerFor(sel).appendChild(menu);
 		sel.classList.add("clio-open");
 		play("popp", sel);
-		const m = menu.getBoundingClientRect();
-		if (m.top < 0) menu.style.top = "0px";
-		else if (m.bottom > innerHeight) menu.style.top = `${Math.max(0, innerHeight - m.height)}px`;
+		const gone = new MutationObserver(() => {
+			if (!sel.isConnected) closePopup();
+		});
+		gone.observe(document, {
+			childList: true,
+			subtree: true
+		});
 		popup = {
 			sel,
 			menu,
 			mode: "press",
 			hot: null,
-			opened: performance.now(),
 			moved: false,
-			x: 0,
-			y: 0
+			x,
+			y,
+			options,
+			gone
 		};
+		const row = rowTop(sel, at.offsetHeight), top = row - menu.clientTop - at.offsetTop, tall = menu.offsetHeight, room = innerHeight - 3;
+		if (tall <= room) {
+			place$1(menu, r.left, Math.max(0, Math.min(top, innerHeight - tall)));
+			return;
+		}
+		const lead = (li) => at.offsetTop - li.offsetTop + at.offsetHeight;
+		const first = top < 0 ? rows.findIndex((li) => lead(li) <= Math.max(row, at.offsetHeight)) : 0;
+		let from = top < 0 ? Math.max(0, row - menu.clientTop - lead(rows[first])) : top, to = Math.min(room, top + tall);
+		if (to - from < innerHeight / 2) {
+			from = 0;
+			to = room;
+		}
+		place$1(menu, r.left, from);
+		scrollMenu(menu, to - from, first);
+		reveal(at);
 	}
 	function closePopup() {
-		if (popup) {
-			popup.menu.remove();
-			popup.sel.classList.remove("clio-open");
-			popup = null;
-		}
+		if (!popup) return;
+		unplace(popup.menu);
+		popup.menu.remove();
+		popup.gone.disconnect();
+		popup.sel.classList.remove("clio-open");
+		popup = null;
 	}
+	const rowAt = (x, y) => {
+		const li = document.elementFromPoint(x, y)?.closest(".clio-popup-menu > li");
+		return li && popup?.menu.contains(li) ? li : null;
+	};
 	function lightPopup(li) {
 		if (!popup || popup.hot === li) return;
-		if (popup.hot) popup.hot.classList.remove("active");
-		popup.hot = li && !li.classList.contains("disabled") ? li : null;
+		popup.hot?.classList.remove("active");
+		popup.hot = li && popup.options.has(li) ? li : null;
 		if (popup.hot) {
 			popup.hot.classList.add("active");
 			play("mnui", popup.sel);
 		}
 	}
+	function track(li) {
+		rest(isArrow(li) ? li : null, () => {
+			if (popup) lightPopup(rowAt(popup.x, popup.y));
+		});
+		lightPopup(li);
+	}
 	function choosePopup(li) {
-		const { sel } = popup;
+		const { sel, options } = popup, was = options.get(li);
 		popup.mode = "blink";
 		play("mnus", sel);
 		blink(li, () => {
 			closePopup();
-			const i = +li.dataset.index;
-			if (sel.selectedIndex !== i) {
-				sel.selectedIndex = i;
-				sel.dispatchEvent(new Event("input", { bubbles: true }));
-				sel.dispatchEvent(new Event("change", { bubbles: true }));
-			}
+			const option = was.isConnected ? was : [...sel.options].find((o) => o.value === was.value && o.label === was.label);
+			if (!option || option.selected) return;
+			option.selected = true;
+			sel.dispatchEvent(new Event("input", { bubbles: true }));
+			sel.dispatchEvent(new Event("change", { bubbles: true }));
 		});
 	}
-	function install$6() {
+	function popupKey(key) {
+		const { menu, options, hot, mode } = popup, rows = [...options.keys()];
+		const from = hot ?? menu.querySelector(":scope > .checked"), i = from ? rows.indexOf(from) : -1;
+		const to = {
+			ArrowDown: Math.min(i + 1, rows.length - 1),
+			ArrowUp: Math.max(i - 1, 0),
+			Home: 0,
+			End: rows.length - 1
+		}[key];
+		if (to === void 0 && ![
+			"Enter",
+			" ",
+			"Escape"
+		].includes(key)) return false;
+		if (mode === "blink") return true;
+		if (to !== void 0) {
+			popup.mode = "sticky";
+			const li = rows[to];
+			if (li) {
+				reveal(li);
+				lightPopup(li);
+			}
+		} else if (hot && key !== "Escape") choosePopup(hot);
+		else closePopup();
+		return true;
+	}
+	function install$7() {
 		baseSelect = CSS.supports("appearance", "base-select") && matchMedia("(pointer: fine)").matches;
 		if (baseSelect) document.documentElement.setAttribute("data-clio-popups", "");
 		document.addEventListener("pointerdown", (e) => {
 			if (e.button !== 0 || !(e.target instanceof Element)) return;
 			if (popup) {
-				const li = e.target.closest(".clio-popup-menu > li");
+				const li = rowAt(e.clientX, e.clientY);
 				e.preventDefault();
-				if (li && popup.menu.contains(li) && popup.mode === "sticky") {
-					popup.mode = "press";
-					popup.moved = true;
-					lightPopup(li);
-					return;
-				}
-				if (popup.mode !== "blink") closePopup();
+				if (popup.mode === "blink") return;
+				if (!li || popup.mode !== "sticky") return closePopup();
+				if (!isArrow(li)) popup.mode = "press";
+				popup.moved = true;
+				track(li);
 				return;
 			}
 			const sel = e.target.closest(POPUP);
@@ -1008,42 +1253,111 @@
 				preventScroll: true,
 				focusVisible: false
 			});
-			openPopup(sel);
-			popup.x = e.clientX;
-			popup.y = e.clientY;
+			openPopup(sel, e.clientX, e.clientY);
 		}, true);
 		document.addEventListener("keydown", (e) => {
 			const f = document.activeElement;
 			if (f instanceof Element && f.matches(POPUP) && drawn(f)) alignPicker(f);
-			if (popup && e.key === "Escape") {
+			if (popup && !e.metaKey && !e.ctrlKey && !e.altKey && popupKey(e.key)) {
 				e.preventDefault();
-				closePopup();
+				e.stopPropagation();
+			}
+		}, true);
+		document.addEventListener("change", (e) => {
+			if (!popup || popup.mode === "blink" || e.target !== popup.sel) return;
+			for (const [li, o] of popup.options) if (o.selected) {
+				reveal(li);
+				lightPopup(li);
 			}
 		}, true);
 		document.addEventListener("pointermove", (e) => {
 			if (!popup || popup.mode === "blink") return;
-			const el = document.elementFromPoint(e.clientX, e.clientY);
-			const li = el && el.closest(".clio-popup-menu > li");
 			if (Math.abs(e.clientX - popup.x) + Math.abs(e.clientY - popup.y) > 3) popup.moved = true;
-			lightPopup(li && popup.menu.contains(li) ? li : null);
+			if (popup.moved) {
+				popup.x = e.clientX;
+				popup.y = e.clientY;
+			}
+			track(rowAt(e.clientX, e.clientY));
 		}, true);
 		document.addEventListener("pointerup", (e) => {
 			if (!popup || popup.mode !== "press") return;
-			const el = document.elementFromPoint(e.clientX, e.clientY);
-			const li = el && el.closest(".clio-popup-menu > li");
+			const li = rowAt(e.clientX, e.clientY);
 			const click = !popup.moved;
-			if (li && popup.menu.contains(li) && !li.classList.contains("disabled") && !click) return choosePopup(li);
-			if (el && el.closest(POPUP) === popup.sel || li && click) {
-				if (sticky(popup.sel)) {
-					popup.mode = "sticky";
-					return;
-				}
+			if (li && popup.options.has(li) && !click) return choosePopup(li);
+			if ((document.elementFromPoint(e.clientX, e.clientY)?.closest(POPUP) === popup.sel || li && click) && sticky(popup.sel)) {
+				popup.mode = "sticky";
+				return;
 			}
 			play("popr", popup.sel);
 			closePopup();
 		}, true);
 		addEventListener("blur", closePopup);
 		addEventListener("resize", closePopup);
+		document.addEventListener("scroll", (e) => {
+			if (popup && e.target instanceof Node && e.target.contains(popup.sel)) closePopup();
+		}, true);
+		document.addEventListener("focusout", (e) => {
+			if (e.target === popup?.sel) closePopup();
+		});
+		document.addEventListener("pointercancel", () => {
+			if (popup?.mode === "press") closePopup();
+		}, true);
+	}
+	// packages/core/src/components/tabs/tabs.behaviour.ts
+	const LIST = "[role=tablist][data-clio-tabs]";
+	const usable = ":not(:disabled, [aria-disabled=true])";
+	const tabsOf = (list) => [...list.querySelectorAll("[role=tab][aria-controls]")];
+	const paneOf = (tab) => document.getElementById(tab.getAttribute("aria-controls"));
+	function show(list, front) {
+		for (const tab of tabsOf(list)) {
+			tab.setAttribute("aria-selected", String(tab === front));
+			tab.tabIndex = tab === front ? 0 : -1;
+			paneOf(tab)?.toggleAttribute("hidden", true);
+		}
+		paneOf(front)?.toggleAttribute("hidden", false);
+	}
+	function claim(root) {
+		const own = root instanceof Element && root.closest(LIST);
+		for (const list of own ? [own] : root.querySelectorAll(LIST)) {
+			const tabs = tabsOf(list), front = tabs.find((t) => t.getAttribute("aria-selected") === "true") ?? tabs.find((t) => t.matches(usable)) ?? tabs[0];
+			if (front && !optedOut(list)) show(list, front);
+		}
+	}
+	const tabAt = (e) => {
+		const tab = e.target instanceof Element && e.target.closest(`${LIST} [role=tab][aria-controls]`);
+		return tab && !e.defaultPrevented && !optedOut(tab) ? tab : null;
+	};
+	function install$6() {
+		document.addEventListener("click", (e) => {
+			const tab = tabAt(e);
+			if (tab?.matches(usable)) show(tab.closest(LIST), tab);
+		});
+		document.addEventListener("keydown", (e) => {
+			const tab = tabAt(e);
+			if (!tab || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+			const list = tab.closest(LIST), tabs = tabsOf(list).filter((t) => t.matches(usable));
+			const ahead = getComputedStyle(list).direction === "rtl" ? "ArrowLeft" : "ArrowRight";
+			const at = tabs.indexOf(tab), n = tabs.length;
+			const to = e.key === "Home" ? 0 : e.key === "End" ? n - 1 : e.key === ahead ? (at + 1) % n : /^Arrow(Left|Right)$/.test(e.key) ? (at - 1 + n) % n : -1;
+			if (!tabs[to]) return;
+			e.preventDefault();
+			tabs[to].focus();
+			tabs[to].click();
+		});
+		const start = () => {
+			claim(document);
+			new MutationObserver((records) => {
+				for (const r of records) {
+					for (const n of r.addedNodes) if (n instanceof Element) claim(n);
+					if (r.removedNodes.length && r.target instanceof Element && r.target.closest(LIST)) claim(r.target);
+				}
+			}).observe(document.documentElement, {
+				childList: true,
+				subtree: true
+			});
+		};
+		if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+		else start();
 	}
 	// packages/core/src/components/scrollbar/scrollbar.behaviour.ts
 	const HOSTS = ".window-pane, div.listbox, div[role=listbox], ul[role=listbox], .clio-scroll";
@@ -1084,7 +1398,7 @@
 			this.queued = false;
 			this.update = () => {
 				this.queued = false;
-				this.layout();
+				if (live.has(this)) this.layout();
 			};
 			this.schedule = () => {
 				if (!this.queued) {
@@ -1120,6 +1434,7 @@
 		read() {
 			const h = this.host, cs = getComputedStyle(h);
 			let r;
+			const left = cs.getPropertyValue("--clio-scrollbar-side").trim() === "left", rtl = cs.direction === "rtl";
 			return {
 				cw: h.clientWidth,
 				ch: h.clientHeight,
@@ -1132,16 +1447,19 @@
 				live: cs.getPropertyValue("--clio-scrollbar-thumb-tracking").trim() === "live",
 				delay: parseFloat(cs.getPropertyValue("--clio-scrollbar-repeat-delay")) || 0,
 				smart: !!h.closest("[data-clio-scrolling=\"smart\"]"),
-				left: cs.getPropertyValue("--clio-scrollbar-side").trim() === "left",
+				left,
 				together: cs.getPropertyValue("--clio-scrollbar-arrows").trim() === "together",
 				arrow: px(cs.getPropertyValue("--clio-scrollbar-arrow-length")),
 				gap: px(cs.getPropertyValue("--clio-scrollbar-arrow-gap")),
 				overlap: px(cs.getPropertyValue("--clio-scrollbar-thumb-overlap")),
+				rtl,
+				at: rtl ? h.clientWidth - px(cs.paddingRight) : px(cs.paddingLeft),
 				ox: (r = h.getBoundingClientRect()).left + h.clientLeft + scrollX,
 				oy: r.top + h.clientTop + scrollY
 			};
 		}
 		layout() {
+			if (this.anchor.parentNode !== this.host) this.host.prepend(this.anchor);
 			let m = this.read();
 			const want = {
 				y: this.overflow.y === "scroll" || this.overflow.y === "auto" && m.sh > m.ch,
@@ -1154,18 +1472,19 @@
 				m = this.read();
 			}
 			this.m = m;
+			this.anchor.style.cssText = m.rtl ? "left:auto;right:0" : "";
 			const { cw, ch, size } = m, smart = m.smart && m.live;
+			const sl = m.rtl ? m.sl + m.sw - cw : m.sl;
 			if (m.left) {
-				const l = this.pad.l + (this.need.y ? size : 0);
-				this.place(this.v, this.need.y, -l, -this.pad.t, ch - (this.need.x ? size : 0), m.st, m.sh - ch, ch / m.sh, smart || m.together);
-				this.place(this.h, this.need.x, -l, ch - size - this.pad.t, cw, m.sl, m.sw - cw, cw / m.sw, smart, m.together);
+				this.place(this.v, this.need.y, 0, -this.pad.t, ch - (this.need.x ? size : 0), m.st, m.sh - ch, ch / m.sh, smart || m.together);
+				this.place(this.h, this.need.x, 0, ch - size - this.pad.t, cw, sl, m.sw - cw, cw / m.sw, smart, m.together);
 			} else {
-				this.place(this.v, this.need.y, cw - size - this.pad.l, -this.pad.t, ch - (this.need.x ? size : 0), m.st, m.sh - ch, ch / m.sh, smart || m.together);
-				this.place(this.h, this.need.x, -this.pad.l, ch - size - this.pad.t, cw - (this.need.y ? size : 0), m.sl, m.sw - cw, cw / m.sw, smart, m.together);
+				this.place(this.v, this.need.y, cw - size, -this.pad.t, ch - (this.need.x ? size : 0), m.st, m.sh - ch, ch / m.sh, smart || m.together);
+				this.place(this.h, this.need.x, 0, ch - size - this.pad.t, cw - (this.need.y ? size : 0), sl, m.sw - cw, cw / m.sw, smart, m.together);
 			}
 			const c = this.corner.style;
 			c.display = this.need.x && this.need.y && !m.left ? "block" : "none";
-			c.left = `${cw - size - this.pad.l}px`;
+			c.left = `${cw - size - m.at}px`;
 			c.top = `${ch - size - this.pad.t}px`;
 			c.width = c.height = `${size}px`;
 		}
@@ -1173,12 +1492,12 @@
 			const s = p.bar.style, { size } = this.m, vertical = p.axis === "v";
 			s.display = on ? "block" : "none";
 			if (!on) return;
-			s.left = `${x}px`;
+			s.left = `${x - this.m.at}px`;
 			s.top = `${y}px`;
 			s.width = `${vertical ? size : length}px`;
 			s.height = `${vertical ? length : size}px`;
 			const mod = (v, n) => (Math.round(-v) % n + n) % n;
-			const tx = this.m.ox + this.pad.l + x + (vertical ? 1 : size), ty = this.m.oy + this.pad.t + y + (vertical ? size : 1);
+			const tx = this.m.ox + x + (vertical ? this.m.left ? 0 : 1 : size), ty = this.m.oy + this.pad.t + y + (vertical ? size : 1);
 			s.setProperty("--clio-sb-px", `${mod(tx, 8)}px`);
 			s.setProperty("--clio-sb-py", `${mod(ty, 8)}px`);
 			p.bar.classList.toggle("clio-sb-smart", smart);
@@ -1216,7 +1535,7 @@
 		scrollToThumb(p, at) {
 			const v = p.range > 0 ? Math.round(at / p.range * p.max) : 0;
 			if (p.axis === "v") this.host.scrollTop = v;
-			else this.host.scrollLeft = v;
+			else this.host.scrollLeft = this.m.rtl ? v - p.max : v;
 		}
 		press(p, e) {
 			if (e.button !== 0 || p.bar.classList.contains("clio-sb-off")) return;
@@ -1233,6 +1552,7 @@
 			const repeat = (fn, test) => {
 				fn();
 				timer = setTimeout(function again() {
+					if (!p.bar.isConnected) return end(false);
 					if (test()) fn();
 					timer = setTimeout(again, REPEAT_EVERY);
 				}, m.delay || REPEAT_EVERY);
@@ -1257,10 +1577,10 @@
 					this.scrollBy(p, sign * LINE);
 					if (++held === 2) beginDrag(sign > 0 ? "sbai" : "sbad", this.host);
 				}, () => over);
-				stop = (ev) => {
+				stop = (released) => {
 					button.classList.remove("clio-held");
 					if (held > 1) endDrag(true);
-					if (over && ev.type === "pointerup") play("sbar", this.host);
+					if (over && released) play("sbar", this.host);
 				};
 			} else if (target === p.thumb) {
 				const grab = along(e) - trackStart - p.at;
@@ -1318,21 +1638,23 @@
 					}
 				}, () => !!beyond() || !reached);
 			}
-			const up = (ev) => {
-				if (ev.pointerId !== e.pointerId) return;
+			const end = (released) => {
 				clearTimeout(timer);
-				p.bar.removeEventListener("pointermove", move);
-				p.bar.removeEventListener("pointerup", up);
-				p.bar.removeEventListener("pointercancel", up);
+				document.removeEventListener("pointermove", move, true);
+				document.removeEventListener("pointerup", up, true);
+				document.removeEventListener("pointercancel", up, true);
 				p.onmove = null;
-				if (stop) stop(ev);
+				if (stop) stop(released);
+			};
+			const up = (ev) => {
+				if (ev.pointerId === e.pointerId) end(ev.type === "pointerup");
 			};
 			const move = (ev) => {
 				if (ev.pointerId === e.pointerId && p.onmove) p.onmove(ev);
 			};
-			p.bar.addEventListener("pointermove", move);
-			p.bar.addEventListener("pointerup", up);
-			p.bar.addEventListener("pointercancel", up);
+			document.addEventListener("pointermove", move, true);
+			document.addEventListener("pointerup", up, true);
+			document.addEventListener("pointercancel", up, true);
 		}
 		destroy() {
 			this.ro.disconnect();
@@ -1400,21 +1722,110 @@
 		d.style.backgroundPosition = `${Math.round(x + y + scrollX + scrollY) & 1}px 0`;
 	};
 	const outlineWidth = (el) => px(getComputedStyle(el).getPropertyValue("--clio-drag-outline-width")) || 1;
-	function moveBy(win, dx, dy, say) {
-		const cs = getComputedStyle(win);
-		let left = px(cs.left) + dx, top = px(cs.top) + dy;
-		const op = win.offsetParent;
-		const box = cs.position === "fixed" || !op || op === document.body || op === document.documentElement ? {
-			w: document.documentElement.clientWidth,
-			h: innerHeight
-		} : {
-			w: op.clientWidth,
-			h: op.clientHeight
+	let bare;
+	function content(of) {
+		if (!bare) {
+			bare = new CSSStyleSheet();
+			bare.replaceSync(":is(.window, .modal-dialog, .alert-box, .standard-dialog, .modeless-dialog, .rounded-window, .balloon, .menu) { contain: paint !important }");
+		}
+		const sheets = [...document.adoptedStyleSheets];
+		const held = [];
+		for (let p = of; p; p = p.parentElement) if (p.scrollLeft || p.scrollTop) held.push([
+			p,
+			p.scrollLeft,
+			p.scrollTop
+		]);
+		document.adoptedStyleSheets = [...sheets, bare];
+		const size = [of.scrollWidth, of.scrollHeight];
+		document.adoptedStyleSheets = sheets;
+		for (const [p, left, top] of held.reverse()) if (p.scrollLeft !== left || p.scrollTop !== top) p.scrollTo({
+			left,
+			top,
+			behavior: "instant"
+		});
+		return size;
+	}
+	function roomFor(win, still = false) {
+		const root = document.documentElement, op = win.offsetParent;
+		const view = {
+			of: root,
+			left: 0,
+			top: 0,
+			width: root.clientWidth,
+			height: innerHeight
 		};
-		left = Math.max(0, Math.min(left, box.w - win.offsetWidth));
-		top = Math.max(0, Math.min(top, box.h - win.offsetHeight));
-		win.style.left = `${Math.round(left)}px`;
-		win.style.top = `${Math.round(top)}px`;
+		if (getComputedStyle(win).position === "fixed") return view;
+		const page = !op || op === document.body || op === root, of = page ? root : op;
+		const cs = getComputedStyle(of), edge = (client, border) => client - Math.round(px(border)) + px(border);
+		const r = of.getBoundingClientRect(), k = page ? 1 : scaleOf(of), body = document.body.getBoundingClientRect();
+		const room = page ? {
+			...view,
+			left: -scrollX,
+			top: -scrollY
+		} : {
+			of,
+			left: r.left + (edge(of.clientLeft, cs.borderLeftWidth) - of.scrollLeft) * k,
+			top: r.top + (edge(of.clientTop, cs.borderTopWidth) - of.scrollTop) * k,
+			width: of.clientWidth * k,
+			height: of.clientHeight * k
+		};
+		const [w, h] = !still ? content(of).map((n) => n * k) : page ? [body.right + scrollX, body.bottom + scrollY] : [0, 0];
+		const scrolls = (axis) => ![of, ...page ? [document.body] : []].some((el) => /hidden|clip/.test(getComputedStyle(el)[axis]));
+		const width = scrolls("overflowX") ? Math.max(room.width, w) : room.width, height = scrolls("overflowY") ? Math.max(room.height, h) : room.height;
+		const before = !still && getComputedStyle(page ? document.body : of).direction === "rtl" ? width - room.width : 0;
+		return {
+			...room,
+			left: room.left - before,
+			width,
+			height
+		};
+	}
+	const PLACE = [
+		"left",
+		"top",
+		"right",
+		"bottom",
+		"margin",
+		"width",
+		"height"
+	];
+	const opened = /* @__PURE__ */ new WeakMap();
+	function moveBy(win, dx, dy, say, room = roomFor(win)) {
+		const s = win.style, cs = getComputedStyle(win), from = win.getBoundingClientRect(), { width, height, position } = cs;
+		if (win.matches("dialog") && !opened.has(win)) opened.set(win, PLACE.map((p) => s[p]));
+		const own = !/^(none|matrix\(1, 0, 0, 1,)/.test(cs.transform) || cs.scale !== "none" || cs.rotate !== "none", k = scaleOf(own ? room.of : win);
+		const step = (d) => Math.sign(d) * Math.max(1, Math.round(Math.abs(d) / k)) * k;
+		const to = (at, d, size, start, length) => (Math.max(start, Math.min(at + step(d), start + length - size)) - at) / k;
+		const left = px(cs.left), top = px(cs.top), { offsetLeft, offsetTop } = win;
+		const x = Math.round(left + to(from.left, dx, from.width, room.left, room.width)), y = Math.round(top + to(from.top, dy, from.height, room.top, room.height));
+		const kept = s.transition ? "transition" : "transition-property", held = s.getPropertyValue(kept), first = s.getPropertyPriority(kept);
+		s.setProperty("transition-property", "none", "important");
+		s.left = `${x}px`;
+		s.top = `${y}px`;
+		const off = () => {
+			const r = win.getBoundingClientRect();
+			return {
+				x: offsetLeft + x - left - win.offsetLeft,
+				y: offsetTop + y - top - win.offsetTop,
+				w: (r.width - from.width) / k,
+				h: (r.height - from.height) / k
+			};
+		};
+		const sized = (n) => Math.abs(n) > .5, moved = off();
+		if (/absolute|fixed/.test(position) && (sized(moved.w) || sized(moved.h) || Math.abs(moved.x) >= 1 || Math.abs(moved.y) >= 1)) {
+			s.right = s.bottom = "auto";
+			s.margin = "0";
+			const o = off();
+			if (sized(o.w)) s.width = width;
+			if (sized(o.h)) s.height = height;
+			s.left = `${Math.round(x + o.x)}px`;
+			s.top = `${Math.round(y + o.y)}px`;
+		}
+		const at = win.getBoundingClientRect();
+		if (at.right > room.left + room.width + .05 && at.left - k >= room.left) s.left = `${px(s.left) - 1}px`;
+		if (at.bottom > room.top + room.height + .05 && at.top - k >= room.top) s.top = `${px(s.top) - 1}px`;
+		win.getBoundingClientRect();
+		s.setProperty(kept, held, first);
 		for (const b of live) if (win.contains(b.host)) b.schedule();
 		if (say) announce(`${windowName(win)} ${say}`);
 		win.dispatchEvent(new CustomEvent("clio:move", {
@@ -1481,10 +1892,30 @@
 		const p = getComputedStyle(win).position;
 		return p === "absolute" || p === "fixed" || win.hasAttribute("data-clio-drag");
 	};
+	const rooms = /* @__PURE__ */ new WeakMap();
+	const measured = (win) => {
+		const r = roomFor(win, true);
+		if (!rooms.has(r.of)) rooms.set(r.of, r);
+	};
+	function keepInView() {
+		const now = /* @__PURE__ */ new Map();
+		for (const h of document.querySelectorAll(".clio-move")) {
+			const win = h.closest(".window");
+			if (!win.getClientRects().length) continue;
+			const r = win.getBoundingClientRect(), room = roomFor(win, true), was = rooms.get(room.of) ?? room;
+			now.set(room.of, room);
+			const cut = (end, before, after) => end > after + .5 && end <= before + .5;
+			if (cut(r.right - room.left, was.width, room.width) || cut(r.bottom - room.top, was.height, room.height)) moveBy(win, 0, 0, void 0, room);
+		}
+		for (const [of, room] of now) rooms.set(of, room);
+	}
 	function claimWindows(root) {
 		const list = root instanceof Element && root.matches(".window") ? [root] : [];
 		if (root.querySelectorAll) list.push(...root.querySelectorAll(".window"));
-		for (const w of list) if (!optedOut(w) && movable(w)) handleFor(w);
+		for (const w of list) if (!optedOut(w) && !w.matches("dialog:not([open])") && movable(w)) {
+			handleFor(w);
+			measured(w);
+		}
 	}
 	let moveMenu = null;
 	function closeMoveMenu(refocus) {
@@ -1520,11 +1951,10 @@
 		const r = at || handle.getBoundingClientRect();
 		Object.assign(menu.style, {
 			position: "fixed",
-			left: `${Math.round(r.left)}px`,
-			top: `${Math.round(r.top + (r.height || 0))}px`,
 			zIndex: "2147483000"
 		});
-		(win.closest("[data-era]") || document.body).appendChild(menu);
+		layerFor(win).appendChild(menu);
+		place$1(menu, r.left, r.top + r.height);
 		handle.setAttribute("aria-expanded", "true");
 		moveMenu = {
 			menu,
@@ -1620,7 +2050,19 @@
 				height: b.height + growY + 2 * m
 			};
 			const o = outlineBox(r, outlineWidth(win), m);
-			(win.closest("[data-era]") || document.body).appendChild(o);
+			layerFor(win).appendChild(o);
+			if (win.closest("dialog[open], [popover]")) {
+				Object.assign(o.style, {
+					border: "0",
+					right: "auto",
+					bottom: "auto"
+				});
+				o.popover = "manual";
+				o.showPopover();
+			}
+			const k = place$1(o, r.left, r.top);
+			o.style.width = `${Math.round(r.width / k)}px`;
+			o.style.height = `${Math.round(r.height / k)}px`;
 			const x0 = e.clientX, y0 = e.clientY;
 			let dx = 0, dy = 0;
 			beginDrag(win.matches(".alert-box, [role=alertdialog]") || win.querySelector(".alert-box, [role=alertdialog]") ? "amov" : win.matches(".modal-dialog, .movable-modal, .standard-dialog, .modeless-dialog") ? "dmov" : isUtility(win) ? "umov" : "wmov", win);
@@ -1629,7 +2071,7 @@
 				dragMove();
 				dx = Math.round(ev.clientX - x0);
 				dy = Math.round(ev.clientY - y0);
-				o.style.transform = `translate(${dx}px, ${dy}px)`;
+				o.style.transform = `translate(${dx / k}px, ${dy / k}px)`;
 				grayPhase(o, Math.round(r.left) + dx, Math.round(r.top) + dy);
 			};
 			const up = (ev) => {
@@ -1693,12 +2135,17 @@
 				height: 0
 			});
 		});
-		addEventListener("resize", () => requestAnimationFrame(() => {
-			for (const h of document.querySelectorAll(".clio-move")) {
-				const w = h.closest(".window");
-				if (w) moveBy(w, 0, 0);
+		addEventListener("resize", () => requestAnimationFrame(keepInView));
+		document.addEventListener("close", (e) => {
+			const win = e.target, was = opened.get(win);
+			win.querySelector(":scope > .title-bar > .clio-move")?.remove();
+			if (was) {
+				opened.delete(win);
+				PLACE.forEach((p, i) => {
+					win.style[p] = was[i];
+				});
 			}
-		}));
+		}, true);
 		document.addEventListener("click", (e) => {
 			if (!(e.target instanceof Element)) return;
 			const box = e.target.closest(".window > .title-bar > :is(.shade, .shade-box, .collapse)");
@@ -1720,6 +2167,8 @@
 	}
 	// packages/core/src/components/split-bar/split-bar.behaviour.ts
 	let band = null;
+	let pointer = 0;
+	let left = 0;
 	const start$1 = (e) => {
 		if (e.button !== 0 || !(e.target instanceof Element)) return;
 		const bar = e.target.closest(".split-bar");
@@ -1727,30 +2176,29 @@
 		const view = bar.closest(".split-view") || bar.parentElement;
 		if (!view) return;
 		const r = view.getBoundingClientRect();
-		band = document.createElement("div");
-		band.className = "clio-split-outline";
+		end();
+		pointer = e.pointerId;
+		band = make("clio-split-outline", layerFor(bar));
 		band.setAttribute("aria-hidden", "true");
-		Object.assign(band.style, {
-			left: `${Math.round(r.left)}px`,
-			width: `${Math.round(r.width)}px`,
-			top: `${Math.round(e.clientY - 1)}px`
-		});
-		document.body.appendChild(band);
+		band.style.width = `${Math.round(r.width / place$1(band, r.left, e.clientY - 1))}px`;
+		left = r.left;
 		e.preventDefault();
 	};
 	const move = (e) => {
-		if (band) band.style.top = `${Math.round(e.clientY - 1)}px`;
+		if (band && e.pointerId === pointer) place$1(band, left, e.clientY - 1);
 	};
 	const end = () => {
-		if (band) {
-			band.remove();
-			band = null;
-		}
+		band?.remove();
+		band = null;
+	};
+	const up = (e) => {
+		if (e.pointerId === pointer) end();
 	};
 	function install$4() {
 		document.addEventListener("pointerdown", start$1, true);
 		window.addEventListener("pointermove", move, true);
-		window.addEventListener("pointerup", end, true);
+		window.addEventListener("pointerup", up, true);
+		window.addEventListener("pointercancel", up, true);
 	}
 	// packages/core/src/components/text-field/text-field.behaviour.ts
 	const FIELD = "input:is([type=text], [type=search], [type=password], [type=email], [type=url], [type=tel], [type=number], :not([type])), textarea";
@@ -1794,8 +2242,11 @@
 		caretQueued = false;
 		const f = document.activeElement;
 		if (!caretWanted(f) || composing || f.selectionStart == null || f.selectionStart !== f.selectionEnd) return caretStop();
-		const cs = getComputedStyle(f), r = f.getBoundingClientRect(), area = f.tagName === "TEXTAREA";
+		const cs = getComputedStyle(f);
+		if (cs.direction === "rtl" || /right|center|end|justify/.test(cs.textAlign)) return caretStop();
+		const r = f.getBoundingClientRect(), k = scaleOf(f), area = f.tagName === "TEXTAREA";
 		const m = document.createElement("div");
+		m.className = "clio-caret-measure";
 		for (const k of MIRROR) m.style[k] = cs[k];
 		Object.assign(m.style, {
 			position: "absolute",
@@ -1807,6 +2258,10 @@
 			overflowWrap: area ? "break-word" : "normal",
 			height: "auto"
 		});
+		if (area) Object.assign(m.style, {
+			boxSizing: "border-box",
+			width: `${r.width / k - (f.offsetWidth - f.clientWidth - px(cs.borderLeftWidth) - px(cs.borderRightWidth))}px`
+		});
 		m.textContent = (f.type === "password" ? "•".repeat(f.value.length) : f.value).slice(0, f.selectionStart);
 		const mark = document.createElement("span");
 		mark.textContent = "​";
@@ -1816,9 +2271,21 @@
 		m.remove();
 		const h = px(cs.getPropertyValue("--clio-caret-height")) || Math.round(parseFloat(cs.lineHeight)) || glyph;
 		const bt = parseFloat(cs.borderTopWidth) || 0, bb = parseFloat(cs.borderBottomWidth) || 0;
-		const y = area ? my - Math.round((h - glyph) / 2) - f.scrollTop : bt + Math.floor((r.height - bt - bb - h) / 2);
-		const x = mx - 1 - f.scrollLeft;
-		if (!(x >= 0 && x <= r.width && y + h > 0 && y < r.height)) {
+		const y = area ? my - Math.round((h - glyph) / 2) - f.scrollTop : bt + Math.floor((r.height / k - bt - bb - h) / 2);
+		const x = mx - 1 - f.scrollLeft, left = r.left + x * k;
+		let inside = x >= 0 && x <= r.width / k && y + h > 0 && y < r.height / k, top = r.top + y * k, bottom = top + h * k;
+		let position = cs.position;
+		for (let p = f.parentElement; p && p !== document.body && position !== "fixed"; p = p.parentElement) {
+			const ps = getComputedStyle(p);
+			if (position === "absolute" && ps.position === "static") continue;
+			position = ps.position;
+			if (ps.overflowY === "visible") continue;
+			const pr = p.getBoundingClientRect(), pk = scaleOf(p), edge = pr.top + p.clientTop * pk;
+			top = Math.max(top, edge);
+			bottom = Math.min(bottom, edge + p.clientHeight * pk);
+			if (top >= bottom || left < pr.left || left >= pr.right) inside = false;
+		}
+		if (!inside) {
 			if (caretEl) caretEl.hidden = true;
 			return;
 		}
@@ -1828,17 +2295,11 @@
 			f.classList.add("clio-caret-field");
 		}
 		if (!caretEl) {
-			caretEl = document.createElement("div");
-			caretEl.className = "clio-caret";
+			caretEl = make("clio-caret", layerFor(f));
 			caretEl.setAttribute("aria-hidden", "true");
-			document.body.appendChild(caretEl);
 		}
 		caretEl.hidden = false;
-		Object.assign(caretEl.style, {
-			left: `${Math.round(r.left + scrollX + x)}px`,
-			top: `${Math.round(r.top + scrollY + y)}px`,
-			height: `${h}px`
-		});
+		caretEl.style.height = `${Math.round((bottom - top) / place$1(caretEl, left, top))}px`;
 		caretEl.classList.remove("clio-caret-off");
 		clearInterval(caretTimer);
 		caretTimer = 0;
@@ -1888,6 +2349,7 @@
 	const CENTRED = "button, .btn, .btn-default, .standard-button, .bevel, [role=tab], .title-bar > :is(.title, h1, h2, h3)";
 	const nudged = /* @__PURE__ */ new Map();
 	const isTitle = (el) => el.matches(".title-bar > *");
+	const OWN = ".clio-sb-anchor, .clio-outline, .clio-split-outline, .clio-popup-menu, .clio-live, .clio-caret, .clio-caret-measure";
 	let centreQueued = false;
 	function centre() {
 		centreQueued = false;
@@ -1922,9 +2384,10 @@
 	};
 	function install$2() {
 		document.fonts.ready.then(queueCentre);
+		document.fonts.addEventListener("loadingdone", queueCentre);
 		addEventListener("resize", queueCentre);
 		new MutationObserver((records) => {
-			for (const r of records) for (const n of r.addedNodes) if (n.nodeType === 3 || n instanceof Element && !n.closest(".clio-sb-anchor, .clio-outline, .clio-popup-menu, .clio-live")) return queueCentre();
+			for (const r of records) for (const n of r.addedNodes) if (n.nodeType === 3 || n instanceof Element && !n.closest(OWN)) return queueCentre();
 			for (const r of records) if (r.type === "characterData") return queueCentre();
 		}).observe(document.documentElement, {
 			childList: true,
@@ -1934,58 +2397,39 @@
 	}
 	// packages/core/src/runtime/watch.ts
 	function install$1() {
-		const root = document.documentElement;
-		let frames = null, timer = 0, at = 0;
-		const base = () => getComputedStyle(root).getPropertyValue("--clio-cursor-wait");
-		const count = () => parseInt(getComputedStyle(root).getPropertyValue("--clio-cursor-watch-count"), 10) || 7;
-		const build = () => {
-			const v = base();
-			const m = v.match(/watch(6?)\.png/);
-			if (!m) return null;
-			const stem = `watch${m[1]}`;
-			const n = m[1] ? count() : 7;
-			return Array.from({ length: n }, (_, i) => v.replace(`${stem}.png`, `${stem}-${i + 1}.png`).replace(`${stem}-2x.png`, `${stem}-${i + 1}-2x.png`).replace(`${stem}-3x.png`, `${stem}-${i + 1}-3x.png`));
-		};
-		const busy = () => document.querySelectorAll("[aria-busy=\"true\"]");
-		const stop = () => {
-			clearInterval(timer);
-			timer = 0;
+		const NAME = "--clio-cursor-wait";
+		const busy = () => [...document.querySelectorAll("[aria-busy=\"true\"]")];
+		const spinning = /* @__PURE__ */ new Map();
+		let timer = 0, at = 0;
+		const frames = (el) => {
+			const cs = getComputedStyle(el), v = cs.getPropertyValue(NAME), first = /watch6?(?=(-[23]x)?\.png)/g;
+			if (!first.test(v)) return [];
+			const n = parseInt(cs.getPropertyValue("--clio-cursor-watch-count"), 10) || 7;
+			return Array.from({ length: n }, (_, i) => v.replace(first, `$&-${i + 1}`));
 		};
 		const step = () => {
+			at++;
+			for (const [el, f] of spinning) if (f.length) el.style.setProperty(NAME, f[at % f.length]);
+		};
+		new MutationObserver((records) => {
 			const els = busy();
-			if (!els.length) {
-				stop();
-				return;
-			}
-			if (!frames) frames = build();
-			if (!frames) {
-				stop();
-				return;
-			}
-			at = (at + 1) % frames.length;
-			for (const el of els) el.style.setProperty("--clio-cursor-wait", frames[at]);
-		};
-		const kick = () => {
-			const on = busy().length > 0;
-			if (on && !timer) {
-				if (!frames) frames = build();
-				if (!frames) return;
-				timer = setInterval(step, 4 * TICK);
-			} else if (!on) {
-				stop();
-				for (const el of document.querySelectorAll("[style*='--clio-cursor-wait']")) el.style.removeProperty("--clio-cursor-wait");
-			}
-		};
-		new MutationObserver(kick).observe(document.documentElement, {
+			if (els.length === spinning.size && els.every((el) => spinning.has(el)) && !records.some((r) => r.attributeName === "data-era")) return;
+			clearInterval(timer);
+			for (const el of spinning.keys()) el.style.removeProperty(NAME);
+			spinning.clear();
+			for (const el of els) spinning.set(el, frames(el));
+			step();
+			if (els.length) timer = setInterval(step, 4 * TICK);
+		}).observe(document.documentElement, {
 			subtree: true,
 			childList: true,
 			attributes: true,
-			attributeFilter: ["aria-busy"]
+			attributeFilter: ["aria-busy", "data-era"]
 		});
 	}
 	// packages/core/src/runtime/clio.ts
 	const api = {
-		version: "1.0.2",
+		version: "2.1.1",
 		zoomRects,
 		collapse,
 		sounds: soundsApi,
@@ -2002,36 +2446,48 @@
 		claimBars(document);
 		queueCentre();
 		new MutationObserver((records) => {
+			for (const r of records) if (r.target instanceof Element && r.target.hasAttribute("data-clio-menus")) claimBars(r.target);
 			for (const r of records) for (const n of r.addedNodes) if (n instanceof Element && !n.classList.contains("clio-sb-anchor") && !n.closest(".clio-sb-anchor")) {
 				scrollbars(n);
 				claimBars(n);
 				if (!n.classList.contains("clio-move-menu") && !n.classList.contains("clio-outline") && !n.classList.contains("clio-live")) claimWindows(n);
 			}
+			if (records.some((r) => r.removedNodes.length)) {
+				letGo();
+				for (const b of live) if (!b.host.isConnected) unscroll(b.host);
+			}
 		}).observe(document.documentElement, {
 			childList: true,
 			subtree: true
 		});
-		new MutationObserver(() => {
+		new MutationObserver((records) => {
+			for (const r of records) if (r.attributeName === "open") claimWindows(r.target);
 			queueCentre();
 			for (const b of live) if (b.host.isConnected) b.schedule();
 		}).observe(document.documentElement, {
 			attributes: true,
 			subtree: true,
-			attributeFilter: ["data-era", "data-clio-scrolling"]
+			attributeFilter: [
+				"data-era",
+				"data-clio-scrolling",
+				"dir",
+				"open"
+			]
 		});
 	}
 	function install() {
 		if (typeof document === "undefined" || window.clio) return;
-		install$9();
+		install$10();
 		install$8();
+		install$9();
 		install$7();
-		install$6();
 		install$5();
 		install$4();
 		install$2();
 		install$3();
-		install$10();
+		install$11();
 		install$1();
+		install$6();
 		window.clio = api;
 		if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
 		else start();

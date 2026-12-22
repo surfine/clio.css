@@ -35,6 +35,8 @@
         var on = CLASSES.filter(function (name) { return classes.indexOf(name) >= 0; });
         document.documentElement.setAttribute("data-clio-sounds", on.length ? on.join(" ") : "none");
     }
+    if (typeof window === "undefined")
+        return; // bundled into a server build
     window.clioSoundsPanel = function (container, opts) {
         if (!container)
             throw new Error("clioSoundsPanel needs a container");

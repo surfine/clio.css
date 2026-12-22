@@ -14,7 +14,7 @@
 // - A token is morphed only when both eras give it a value of the same shape:
 //   the same text with colours, lengths and percentages in the same places.
 //   Colours mix with color-mix(), whole px lengths round to whole pixels (1-bit art
-//   stays crisp; a fractional end travels unrounded so both ends stay exact), everything else (art, fonts, keywords, unitless numbers) stays with
+//   stays crisp; a fractional end travels unrounded so both ends stay exact), everything else (art, fonts and their sizes, keywords, unitless numbers) stays with
 //   the nearest era.
 // - A colour slot that flips between light and dark (selection black to lavender)
 //   does not fade through grey: it switches at the midpoint (ZeroKit's polarity guard).
@@ -193,6 +193,18 @@ export function normalise(name: string, a: string, b: string): [string, string] 
 
 export type PairReport = { a: string; b: string; morphed: Morph[]; discrete: Morph[]; onlyOne: string[] };
 
+// These go with something that switches at the midpoint: a pixel font is drawn for one size,
+// and a pop-up's padding is the room of its arrow.
+const WITH_ART = /font-size|^--clio-popup-padding$/;
+
+// What touch screens change in every era stays as it is between two of them.
+function touchTokens(): string {
+  const css = readFileSync(join(root, "packages/core/src/foundation/adapt.css"), "utf8");
+  const block = /@media \(pointer: coarse\) \{\s*:root,\s*\[data-era\] \{([^}]*)\}/.exec(css);
+  if (!block) throw new Error("era-morph: no touch tokens in adapt.css");
+  return block[1]!.trimEnd();
+}
+
 export function pair(a: string, b: string): PairReport {
   const A = loadTokens(a), B = loadTokens(b);
   const morphed: Morph[] = [], discrete: Morph[] = [], onlyOne: string[] = [];
@@ -200,6 +212,7 @@ export function pair(a: string, b: string): PairReport {
     if (!(k in A) || !(k in B)) { onlyOne.push(k); continue; }
     if (A[k] === B[k]) continue; // same raw value: follows the morphed tokens it refers to
     // Raw first (keeps var() references and keeps the rule short), then fully resolved.
+    if (WITH_ART.test(k)) { discrete.push({ name: k, discrete: "art" }); continue; }
     let m = morphValue(k, A[k]!, B[k]!);
     if (!("value" in m)) m = morphValue(k, resolve(A[k]!, A), resolve(B[k]!, B));
     if (!("value" in m)) {
@@ -224,6 +237,7 @@ export function render(): { css: string; reports: PairReport[] } {
     for (const m of r.morphed) css += `  ${m.name}: ${(m as { value: string }).value};\n`;
     css += `}\n`;
   }
+  css += `\n/* Touch screens: the same sizes as at the eras. */\n@media (pointer: coarse) {\n  [data-era][data-era-morph] {${touchTokens()}\n  }\n}\n`;
   return { css, reports };
 }
 

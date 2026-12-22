@@ -6,6 +6,23 @@
   background: #ffffff;
   color: #000000;
 }
+
+[data-era="nextstep"] :is(select[multiple], select[size]:not([size="1"])):disabled option:checked {
+  color: var(--clio-disabled);
+}
+
+/* The arrow of a disabled combo box: black to the dimmed ink, #555. */
+[data-era="nextstep"] .combo-box:has(> button:disabled)::after {
+  filter: invert(0.3333);
+}
+
+/* On paper the list keeps its grey: its edge is part of it, and the chosen row is white. */
+@media print {
+  :where([data-era="nextstep"]) :where(.listbox, [role="listbox"], select[multiple], select[size]:not([size="1"])) {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
 /* clio:segment */
 
 

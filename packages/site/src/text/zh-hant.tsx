@@ -18,6 +18,7 @@ export const zhHant: Text = {
   contents: "目錄",
   components: "元件",
   era: "年代：",
+  eraSlide: "拖動滑桿，從 System 6 變到 Platinum：",
   copy: "拷貝",
   copied: "已拷貝",
   copyHtml: "拷貝 HTML",
@@ -40,7 +41,7 @@ export const zhHant: Text = {
         只用 CSS 和小幅 SVG。<code>clio.js</code> 可以不裝；裝了以後，按住控制項、對話框裡的 Return 和 Esc、捲動方塊大小固定的捲軸都會照當年的方式運作。
       </>,
       <>
-        每條規則都用 <code>:where()</code> 或單一類別，所以你自己的 CSS 優先。每個數值都是一個 <code>--clio-*</code> 自訂屬性。
+        每個數值都是一個 <code>--clio-*</code> 自訂屬性。用 <code>layer(clio)</code> 匯入 clio.css，你自己的類別在每個年代都優先。
       </>,
       <>不含截圖、圖像和 Apple 字體。MIT 授權。</>,
     ],
@@ -186,6 +187,7 @@ export const zhHant: Text = {
       variants: [
         { name: "非作用中的視窗", note: "背景視窗保留標題，但條紋和各個方塊都抹掉。" },
         { name: "帶 WindowShade 方塊", note: "Platinum 把收合方塊畫在最右邊。System 6 沒有這個方塊，所以在那裡它不顯示。" },
+        { name: "標題裡帶圖示", note: "標題開頭的 <img alt=\"\"> 畫成 16px 見方，和 Mac OS 8 和 9 的 Finder 畫檔案夾視窗的圖示一樣。" },
       ],
     },
     menu: {
@@ -207,7 +209,7 @@ export const zhHant: Text = {
     "text-field": { summary: "單行輸入欄位和 <textarea>。", accessibility: "鍵盤焦點除了顯示插入點，還會在欄位外畫一圈環。" },
     select: {
       summary: "把 <select> 畫成那個年代的彈出式選單；<select multiple> 或 size 大於 1 時畫成列表方塊。",
-      accessibility: "原生 <select>，所以展開的列表是瀏覽器自己的，在任何地方都能用。",
+      accessibility: "原生 <select>：鍵盤焦點一直在它身上，螢幕閱讀器讀的也是它。由 clio.js 畫出展開的選單時，選單對輔助技術隱藏，方向鍵、Home、End、Return、空白鍵和 Esc 都能用。",
     },
     listbox: {
       summary: "可捲動的列表，可以選取一列或多列，和「打開」對話框裡的一樣。",
@@ -226,7 +228,8 @@ export const zhHant: Text = {
     progress: { summary: "把原生 <progress> 元素畫成那個年代的進度列。", accessibility: "原生 <progress>。替它加上 label 或 aria-label。" },
     tabs: {
       summary: "面板上方的一排標籤頁。Platinum 原本就有；System 6 沒有標籤頁控制項，這裡是調整出來的。",
-      accessibility: "用 role=tablist、帶 aria-selected 和 aria-controls 的 role=tab，以及 role=tabpanel。用方向鍵在標籤頁之間移動，要由你的腳本來做。",
+      accessibility: "用 role=tablist、帶 aria-selected 和 aria-controls 的 role=tab，以及 role=tabpanel。切換面板由你的腳本或框架來做；在 tablist 上加 data-clio-tabs，就交給 clio.js：按一下帶 aria-controls 的標籤頁會顯示它的面板，方向鍵、Home 和 End 在標籤頁之間移動。",
+      variants: [{ name: "由 clio.js 切換面板", note: "在 tablist 上加 data-clio-tabs，clio.js 就會切換面板：每個標籤頁用 aria-controls 指明自己的面板。標籤頁由框架管理時，不要加。" }],
     },
     "control-strip": {
       summary: "System 7.5 到 Mac OS 9 的 Control Strip：帶選單三角形的模組按鈕、捲動箭頭，以及把它收起來的拉柄。標記和 AI System 6 的一致。",
@@ -243,7 +246,8 @@ export const zhHant: Text = {
     },
     "list-view": {
       summary: "Finder 的列表顯示方式：欄標題（標出排序的那一欄），以及一列列的名稱和詳細資訊。",
-      accessibility: "它是真正的 <table>：替排序的欄標題加 aria-sort，表頭保留 scope；顯示三角形按鈕需要標籤。",
+      accessibility: "它是真正的 <table>：替排序的欄標題加 aria-sort，表頭保留 scope；顯示三角形按鈕需要標籤。如果列可以選取，<tr> 上的 aria-selected 要求表格帶 role=\"grid\"（選取的移動由你的腳本負責）；大綱的層級由 --clio-level 畫出，由 role=\"treegrid\" 和 aria-level 告訴螢幕閱讀器。",
+      variants: [{ name: "選取一列的大綱", note: "名稱放在 <span class=\"name\"> 裡，這樣選取的列只點亮名稱，和 Finder 一樣。在列上寫 --clio-level，名稱就往內縮；三角形都留在同一欄。" }],
     },
     slider: {
       summary: "把 <input type=range> 畫成 Appearance 滑桿，可以加刻度。",
@@ -324,7 +328,7 @@ export const zhHant: Text = {
     },
     typography: {
       summary: "字體、調色盤，以及每一個可以覆寫的 --clio-* 自訂屬性。",
-      accessibility: "文字顏色和底色的對比至少 4.5:1；停用的文字至少 3:1。",
+      accessibility: "內文和控制項文字與底色的對比至少 4.5:1，NeXTSTEP 工作區裡的圖像名稱例外（約 3:1）。停用的文字保留 Mac 當年的灰色，在 Drawing Board 裡可低至 1.6:1；如果需要讓人看清，就調整 --clio-disabled。",
     },
   },
 };

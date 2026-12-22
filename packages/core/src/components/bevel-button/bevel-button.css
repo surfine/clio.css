@@ -32,7 +32,7 @@
   cursor: var(--clio-cursor-arrow);
 }
 
-:where(.bevel):is(:active:where(:not([data-clio-off])), .active, [aria-pressed="true"]):not(:disabled) {
+:where(.bevel):is(:active:where(:not([data-clio-off])), .active, [aria-pressed="true"]):not(:disabled, [aria-disabled="true"]) {
   border-image-source: var(--clio-art-bevel-held);
 }
 

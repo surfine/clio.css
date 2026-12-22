@@ -56,12 +56,6 @@
   width: 100%;
 }
 
-:where(.nav-files) > :where(.list-view) > :where(thead) :where(th) {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-}
-
 :where(.nav-name) {
   display: flex;
   flex: none;

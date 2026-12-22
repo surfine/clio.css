@@ -45,6 +45,7 @@
   --clio-slider-track-slice: 0px;
   --clio-slider-thumb-width: 9px;
   --clio-art-slider-thumb: url("art/drawingboard/parts/slider-thumb.png");
+  --clio-art-slider-thumb-vertical: url("art/drawingboard/parts/slider-thumb-vertical.png");
   /* Tick marks (Keyboard, Key Repeat): 2px of the theme's ink, 3px tall, under
      the track at the same spacing as Platinum's (the Keyboard capture: five
      marks 22px apart, the first 9px in). */
@@ -179,7 +180,7 @@
   --clio-popup-shadow: none;
   --clio-popup-padding: 0 30px 0 7px;
   --clio-popup-arrow:
-    var(--clio-art-db-popup-arrow) right 5px top 4px / 7px 9px no-repeat,
+    var(--clio-art-db-popup-arrow) right 5px top var(--clio-popup-arrow-top) / 7px 9px no-repeat,
     var(--clio-art-db-popup-corner) right 19px bottom / 24px 24px no-repeat;
 
   /* Check boxes and radio buttons are the theme's own pictures. */
@@ -246,6 +247,9 @@
   /* List boxes (Desktop tab pattern list): a 2px olive #9c9c63 line, 1px of
      whatever is behind (the pane's paper) inside it, then white; the chosen
      row #ccf. */
+  --clio-list-view-bg: #e7ded6;
+  --clio-list-view-sorted-bg: #d6c6b5;
+  --clio-list-view-selection-bg: #29394a;
   --clio-list-border: 2px solid #9c9c63;
   --clio-list-shadow: none;
   --clio-list-bg: #ffffff;

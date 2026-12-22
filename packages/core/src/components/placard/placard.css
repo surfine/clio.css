@@ -8,6 +8,7 @@
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
+  max-width: 100%;
   min-height: 16px;
   margin: 0;
   padding: 0 4px;
@@ -20,4 +21,5 @@
   font-size: var(--clio-font-size-small);
   line-height: 12px;
   white-space: nowrap;
+  overflow: hidden;
 }

@@ -26,4 +26,4 @@ Copy the rule block below into `CLAUDE.md`, `.cursor/rules/clio.mdc`, or Antigra
 2. No hand-rolled 3D bevels, pixel-dither backgrounds, or `:hover` rules on `.btn` / `button`.
 3. Every `.window > .title-bar` has direct-child `.close` / `.title` / `.resize` / `.shade`.
 4. Every `.menu-bar` item is inside `<li>`.
-5. Customizations use `--clio-*` tokens only.
+5. Customizations use `--clio-*` tokens. For class overrides, load the library with `@import "clio.css" layer(clio);`.

@@ -51,3 +51,9 @@
 :where(details[open]) > :where(summary)::before {
   background-image: var(--clio-art-disclosure-open);
 }
+
+/* An outline: --clio-level: 1 on the outer <details> moves each one inside it in
+   by the Finder's 24px. Without it they are not moved. */
+:where(details details) {
+  margin-inline-start: calc(var(--clio-level) * 24px);
+}

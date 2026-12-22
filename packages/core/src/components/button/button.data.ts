@@ -5,7 +5,7 @@ const component: Component = {
   id: "button",
   name: "Push button",
   summary: "Push buttons, the default button with its ring, the pressed state and the disabled state. Styles <button>, .btn and input buttons.",
-  selectors: ["button", ".btn", ".default", ".btn-default", "button:active", "button.active", "button:disabled", "input[type=submit]"],
+  selectors: ["button", ".btn", ".default", ".btn-default", "button:active", "button.active", "button:disabled", "button[aria-disabled=true]", "input[type=submit]", "input[type=file]"],
   aliases: {
     "system.css": [".btn", ".btn-default", ".standard-button"],
     "AI System 6": [".btn.default"],
@@ -21,6 +21,7 @@ const component: Component = {
   evidence: [
     { era: "both", claim: "clio.js: a held button draws pressed only while the pointer is on it; released elsewhere it does nothing", status: "inferred", source: "Inside Macintosh: Macintosh Toolbox Essentials (1992), TrackControl", upstream: "data-clio-off turns the held look off; browsers already click only on release over the button" },
     { era: "both", claim: "clio.js: Return or Enter presses the default button, Esc or Cmd-. the Cancel button, after showing it pressed for 8 ticks", status: "measured", source: "the Dialog Manager in the Mac IIx, Quadra 650 and New World ROMs (HiliteControl, Delay(8), HiliteControl); clio.css capture, System 7.5.3 in Infinite Mac, Find File's Find button after Return (dark at 76 ms, back at 211 ms)", upstream: "Esc and Cmd-. from the Macintosh Human Interface Guidelines (1992), ch. 6" },
+    { era: "both", claim: "clio.js: a control marked aria-disabled is not tracked, sounds nothing and is never the default or cancel button; keys in an open picker, in an input method's composition, or while the button is still flashing press nothing", status: "adapted", source: "clio.css", upstream: "the web's equivalents of a dimmed control, which TrackControl and the Dialog Manager ignore" },
     { era: "system7", claim: "Push buttons and the default ring stay black and white, as in System 6", status: "measured", source: "clio.css capture, System 7.5.3 in Infinite Mac (npm run capture:system7), frame page-setup (OK)", upstream: "93.8% identical; a few ring corner pixels differ" },
     { era: "system6", claim: "Push button: 20px tall, 1px ink round rectangle with corners of about 4px, paper face, Chicago 12 (AI System 6 uses 7px corners)", status: "measured", source: "clio.css capture, System 6.0.8 in Infinite Mac (npm run capture:system6), frame alert, OK button 60×20", upstream: "System 6.0.8 stop alert" },
     { era: "system6", claim: "Pressed: the whole button inverts to ink with paper text", status: "measured", source: "clio.css capture, System 6.0.8 in Infinite Mac (npm run capture:system6), frame button-pressed (Cancel held in a TeachText alert)", upstream: "System 6.0.8" },
@@ -46,6 +47,10 @@ const component: Component = {
     { era: "nextstep", claim: "Disabled: the label #555555, the bevel kept", status: "measured", source: "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame prefs-dock (Workspace Manager Preferences, Dock), Revert and Set)", upstream: "fidelity nx-button-disabled" },
     { era: "nextstep", claim: "Keyboard focus: a 1px dotted frame 2px out", status: "adapted", source: "clio.css", upstream: "NeXTSTEP 3.3 had no control focus; OPENSTEP's dotted frame is the family's mark" },
     { era: "nextstep", claim: "Minimum width 82px", status: "inferred", source: "AI System 6 69-nextstep-appearance.css (--theme-button-min-width)", upstream: "AI System 6 reference widths" },
+    { era: "both", claim: "A file input's button is the push button, with its held and dimmed states; the file name beside it is in the system font", status: "adapted", source: "clio.css", upstream: "no Mac control picked a file in a dialog; a push button opened Standard File" },
+    { era: "drawingboard", claim: "A file input's button has the frame, face and hatch but not the pencil overruns at the corners, which take pseudo-elements it cannot have", status: "adapted", source: "clio.css", upstream: "no Mac control picked a file in a dialog; a push button opened Standard File" },
+    { era: "nextstep", claim: "A file input's button is the push button", status: "adapted", source: "clio.css", upstream: "NeXT opened its Open panel from a menu or a push button" },
+    { era: "both", claim: "aria-disabled=\"true\" draws as disabled and does not press", status: "inferred", source: "clio.css", upstream: "the measured dimmed button; the attribute leaves the button focusable, so the page must ignore its clicks" },
   ],
 };
 

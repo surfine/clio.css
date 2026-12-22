@@ -114,8 +114,9 @@ const encodeOut = (s, enc) => {
 };
 
 // ---- Renderer --------------------------------------------------------------------------------
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ["--disable-gpu-rasterization"] });   // the GPU can draw a pixel one shade off, now and then
 const ctxB = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1400, height: 1000 } });
+ctxB.setDefaultTimeout(180000);   // a busy machine draws slowly, not wrongly
 const chrome = await ctxB.newPage();
 const reading = `
   .doc { width:${TW}px; font-family:var(--clio-font-text); font-size:12px; line-height:16px; color:#000; background:#fff; }
@@ -490,6 +491,7 @@ const doc = await ctxB.newPage();
 // Elements marked data-html32="picture" mean nothing without the site's own style sheets (a
 // styled component, a chart): each is drawn once from the real page, scripts running, and becomes a GIF.
 const liveCtx = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: TW + 38, height: 900 } });
+liveCtx.setDefaultTimeout(180000);
 const live = await liveCtx.newPage();
 async function capturePictures(srcPath, html) {
   if (!/data-html32\s*=\s*["']?picture/i.test(html)) return [];

@@ -12,6 +12,7 @@
     --clio-menu-item-height: 32px;
     --clio-list-row: 32px;
     --clio-tab-height: 32px;
+    --clio-popup-arrow-top: round(down, 50%, 1px);   /* Mac OS 8 and 9's arrow, centred again */
   }
 
   /* The title-bar boxes keep their 11px art; their hit area grows to 44px. */
@@ -19,6 +20,76 @@
     content: "";
     position: absolute;
     inset: -17px;
+  }
+
+  /* The zoom and collapse boxes stand side by side: each stops short of the other. */
+  .title-bar:has(> :is(.shade, .shade-box, .collapse)) > :is(.resize, .resize-box, .zoom)::after {
+    inset-inline-end: -2px;
+  }
+
+  .title-bar:has(> :is(.resize, .resize-box, .zoom)) > :is(.shade, .shade-box, .collapse)::after {
+    inset-inline-start: -2px;
+  }
+
+  .rounded-window > .rounded-title > :is(button.close, .close)::after {
+    content: "";
+    position: absolute;
+    inset: -17px;
+  }
+
+  /* The small controls take a little space round their art, and no more: what stands
+     beside, above or below keeps its own taps. A labelled check box or radio button has the height of its line. */
+  :where(.disclosure, .little-arrows > button, input[type="radio"]) {
+    position: relative;
+  }
+
+  .disclosure::after,
+  .little-arrows > button::after,
+  :where(input[type="checkbox"], input[type="radio"])::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+  }
+
+  /* Over its own label, and clear of the labels before it and above it. A bare one keeps
+     to its line. */
+  :where(input[type="checkbox"], input[type="radio"])::before {
+    inset-block: -2px;
+    inset-inline: -2px -4px;
+  }
+
+  :where(label > input:is([type="checkbox"], [type="radio"]), input:is([type="checkbox"], [type="radio"]):has(+ label))::before {
+    inset-block: calc(50% - 12px);
+  }
+
+  .disclosure::after {
+    inset-inline-end: -4px;
+  }
+
+  .little-arrows > .up::after {
+    inset-block-end: 0;
+  }
+
+  .little-arrows > .down::after {
+    inset-block-start: 0;
+  }
+
+  /* The rows of a list touch: each control keeps to its own. */
+  .list-view :is(.disclosure, .little-arrows > button)::after,
+  .list-view :is(input[type="checkbox"], input[type="radio"])::before {
+    inset-block: 0;
+  }
+
+  :where(input[type="checkbox"], input[type="radio"]) + label,
+  :where(label):has(> :is(input[type="checkbox"], input[type="radio"])),
+  :where(details) > :where(summary) {
+    min-height: 28px;
+  }
+
+  :where(input[type="checkbox"], input[type="radio"]) + label {
+    padding-block: 2px;   /* the line's whole height, wrapped text included */
+    line-height: max(24px, 1.3em);
+    unicode-bidi: isolate;   /* its box stays on its own side in a right-to-left page */
   }
 }
 
@@ -40,6 +111,27 @@
   :where(.window, .modal-dialog, .alert-box, .standard-dialog) {
     box-shadow: none;
   }
+
+  /* Browsers print no backgrounds unless asked. Asked for here: the pictures that say
+     something is ticked, chosen, set or open, and those laid over a label (Drawing
+     Board's pencil lines), which Chrome otherwise prints as a white sheet across it.
+     Faces and frames stay the reader's choice. */
+  :where(input[type="checkbox"], input[type="radio"], input[type="range"], progress, .disclosure, option:checked),
+  :where(.listbox > li, [role="option"], [role="tab"]):where([aria-selected="true"], .selected),
+  :where(.list-view tr:is([aria-selected="true"], .selected)) :where(.name),
+  :where(.list-view tr:is([aria-selected="true"], .selected):not(:has(.name)) > td.sorted),
+  :where(summary, .menu, [role="menu"], .menu > li, [role="menu"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::before,
+  :where(.menu, [role="menu"], .menu > li, [role="menu"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::after {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* System 6's dimmed text is a background showing through clear letters. */
+  :root,
+  [data-era] {
+    --clio-disabled-dither: none;
+    --clio-disabled-fill: currentcolor;
+  }
 }
 
 /* Retina and other whole-number pixel ratios: every Mac pixel becomes a solid
@@ -54,5 +146,131 @@
 
   :where(img, picture, video, canvas, iframe, object, embed) {
     image-rendering: auto;
+  }
+}
+
+/* clio:segment */
+
+/* Forced colours, the last layer: every era's faces, frames and highlights are pictures,
+   gradients and shadows, which this mode drops or leaves in the wrong colour. The
+   declarations are !important because an era's own rules carry up to five classes. */
+@media (forced-colors: active) {
+  :root,
+  [data-era] {
+    --clio-font-button: var(--clio-font-chrome);   /* the "Exact" face carries its own colours */
+    --clio-disabled: GrayText;
+    --clio-disabled-dither: none;
+    --clio-disabled-fill: currentcolor;
+    --clio-popup-disabled-mask: none;
+    --clio-selection-bg: Highlight;
+    --clio-selection-fg: HighlightText;
+    --clio-list-view-selection-bg: Highlight;
+    --clio-list-view-selection-fg: HighlightText;
+    --clio-menu-title-active-bg: Highlight;
+    --clio-menu-title-active-fg: HighlightText;
+    --clio-menu-item-active-bg: Highlight;
+    --clio-menu-item-active-fg: HighlightText;
+    --clio-button-bg: ButtonFace;
+    --clio-button-active-bg: Highlight;
+    --clio-focus-outline: 2px solid Highlight;
+  }
+
+  .clio-popup-menu > li,
+  .rounded-title > *,
+  select option {
+    font-family: var(--clio-font-chrome) !important;
+  }
+
+  /* The system draws the pop-up's arrow and the slider's thumb. */
+  select,
+  input[type="range"],
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: auto !important;
+    -webkit-appearance: auto !important;
+  }
+
+  :is(.window, .menu-bar, [role="menubar"], .menu, [role="menu"], .modal-dialog, .alert-box, dialog.modal, [role="tabpanel"], .tab-panel, .listbox, [role="listbox"], select, fieldset),
+  :is(.window, .menu, [role="menu"], .modal-dialog, .alert-box, dialog.modal)::before,
+  :is(.window, .menu, [role="menu"], .modal-dialog, .alert-box, dialog.modal)::after {
+    border-image: none !important;
+    background-image: none !important;
+  }
+
+  :is(.window, input, textarea, select, button, .btn, .btn-default, [role="tab"], .tabs > *, progress, .image-well, .miniwindow, .dock > *):where(:not([type="checkbox"], [type="radio"], [type="range"], [role^="menuitem"], .menu-bar button, .icon, .disclosure, .help-button, .title-bar > *, .rounded-title > *, .little-arrows > *, .control-strip *)) {
+    border: 1px solid !important;
+  }
+
+  :is(button, .btn, .btn-default):where(:not([role^="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .color-well))::before,
+  :is(button, .btn, .btn-default):where(:not([role^="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *))::after {
+    content: none !important;
+  }
+
+  .color-well {
+    forced-color-adjust: none;   /* its colour is its value */
+  }
+
+  :is(.default, .btn-default) {
+    border-width: 3px !important;
+  }
+
+  :is([role="tab"], .tabs > li) {
+    padding-inline: 12px !important;
+  }
+
+  :is(button, .btn, .btn-default, input):is(:disabled, .disabled, [aria-disabled="true"]) {
+    color: GrayText !important;
+  }
+
+  :is(button, .btn, input, select, textarea, .listbox, [role="listbox"]):focus-visible {
+    outline: var(--clio-focus-outline) !important;
+  }
+
+  /* What is selected, open or held. */
+  :is([role="option"], .listbox > li, [role="tab"], .tabs > *):is([aria-selected="true"], .selected, .active),
+  .list-view tr:is([aria-selected="true"], .selected) .name,
+  .list-view tr:is([aria-selected="true"], .selected):not(:has(.name)) > td.sorted,
+  .icon:is([aria-selected="true"], [aria-pressed="true"], .selected) > :is(figcaption, span, .icon-label),
+  :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled, [aria-disabled="true"])):is(:active, .active, [aria-pressed="true"], [aria-expanded="true"]),
+  :is(.menu-bar, [role="menubar"], [role="menu-bar"]) > li.open > :is(button, a, span),
+  :is(.menu, [role="menu"]) > li:not(.disabled, [aria-disabled="true"], .separator, [role="separator"], :has(> :is(:disabled, [aria-disabled="true"]))):is(:hover, :focus-within, .active) {
+    --clio-mark: HighlightText;
+    forced-color-adjust: none;
+    background-color: Highlight !important;
+    color: HighlightText !important;
+  }
+
+  progress::-webkit-progress-value {
+    background: Highlight !important;
+  }
+
+  progress::-moz-progress-bar {
+    background: Highlight !important;
+  }
+
+  :is(.menu, [role="menu"]) {
+    --clio-mark: CanvasText;
+    forced-color-adjust: auto;
+  }
+
+  /* Check marks and arrows, in the colour of the text beside them. */
+  :is(.menu, [role="menu"]) > li:is(.checked, [aria-checked="true"])::before,
+  :is(.menu, [role="menu"]) > li > :is([aria-checked="true"], .checked)::before,
+  :is(.menu, [role="menu"]) > li:has(> :is(.menu, [role="menu"]))::after,
+  :is(.menu, [role="menu"]) > li > [aria-haspopup="true"]::after,
+  .combo-box::after {
+    background: var(--clio-mark, ButtonText) !important;
+    mask: var(--clio-art-s6-menucheck) 0 0 / 9px 8px no-repeat;
+    filter: none !important;
+  }
+
+  :is(.menu, [role="menu"]) > li::after,
+  :is(.menu, [role="menu"]) > li > [aria-haspopup="true"]::after {
+    mask-image: var(--clio-art-s6-submenu);
+    mask-size: 6px 11px;
+  }
+
+  .combo-box::after {
+    mask: var(--clio-art-s6-submenu) center / 6px 11px no-repeat;
+    rotate: 90deg;
   }
 }

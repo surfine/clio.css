@@ -6,24 +6,24 @@
 <a name="control-strip"></a><a name="main"></a><p><a name="control-strip"></a>The Control Strip of System 7.5 to Mac OS 9: module buttons with menu triangles, scroll arrows and a tab that folds it away. Markup matches AI System 6's.</p>
 <p><img src="/retro/g/8f4c2de949209610.gif" width=658 height=84 alt="Example: control-strip" border=0></p>
 <a name="code-control-strip"></a><pre>&lt;div class="control-strip"&gt;
-  &lt;button class="control-strip-scroll control-strip-scroll-back" disabled
-      aria-label="Scroll back"&gt;&lt;/button&gt;
+  &lt;button type="button" class="control-strip-scroll control-strip-scroll-back"
+      disabled aria-label="Scroll back"&gt;&lt;/button&gt;
   &lt;div class="control-strip-modules" role="toolbar" aria-label="Control
       Strip"&gt;
     &lt;div class="control-strip-module-track"&gt;
-      &lt;button class="control-strip-module" aria-haspopup="menu"
+      &lt;button type="button" class="control-strip-module" aria-haspopup="menu"
           aria-expanded="false" aria-label="Monitor bit depth"&gt;&lt;svg viewBox='0
           0 16 16' aria-hidden='true'&gt;&lt;rect x='2' y='3' width='12' height='9'
           fill='none' stroke='currentColor'/&gt;&lt;rect x='4' y='5' width='8'
           height='5' fill='#ff0000'/&gt;&lt;rect x='6' y='12' width='4' height='2'
           fill='currentColor'/&gt;&lt;/svg&gt;&lt;/button&gt;
-      &lt;button class="control-strip-module" aria-haspopup="menu"
+      &lt;button type="button" class="control-strip-module" aria-haspopup="menu"
           aria-expanded="false" aria-label="Sound volume"&gt;&lt;svg viewBox='0 0 16
           16' aria-hidden='true'&gt;&lt;rect x='2' y='3' width='12' height='9'
           fill='none' stroke='currentColor'/&gt;&lt;rect x='4' y='5' width='8'
           height='5' fill='currentColor'/&gt;&lt;rect x='6' y='12' width='4'
           height='2' fill='currentColor'/&gt;&lt;/svg&gt;&lt;/button&gt;
-      &lt;button class="control-strip-module" aria-haspopup="menu"
+      &lt;button type="button" class="control-strip-module" aria-haspopup="menu"
           aria-expanded="false" aria-label="File sharing"&gt;&lt;svg viewBox='0 0 16
           16' aria-hidden='true'&gt;&lt;rect x='2' y='3' width='12' height='9'
           fill='none' stroke='currentColor'/&gt;&lt;rect x='4' y='5' width='8'
@@ -31,16 +31,18 @@
           fill='currentColor'/&gt;&lt;/svg&gt;&lt;/button&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-  &lt;button class="control-strip-scroll control-strip-scroll-forward" disabled
-      aria-label="Scroll forward"&gt;&lt;/button&gt;
-  &lt;button class="control-strip-handle" aria-label="Collapse Control
-      Strip"&gt;&lt;/button&gt;
+  &lt;button type="button" class="control-strip-scroll
+      control-strip-scroll-forward" disabled aria-label="Scroll
+      forward"&gt;&lt;/button&gt;
+  &lt;button type="button" class="control-strip-handle" aria-label="Collapse
+      Control Strip"&gt;&lt;/button&gt;
 &lt;/div&gt;</pre>
 <h2>Folded</h2>
 <p>With .is-collapsed only the tab shows.</p>
 <p><img src="/retro/g/6952b7b83856d047.gif" width=658 height=84 alt="Example: control-strip-0" border=0></p>
-<a name="code-control-strip-0"></a><pre>&lt;div class="control-strip is-collapsed"&gt;&lt;button class="control-strip-handle"
-    aria-label="Expand Control Strip"&gt;&lt;/button&gt;&lt;/div&gt;</pre>
+<a name="code-control-strip-0"></a><pre>&lt;div class="control-strip is-collapsed"&gt;&lt;button type="button"
+    class="control-strip-handle" aria-label="Expand Control
+    Strip"&gt;&lt;/button&gt;&lt;/div&gt;</pre>
 <a name="info"></a><a name="h-info"></a><h2><a name="info"></a>Control Strip Info</h2>
 <dl><dt>Selectors</dt><dd><code>.control-strip</code> <code>.control-strip.is-collapsed</code> <code>.control-strip-scroll</code> <code>.control-strip-scroll-back</code> <code>.control-strip-scroll-forward</code> <code>.control-strip-modules</code> <code>.control-strip-module-track</code> <code>.control-strip-module</code> <code>.control-strip-handle</code></dd><dt>Tokens</dt><dd><code>--clio-strip-height</code> <code>--clio-strip-bg</code> <code>--clio-strip-line</code> <code>--clio-strip-cell-shadow</code> <code>--clio-strip-sunken-shadow</code> <code>--clio-strip-pressed-bg</code> <code>--clio-strip-pressed-shadow</code> <code>--clio-strip-module-width</code> <code>--clio-strip-handle</code></dd><dt>Accessibility</dt><dd>role=toolbar on .control-strip-modules with an aria-label; every module and arrow is a &lt;button&gt; with an aria-label; a module that opens a menu carries aria-haspopup="menu" and aria-expanded. Disable the scroll arrows when there is nothing to scroll. Folding (.is-collapsed) and positioning are up to your script.</dd></dl>
 <p><b>Evidence (7)</b></p>

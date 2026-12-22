@@ -1,7 +1,11 @@
-
+/* A bevel button: the push button's face and edge (its art border is Platinum's). */
+[data-era="nextstep"] .bevel {
+  background: var(--clio-button-bg);
+  box-shadow: var(--clio-button-shadow);
+}
 
 /* A push-on/push-off button that is on. */
-[data-era="nextstep"] :is(button, .btn, .standard-button, input[type="button"]):not(:disabled, .disabled)[aria-pressed="true"]:not(:active, .active, .is-active) {
+[data-era="nextstep"] :is(button, .btn, .standard-button, input[type="button"]):not(:disabled, .disabled, [aria-disabled="true"])[aria-pressed="true"]:not(:active, .active, .is-active) {
   background: var(--clio-button-on-bg);
   box-shadow: var(--clio-button-on-shadow);
 }

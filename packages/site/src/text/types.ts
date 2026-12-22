@@ -25,6 +25,7 @@ export type Text = {
   contents: string;
   components: string;
   era: string;
+  eraSlide: string;
   copy: string;
   copied: string;
   copyHtml: string;

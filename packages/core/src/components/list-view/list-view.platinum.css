@@ -47,6 +47,10 @@
     linear-gradient(#ffffff, #ffffff) 1px 1px / 100% 1px no-repeat,
     linear-gradient(#ffffff, #ffffff) 1px 1px / 1px calc(100% - 3px) no-repeat,
     linear-gradient(#888888, #888888) 2px calc(100% - 1px) / 100% 1px no-repeat,
-    url("art/platinum/sort-direction.png") 4px 6px / 8px 7px no-repeat,
+    var(--clio-art-sort-direction) 4px 6px / 8px 7px no-repeat,
     #cccccc;
+}
+
+:where(tr:has(> th[aria-sort="descending"]) > .sort-direction) {
+  --clio-art-sort-direction: url("art/platinum/sort-direction-descending.png");
 }

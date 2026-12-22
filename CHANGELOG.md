@@ -1,5 +1,123 @@
 # Changelog
 
+## 2.2.0 (unreleased)
+
+Fixes found by checking clio.css against open-source libraries of the same kind, plus the states
+and layouts real pages need. Existing markup keeps working.
+
+**New**
+
+- **Upright sliders:** add the class `vertical` to a range input, with or without tick marks.
+- **Invalid fields:** `aria-invalid="true"` draws a clear frame round fields, text areas and pop-up
+  menus. Change its colour with `--clio-invalid`.
+- **Selected rows** in list views and the Open and Save dialogs: use `aria-selected="true"` or
+  `.selected` on the row. Put the name in `<span class="name">` to light the name alone.
+- **Outlines:** set `--clio-level` on a list view row or a `<details>` to indent it by 24px a level.
+- **Tabs that switch by themselves:** add `data-clio-tabs` to a tab row and clio.js shows the
+  chosen panel, on click and with the arrow keys.
+- **Window title icons:** an image at the start of a title is drawn as a 16px icon.
+- **Era slider:** the website's home page has a slider that takes the whole page from System 6 to
+  Platinum, with the steps between. `examples/era-morph/` shows how to add it to a page.
+- **New entries:** `clio.css/drawingboard` and `clio.css/drawingboard.min`.
+- **React and Preact:** a new `ListViewRow`; `collapsed`, `closable` and `zoomable` on `Window`;
+  `collapsed`, `closable` and `collapsible` on `UtilityWindow`; `indeterminate` on `Checkbox`
+  in React (in Preact it now also survives a click and hydration).
+
+**Menus and pop-ups**
+
+- Menus longer than the window scroll with the era's arrow rows, by pointer, wheel or keyboard.
+  Menus near the right edge stay in the window, and their submenus open on the side with room.
+- On touch screens a tap opens System 6 and System 7 menus and keeps them open, and a tap on an item
+  with a submenu opens the submenu.
+- With reduced motion, a menu item clicked with the mouse runs once, not twice.
+- Pop-up menus drawn by clio.js show option groups and dividers, leave out hidden options, work
+  from the keyboard and inside modal dialogs, and close when the page scrolls.
+- In System 6, System 7 and NeXTSTEP an open pop-up menu is 1px lower, so its current item covers
+  the button's text exactly. NeXTSTEP no longer draws a check mark over that item.
+- A pop-up menu's long title stops before the arrow instead of running over it.
+- Keyboard shortcuts in menu bars use Command on Apple devices and Ctrl elsewhere.
+- Esc closes only the open pop-up, not the dialog around it. Return no longer presses a hidden or
+  dimmed default button, or one twice, and ignores the Return that confirms Chinese, Japanese or
+  Korean input.
+
+**Windows, scroll bars and text**
+
+- A dialog opened with `showModal()` sits in the middle of the window, follows the pointer when
+  dragged, and can be moved from the keyboard. Its text fields show the insertion point.
+- Closed dialogs and popovers no longer show up on the page, and the `hidden` attribute hides
+  windows, menus and the other parts of clio.css.
+- Resizing the browser no longer moves windows that still fit. Windows placed from the right edge,
+  stretched between two edges or centred with a transform land where you drop them, and so do windows
+  far down a page that hides its sideways overflow.
+- Scroll bars stay when a page replaces the content of a pane, and work in right-to-left pages.
+- The insertion point stays inside its window when its field is scrolled out of sight, and on the
+  right line in a text area with a scroll bar.
+  Right-aligned, centred and right-to-left fields keep the browser's own.
+- Typing in a window no longer gets slower as the page gains buttons, and removed windows no
+  longer stay in memory.
+- A split bar can be dragged with a finger.
+- Titles and button labels sit on whole pixels again after a page changes to an era whose fonts
+  were not loaded yet.
+
+**States**
+
+- Disabled sliders, tabs and combo box arrows look disabled in every era. Buttons marked
+  `aria-disabled="true"` look dimmed and no longer press. A disabled list box keeps the list's look
+  in Platinum and Drawing Board.
+- A disclosure triangle stays in place while the mouse is held on it.
+- File, colour, date and time inputs match the era's controls. Number fields no longer show the
+  browser's spinner; the arrow keys still change the value.
+- Keyboard focus shows on Platinum radio buttons and on Drawing Board check boxes, radio buttons,
+  sliders, and file and colour inputs.
+- On touch screens, labelled check boxes and radio buttons and the small window boxes are easier
+  to tap.
+
+**Each era's look**
+
+- Drawing Board: movable modal dialogs, including Open and Save, have the theme's own frame. The
+  sort mark is drawn, bevel buttons with a menu look like buttons, and the Save dialog's New
+  button shows its folder.
+- NeXTSTEP: list boxes are grey with a sunken edge, so the white selected row can be seen. Bevel
+  buttons have a face. A menu item with a submenu shows one arrow, not two.
+- Platinum: the sort mark turns for `aria-sort="descending"`, highlighted check items are readable,
+  and a window without a close box has no gap in its title bar.
+- System 6 and 7: list view headers sit where the Mac draws them. Headers stay at the top while
+  the rows scroll, in every era.
+
+**Accessibility, print and long content**
+
+- In Windows high contrast and other forced-colour modes, all five eras stay readable and show
+  what is selected, open, pressed or disabled.
+- Printed pages keep check marks, sliders, progress bars and the selected row.
+- In right-to-left pages, menus, the combo box and the Open and Save dialogs change sides.
+- Long icon names wrap, tabs that do not fit move to a second row, and long text in a placard or
+  an info strip stays inside its frame.
+
+**Packages**
+
+- `clio.css-react` is marked `"use client"`, so a React Server Component can import and render its
+  components, though not pass them event handlers.
+- TypeScript accepts `import "clio.css"` and every other stylesheet entry, and
+  `import { install } from "clio.css/js.esm"`.
+- Bundlers no longer drop `import "clio.css/js"`. If your project has that import, clio.js now runs.
+- The System 6, System 7, Platinum and NeXTSTEP files build with Lightning CSS. `clio.css` and
+  `clio.drawingboard.css` still need Vite's default CSS transformer.
+- The documented title-bar boxes, tabs, menu items and other chrome buttons carry
+  `type="button"`, so they no longer submit the form around them. Add it to markup you copied
+  earlier.
+- React and Preact: `ComboBox` passes `onChange`, `name`, `disabled`, `id` and `ref` to
+  its input. It is no longer named "Font" by default: set `inputLabel` or use a label. `label` on
+  `TextField`, `TextArea` and `Select` works without an `id`. A disabled `MenuItem` no longer runs
+  its `onClick`. In Preact, `class` adds to a component's own classes.
+- `clio.version` reports the installed release.
+- `clio.min.css` is about 22 kB larger (3 kB gzipped). The single-era files are about 13 to 24 kB
+  larger (3 to 7 kB gzipped), as some carry their small pictures inside. `clio.min.js` is about
+  11 kB larger.
+
+**Known limits:** a label too long for a fixed-width push button still runs past both sides, as on
+the Mac. Window frames are not mirrored in right-to-left pages. A pop-up menu in a dialog that is
+both scrolled by the browser and placed with a transform is cut at the dialog's edge.
+
 ## 2.1.1 (2026-12-04)
 
 - **NeXTSTEP attention panels with an `aria-label`** keep their title bar empty, as NeXTSTEP

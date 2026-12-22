@@ -1,6 +1,6 @@
 import { beginDrag, dragMove, endDrag, play } from "../../runtime/sounds.ts";
 import { live } from "../scrollbar/scrollbar.behaviour.ts";
-import { ALERT, TICK, isUtility, optedOut, px, reduced } from "../../runtime/shared.ts";
+import { ALERT, TICK, isUtility, layerFor, optedOut, place, px, reduced, scaleOf } from "../../runtime/shared.ts";
 
 type Timed = typeof announce & { t?: number };   // announce keeps its timer on itself
 
@@ -22,16 +22,73 @@ const outlineBox = (r: ClioRect, width: number, margin = 0) => {
 const grayPhase = (d: HTMLElement, x: number, y: number) => { d.style.backgroundPosition = `${Math.round(x + y + scrollX + scrollY) & 1}px 0`; };
 const outlineWidth = (el: Element) => px(getComputedStyle(el).getPropertyValue("--clio-drag-outline-width")) || 1;
 
-// One way to move, for the pointer, the keyboard and the move menu: kept
-// inside the viewport (fixed) or the window's container (absolute).
-function moveBy(win: HTMLElement, dx: number, dy: number, say?: string) {
-  const cs = getComputedStyle(win);
-  let left = px(cs.left) + dx, top = px(cs.top) + dy;
-  const op = win.offsetParent;
-  const box = cs.position === "fixed" || !op || op === document.body || op === document.documentElement ? { w: document.documentElement.clientWidth, h: innerHeight } : { w: op.clientWidth, h: op.clientHeight };
-  left = Math.max(0, Math.min(left, box.w - win.offsetWidth));
-  top = Math.max(0, Math.min(top, box.h - win.offsetHeight));
-  win.style.left = `${Math.round(left)}px`; win.style.top = `${Math.round(top)}px`;
+// The room a window keeps to, in viewport coordinates: the viewport (a fixed window), its container
+// or the page. Moving reaches all that scrolls; `still` leaves out what only the windows
+// themselves stretch.
+// How far a container scrolls, without the shades and touch areas that reach out of the windows
+// in it: counted as room, they would push the edge along with every move.
+let bare: CSSStyleSheet | undefined;
+function content(of: HTMLElement): [number, number] {
+  if (!bare) { bare = new CSSStyleSheet(); bare.replaceSync(":is(.window, .modal-dialog, .alert-box, .standard-dialog, .modeless-dialog, .rounded-window, .balloon, .menu) { contain: paint !important }"); }
+  const sheets = [...document.adoptedStyleSheets];   // a copy: the list itself is live
+  const held: [Element, number, number][] = [];   // the scrollers round it shrink for that moment too
+  for (let p: Element | null = of; p; p = p.parentElement) if (p.scrollLeft || p.scrollTop) held.push([p, p.scrollLeft, p.scrollTop]);
+  document.adoptedStyleSheets = [...sheets, bare];
+  const size: [number, number] = [of.scrollWidth, of.scrollHeight];
+  document.adoptedStyleSheets = sheets;
+  for (const [p, left, top] of held.reverse()) if (p.scrollLeft !== left || p.scrollTop !== top) p.scrollTo({ left, top, behavior: "instant" });
+  return size;
+}
+interface Room { of: HTMLElement; left: number; top: number; width: number; height: number }
+function roomFor(win: HTMLElement, still = false): Room {
+  const root = document.documentElement, op = win.offsetParent as HTMLElement | null;
+  const view = { of: root, left: 0, top: 0, width: root.clientWidth, height: innerHeight };
+  if (getComputedStyle(win).position === "fixed") return view;
+  const page = !op || op === document.body || op === root, of = page ? root : op;
+  // clientLeft and clientTop are whole pixels, a zoomed border is not: half a pixel too far out, and each move makes room for the next
+  const cs = getComputedStyle(of), edge = (client: number, border: string) => client - Math.round(px(border)) + px(border);
+  const r = of.getBoundingClientRect(), k = page ? 1 : scaleOf(of), body = document.body.getBoundingClientRect();
+  const room = page ? { ...view, left: -scrollX, top: -scrollY } : { of, left: r.left + (edge(of.clientLeft, cs.borderLeftWidth) - of.scrollLeft) * k, top: r.top + (edge(of.clientTop, cs.borderTopWidth) - of.scrollTop) * k, width: of.clientWidth * k, height: of.clientHeight * k };
+  const [w, h] = !still ? content(of).map((n) => n * k) as [number, number] : page ? [body.right + scrollX, body.bottom + scrollY] : [0, 0];
+  const scrolls = (axis: "overflowX" | "overflowY") => ![of, ...(page ? [document.body] : [])].some((el) => /hidden|clip/.test(getComputedStyle(el)[axis]));
+  const width = scrolls("overflowX") ? Math.max(room.width, w) : room.width, height = scrolls("overflowY") ? Math.max(room.height, h) : room.height;
+  const rtl = !still && getComputedStyle(page ? document.body : of).direction === "rtl";
+  const before = rtl ? width - room.width : 0;   // right to left, what scrolls lies to the left
+  return { ...room, left: room.left - before, width, height };
+}
+// A native dialog opens in its own place again, as the Mac's did: what moving it wrote, undone on close.
+const PLACE = ["left", "top", "right", "bottom", "margin", "width", "height"] as const;
+const opened = new WeakMap<Element, string[]>();
+// One way to move, for the pointer, the keyboard and the move menu: inside the window's room.
+function moveBy(win: HTMLElement, dx: number, dy: number, say?: string, room = roomFor(win)) {
+  const s = win.style, cs = getComputedStyle(win), from = win.getBoundingClientRect(), { width, height, position } = cs;
+  if (win.matches("dialog") && !opened.has(win)) opened.set(win, PLACE.map((p) => s[p]));
+  // left and top count in the container's pixels: a scale or turn of the window's own is not in them
+  const own = !/^(none|matrix\(1, 0, 0, 1,)/.test(cs.transform) || cs.scale !== "none" || cs.rotate !== "none", k = scaleOf(own ? room.of : win);
+  const step = (d: number) => Math.sign(d) * Math.max(1, Math.round(Math.abs(d) / k)) * k;   // never less than one of its pixels
+  const to = (at: number, d: number, size: number, start: number, length: number) => (Math.max(start, Math.min(at + step(d), start + length - size)) - at) / k;
+  const left = px(cs.left), top = px(cs.top), { offsetLeft, offsetTop } = win;
+  const x = Math.round(left + to(from.left, dx, from.width, room.left, room.width)), y = Math.round(top + to(from.top, dy, from.height, room.top, room.height));
+  // With var() in it a transition has no longhands to read, and with some longhands no shorthand.
+  const kept = s.transition ? "transition" : "transition-property", held = s.getPropertyValue(kept), first = s.getPropertyPriority(kept);
+  s.setProperty("transition-property", "none", "important");   // what is measured next is the new place
+  s.left = `${x}px`; s.top = `${y}px`;
+  // Auto margins or the right and bottom edges may hold it too: let go of them and keep its size.
+  const off = () => { const r = win.getBoundingClientRect(); return { x: offsetLeft + x - left - win.offsetLeft, y: offsetTop + y - top - win.offsetTop, w: (r.width - from.width) / k, h: (r.height - from.height) / k }; };
+  const sized = (n: number) => Math.abs(n) > 0.5, moved = off();
+  if (/absolute|fixed/.test(position) && (sized(moved.w) || sized(moved.h) || Math.abs(moved.x) >= 1 || Math.abs(moved.y) >= 1)) {   // offsets are rounded, sizes are not
+    s.right = s.bottom = "auto"; s.margin = "0";
+    const o = off();
+    if (sized(o.w)) s.width = width;
+    if (sized(o.h)) s.height = height;
+    s.left = `${Math.round(x + o.x)}px`; s.top = `${Math.round(y + o.y)}px`;
+  }
+  // Half a pixel rounded up may stand past the end of the room, which would then grow with it.
+  const at = win.getBoundingClientRect();
+  if (at.right > room.left + room.width + 0.05 && at.left - k >= room.left) s.left = `${px(s.left) - 1}px`;
+  if (at.bottom > room.top + room.height + 0.05 && at.top - k >= room.top) s.top = `${px(s.top) - 1}px`;
+  win.getBoundingClientRect();   // lay it out there before a transition is back
+  s.setProperty(kept, held, first);
   for (const b of live) if (win.contains(b.host)) b.schedule();   // the lanes' patterns keep to the page
   if (say) announce(`${windowName(win)} ${say}`);
   win.dispatchEvent(new CustomEvent("clio:move", { bubbles: true, detail: { dx, dy } }));
@@ -61,10 +118,26 @@ function handleFor(win: Element) {
   bar.prepend(b);
 }
 const movable = (win: Element) => { const p = getComputedStyle(win).position; return p === "absolute" || p === "fixed" || win.hasAttribute("data-clio-drag"); };
+// When the browser window or a container shrinks, a window that no longer fits is brought back.
+// One still in view, one not drawn, or one that never fitted stays where the page put it.
+const rooms = new WeakMap<Element, Room>();   // each room as last seen
+const measured = (win: HTMLElement) => { const r = roomFor(win, true); if (!rooms.has(r.of)) rooms.set(r.of, r); };
+function keepInView() {
+  const now = new Map<Element, Room>();
+  for (const h of document.querySelectorAll(".clio-move")) {
+    const win = h.closest<HTMLElement>(".window")!;
+    if (!win.getClientRects().length) continue;
+    const r = win.getBoundingClientRect(), room = roomFor(win, true), was = rooms.get(room.of) ?? room;
+    now.set(room.of, room);
+    const cut = (end: number, before: number, after: number) => end > after + 0.5 && end <= before + 0.5;
+    if (cut(r.right - room.left, was.width, room.width) || cut(r.bottom - room.top, was.height, room.height)) moveBy(win, 0, 0, undefined, room);
+  }
+  for (const [of, room] of now) rooms.set(of, room);
+}
 export function claimWindows(root: Document | Element) {
   const list: Element[] = root instanceof Element && root.matches(".window") ? [root] : [];
   if (root.querySelectorAll) list.push(...root.querySelectorAll(".window"));
-  for (const w of list) if (!optedOut(w) && movable(w)) handleFor(w);
+  for (const w of list) if (!optedOut(w) && !w.matches("dialog:not([open])") && movable(w)) { handleFor(w); measured(w as HTMLElement); }
 }
 let moveMenu: { menu: HTMLElement; handle: HTMLElement; win: Element } | null = null;
 function closeMoveMenu(refocus: boolean) {
@@ -86,8 +159,9 @@ function openMoveMenu(win: HTMLElement, at?: { left: number; top: number; height
     li.appendChild(b); menu.appendChild(li);
   }
   const r = at || handle.getBoundingClientRect();
-  Object.assign(menu.style, { position: "fixed", left: `${Math.round(r.left)}px`, top: `${Math.round(r.top + (r.height || 0))}px`, zIndex: "2147483000" });
-  (win.closest("[data-era]") || document.body).appendChild(menu);
+  Object.assign(menu.style, { position: "fixed", zIndex: "2147483000" });
+  layerFor(win).appendChild(menu);
+  place(menu, r.left, r.top + r.height);
   handle.setAttribute("aria-expanded", "true");
   moveMenu = { menu, handle, win };
   menu.querySelector("button")!.focus({ preventScroll: true });
@@ -160,10 +234,16 @@ export function install(): void {
     const growY = ws.getPropertyValue("--clio-drag-outline-extra-y").trim() ? px(ws.getPropertyValue("--clio-drag-outline-extra-y")) : grow;
     const b = win.getBoundingClientRect(), r = { left: b.left - m, top: b.top - m, width: b.width + grow + 2 * m, height: b.height + growY + 2 * m };
     const o = outlineBox(r, outlineWidth(win), m);
-    (win.closest("[data-era]") || document.body).appendChild(o);
+    layerFor(win).appendChild(o);
+    if (win.closest("dialog[open], [popover]")) {   // in the top layer itself, or it would invert the dialog alone and the page not at all
+      Object.assign(o.style, { border: "0", right: "auto", bottom: "auto" });   // the popover's own frame and place
+      o.popover = "manual"; o.showPopover();
+    }
+    const k = place(o, r.left, r.top);
+    o.style.width = `${Math.round(r.width / k)}px`; o.style.height = `${Math.round(r.height / k)}px`;
     const x0 = e.clientX, y0 = e.clientY; let dx = 0, dy = 0;
     beginDrag(win.matches(ALERT) || win.querySelector(ALERT) ? "amov" : win.matches(".modal-dialog, .movable-modal, .standard-dialog, .modeless-dialog") ? "dmov" : isUtility(win) ? "umov" : "wmov", win);
-    const move = (ev: PointerEvent) => { if (ev.pointerId !== e.pointerId) return; dragMove(); dx = Math.round(ev.clientX - x0); dy = Math.round(ev.clientY - y0); /* a finger reports fractions */ o.style.transform = `translate(${dx}px, ${dy}px)`; grayPhase(o, Math.round(r.left) + dx, Math.round(r.top) + dy); };
+    const move = (ev: PointerEvent) => { if (ev.pointerId !== e.pointerId) return; dragMove(); dx = Math.round(ev.clientX - x0); dy = Math.round(ev.clientY - y0); /* a finger reports fractions */ o.style.transform = `translate(${dx / k}px, ${dy / k}px)`; grayPhase(o, Math.round(r.left) + dx, Math.round(r.top) + dy); };
     const up = (ev: PointerEvent) => {
       if (ev.pointerId !== e.pointerId) return;
       document.removeEventListener("pointermove", move, true); document.removeEventListener("pointerup", up, true); document.removeEventListener("pointercancel", up, true);
@@ -197,7 +277,13 @@ export function install(): void {
     openMoveMenu(bar.parentElement!, { left: e.clientX, top: e.clientY, height: 0 });
   });
 
-  addEventListener("resize", () => requestAnimationFrame(() => { for (const h of document.querySelectorAll(".clio-move")) { const w = h.closest<HTMLElement>(".window"); if (w) moveBy(w, 0, 0); } }));
+  addEventListener("resize", () => requestAnimationFrame(keepInView));
+
+  document.addEventListener("close", (e) => {
+    const win = e.target as HTMLElement, was = opened.get(win);
+    win.querySelector(":scope > .title-bar > .clio-move")?.remove();   // or the next opening would focus it first
+    if (was) { opened.delete(win); PLACE.forEach((p, i) => { win.style[p] = was[i]!; }); }
+  }, true);
 
   document.addEventListener("click", (e) => {
     if (!(e.target instanceof Element)) return;

@@ -3,7 +3,7 @@
 /* The same check mark in an open pop-up menu drawn by the browser (base-select). */
 @supports (appearance: base-select) {
   :is([data-era="platinum"], [data-era="drawingboard"]) select option::checkmark {
-    left: 8px;
+    inset-inline-start: 8px;
     width: 10px;
     background: var(--clio-art-p-check) 0 0 / 10px 8px no-repeat;
   }
@@ -18,10 +18,10 @@
 /* Disabled pop-up menu: #888 frame, flat face, the #aaa divider and a grey
    arrow (Mac OS 9.0 Appearance, "Position Automatically"). Browsers also fade
    a disabled <select>; Mac OS did not. */
-:is([data-era="platinum"], [data-era="drawingboard"]) select:disabled {
+:is([data-era="platinum"], [data-era="drawingboard"]) select:where(:not([multiple], [size]:not([size="1"]))):disabled {
   border-color: #888888;
   background:
-    var(--clio-art-p-dropdown-off) right 7px top 4px / 7px 10px no-repeat,
+    var(--clio-art-p-dropdown-off) right 7px top var(--clio-popup-arrow-top) / 7px 10px no-repeat,
     linear-gradient(#aaaaaa, #aaaaaa) right 20px top 0 / 1px 100% no-repeat,
     #dddddd;
   background-clip: padding-box;
@@ -29,6 +29,11 @@
   color: #888888;
   opacity: 1;
   border-image-source: var(--clio-art-frame-p9-popup-disabled);
+}
+
+/* The chosen row of a disabled list box is dimmed with the others. */
+:is([data-era="platinum"], [data-era="drawingboard"]) select:disabled option:checked {
+  color: #888888;
 }
 
 /* The face stays inside the frame, so the rounded corners show what is behind. */
@@ -40,6 +45,10 @@
   --clio-combo-arrow: var(--clio-art-p-dropdown);
   --clio-combo-arrow-size: 7px 10px;
   --clio-combo-arrow-held: none;
+}
+
+:is([data-era="platinum"], [data-era="drawingboard"]) .combo-box:has(> button:disabled) {
+  --clio-combo-arrow: var(--clio-art-p-dropdown-off);
 }
 
 :is([data-era="platinum"], [data-era="drawingboard"]) .combo-box > button {

@@ -1,6 +1,6 @@
 // Alert box (icon, message, button row) and the plain standard dialog box.
 import type { Attrs, Node } from "clio-jsx";
-import { cx } from "./cx.ts";
+import { classed, cx } from "./cx.ts";
 
 export type AlertBoxProps = Omit<Attrs<"div">, "role"> & {
   icon?: "caution" | "note" | "stop";
@@ -11,9 +11,9 @@ export type AlertBoxProps = Omit<Attrs<"div">, "role"> & {
   children?: Node;
 };
 
-export function AlertBox({ icon, message, messageId, children, className, ...rest }: AlertBoxProps) {
+export function AlertBox({ icon, message, messageId, children, ...rest }: AlertBoxProps) {
   return (
-    <div aria-labelledby={messageId} {...rest} className={cx("alert-box", className as string)} role="alertdialog">
+    <div aria-labelledby={messageId} {...classed(rest, "alert-box")} role="alertdialog">
       {icon && <span className={cx("alert-icon", icon)} aria-hidden="true" />}
       <p id={messageId}>{message}</p>
       <div className="dialog-buttons">{children}</div>
@@ -21,8 +21,8 @@ export function AlertBox({ icon, message, messageId, children, className, ...res
   );
 }
 
-export function StandardDialog({ className, ...rest }: Attrs<"div">) {
-  return <div {...rest} className={cx("standard-dialog", className as string)} />;
+export function StandardDialog(props: Attrs<"div">) {
+  return <div {...classed(props, "standard-dialog")} />;
 }
 
 export type NavDialogProps = Omit<Attrs<"div">, "role" | "title"> & {
@@ -33,9 +33,9 @@ export type NavDialogProps = Omit<Attrs<"div">, "role" | "title"> & {
 
 /** Navigation Services' Open or Save dialog: a movable modal window laid out for its
  * location row, file list and buttons, which go in as children. */
-export function NavDialog({ title, titleId, className, children, ...rest }: NavDialogProps) {
+export function NavDialog({ title, titleId, children, ...rest }: NavDialogProps) {
   return (
-    <div {...rest} role="dialog" aria-labelledby={titleId} className={cx("window", "movable-modal", "nav-dialog", className as string)}>
+    <div {...classed(rest, "window", "movable-modal", "nav-dialog")} role="dialog" aria-labelledby={titleId}>
       <div className="title-bar">
         <h2 className="title" id={titleId}>{title}</h2>
       </div>
@@ -51,6 +51,6 @@ export type StandardFileProps = Omit<Attrs<"div">, "role"> & {
 
 /** Standard File's Open or Save dialog (System 6 and 7): a .sf-browse column (pop-up, file
  * list, Save's prompt and field) and a .sf-side column (disk, buttons), as children. */
-export function StandardFile({ label, className, ...rest }: StandardFileProps) {
-  return <div {...rest} role="dialog" aria-label={label} className={cx("modal-dialog", "standard-file", className as string)} />;
+export function StandardFile({ label, ...rest }: StandardFileProps) {
+  return <div {...classed(rest, "modal-dialog", "standard-file")} role="dialog" aria-label={label} />;
 }

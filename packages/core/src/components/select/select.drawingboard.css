@@ -16,11 +16,11 @@
   background-clip: padding-box, padding-box, border-box, border-box, border-box, border-box, padding-box;
 }
 
-[data-era="drawingboard"] select:disabled {
+[data-era="drawingboard"] select:where(:not([multiple], [size]:not([size="1"]))):disabled {
   border-image: url("art/drawingboard/pens/popup-disabled-corners.png") 5 / 5px stretch;
   border-color: transparent;
   background:
-    var(--clio-art-db-popup-arrow-off) right 5px top 4px / 7px 9px no-repeat padding-box,
+    var(--clio-art-db-popup-arrow-off) right 5px top var(--clio-popup-arrow-top) / 7px 9px no-repeat padding-box,
     var(--clio-art-db-popup-corner-off) right 19px bottom / 24px 24px no-repeat padding-box,
     url("art/drawingboard/pens/popup-disabled-left.png") left 0 bottom 1px / 1px 16px repeat-y border-box,
     url("art/drawingboard/pens/popup-disabled-right.png") right 0 bottom 1px / 1px 16px repeat-y border-box,
@@ -59,7 +59,7 @@
 
 [data-era="drawingboard"] .clio-popup-menu > li {
   min-height: 16px;
-  padding-left: 18px;
+  padding-inline-start: 18px;
   padding-bottom: 2px;
   line-height: 16px;
 }
@@ -81,4 +81,8 @@
 [data-era="drawingboard"] .combo-box {
   --clio-combo-arrow: var(--clio-art-db-popup-arrow);
   --clio-combo-arrow-size: 7px 9px;
+}
+
+[data-era="drawingboard"] .combo-box:has(> button:disabled) {
+  --clio-combo-arrow: var(--clio-art-db-popup-arrow-off);
 }

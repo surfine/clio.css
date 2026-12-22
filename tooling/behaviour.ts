@@ -106,7 +106,7 @@ await page.focus("#f");
 await page.keyboard.press("Escape"); await page.waitForTimeout(200);
 ok(await page.evaluate(() => window.got) === "cancel", "Esc clicks the cancel button");
 await page.focus("#f");
-await page.keyboard.press("Meta+Period"); await page.waitForTimeout(200);
+await page.keyboard.press("ControlOrMeta+Period"); await page.waitForTimeout(200);
 ok(await page.evaluate(() => window.got) === "cancel", "Cmd-. clicks the cancel button");
 
 // 3. Scroll bars.
@@ -121,7 +121,7 @@ for (const era of Object.keys(lengths)) {
   // the steps' times, taken in the page (a slow engine round trip must not decide the pause)
   await page.evaluate(() => { const s = document.querySelector("#s")!; window.steps = []; s.addEventListener("scroll", () => window.steps.push([performance.now(), s.scrollTop])); s.addEventListener("pointerdown", () => { window.pressed = performance.now(); }, true); });
   await page.mouse.move(ax, ay); await page.mouse.down();
-  const first = await page.evaluate(() => document.querySelector("#s")!.scrollTop);
+  const first = await page.evaluate(async () => { while (!window.steps.length) await new Promise(requestAnimationFrame); return window.steps[0][1]; });
   ok(first === 16, `${era}: pressing the down arrow scrolls one step at once (${first})`);
   await page.waitForTimeout(120);
   const pause = await page.evaluate(() => { const s = window.steps.find(([, top]) => top > 16); return s ? Math.round(s[0] - window.pressed) : Infinity; });
@@ -333,10 +333,10 @@ await load("platinum", bar("data-clio-shortcuts"));
 // The title is lit for 8 ticks: watch for it rather than read it after the key (WebKit's
 // key press takes longer than that).
 await page.evaluate(() => { const t = document.querySelector("#t")!; new MutationObserver(() => { if (t.classList.contains("active")) window.lit = true; }).observe(t, { attributes: true }); });
-await page.keyboard.press("Meta+n");
+await page.keyboard.press("ControlOrMeta+n");
 ok(await page.evaluate(() => window.chose) === "new" && await page.evaluate(() => window.lit === true), "Command-N runs the item and lights its title");
 await load("platinum", bar());
-await page.keyboard.press("Meta+n");
+await page.keyboard.press("ControlOrMeta+n");
 ok(!(await page.evaluate(() => window.chose)), "without data-clio-shortcuts, Command keys stay the browser's");
 
 // 5. Pop-up menus.
@@ -346,6 +346,7 @@ await load("platinum", popupHtml);
 if (await page.evaluate(() => CSS.supports("appearance", "base-select"))) {
   const [sx, sy] = await center("#p");
   await page.mouse.move(sx, sy); await page.mouse.down(); await page.mouse.up();
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));   // clio.js moves it in the frame that first shows it
   const shift = await page.evaluate(() => (document.querySelector("#p") as HTMLElement).style.getPropertyValue("--clio-picker-shift"));
   ok(shift === "-32px", `base-select: the picker moves up two rows to put Monaco on the button, the menu's top on the button's as in Mac OS 9 (${shift})`);
   const placed = await page.evaluate(() => { const o = document.querySelectorAll("#p option")[2].getBoundingClientRect(), r = document.querySelector("#p")!.getBoundingClientRect(); return [Math.round(o.top + o.height / 2), Math.round(r.top + r.height / 2), Math.round(o.left - r.left)]; });
@@ -531,10 +532,11 @@ await page.emulateMedia({ reducedMotion: "reduce" });
 const still = await page.evaluate(async () => {
   const f1 = document.querySelector("#f1") as HTMLInputElement; f1.focus(); f1.setSelectionRange(1, 1);
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  // Placing it again writes the class too: what counts is that it never goes out.
   const c = document.querySelector(".clio-caret") as HTMLElement; let n = 0;
-  const mo = new MutationObserver(() => n++); mo.observe(c, { attributes: true, attributeFilter: ["class"] });
+  const mo = new MutationObserver(() => { if (c.classList.contains("clio-caret-off")) n++; }); mo.observe(c, { attributes: true, attributeFilter: ["class"] });
   await new Promise((r) => setTimeout(r, 800)); mo.disconnect();
-  return n === 0 && !c.classList.contains("clio-caret-off");
+  return n === 0 && c.isConnected && !c.hidden && !c.classList.contains("clio-caret-off");
 });
 await page.emulateMedia({ reducedMotion: "no-preference" });
 ok(still, "insertion point: lit and still under reduced motion");
@@ -852,7 +854,10 @@ ok(await page.evaluate(() => [getComputedStyle(document.querySelector("#c")!).ba
 
 // nx6. NeXT's own cursors: the arrow on the page, the I-beam in a field.
 await loadNx(`<div class="window" style="width:200px"><div class="window-pane"><input type="text" id="f"></div></div>`);
-ok(await page.evaluate(() => getComputedStyle(document.documentElement).cursor.includes("nx-arrow") && getComputedStyle(document.querySelector("#f")!).cursor.includes("nx-ibeam")), "nextstep: the arrow and the I-beam are NeXT's");
+{
+  const art = ["nx-arrow", "nx-ibeam"].map((n) => readFileSync(join(root, `art/cursors/${n}.png`), "base64"));   // clio.nextstep.css carries its token art inline
+  ok(await page.evaluate(([arrow, ibeam]) => getComputedStyle(document.documentElement).cursor.includes(arrow) && getComputedStyle(document.querySelector("#f")!).cursor.includes(ibeam), art), "nextstep: the arrow and the I-beam are NeXT's");
+}
 
 // nx7. Chinese, Japanese and Korean keep NeXTSTEP's rows: Helvetica leads, the ideographs
 // fall to the language's stand-in.
@@ -862,6 +867,801 @@ ok(await page.evaluate(() => getComputedStyle(document.documentElement).cursor.i
   await page.evaluate(() => document.fonts.ready);
   const rows = await page.evaluate(() => [...document.querySelectorAll(".nxl")].map((d) => [".menu-bar > li", ".title-bar", ".window-pane button"].map((s) => Math.round(d.querySelector(s)!.getBoundingClientRect().height)).join("/") + "/" + getComputedStyle(d.querySelector("button")!).fontFamily.split(",")[0].trim()));
   ok(new Set(rows).size === 1 && rows[0] === "20/22/24/Helvetica", `nextstep: CJK keeps the rows and Helvetica leads (${rows.join(" ")})`);
+}
+
+// w1. In a modal dialog clio.js draws inside the top layer: the insertion point, the split
+// bar's band and the dragged outline show, and the dialog goes where it is dragged.
+{
+  const settle = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 20)))));
+  const at = (sel: string) => page.locator(sel).evaluate((el) => { const r = el.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width) }; });
+  const drag = async (sel: string, dx: number, dy: number, during?: () => Promise<unknown>) => {
+    const b = await at(sel); await page.mouse.move(b.x + 60, b.y + 8); await page.mouse.down(); await page.mouse.move(b.x + 60 + dx, b.y + 8 + dy);
+    const seen = during && await during(); await page.mouse.up(); await settle(); return seen;
+  };
+  const size = async (width: number, height: number) => { await page.setViewportSize({ width, height }); await settle(); };
+  const win = (style: string, inner = "text", tag = "div") => `<${tag} class="window movable-modal" id="w" style="${style}"><div class="title-bar"><h2 class="title">Doc</h2></div><div class="window-pane">${inner}</div></${tag}>`;
+
+  await load("platinum", win("width:300px", `<div class="split-view" style="height:60px"><div class="split-bar"></div></div><input id="f" value="abc">`, "dialog"));
+  await page.evaluate(() => { document.querySelector<HTMLDialogElement>("#w")!.showModal(); document.querySelector<HTMLInputElement>("#f")!.focus(); }); await settle();
+  ok(await page.evaluate(() => { const c = document.querySelector(".clio-caret"), f = document.querySelector("#f")!.getBoundingClientRect(), r = c?.getBoundingClientRect(); return !!c?.closest("dialog") && r!.left > f.left && r!.right < f.right && r!.top >= f.top && r!.bottom <= f.bottom; }), "modal dialog: the insertion point is drawn in the dialog's field");
+  const opened = await at("#w");
+  const outline = await drag("#w", 100, 90, () => page.evaluate(() => document.querySelector(".clio-outline")!.matches("dialog :popover-open")));
+  const moved = await at("#w");
+  ok(outline && moved.x === opened.x + 100 && moved.y === opened.y + 90, `modal dialog: dragged by 100,90 under its outline it lands there (${JSON.stringify([opened, moved])})`);
+  await drag("#w", -250, -150);
+  const back = await at("#w");
+  ok(back.x === opened.x - 150 && back.y === opened.y - 60, `modal dialog: it can go left of and above where it opened (${JSON.stringify(back)})`);
+  const [sx, sy] = await center(".split-bar");
+  await page.mouse.move(sx, sy); await page.mouse.down(); await page.mouse.move(sx, sy + 20);
+  ok(await page.evaluate(() => !!document.querySelector("dialog .clio-split-outline")), "modal dialog: the split bar's band is drawn in the dialog");
+  await page.evaluate(() => document.dispatchEvent(new PointerEvent("pointercancel", { pointerId: 1, bubbles: true })));
+  ok(!(await page.$(".clio-split-outline")), "split bar: a cancelled drag takes its band away"); await page.mouse.up();
+  await page.locator(".clio-move").focus(); await page.keyboard.press("ArrowRight"); await settle();
+  ok((await at("#w")).x === back.x + 16, "modal dialog: the arrow keys move it");
+  await page.evaluate(() => document.querySelector<HTMLDialogElement>("#w")!.close()); await settle();
+  await page.evaluate(() => document.querySelector<HTMLDialogElement>("#w")!.showModal()); await settle();
+  ok((await at("#w")).x === opened.x && !await page.evaluate(() => document.activeElement!.matches(".clio-move")), "modal dialog: it opens in the middle again, focus on its own first control");
+
+  // w2. A resize moves only a window that no longer fits.
+  await load("system7", `<div style="height:3000px"></div>${win("position:absolute;top:2000px;left:50px;width:200px")}`);
+  await size(810, 590);
+  ok((await at("#w")).y === 2000, "resize: a window far down a long page stays there");
+  await page.evaluate(() => scrollTo(0, 1900)); await drag("#w", 20, 20);
+  ok((await at("#w")).y === 120, "a window far down a long page is dragged from where it is");
+  await load("system7", win("position:absolute;top:50px;right:40px;width:300px"));
+  await size(700, 590); const narrow = await at("#w"); await size(800, 600);
+  ok(narrow.x === 360 && (await at("#w")).x === 460, "resize: a window placed from the right keeps to its edge");
+  await page.evaluate(() => { document.querySelector<HTMLElement>("#w")!.style.display = "none"; }); await size(700, 600);
+  await page.evaluate(() => { document.querySelector<HTMLElement>("#w")!.style.display = ""; });
+  ok((await at("#w")).x === 360, "resize: a hidden window keeps its place");
+  await size(800, 600);
+  await load("system7", win("position:absolute;top:50px;left:450px;width:300px"));
+  await size(600, 600);
+  ok((await at("#w")).x === 300, "resize: a window the smaller page cuts off is brought back");
+  await size(800, 600);
+  await load("system7", win("position:absolute;top:50px;left:50%;transform:translateX(-50%);width:300px"));
+  await drag("#w", 240, 0);
+  ok((await at("#w")).x === 490, "a window centred with a transform follows the pointer to the page's edge");
+}
+
+// w3. Scroll bars outlive a change of content, stand right in right-to-left text, and let go
+// of a host that leaves the page.
+{
+  const frame = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const lines = "<p style=\"width:400px\">line</p>".repeat(30);
+  const inside = () => page.evaluate(() => { const h = document.querySelector("#s")!.getBoundingClientRect(); return [...document.querySelectorAll("#s .clio-sb, #s .clio-sb-thumb")].filter((e) => e.getClientRects().length).map((e) => { const r = e.getBoundingClientRect(); return r.left >= h.left && r.right <= h.right && r.top >= h.top && r.bottom <= h.bottom; }); });
+  for (const [dir, x] of [["ltr", 300], ["rtl", -300]] as const) {
+    await load("platinum", `<div dir="${dir}"><div class="clio-scroll" id="s" style="width:200px;height:150px;overflow:auto;padding:10px;border:1px solid">${lines}</div></div>`);
+    await page.evaluate((l) => { document.querySelector("#s")!.innerHTML = l; }, lines); await frame();
+    ok((await inside()).join() === "true,true,true,true", `${dir}: both scroll bars stand in the scroller, after its content was replaced too (${await inside()})`);
+    await page.evaluate((x) => { document.querySelector("#s")!.scrollLeft = x; }, x); await frame();
+    const [hx, hy] = await center("#s .clio-sb-h > .clio-sb-thumb"), mid = (await center("#s .clio-sb-h"))[0];
+    ok((await inside()).every(Boolean) && (dir === "ltr" ? hx > mid : hx < mid), `${dir}: scrolled, the bars stay and the box is at its end`);
+    await page.mouse.move(hx, hy); await page.mouse.down(); await page.mouse.move(dir === "ltr" ? 0 : 800, hy); await page.mouse.up(); await frame();
+    ok(await page.evaluate(() => document.querySelector("#s")!.scrollLeft) === 0, `${dir}: the box dragged back scrolls to the start`);
+  }
+  const [ax, ay] = await center("#s .clio-sb-v > .clio-sb-inc");
+  await page.mouse.move(ax, ay); await page.mouse.down(); await page.waitForTimeout(300);
+  const steps = await page.evaluate(async () => {
+    const s = document.querySelector("#s") as HTMLElement & { n: number }, home = s.parentElement!, by = s.scrollBy.bind(s) as (o?: ScrollToOptions) => void;
+    s.n = 0; s.scrollBy = ((o?: ScrollToOptions) => { s.n++; by(o); }) as typeof s.scrollBy;
+    s.remove(); await new Promise((r) => setTimeout(r, 300));
+    const out = { n: s.n, let: !s.classList.contains("clio-sb-host") && !s.querySelector(".clio-sb-anchor") };
+    home.append(s); await new Promise((r) => setTimeout(r, 100));
+    return { ...out, back: s.classList.contains("clio-sb-host") };
+  });
+  await page.mouse.up();
+  ok(steps.n === 0 && steps.let && steps.back, `a scroller taken out of the page lets go of its held arrow and its bars, and gets them back (${JSON.stringify(steps)})`);
+}
+
+// w4. The insertion point keeps to where typing happens, and typing measures no buttons.
+{
+  await load("platinum", `<div class="window" style="width:300px"><div class="window-pane" id="s" style="height:80px"><input id="a" value="123"><input id="b" value="123" style="text-align:right"><input id="c" dir="rtl" value="שלום"><p style="height:300px"></p></div></div><button>One</button>`);
+  const drawn = async (id: string) => { await page.evaluate((id) => { const f = document.querySelector<HTMLInputElement>(id)!; f.focus(); f.setSelectionRange(9, 9); document.querySelector("#s")!.scrollTop = 0; }, id); await page.waitForTimeout(60); return page.evaluate(() => { const c = document.querySelector(".clio-caret") as HTMLElement; return !!c && !c.hidden; }); };
+  ok([await drawn("#b"), await drawn("#c"), await drawn("#a")].join() === "false,false,true", "insertion point: right-aligned and right-to-left fields keep the browser's");
+  const measured = await page.evaluate(() => { const w = window as unknown as { n: number }, was = Range.prototype.getBoundingClientRect; w.n = 0; Range.prototype.getBoundingClientRect = function () { w.n++; return was.call(this); }; return w.n; });
+  await page.keyboard.type("4567", { delay: 40 }); await page.waitForTimeout(60);
+  ok(measured === 0 && await page.evaluate(() => (window as unknown as { n: number }).n) === 0, "typing in a window's field centres no labels again");
+  const cut = await page.evaluate(async () => {
+    const s = document.querySelector("#s")!, c = document.querySelector(".clio-caret") as HTMLElement, out: boolean[] = [];
+    for (const y of [12, 60]) { s.scrollTop = y; await new Promise((r) => setTimeout(r, 80)); out.push(!!c.hidden || c.getBoundingClientRect().top >= s.getBoundingClientRect().top); }
+    return [...out, !!c.hidden];
+  });
+  ok(cut.every(Boolean), `insertion point: scrolled out of a pane it does not show over the window (${cut})`);
+}
+
+// w5. A menu bar whose titles change keeps one Tab stop.
+await load("platinum", `<ul class="menu-bar" role="menubar" id="m"><li role="none"><button role="menuitem">File</button></li><li role="none"><button role="menuitem">Edit</button></li></ul>`);
+{
+  const stops = () => page.evaluate(() => new Promise<string>((r) => setTimeout(() => r([...document.querySelectorAll<HTMLElement>("#m button")].map((b) => b.tabIndex).join()), 0)));
+  await page.evaluate(() => document.querySelector("#m > li")!.remove());
+  const removed = await stops();
+  await page.evaluate(() => document.querySelector("#m")!.insertAdjacentHTML("beforeend", `<li role="none"><button role="menuitem">View</button></li>`));
+  ok(removed === "0" && await stops() === "0,-1", `menu bar: titles removed and added leave one Tab stop (${removed})`);
+}
+
+// w6. The spinning watch follows the era: a busy element's own, and a switch while it spins.
+await load("platinum", `<div aria-busy="true" id="p">a</div><div data-era="system6"><div aria-busy="true" id="q">b</div></div>`);
+{
+  const eras = () => page.evaluate(() => ["#p", "#q"].map((s) => (document.querySelector<HTMLElement>(s)!.style.getPropertyValue("--clio-cursor-wait").match(/watch6?(?=-\d\.png)/) || [""])[0]).join());
+  await page.waitForTimeout(150); const first = await eras();
+  await page.evaluate(() => document.documentElement.setAttribute("data-era", "system6")); await page.waitForTimeout(150);
+  ok(first === "watch,watch6" && await eras() === "watch6,watch6", `cursors: each busy element spins its own era's watch, after an era switch too (${first})`);
+}
+
+// 8. Menus, pop-ups, dialogs and tabs a page can break: keys that belong to something else,
+// menus longer than the window or past its edge, options that change while the menu is open.
+{
+  const focusId = () => page.evaluate(() => (document.activeElement as HTMLElement).id);
+  const value = () => page.evaluate(() => (document.querySelector("#p") as HTMLSelectElement).value);
+  const popupOpen = () => page.evaluate(() => !!document.querySelector(".clio-popup-menu"));
+  const click = async (sel: string) => { const [x, y] = await center(sel); await page.mouse.click(x, y); };
+  const isMac = await page.evaluate(() => /^Mac/.test(navigator.platform));
+
+  // dialog keys
+  const dialog = `<dialog id="dlg"><div hidden><button class="default" onclick="window.got='hidden'">Next</button></div><input id="f"><select id="p"><option>One</option><option>Two</option></select><button data-clio-cancel onclick="window.got='cancel';this.closest('dialog').close()">Cancel</button><button class="default" onclick="window.got='ok';window.runs=(window.runs||0)+1">OK</button></dialog>`;
+  await load("platinum", dialog);
+  await page.evaluate(() => (document.querySelector("#dlg") as HTMLDialogElement).showModal());
+  if (await page.evaluate(() => CSS.supports("appearance", "base-select"))) {
+    await page.focus("#p"); await page.keyboard.press("Space"); await page.waitForTimeout(50);
+    await page.keyboard.press("Escape"); await page.waitForTimeout(250);
+    ok(await page.evaluate(() => (document.querySelector("#dlg") as HTMLDialogElement).open && !document.querySelector("select:open")), "dialog: Esc in an open pop-up closes only the pop-up");
+  }
+  await page.focus("#f");
+  await page.evaluate(() => document.activeElement!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", keyCode: 229, bubbles: true, cancelable: true }))); await page.waitForTimeout(200);
+  ok(!(await page.evaluate(() => window.got)), "dialog: the Return that ends an input method's composition presses nothing");
+  await page.keyboard.press("Enter"); await page.keyboard.press("Enter"); await page.waitForTimeout(250);
+  ok(await page.evaluate(() => window.got === "ok" && window.runs === 1), `dialog: two quick Returns press the visible default button once (${await page.evaluate(() => `${window.got} ${window.runs}`)})`);
+  // a pop-up clio.js draws in a modal dialog lies over it and takes the click
+  await load("platinum", noBase + dialog);
+  await page.evaluate(() => (document.querySelector("#dlg") as HTMLDialogElement).showModal());
+  await click("#p"); await click(".clio-popup-menu > li:nth-child(2)"); await page.waitForTimeout(450);
+  ok(await value() === "Two", "dialog: a drawn pop-up in a modal dialog can be chosen from");
+
+  // a dimmed control is not tracked
+  await load("platinum", `<button id="b" aria-disabled="true">OK</button>`);
+  { const [x, y] = await center("#b"); await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + 200, y); }
+  ok(!(await page.evaluate(() => document.querySelector("#b")!.hasAttribute("data-clio-off"))), "an aria-disabled button is not tracked");
+  await page.mouse.up();
+
+  // Ctrl on a Mac is not Command; titles that come and go leave the bar one Tab stop
+  await load("platinum", bar("data-clio-shortcuts") + '<textarea id="ta"></textarea>');
+  await page.focus("#ta"); await page.keyboard.press(isMac ? "Control+n" : "Meta+n");
+  ok(!(await page.evaluate(() => window.chose)), "Ctrl-N on a Mac (Meta-N elsewhere) does not run the Command-N item");
+  const stops = await page.evaluate(async () => {
+    const b = document.querySelector(".menu-bar")!, out: string[] = [], tick = () => new Promise((r) => setTimeout(r));
+    const note = async () => { await tick(); out.push([...b.querySelectorAll<HTMLElement>(":scope > li > button")].map((t) => t.tabIndex).join()); };
+    b.insertAdjacentHTML("beforeend", '<li role="none"><button role="menuitem">New</button></li>'); await note();
+    b.firstElementChild!.remove(); await note();
+    return out.join(" ");
+  });
+  ok(stops === "0,-1,-1 0,-1", `menu bar: one Tab stop after titles are added and removed (${stops})`);
+
+  // a tap keeps a menu open in every era; a second tap closes it, and a tap outside leaves the next one alone
+  const file = join(dir, `system6-${ENGINE}.html`);
+  await load("system6", bar() + `<button id="b" onclick="window.clicks=(window.clicks||0)+1">OK</button>`);
+  const phone = await browser.newPage({ viewport: { width: 375, height: 600 }, hasTouch: true });
+  await phone.goto(pathToFileURL(file).href);
+  const open = () => phone.evaluate(() => getComputedStyle(document.querySelector("#m")!).display !== "none");
+  await phone.tap("#t"); const tapped = await open();
+  await phone.tap("#t"); const again = await open();
+  await phone.tap("#t"); await phone.tap("#away"); const outside = await open();
+  await phone.tap("#b");
+  ok(tapped && !again && !outside && await phone.evaluate(() => window.clicks) === 1, `system6: a tap opens a menu, the next closes it, and a button after that hears its tap (${[tapped, again, outside]})`);
+  await phone.close();
+
+  // long menus and menus at the edge
+  const many = Array.from({ length: 60 }, (_, i) => `<li role="none"><button role="menuitem" id="i${i}" onclick="window.chose=this.id">Item ${i}</button></li>`).join("");
+  const edge = `<ul class="menu-bar" role="menubar" style="position:fixed;inset:0 0 auto"><li role="none"><button role="menuitem" id="t" aria-haspopup="true">File</button><ul class="menu" role="menu" id="m">${many}</ul></li><li role="none" style="margin-left:auto"><button role="menuitem" id="t2" aria-haspopup="true">Help</button><ul class="menu" role="menu" id="m2"><li role="none" id="parent"><button role="menuitem" aria-haspopup="true">Recent</button><ul class="menu" role="menu" id="sub"><li role="none"><button role="menuitem">One</button></li></ul></li></ul></li></ul>`;
+  const inWindow = (sel: string) => page.evaluate((s) => { const r = document.querySelector(s)!.getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; }, sel);
+  for (const era of ["system6", "drawingboard", "platinum"]) {
+    await load(era, edge);
+    await page.focus("#t"); await page.keyboard.press("End");
+    ok(await focusId() === "i59" && await inWindow("#i59") && await inWindow("#m"), `${era}: End in a menu longer than the window brings its last item into view`);
+    await page.keyboard.press("Home");
+    ok(await focusId() === "i0" && await inWindow("#i0"), `${era}: and Home its first`);
+    await page.keyboard.press("Escape");
+    ok(await page.evaluate(() => { const m = document.querySelector("#m") as HTMLElement; return m.children.length === 60 && !m.style.cssText && ![...m.children].some((li) => (li as HTMLElement).style.display); }), `${era}: closed, the page's menu is as it was`);
+    const [tx, ty] = await center("#t"); await page.mouse.move(tx, ty); await page.mouse.down();
+    const [ax, ay] = await center("#m > .scroll-down"); await page.mouse.move(ax, ay);
+    await page.waitForFunction(() => document.querySelector("#i59")!.parentElement!.classList.contains("active"), null, { timeout: 8000 }).catch(() => {});
+    await page.mouse.up(); await page.waitForTimeout(450);
+    ok(await page.evaluate(() => window.chose) === "i59", `${era}: resting on the scroll arrow reaches the last item, lit and chosen on release (${await page.evaluate(() => window.chose)})`);
+    await page.focus("#t2"); await page.keyboard.press("ArrowDown"); await page.keyboard.press("ArrowRight");
+    ok(await inWindow("#m2") && await inWindow("#sub"), `${era}: a menu and its submenu at the right edge stay in the window`);
+  }
+
+  // the pop-up menu clio.js draws
+  const groups = `<select id="p" style="width:140px" onchange="window.changed=this.value"><option>None</option><optgroup label="Fruit"><option>Apple</option><option selected>Pear</option></optgroup><hr><option hidden>Secret</option><option>Last</option></select>`;
+  const over = (row: string) => page.evaluate((s) => { const a = document.querySelector(s)!.getBoundingClientRect(), b = document.querySelector("#p")!.getBoundingClientRect(); return Math.round(a.top + a.height / 2 - b.top - b.height / 2); }, row);
+  for (const era of ["platinum", "drawingboard"]) {
+    await load(era, `${noBase}<div style="padding:150px 40px 900px">${groups}</div>`);
+    await click("#p");
+    const rows = await page.evaluate(() => [...document.querySelectorAll(".clio-popup-menu > li")].map((li) => (li.classList.contains("separator") ? "-" : li.textContent) + (li.classList.contains("disabled") ? "*" : "")).join(" "));
+    ok(rows === "None Fruit* Apple Pear -* Last" && Math.abs(await over(".clio-popup-menu > .checked")) <= 1, `${era}: the drawn pop-up shows group labels and rules, not hidden options, the current item on the button (${rows}, ${await over(".clio-popup-menu > .checked")})`);
+    await page.keyboard.press("ArrowUp"); await page.keyboard.press("Enter"); await page.waitForTimeout(450);
+    ok(await value() === "Apple" && await page.evaluate(() => window.changed) === "Apple" && !(await popupOpen()), `${era}: arrow keys and Return choose in it (${await value()})`);
+    await click("#p"); await page.evaluate(() => (document.querySelector("#p") as HTMLSelectElement).remove(0));
+    await click(".clio-popup-menu > li:last-child"); await page.waitForTimeout(450);
+    ok(await value() === "Last", `${era}: an option removed while it is open does not shift the choice (${await value()})`);
+    await click("#p"); await page.evaluate(() => scrollTo(0, 50)); await page.waitForTimeout(100);
+    ok(!(await popupOpen()), `${era}: scrolling the page closes it`);
+    await click("#p"); await page.evaluate(() => document.querySelector("#p")!.remove()); await page.waitForTimeout(50);
+    ok(!(await popupOpen()), `${era}: it goes with its button`);
+  }
+  const longSelect = `<div style="padding:250px 40px"><select id="p" style="width:140px">${Array.from({ length: 200 }, (_, i) => `<option${i === 150 ? " selected" : ""}>${i}</option>`).join("")}</select></div>`;
+  for (const era of ["system7", "drawingboard"]) {
+    await load(era, noBase + longSelect);
+    const [x, y] = await center("#p"); await page.mouse.move(x, y); await page.mouse.down();
+    ok(await inWindow(".clio-popup-menu") && Math.abs(await over(".clio-popup-menu > .checked")) <= 1, `${era}: a pop-up longer than the window stays in it, the current item on the button (${await over(".clio-popup-menu > .checked")})`);
+    await page.keyboard.press("End");
+    ok(await inWindow(".clio-popup-menu > .active"), `${era}: End brings its last item into view`);
+    await page.keyboard.press("Enter"); await page.waitForTimeout(450); await page.mouse.up();
+    ok(await value() === "199", `${era}: and Return chooses it (${await value()})`);
+  }
+  // the browser's picker: groups and long lists open over the button too
+  if (await page.evaluate(() => CSS.supports("appearance", "base-select"))) for (const body of [`<div style="padding:150px 40px">${groups}</div>`, longSelect]) {
+    await load("platinum", body);
+    await click("#p"); await page.waitForTimeout(100);
+    ok(Math.abs(await over("#p option:checked")) <= 1, `base-select: the current item opens on the button (${body === longSelect ? "200 options" : "groups"}, ${await over("#p option:checked")})`);
+  }
+
+  // tabs switch their panes only where the page asks
+  const tabs = (extra: string) => `<div role="tablist" ${extra}><button role="tab" id="a" aria-selected="true" aria-controls="pa">A</button><button role="tab" id="b" aria-selected="false" aria-controls="pb" disabled>B</button><button role="tab" id="c" aria-selected="false" aria-controls="pc">C</button></div><div role="tabpanel" id="pa">a</div><div role="tabpanel" id="pb" hidden>b</div><div role="tabpanel" id="pc" hidden>c</div>`;
+  const front = () => page.evaluate(() => [...document.querySelectorAll("[role=tab][aria-selected=true], [role=tabpanel]:not([hidden])")].map((e) => e.id).join(" "));
+  await load("platinum", tabs(""));
+  await click("#c");
+  ok(await front() === "a pa", `tabs: without data-clio-tabs a click changes nothing (${await front()})`);
+  await load("platinum", tabs("data-clio-tabs"));
+  await click("#c");
+  ok(await front() === "c pc", `tabs: with it a click brings the pane to the front (${await front()})`);
+  await page.keyboard.press("ArrowRight");
+  ok(await front() === "a pa" && await focusId() === "a", `tabs: Right wraps to the first tab (${await front()})`);
+  await page.keyboard.press("ArrowRight");
+  ok(await front() === "c pc", `tabs: and skips a dimmed one (${await front()})`);
+  ok(await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("[role=tab]")].map((t) => t.tabIndex).join()) === "-1,-1,0", "tabs: the row is one Tab stop");
+}
+
+// er1-er4. Parts drawn per era, in all five: a bevel button with a menu is a button, not a menu
+// panel; list views in a scroller; a selected row and an outline; an icon in a title.
+for (const era of ["system6", "system7", "platinum", "drawingboard", "nextstep"]) {
+  const open = (body: string) => (era === "nextstep" ? loadNx(body) : load(era, body));
+
+  await open(`<div style="display:flex"><button class="bevel menu" id="b" aria-label="Shortcuts" aria-haspopup="menu" style="width:36px;height:27px"></button></div>`);
+  const bevel = await page.evaluate(() => {
+    const b = document.querySelector("#b")!, r = b.getBoundingClientRect(), mark = getComputedStyle(b, "::after"), cs = getComputedStyle(b);
+    return { size: `${r.width}x${r.height}`, title: getComputedStyle(b, "::before").content.includes("Shortcuts"), mark: `${mark.width} ${mark.height}`, face: cs.backgroundColor !== "rgba(0, 0, 0, 0)" || cs.backgroundImage !== "none" || cs.borderImageSource !== "none" };
+  });
+  ok(bevel.size === "36x27" && !bevel.title && bevel.mark === "5px 3px" && bevel.face, `${era}: a bevel button with a menu keeps its size, has a face and a 5x3 arrow, and shows no menu title (${JSON.stringify(bevel)})`);
+
+  const row = (n: number, attrs = "", name = `<span class="name">Item ${n}</span>`) => `<tr ${attrs}><td class="sorted"><button class="disclosure" aria-label="Show"></button> ${name}</td><td>Today</td></tr>`;
+  await open(`<div class="clio-scroll" id="s" style="width:260px;height:100px;overflow:auto"><table class="list-view" style="width:100%"><thead><tr><th aria-sort="ascending">Name</th><th>Date</th></tr></thead><tbody>${row(1)}${row(2, 'aria-selected="true"')}${row(3, 'style="--clio-level:1"')}${row(4, 'aria-selected="true"', "Item 4")}${Array.from({ length: 16 }, (_, i) => row(i + 5)).join("")}</tbody></table></div>`);
+  const list = await page.evaluate(() => {
+    const cells = [...document.querySelectorAll<HTMLElement>("#s td.sorted")], bg = (e: Element) => getComputedStyle(e).backgroundColor, x = (e: Element) => e.getBoundingClientRect().left;
+    const names = cells.slice(0, 3).map((c) => c.querySelector(".name")!), triangles = cells.slice(0, 3).map((c) => c.querySelector(".disclosure")!);
+    return { name: bg(names[1]!), ink: getComputedStyle(names[1]!).color, plain: bg(names[0]!), cell: bg(cells[1]!) === bg(cells[0]!), whole: bg(cells[3]!), step: x(names[2]!) - x(names[0]!), triangle: x(triangles[2]!) - x(triangles[0]!) };
+  });
+  ok(list.name !== list.plain && list.name !== list.ink && list.cell && list.whole === list.name, `${era}: a selected row lights its name alone, or its whole sorted cell without a .name (${JSON.stringify(list)})`);
+  ok(list.step === 24 && list.triangle === 0, `${era}: --clio-level: 1 moves a name in by 24px and leaves the triangle in its column (${list.step}, ${list.triangle})`);
+  const header = await page.evaluate(() => {
+    const s = document.querySelector("#s")!, th = s.querySelector("th")!; s.scrollTop = 150;
+    const r = th.getBoundingClientRect();
+    return { moved: s.scrollTop, top: r.top - s.getBoundingClientRect().top - s.clientTop, over: document.elementFromPoint(r.left + 10, r.top + 8) === th, solid: !/^rgba|transparent/.test(getComputedStyle(th).backgroundColor) };
+  });
+  ok(header.moved > 100 && header.top === 0 && header.over && header.solid, `${era}: a scrolled list view keeps its headers at the top, over the rows and not see-through (${JSON.stringify(header)})`);
+
+  const win = (id: string, icon: string) => `<div class="window" id="${id}" style="width:240px"><div class="title-bar"><h2 class="title">${icon}Games</h2></div><div class="window-pane"></div></div>`;
+  await open(win("plain", "") + win("icon", `<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">`));
+  const titles = await page.evaluate(() => {
+    const at = (id: string) => { const bar = document.querySelector(`#${id} .title-bar`)!, t = bar.querySelector(".title")!, text = document.createRange(); text.selectNodeContents(t.lastChild!); return { bar: bar.getBoundingClientRect(), text: text.getBoundingClientRect(), img: t.querySelector("img")?.getBoundingClientRect() }; };
+    const a = at("plain"), b = at("icon");
+    return { bar: b.bar.height - a.bar.height, text: (b.text.top - b.bar.top) - (a.text.top - a.bar.top), size: `${b.img!.width}x${b.img!.height}`, inside: b.img!.top >= b.bar.top && b.img!.bottom <= b.bar.bottom + 1, gap: b.text.left - b.img!.right };
+  });
+  ok(titles.bar === 0 && titles.text === 0 && titles.size === "16x16" && titles.inside && titles.gap === 4, `${era}: an icon in a title is 16px, in the bar, 4px before the name, and moves neither the bar nor the name's line (${JSON.stringify(titles)})`);
+}
+
+// st. Control states: focus, dimmed, invalid, long titles, upright sliders and touch.
+{
+  const at = (era: string, body: string) => (era === "nextstep" ? loadNx(body) : load(era, body));
+  const shot = async (sel: string) => {
+    const b = (await page.locator(sel).boundingBox())!;
+    return (await page.screenshot({ clip: { x: b.x - 6, y: b.y - 6, width: b.width + 12, height: b.height + 12 } })).toString("base64");
+  };
+  const eras = ["system6", "system7", "platinum", "drawingboard", "nextstep"];
+  for (const era of eras) {
+    // Every control without an insertion point shows the keyboard focus.
+    const kinds = ["checkbox", "radio", "range", "color", "file"];
+    await at(era, `<div style="display:grid;gap:20px;justify-items:start"><button id="start">Start</button>${kinds.map((t) => `<input type="${t}" id="${t}" aria-label="${t}">`).join("")}<select id="select" aria-label="s"><option>One</option></select><button id="end">End</button></div>`);
+    const idle: Record<string, string> = {};
+    for (const k of [...kinds, "select"]) idle[k] = await shot(`#${k}`);
+    await page.focus("#start");
+    for (const k of [...kinds, "select"]) {
+      await page.keyboard.press("Tab");
+      ok(await page.evaluate(() => document.activeElement!.id) === k && await shot(`#${k}`) !== idle[k], `${era}: Tab shows the focus on ${k}`);
+    }
+
+    // Dimmed controls look dimmed, however they are dimmed, and can still be read.
+    await at(era, `<div class="clio" style="display:grid;gap:12px;justify-items:start"><button id="b0">Eject</button><button id="b1" disabled>Eject</button><button id="b2" aria-disabled="true">Eject</button>
+      <div role="tablist">${["t0", "t1", "t2"].map((id, i) => `<button role="tab" id="${id}" aria-selected="false"${["", " disabled", ' aria-disabled="true"'][i]}>Fonts</button>`).join("")}</div>
+      <input type="range" id="r0" aria-label="r"><input type="range" id="r1" aria-label="r" disabled></div>`);
+    const look = (sel: string) => page.evaluate((x) => { const c = getComputedStyle(document.querySelector(x)!); return [c.color, c.webkitTextFillColor, c.backgroundImage, c.backgroundClip, c.borderTopColor].join("|"); }, sel);
+    ok(await look("#b2") === await look("#b1") && await look("#b2") !== await look("#b0"), `${era}: an aria-disabled button looks disabled`);
+    ok(await look("#t2") === await look("#t1") && await look("#t2") !== await look("#t0"), `${era}: disabled and aria-disabled tabs look disabled`);
+    ok(await shot("#r0") !== await shot("#r1"), `${era}: a disabled slider looks disabled`);
+    const flat = await page.locator("#t1").evaluate((t) => { const w = t.cloneNode() as HTMLElement; t.after(w); w.id = "blank"; w.style.width = `${t.getBoundingClientRect().width}px`; w.style.height = `${t.getBoundingClientRect().height}px`; return true; });
+    ok(flat && (await page.locator("#t1").screenshot()).toString("base64") !== (await page.locator("#blank").screenshot()).toString("base64"), `${era}: a disabled tab's label is drawn`);
+
+    // A field in error is framed; one marked aria-invalid="false" is not.
+    await at(era, ["true", "false"].map((v, i) => `<input type="text" value="a" id="i${i}" aria-invalid="${v}">`).join("<br><br>") + `<br><br><input type="text" value="a" id="i2">`);
+    const field = async (sel: string) => shot(sel);
+    ok(await field("#i0") !== await field("#i2") && await field("#i1") === await field("#i2"), `${era}: aria-invalid="true" frames the field, "false" does not`);
+
+    // An upright slider: the least value at the foot, up and Arrow Up raise it.
+    await at(era, `<input type="range" class="vertical" id="v" aria-label="v" min="0" max="100" value="50">`);
+    const [vx, , vb] = await center("#v");
+    ok(vb.height > vb.width * 3, `${era}: class vertical stands the slider up (${vb.width}x${vb.height})`);
+    const value = () => page.evaluate(() => Number(document.querySelector<HTMLInputElement>("#v")!.value));
+    await page.mouse.click(vx, vb.y + 3); const top = await value();
+    await page.mouse.click(vx, vb.y + vb.height - 3); const foot = await value();
+    await page.keyboard.press("ArrowUp");
+    ok(top === 100 && foot === 0 && await value() === 1, `${era}: an upright slider reads 100 at the top and 0 at the foot (${top}, ${foot})`);
+  }
+
+  // A highlighted check item without role=menuitem is white, as its neighbours are.
+  await load("platinum", `<ul class="menu" role="menu" aria-label="View"><li role="none"><button role="menuitemcheckbox" aria-checked="true" id="k">Show</button></li><li role="none"><button role="menuitem" id="m">Plain</button></li></ul>`);
+  for (const id of ["k", "m"]) {
+    await page.hover(`#${id}`);
+    ok(await page.evaluate((x) => getComputedStyle(document.getElementById(x)!).color, id) === "rgb(255, 255, 255)", `platinum: the highlighted item #${id} is white`);
+  }
+
+  // A long title stops before the pop-up's arrow: a longer one draws the same last 20px as a short one.
+  for (const era of ["system7", "platinum", "nextstep"]) {
+    await at(era, ["Go", "Northern regional headquarters"].map((t, i) => `<div style="margin-bottom:20px"><select id="p${i}" aria-label="p" style="width:110px"><option>${t}</option></select></div>`).join(""));
+    const end = async (sel: string) => { const b = (await page.locator(sel).boundingBox())!; return (await page.screenshot({ clip: { x: b.x + b.width - 18, y: b.y, width: 18, height: b.height } })).toString("base64"); };
+    ok(await end("#p0") === await end("#p1"), `${era}: a long title does not run over the pop-up's arrow`);
+  }
+
+  // Touch: the small controls take a finger, and the pop-up's arrow sits in the middle.
+  const phone = ENGINE === "firefox" ? null : await browser.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
+  if (phone) {
+    const tap = await phone.newPage();
+    await load("platinum", `<div style="padding:30px;display:grid;gap:40px;justify-items:start"><button class="disclosure" id="d" aria-label="d"></button><span class="little-arrows"><button class="up" id="u" aria-label="u"></button><button class="down" id="n" aria-label="n"></button></span><label><input type="checkbox" id="c"> Check</label><div class="rounded-window" style="width:160px;height:80px"><div class="rounded-title"><button class="close" id="x" aria-label="Close"></button><h3>Calc</h3></div></div></div>`);
+    await tap.goto(page.url());
+    const small = await tap.evaluate(() => ["d", "u", "n", "c", "x"].map((id) => {
+      const el = document.getElementById(id)!, r = el.getBoundingClientRect(), x = Math.round(r.x + r.width / 2), y = Math.round(r.y + r.height / 2);
+      const run = (dx: number, dy: number) => { let k = 0; while (document.elementFromPoint(x + dx * (k + 1), y + dy * (k + 1)) === el) k++; return k; };
+      return { id, w: run(-1, 0) + run(1, 0) + 1, h: run(0, -1) + run(0, 1) + 1 };
+    }).filter((r) => r.id === "x" ? r.w < 24 || r.h < 24 : r.w < 15 || r.h < (r.id === "c" ? 23 : 11)));   // a box has its label too; the bare ones keep to their line
+    ok(!small.length, `touch: the small controls take a finger (${JSON.stringify(small)})`);
+    await phone.close();
+  }
+}
+
+// Layout, in all five eras: closed things stay closed, a modal dialog is centred on a
+// scrolled page, a long icon name wraps, and state survives forced colours and paper.
+for (const era of ["system6", "system7", "drawingboard", "platinum", "nextstep"]) {
+  const show = (body: string) => era === "nextstep" ? loadNx(body) : load(era, body);
+  const shut = `<dialog class="modal-dialog">a</dialog><dialog class="window">a</dialog><ul class="menu" popover id="pop"><li>a</li></ul><button hidden>a</button><ul class="menu" hidden><li>a</li></ul>`;
+  await show(`<div id="shut">${shut}</div><div style="height:3000px"></div>`);
+  ok(await page.evaluate(() => [...document.querySelectorAll("#shut > *")].every((el) => !el.getClientRects().length)), `${era}: closed dialogs, closed popovers and hidden elements are not drawn`);
+  const off = await page.evaluate(() => {
+    scrollTo(0, 500);
+    const d = document.querySelector<HTMLDialogElement>(".modal-dialog")!;
+    d.showModal();
+    const r = d.getBoundingClientRect();
+    return Math.max(Math.abs(r.left + r.width / 2 - document.documentElement.clientWidth / 2), Math.abs(r.top + r.height / 2 - innerHeight / 2));
+  });
+  ok(off <= 1, `${era}: showModal() centres the dialog on a scrolled page (${off}px off)`);
+
+  await show(`<button class="icon" id="icon"><span>Quarterly_report_final_version.txt</span></button>
+<div dir="rtl"><span class="combo-box" id="combo"><input type="text" value="a"><button aria-label="Show choices"></button></span></div>`);
+  const text = await page.evaluate(() => {
+    const box = (el: Element) => el.getBoundingClientRect();
+    const icon = document.querySelector("#icon")!, combo = document.querySelector("#combo")!, arrow = getComputedStyle(combo, "::after");
+    return {
+      name: box(icon.firstElementChild!).width - box(icon).width,
+      arrow: parseFloat(arrow.left) - (box(combo.querySelector("button")!).left - box(combo).left),
+    };
+  });
+  ok(text.name <= 0, `${era}: a long icon name stays in the icon's column (${text.name}px over)`);
+  ok(Math.abs(text.arrow) <= 1, `${era}: right to left, the combo box's arrow is on its button (${text.arrow}px off)`);
+
+  const inks = () => page.evaluate(() => {
+    const of = (id: string) => { const c = getComputedStyle(document.getElementById(id)!); return { fg: c.color, bg: c.backgroundColor }; };
+    return { on: of("on"), plain: of("plain"), tab: of("tab"), tab2: of("tab2"), paper: getComputedStyle(document.getElementById("on")!).printColorAdjust };
+  });
+  await show(`<ul class="listbox" role="listbox"><li role="option" aria-selected="true" id="on">One</li><li role="option" id="plain">Two</li></ul>
+<div role="tablist"><button role="tab" aria-selected="true" id="tab">A</button><button role="tab" id="tab2">B</button></div>`);
+  if (ENGINE === "chromium") {
+    await page.emulateMedia({ forcedColors: "active" });
+    const c = await inks();
+    ok(c.on.bg !== c.plain.bg && c.on.fg !== c.on.bg && c.tab.bg !== c.tab2.bg && c.tab.fg !== c.tab.bg, `${era}: forced colours mark the chosen row and tab (${JSON.stringify([c.on, c.tab])})`);
+    await page.emulateMedia({ forcedColors: null });
+  }
+  await page.emulateMedia({ media: "print" });
+  ok((await inks()).paper === "exact", `${era}: the chosen row is printed as chosen`);
+  await page.emulateMedia({ media: null });
+}
+
+// A menu at the bar's right end, and one in a right-to-left bar, open on the screen.
+for (const era of ["system6", "platinum"]) for (const dir of ["ltr", "rtl"]) {
+  await load(era, `<div dir="${dir}"><ul class="menu-bar" role="menubar">${["", "menu-extras"].map((c) => `<li class="${c} open"><button role="menuitem">Help</button><ul class="menu" role="menu"><li>About Balloon Help</li><li class="open"><span>More</span><ul class="menu" role="menu"><li>Inner</li></ul></li></ul></li>`).join("")}</ul></div>`);
+  const out = await page.evaluate(() => [...document.querySelectorAll(".menu")].filter((m) => { const r = m.getBoundingClientRect(); return !r.width || r.left < 0 || r.right > innerWidth; }).length);
+  ok(out === 0, `${era}: every menu of a ${dir} bar opens on the screen (${out} off it)`);
+}
+
+// Windows, the insertion point and scroll bars under a page's own transitions, scale,
+// overflow and direction.
+{
+  const settle = (ms = 50) => page.waitForTimeout(ms);
+  const at = (sel: string) => page.locator(sel).evaluate((el) => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round) as [number, number, number, number]; });
+  const drag = async (dx: number, dy: number, during?: () => Promise<unknown>) => {
+    const [x, y] = await at("#w .title"); await page.mouse.move(x + 5, y + 5); await page.mouse.down(); await page.mouse.move(x + 5 + dx, y + 5 + dy);
+    const seen = during && await during(); await page.mouse.up(); await settle(300); return seen;
+  };
+  const win = (style: string, inner = "text") => `<div class="window" id="w" style="position:absolute;width:240px;${style}"><div class="title-bar"><h2 class="title">Doc</h2></div><div class="window-pane">${inner}</div></div>`;
+  const moves = async (what: string) => {
+    const a = await at("#w"); await drag(60, 40); const b = await at("#w");
+    await page.focus("#w .clio-move"); await page.keyboard.press("ArrowRight"); await settle(300); const c = await at("#w");
+    ok([b[0] - a[0], b[1] - a[1], c[0] - b[0]].join() === "60,40,16", `${what}: a window goes as far as it is dragged, 16px by key (${a} ${b} ${c})`);
+  };
+  await load("platinum", win("left:50px;top:50px;transition:all .2s")); await moves("a transition on left and top");
+  for (const by of ["transform:scale(2);transform-origin:0 0", "zoom:2", "transform:scale(.5);transform-origin:0 0"]) {
+    await load("platinum", `<div style="${by};position:relative;width:600px;height:400px">${win("left:50px;top:50px")}</div>`); await moves(by);
+  }
+
+  const field = `<input id="f" value="abc" style="width:120px"><div class="split-view" id="v" style="height:40px"><div class="split-bar"></div></div>`;
+  for (const by of ["transform:scale(2);transform-origin:0 0", "zoom:1.5"]) {
+    await load("platinum", `<div data-era="platinum" style="${by};position:relative;width:390px;height:250px">${win("left:20px;top:20px", field)}</div>`);
+    await page.focus("#f"); await page.keyboard.press("End"); await settle();
+    const [f, c] = [await at("#f"), await at(".clio-caret")];
+    ok(c[0] > f[0] && c[0] < f[0] + f[2] / 2 && c[1] >= f[1] && c[1] + c[3] <= f[1] + f[3] && c[3] > f[3] / 2, `${by} on the era: the insertion point is in its field (${f} ${c})`);
+    const w = await at("#w"), o = await drag(30, 20, () => at(".clio-outline")) as number[];
+    ok(Math.abs(o[0]! - w[0] - 30) <= 1 && Math.abs(o[1]! - w[1] - 20) <= 1 && Math.abs(o[2]! - w[2]) <= 4, `${by} on the era: the dragged outline is the window's size and follows the pointer (${w} ${o})`);
+    const [sx, sy] = await center(".split-bar"); await page.mouse.move(sx, sy); await page.mouse.down();
+    const [v, s] = [await at("#v"), await at(".clio-split-outline")]; await page.mouse.up();
+    ok(Math.abs(v[0] - s[0]) <= 1 && Math.abs(v[2] - s[2]) <= 2, `${by} on the era: the split bar's band spans its view (${v} ${s})`);
+  }
+
+  // A long page that hides one direction still scrolls the other.
+  await load("platinum", `<style>body { overflow-x: hidden }</style><div style="height:4000px"></div>${win("left:50px;top:2000px")}`);
+  await page.evaluate(() => scrollTo(0, 1900)); await drag(60, 40);
+  ok((await at("#w")).slice(0, 2).join() === "110,140", `overflow-x: hidden: a window far down the page is dragged from where it is (${await at("#w")})`);
+
+  // Right to left, the page scrolls to the left of its start.
+  await load("platinum", `<script>document.documentElement.dir = "rtl"</script>${win("left:-300px;top:50px")}`);
+  await page.evaluate(() => scrollTo(-9999, 0)); await settle(); await drag(30, 40);
+  const left = await page.evaluate(() => document.querySelector<HTMLElement>("#w")!.offsetLeft);
+  ok(left === -270, `right to left: a window dragged in the scrolled part goes as far as the pointer (${left})`);
+
+  const phone = ENGINE === "firefox" ? null : await browser.newContext({ viewport: { width: 390, height: 500 }, hasTouch: true, isMobile: true });
+  if (phone) {
+    await load("platinum", `<script>document.documentElement.dir = "rtl"</script><dialog class="window movable-modal" id="d" style="width:200px"><div class="title-bar"><h2 class="title">Doc</h2></div><div class="window-pane">x</div></dialog>`);
+    const p = await phone.newPage(); await p.goto(page.url());
+    const x = () => p.evaluate(() => document.querySelector("#d")!.getBoundingClientRect().left);
+    await p.evaluate(() => document.querySelector<HTMLDialogElement>("#d")!.showModal()); await p.waitForTimeout(100);
+    const from = await x(), t = (await p.locator("#d .title").boundingBox())!;
+    await p.mouse.move(t.x + 5, t.y + 5); await p.mouse.down(); await p.mouse.move(t.x - 15, t.y + 5); await p.mouse.up();
+    ok(await x() === from - 20, `right to left on a phone: a modal dialog dragged 20px left goes 20px (${from} ${await x()})`);
+    await phone.close();
+  }
+
+  // A textarea's text wraps beside its scroll bar, and so does the copy the insertion point is
+  // measured in. (Headless Chromium hides its own bars: a narrower clientWidth stands for one.)
+  await load("platinum", win("left:20px;top:20px", `<textarea id="f" style="width:140px;height:70px;overflow-y:scroll"></textarea>`));
+  const wraps = await page.evaluate(async () => {
+    const f = document.querySelector<HTMLTextAreaElement>("#f")!, cs = getComputedStyle(f), bar = 17;
+    Object.defineProperty(f, "clientWidth", { value: f.offsetWidth - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth) - bar });
+    const seen: number[] = [], mo = new MutationObserver((l) => { for (const r of l) for (const n of r.addedNodes) if (n instanceof HTMLElement && n.className === "clio-caret-measure") seen.push(f.offsetWidth - parseFloat(n.style.width)); });
+    mo.observe(document.body, { childList: true }); f.focus();
+    await new Promise((r) => setTimeout(r, 60)); mo.disconnect(); return seen;
+  });
+  ok(wraps.length > 0 && wraps.every((n) => n === 17), `insertion point: a textarea's scroll bar is left out of the width its text wraps in (${wraps})`);
+
+  // Bars let go in the frame their content changed do not come back.
+  await load("platinum", `<div class="clio-scroll" id="s" style="width:200px;height:100px;overflow:auto">${"<p>line</p>".repeat(20)}</div>`);
+  const bars = await page.evaluate(async () => {
+    const s = document.querySelector("#s")!, js = clio as unknown as Record<"scrollbars" | "unscroll", (el: Element) => void>, n = () => s.querySelectorAll(".clio-sb-anchor").length;
+    s.append("more"); await 0; js.unscroll(s); await new Promise((r) => setTimeout(r, 60));
+    const off = n(); js.scrollbars(s); return [off, n()];
+  });
+  ok(bars.join() === "0,1", `clio.unscroll() right after a change leaves no bar behind (${bars})`);
+}
+
+// 9. Menus, pop-ups and tabs that are scrolled, tapped, rerendered or taken away while open.
+{
+  const click = async (sel: string) => { const [x, y] = await center(sel); await page.mouse.click(x, y); };
+  const shown = (sel: string) => page.evaluate((s) => !!document.querySelector(s)?.getClientRects().length, sel);
+  const value = () => page.evaluate(() => (document.querySelector("#p") as HTMLSelectElement).value);
+  const rows = (n: number, id: string, first = "") => first + Array.from({ length: n }, (_, i) => `<li role="none"><button role="menuitem" id="${id}${i}" onclick="window.steps=[...(window.steps||[]),[${i},0]]">Item ${i}</button></li>`).join("");
+  const runs = () => page.evaluate(() => JSON.stringify(window.steps ?? []));
+  const menu = (items: string) => `<ul class="menu-bar" role="menubar" id="bar"><li role="none"><button role="menuitem" id="t" aria-haspopup="true">File</button><ul class="menu" role="menu" id="m">${items}</ul></li></ul>`;
+  const parent = (n: number) => `<li role="none"><button role="menuitem" id="parent" aria-haspopup="true">Recent</button><ul class="menu" role="menu" id="sub">${rows(n, "s")}</ul></li>`;
+
+  // the browser's picker, scrolled: the press chooses the option under the pointer
+  if (await page.evaluate(() => CSS.supports("appearance", "base-select"))) for (const era of ["system7", "platinum"]) {
+    await load(era, `<div style="padding:250px 40px"><select id="p">${Array.from({ length: 100 }, (_, i) => `<option${i === 3 ? " selected" : ""}>${i}</option>`).join("")}</select></div>`);
+    await click("#p"); await page.waitForTimeout(100);
+    const [x] = await center("#p"); await page.mouse.move(x, 400); await page.mouse.wheel(0, 400); await page.waitForTimeout(300);
+    const under = await page.evaluate(([px, py]) => document.elementFromPoint(px!, py!)?.closest("option")?.value, [x, 400]);
+    await page.mouse.down(); await page.waitForTimeout(100); await page.mouse.up(); await page.waitForTimeout(100);
+    ok(Number(under) > 20 && await value() === under, `${era}: a scrolled base-select list chooses the option pressed (${under}, got ${await value()})`);
+  }
+
+  // the pop-up clio.js draws: in a transformed dialog, with options replaced, with none
+  const centred = "position:fixed;margin:0;left:50%;top:50%;transform:translate(-50%,-50%);width:300px;height:200px;overflow:visible";
+  const select = `<select id="p">${["a", "b", "c", "d"].map((v) => `<option>${v}</option>`).join("")}</select>`;
+  for (const box of [`<dialog open style="${centred}">${select}</dialog>`, `<div popover id="pop" style="${centred}">${select}</div>`]) {
+    await load("drawingboard", noBase + box);
+    await page.evaluate(() => document.querySelector<HTMLElement>("#pop")?.showPopover());
+    await click("#p");
+    const [, , b] = await center("#p"), [, , m] = await center(".clio-popup-menu");
+    ok(Math.abs(m.x - b.x) <= 1 && Math.abs(m.y - b.y) <= 1, `drawingboard: a pop-up in a transformed ${box.includes("popover") ? "popover" : "dialog"} opens on its button (${m.x - b.x}, ${m.y - b.y})`);
+    await click(".clio-popup-menu > li:nth-child(3)"); await page.waitForTimeout(450);
+    ok(await value() === "c", `drawingboard: and can be chosen from (${await value()})`);
+  }
+  await load("drawingboard", noBase + select);
+  await click("#p"); await page.evaluate(() => { const p = document.querySelector("#p")!; p.replaceChildren(...[...p.children].map((o) => o.cloneNode(true))); });
+  await click(".clio-popup-menu > li:nth-child(3)"); await page.waitForTimeout(450);
+  ok(await value() === "c", `drawingboard: options replaced while the pop-up is open keep the choice (${await value()})`);
+  await load("drawingboard", noBase + `<select id="p"></select>`);
+  await click("#p");
+  ok(!(await shown(".clio-popup-menu")), "drawingboard: a select without options opens nothing");
+
+  // an item runs once with reduced motion too
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await load("platinum", menu(rows(3, "i")));
+  await click("#t"); await click("#i1"); await page.waitForTimeout(100);
+  ok(await runs() === "[[1,0]]", `platinum: with reduced motion a clicked item runs once (${await runs()})`);
+  await page.emulateMedia({ reducedMotion: null });
+
+  // the wheel: the menu keeps the focus and stays open, and a submenu turns alone
+  for (const era of ["system7", "platinum"]) {
+    await load(era, menu(rows(60, "i")));
+    await page.focus("#t"); await page.keyboard.press("ArrowDown");
+    const [x, y] = await center("#i5"); await page.mouse.move(x, y); await page.mouse.wheel(0, 130); await page.waitForTimeout(150);
+    const focus = await page.evaluate(() => { const f = document.activeElement!; return f.closest("#m") && f.getClientRects().length ? f.id : ""; });
+    ok(await shown("#m") && !(await shown("#i0")) && focus, `${era}: a menu opened from the keyboard stays open when the wheel turns, a row in view focused (${focus})`);
+    await page.keyboard.press("End");
+    ok(await page.evaluate(() => document.activeElement!.id) === "i59", `${era}: and End still reaches its last item`);
+  }
+  await load("platinum", menu(parent(60) + rows(60, "i")));
+  await click("#t"); await page.hover("#parent"); await page.waitForTimeout(300); await page.hover("#s5");
+  await page.mouse.wheel(0, 150); await page.waitForTimeout(150);
+  ok(await shown("#sub") && await shown("#parent") && !(await shown("#s0")), "platinum: the wheel over a long submenu scrolls it and not its parent menu");
+
+  // a tap on an item with a submenu opens it, and a tap in there chooses
+  for (const era of ["system6", "platinum", "nextstep"]) {
+    await (era === "nextstep" ? loadNx : (b: string) => load(era, b))(menu(parent(3) + rows(3, "i")));
+    const phone = await browser.newPage({ viewport: { width: 375, height: 600 }, hasTouch: true });
+    await phone.goto(page.url());
+    await phone.tap("#t"); await phone.tap("#parent"); await phone.waitForTimeout(300);
+    const open = await phone.evaluate(() => !!document.querySelector("#s1")!.getClientRects().length);
+    if (open) { await phone.tap("#s1"); await phone.waitForTimeout(450); }
+    ok(open && await phone.evaluate(() => JSON.stringify(window.steps)) === "[[1,0]]", `${era}: a tap opens a submenu and a tap in it chooses (${open})`);
+    await phone.close();
+  }
+
+  // titles that come and go leave no observers behind; a bar taken away lets go of the page
+  await load("platinum", `<div id="route">${menu(rows(3, "i"))}</div><button id="b" style="margin-top:200px" onclick="window.clicks=(window.clicks||0)+1">OK</button>`);
+  const more = await page.evaluate(async () => {
+    const bar = document.querySelector("#bar")!, observe = MutationObserver.prototype.observe;
+    let made = 0;
+    MutationObserver.prototype.observe = function (...args) { made++; observe.apply(this, args); };
+    for (let i = 0; i < 10; i++) { bar.insertAdjacentHTML("beforeend", '<li role="none"><button role="menuitem">New</button></li>'); await new Promise((r) => setTimeout(r)); bar.lastElementChild!.remove(); await new Promise((r) => setTimeout(r)); }
+    return made;
+  });
+  ok(more === 0, `menu bar: titles added and removed make no new observers (${more})`);
+  await click("#t"); await page.evaluate(() => document.querySelector("#route")!.replaceChildren()); await click("#b");
+  ok(await page.evaluate(() => window.clicks) === 1, "platinum: a menu bar removed with its menu open leaves the next click alone");
+
+  // the tab in front is closed: the next one that can be used takes its place
+  await load("platinum", `<div role="tablist" data-clio-tabs>${["a", "b", "c"].map((t) => `<button role="tab" id="${t}" aria-selected="${t === "a"}" aria-controls="p${t}"${t === "b" ? " disabled" : ""}>${t}</button>`).join("")}</div>${["a", "b", "c"].map((t) => `<div role="tabpanel" id="p${t}">${t}</div>`).join("")}`);
+  const front = await page.evaluate(async () => { document.querySelector("#a")!.remove(); document.querySelector("#pa")!.remove(); await new Promise((r) => setTimeout(r)); return [...document.querySelectorAll("[role=tab][aria-selected=true][tabindex='0'], [role=tabpanel]:not([hidden])")].map((e) => e.id).join(" "); });
+  ok(front === "c pc", `tabs: closing the tab in front shows the next usable one (${front})`);
+}
+
+// States and hiding, in all five eras: a control that is no push button or pop-up does not
+// take their dimmed, held or invalid look, and only clio's own parts are hidden for the page.
+for (const era of ["system6", "system7", "drawingboard", "platinum", "nextstep"]) {
+  const show = (body: string) => era === "nextstep" ? loadNx(body) : load(era, body);
+  const list = (attrs: string) => `<select multiple size="3" ${attrs}><option>A</option></select>`;
+  await show(`<style>.drawer[hidden] { display: block; }</style><div class="drawer" hidden>a</div><button class="drawer" hidden>a</button>
+<div id="parts"><div class="window" hidden>a</div><div class="field-row" hidden>a</div><button hidden>a</button><label hidden><input type="checkbox"> a</label></div>
+<input type="file" id="file" disabled><button id="ok" disabled>OK</button>${list('id="list"')}${list('id="off" disabled')}${list('id="bad" aria-invalid="true"')}
+${["checkbox", "radio", "range"].map((t) => `<input type="${t}"><input type="${t}" class="bad" aria-invalid="true">`).join("")}<button class="disclosure" id="d" aria-label="d"></button>`);
+  const r = await page.evaluate(() => {
+    const of = (el: Element | null, pseudo?: string) => { const c = getComputedStyle(el!, pseudo); return { display: c.display, bg: c.backgroundImage, color: c.backgroundColor, art: c.borderImageSource, slice: c.borderImageSlice, shadow: c.boxShadow }; };
+    const all = (sel: string) => [...document.querySelectorAll(sel)];
+    const file = of(document.querySelector("#file"), "::file-selector-button"), ok = of(document.querySelector("#ok"));
+    return {
+      drawers: all(".drawer").every((el) => of(el).display === "block"), parts: all("#parts > *").every((el) => of(el).display === "none"),
+      file: file.color === ok.color && (file.art === "none" || file.slice === ok.slice), off: of(document.querySelector("#off")).bg === of(document.querySelector("#list")).bg,
+      ring: of(document.querySelector("#bad")).shadow.split("rgb").length - 1, marks: all(".bad").filter((el) => of(el).shadow !== of(el.previousElementSibling).shadow).length,
+    };
+  });
+  ok(r.drawers, `${era}: a page's own rule for its [hidden] elements wins`);
+  ok(r.parts, `${era}: hidden parts are not drawn`);
+  ok(r.file, `${era}: a disabled file input's button has the dimmed push button's face`);
+  ok(r.off, `${era}: a disabled list box keeps the list's background`);
+  ok(r.ring === 1, `${era}: an invalid list box has the frame alone, no pop-up's edge (${r.ring} shadows)`);
+  ok(r.marks === 0, `${era}: check boxes, radio buttons and sliders draw nothing for aria-invalid (${r.marks} do)`);
+  const triangle = () => page.evaluate(() => { const c = getComputedStyle(document.querySelector("#d")!); return [c.backgroundImage, c.backgroundColor, c.boxShadow].join("|"); });
+  const idle = await triangle(), [x, y] = await center("#d");
+  await page.mouse.move(x, y); await page.mouse.down();
+  ok(await triangle() === idle, `${era}: a held disclosure button keeps its triangle`);
+  await page.mouse.up();
+
+  for (const cls of ["modal-dialog", "alert-box"]) {
+    await show(`<style>.u.u.u { position: absolute; }</style><dialog class="${cls} u" open>a</dialog><dialog class="${cls}" id="tall">${"<p>Text</p>".repeat(60)}<button id="end">OK</button></dialog>`);
+    const t = await page.evaluate(() => {
+      const d = document.querySelector<HTMLDialogElement>("#tall")!, end = document.querySelector("#end")!;
+      d.showModal(); end.scrollIntoView();
+      const r = end.getBoundingClientRect(), frame = getComputedStyle(d, "::before");
+      return { seen: r.top >= 0 && r.bottom <= innerHeight, frame: frame.position === "fixed" ? parseFloat(frame.width) - d.getBoundingClientRect().width : 8, placed: getComputedStyle(document.querySelector(".u")!).position };
+    });
+    ok(t.seen, `${era}: a tall modal .${cls} scrolls to its button`);
+    ok(era !== "drawingboard" || t.frame === 8, `${era}: the .${cls}'s frame is drawn round it (${t.frame}px wider, not 8)`);
+    ok(t.placed === "absolute", `${era}: a page's three-class rule places a .${cls} (${t.placed})`);
+  }
+}
+
+// Layout again, in all five eras: a finger lands on the control it touches, in both
+// directions, and what is chosen or dimmed can be read in forced colours and on paper.
+for (const era of ["system6", "system7", "drawingboard", "platinum", "nextstep"]) {
+  const show = (body: string) => era === "nextstep" ? loadNx(body) : load(era, body);
+  const phone = ENGINE === "firefox" ? null : await browser.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
+  for (const way of phone ? ["ltr", "rtl"] : []) {
+    await show(`<div dir="${way}"><div class="window" style="width:300px"><div class="title-bar"><button class="close" aria-label="Close"></button><h2 class="title">T</h2><button class="resize" id="zoom" aria-label="Zoom"></button><button class="shade" id="shade" aria-label="Collapse"></button></div></div><br>
+<table class="list-view"><tbody>${["t1", "t2", "t3"].map((id) => `<tr><td><button class="disclosure" id="${id}" aria-label="Show"></button> <span class="name">Row</span></td></tr>`).join("")}</tbody></table><br>
+<div style="display:flex;gap:4px"><input type="text" id="field" value="32K" style="width:60px"><span class="little-arrows"><button class="up" aria-label="Up"></button><button class="down" aria-label="Down"></button></span></div><br>
+${["checkbox", "radio"].map((t) => `<div>${[1, 2].map((n) => `<input type="${t}" id="${t}${n}"><label for="${t}${n}" id="${t}-label${n}">R${n}</label>`).join(" ")}</div>`).join("<br>")}</div>`);
+    const tap = await phone!.newPage();
+    await tap.goto(page.url());
+    const lost = await tap.evaluate(() => ["zoom", "shade", "t1", "t2", "field", "checkbox-label1", "radio-label1"].filter((id) => {
+      const r = document.getElementById(id)!.getBoundingClientRect();
+      for (let y = r.top + 0.5; y < r.bottom; y++) for (let x = r.left + 0.5; x < r.right; x++) {
+        const hit = document.elementFromPoint(x, y)?.closest("button, input, label");
+        if (hit && hit.id !== id && hit.id !== id.replace("-label", "")) return true;
+      }
+      return false;
+    }));
+    ok(!lost.length, `${era}: touch, ${way}: no control takes a tap on the one beside it (lost: ${lost})`);
+    await tap.close();
+  }
+  await phone?.close();
+
+  await show(`<table class="list-view"><tbody><tr aria-selected="true"><td class="sorted"><span class="name" id="name">One</span></td></tr><tr aria-selected="true"><td class="sorted" id="cell">Two</td></tr><tr><td class="sorted"><span class="name" id="plain">Three</span></td></tr></tbody></table>
+<button aria-disabled="true" id="dim">A</button><button disabled id="off">A</button><button id="push">A</button><button aria-disabled="true" aria-pressed="true" id="held">A</button>
+<ul class="listbox" id="list"><li>One</li></ul><select id="popup"><option>Geneva</option></select>`);
+  const looks = () => page.evaluate(() => Object.fromEntries(["name", "cell", "plain", "dim", "off", "push", "held", "list"].map((id) => { const c = getComputedStyle(document.getElementById(id)!); return [id, { fg: c.color, bg: c.backgroundColor, adjust: c.forcedColorAdjust, paper: c.printColorAdjust }]; })));
+  if (ENGINE === "chromium") {
+    await page.emulateMedia({ forcedColors: "active" });
+    const c = await looks();
+    ok([c.name, c.cell].every((x) => x.adjust === "none" && x.bg !== c.plain.bg && x.fg !== x.bg), `${era}: forced colours mark a selected list-view row, its text readable (${JSON.stringify([c.name, c.cell, c.plain])})`);
+    ok(c.dim.fg === c.off.fg && c.dim.fg !== c.push.fg && c.held.bg === c.dim.bg, `${era}: forced colours dim an aria-disabled button, pressed or not (${JSON.stringify([c.dim, c.off, c.push, c.held])})`);
+    await page.emulateMedia({ forcedColors: null });
+  }
+  await page.emulateMedia({ media: "print" });
+  const p = await looks();
+  ok(p.name.paper === "exact" && p.cell.paper === "exact" && p.plain.paper !== "exact", `${era}: a selected list-view row is printed as chosen`);
+  if (era === "nextstep") ok(p.list.paper === "exact", "nextstep: a list box is printed with its edge");
+  ok(["none", ""].includes(await page.evaluate(() => CSS.supports("selector(::picker-icon)") ? getComputedStyle(document.getElementById("popup")!, "::picker-icon").content : "")), `${era}: nothing is printed over a pop-up's title`);
+  await page.emulateMedia({ media: null });
+}
+
+// Moves by one pixel, transitions a page sets itself, and neighbours that keep their taps.
+{
+  const box = () => page.evaluate(() => { const r = document.querySelector("#w")!.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round) as [number, number, number, number]; });
+  const win = (style: string) => `<div class="window" id="w" style="position:absolute;${style}"><div class="title-bar"><h2 class="title">Doc</h2></div><div class="window-pane">text</div></div>`;
+  const key = async (k: string) => { const a = await box(); await page.focus("#w .clio-move"); await page.keyboard.press(k); await page.waitForTimeout(30); const b = await box(); return b.map((n, i) => n - a[i]!).join(); };
+  for (const zoom of [2, 3]) {
+    await load("platinum", `<div style="zoom:${zoom};position:relative;width:300px;height:200px">${win("left:50px;top:50px;width:120px")}</div>`);
+    const d = [await key("Shift+ArrowLeft"), await key("Shift+ArrowRight"), await key("Shift+ArrowUp"), await key("Shift+ArrowDown")];
+    ok(d.join(" ") === `-${zoom},0,0,0 ${zoom},0,0,0 0,-${zoom},0,0 0,${zoom},0,0`, `zoom ${zoom}: Shift and an arrow moves a window one of its pixels, each way (${d.join(" ")})`);
+  }
+  await load("platinum", win("left:30px;right:30px;top:50px"));
+  ok(await key("Shift+ArrowRight") === "1,0,0,0", "a window stretched between two edges keeps its width when moved 1px");
+  await load("platinum", `<script>document.documentElement.dir = "rtl"</script>${win("right:40px;top:50px;width:240px")}`);
+  ok(await key("Shift+ArrowLeft") === "-1,0,0,0", "right to left: a window held at the right moves 1px");
+  await load("platinum", `<style>.window { transition: all .2s !important }</style>${win("left:50px;top:50px;width:240px")}`);
+  ok(await key("ArrowRight") === "16,0,0,0", "an !important transition does not change how far a window moves");
+  await load("platinum", win("left:50px;top:50px;width:240px;transition-property:opacity;transition-duration:.5s")); await key("ArrowRight");
+  ok(await page.evaluate(() => { const c = getComputedStyle(document.querySelector("#w")!); return `${c.transitionProperty} ${c.transitionDuration}`; }) === "opacity 0.5s", "moving a window keeps its own transition");
+
+  await load("platinum", `<style>:root { --d: .4s }</style>${win("left:50px;top:50px;width:240px;transition:opacity var(--d)")}`); await key("ArrowRight");
+  ok(await page.evaluate(() => getComputedStyle(document.querySelector("#w")!).transitionProperty) === "opacity", "moving a window keeps a transition written with var()");
+  await load("platinum", win("right:20px;bottom:20px;width:200.5px;height:100.5px"));
+  for (let i = 0; i < 4; i++) { await key("ArrowRight"); await key("ArrowDown"); }
+  const past = await page.evaluate(() => { const r = document.querySelector("#w")!.getBoundingClientRect(), d = document.documentElement; return [r.right - d.clientWidth, r.bottom - innerHeight]; });
+  ok(past.every((n) => n <= 0), `a window half a pixel wide of whole stays on the page (${past})`);
+  await load("platinum", `<div style="zoom:.5;position:relative;width:601px;height:401px">${win("left:40px;right:1px;top:40px;height:100px")}</div>`);
+  const wide = await box(); for (let i = 0; i < 4; i++) await key("Shift+ArrowRight");
+  ok((await box())[2] === wide[2], `zoom .5: a stretched window at the end of its room keeps its width (${wide} ${await box()})`);
+  // Nor is the shade of another window: two moved in turn stay on the page.
+  await load("drawingboard", `<div class="window" id="v" style="position:absolute;left:50px;top:40px;width:200px"><div class="title-bar"><h2 class="title">A</h2></div><div class="window-pane">a</div></div>${win("left:300px;top:200px;width:180px")}`);
+  const drag = async (sel: string, dx: number, dy: number) => { const r = (await page.locator(`${sel} .title`).boundingBox())!; await page.mouse.move(r.x + 5, r.y + 5); await page.mouse.down(); await page.mouse.move(r.x + 5 + dx, r.y + 5 + dy); await page.mouse.up(); await page.waitForTimeout(30); };
+  for (const sel of ["#v", "#w", "#v", "#w"]) { await drag(sel, -60, -60); await drag(sel, 1500, 900); }
+  const both = await page.evaluate(() => ["#v", "#w"].map((s) => { const r = document.querySelector(s)!.getBoundingClientRect(); return [Math.round(r.right - document.documentElement.clientWidth), Math.round(r.bottom - innerHeight)]; }).flat());
+  ok(both.every((n) => n === 0), `two windows dragged to the corner in turn stop at the page's edge (${both})`);
+  await load("system6", `<div style="position:relative;overflow:auto;width:400px;height:200px"><div style="width:600px;height:150px"></div>${win("left:20px;top:20px;width:150px")}</div>`);
+  const inner = () => page.evaluate(() => { const w = document.querySelector<HTMLElement>("#w")!; return w.offsetLeft + w.offsetWidth; });
+  for (let i = 0; i < 40; i++) await key("ArrowRight");
+  ok(await inner() === 600, `a window moved by key reaches the end of what its container scrolls (${await inner()})`);
+  await load("system7", `<div style="position:relative;overflow:auto;width:420px;height:300px;border:3px solid;zoom:1.5">${win("left:250px;top:20px;width:160.5px")}</div>`);
+  const ends: number[] = []; for (let i = 0; i < 9; i++) { await key("ArrowRight"); if (i % 3 === 2) ends.push(await page.evaluate(() => document.querySelector<HTMLElement>("#w")!.offsetLeft)); }
+  ok(new Set(ends).size === 1, `a window of a broken width stops at a zoomed container's edge (${ends})`);
+  await load("platinum", `<div id="o" style="overflow:auto;width:400px;height:300px"><div style="position:relative;width:600px;height:500px"><div class="window" style="position:absolute;left:400px;top:380px;width:190px"><div class="title-bar"><h2 class="title">A</h2></div><div class="balloon" style="position:absolute;left:120px;top:0;width:200px">Help</div></div>${win("left:300px;top:300px;width:150px")}</div></div>`);
+  const outer = await page.evaluate(() => { const o = document.querySelector("#o")!; o.scrollLeft = 9999; return o.scrollLeft; });
+  await page.evaluate(() => document.querySelector<HTMLElement>("#w .clio-move")!.focus({ preventScroll: true })); await page.keyboard.press("ArrowLeft"); await page.waitForTimeout(60);
+  ok(outer > 200 && await page.evaluate(() => document.querySelector("#o")!.scrollLeft) === outer, "moving a window scrolls nothing round it");
+  ok(await page.evaluate(() => document.adoptedStyleSheets.length) === 0, "moving a window leaves no style sheet behind");
+  // The shade a frame throws is not room to move in.
+  for (const era of ["platinum", "drawingboard"]) for (const dir of ["ltr", "rtl"]) {
+    const side = dir === "rtl" ? "left" : "right";
+    await load(era, `<script>document.documentElement.dir = "${dir}"</script>${win(`${side}:20px;bottom:20px;width:200px;height:120px`)}`);
+    for (let i = 0; i < 5; i++) { await key(dir === "rtl" ? "ArrowLeft" : "ArrowRight"); await key("ArrowDown"); }
+    const out = await page.evaluate(() => { const r = document.querySelector("#w")!.getBoundingClientRect(); return [-r.left, r.right - document.documentElement.clientWidth, r.bottom - innerHeight].map(Math.round); });
+    ok(out.every((n) => n <= 0), `${era}, ${dir}: a window moved by key stops at the page's edge (${out})`);
+  }
+
+  await load("drawingboard", `<dialog class="modal-dialog" id="t" style="margin:0;top:50%;left:50%;translate:-50% -50%"><p>Some words</p><button>OK</button></dialog>`);
+  const edge = await page.evaluate(() => { const t = document.querySelector<HTMLDialogElement>("#t")!; t.showModal(); const c = getComputedStyle(t); return `${c.borderTopWidth} ${c.borderTopColor} ${t.scrollWidth - t.clientWidth} ${t.scrollHeight - t.clientHeight}`; });
+  ok(/^1px rgb\(\d+, \d+, \d+\) 0 0$/.test(edge), `Drawing Board: a modal dialog with a transform has a line for an edge, and nothing to scroll (${edge})`);
+  for (const era of ["platinum", "drawingboard", "nextstep"]) {
+    const body = `<select size="3" id="on"><option selected>A</option></select><select size="3" id="off" disabled><option selected>A</option></select><div class="combo-box"><input type="text" disabled><button type="button" aria-label="Choose" disabled id="cb"></button></div>`;
+    await (era === "nextstep" ? loadNx(body) : load(era, body));
+    const [on, off] = await page.evaluate(() => ["#on", "#off"].map((s) => getComputedStyle(document.querySelector(`${s} option`)!).color));
+    ok(on !== off, `${era}: the chosen row of a disabled list box is dimmed (${off})`);
+    if (era === "nextstep") ok(await page.evaluate(() => getComputedStyle(document.querySelector(".combo-box")!, "::after").filter) !== "none", "nextstep: a disabled combo box has a dimmed arrow");
+  }
+
+  const phone = ENGINE === "firefox" ? null : await browser.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
+  if (phone) {
+    const tap = await phone.newPage();
+    for (const era of ["system6", "system7", "drawingboard", "platinum"]) {
+      await load(era, `<input type="checkbox" id="c" aria-label="x"> <input type="text" id="f"><p><label for="a">Bold</label> <input type="checkbox" id="a"> <label for="b" id="l">Italic</label> <input type="checkbox" id="b"></p><div><button class="disclosure" id="h1" aria-label="1"></button> One</div><div><button class="disclosure" id="h2" aria-label="2"></button> Two</div><table><tr><td><input type="checkbox" id="k1" aria-label="k"></td><td><button type="button" class="disclosure" id="k2" aria-label="k"></button> Folder</td></tr></table><table>${[1, 2].map((n) => `<tr><td>Copies <span class="little-arrows"><button type="button" class="up" id="u${n}" aria-label="u"></button><button type="button" class="down" id="d${n}" aria-label="d"></button></span></td></tr>`).join("")}</table><p style="width:200px"><input type="checkbox" id="s"><label for="s" id="sl">I agree to the <a href="#">terms of service</a> and the <b>privacy</b> policy</label></p><table class="list-view">${[1, 2].map((n) => `<tr><td><input type="checkbox" id="r${n}" aria-label="r"> <button class="disclosure" id="t${n}" aria-label="t"></button> Row</td></tr>`).join("")}</table>`);
+      await tap.goto(page.url());
+      const hit = await tap.evaluate(() => ([["f", 6, .5], ["l", 6, .5], ["h1", 5, .8], ["r1", 6, .95], ["r1", 2, .5], ["r1", 11, .5], ["t1", 5, .9], ["k1", 6, .5], ["k1", 11, .5], ["d1", 5, .9], ["u2", 5, .1]] as const).map(([id, x, y]) => { const r = document.getElementById(id)!.getBoundingClientRect(); return document.elementFromPoint(r.left + x, r.top + r.height * y)!.id; }).join());
+      ok(await tap.evaluate(() => getComputedStyle(document.querySelector("#sl")!).display) === "inline", `${era}: on touch screens a label after its box keeps its text in one run`);
+      const lines = await tap.evaluate(() => { const l = document.querySelector<HTMLElement>("#sl")!; l.style.fontSize = "28px"; const cs = getComputedStyle(l); return parseFloat(cs.lineHeight) / parseFloat(cs.fontSize); });
+      ok(lines >= 1.25, `${era}: on touch screens the lines of a large label keep apart (${lines})`);
+      ok(hit === "f,l,h1,r1,r1,r1,t1,k1,k1,d1,u2", `${era}: on touch screens a check box or triangle leaves its neighbours their taps (${hit})`);
+    }
+    await phone.close();
+  }
+
+  for (const era of ["system6", "system7", "drawingboard", "platinum"]) {
+    await load(era, `<table class="list-view"><tr aria-selected="true"><td class="sorted"><span class="name" id="n"><a href="#" id="k">Report</a></span></td></tr></table>`);
+    ok(await page.evaluate(() => getComputedStyle(document.querySelector("#k")!).color === getComputedStyle(document.querySelector("#n")!).color), `${era}: a link in a selected row takes the selection's ink`);
+  }
+}
+
+{ // The website's era slider: a drag mixes two eras, a stop near one is that era as it always is.
+  const site = await browser.newPage({ viewport: { width: 1100, height: 760 } });
+  site.on("pageerror", (e) => errors.push(e.message));
+  await site.goto(pathToFileURL(join(root, "docs/zh-hans/index.html")).href);
+  const now = () => site.evaluate(() => { const h = document.documentElement, s = document.querySelector<HTMLInputElement>("#era-slider")!; return [h.dataset.era, h.dataset.eraMorph ?? "", document.querySelector<HTMLSelectElement>("#era")!.selectedOptions[0].text.replace("Mac OS 9 ", "").replace(" ", "").toLowerCase(), s.value].join(); });
+  const paint = () => site.evaluate(() => { const c = getComputedStyle(document.documentElement); return [...c].filter((n) => n.startsWith("--clio-") && n !== "--clio-era-mix").sort().map((n) => c.getPropertyValue(n)).join("|"); });
+  await site.selectOption("#era", "platinum");
+  const plain = await paint();
+  ok(await now() === "platinum,,platinum,300", `era slider: follows the pop-up (${await now()})`);
+  const box = (await site.locator("#era-slider").boundingBox())!, at = (n: number) => box.x + 8 + (box.width - 16) * n;
+  await site.mouse.move(at(1), box.y + 7); await site.mouse.down(); await site.mouse.move(at(.8), box.y + 7, { steps: 4 });
+  ok(/^drawingboard,drawingboard-platinum,drawingboard,/.test(await now()) && await paint() !== plain, `era slider: a drag stops between two eras (${await now()})`);
+  await site.mouse.move(at(.98), box.y + 7, { steps: 4 }); await site.mouse.up();
+  ok(await now() === "platinum,,platinum,300" && await paint() === plain, `era slider: let go near an era, the page is that era again (${await now()})`);
+  await site.locator("#era-slider").press("ArrowLeft");
+  ok(await now() === "platinum,drawingboard-platinum,platinum,275", `era slider: an arrow key goes a quarter of the way (${await now()})`);
+  await site.selectOption("#era", "platinum");
+  ok(await now() === "platinum,,platinum,300" && await paint() === plain, `era slider: between two eras the pop-up can still choose the nearest (${await now()})`);
+  await site.mouse.move(at(1), box.y + 7); await site.mouse.down(); await site.mouse.move(at(.45), box.y + 7, { steps: 4 }); await site.mouse.up();
+  const stops: string[] = []; for (let i = 0; i < 5; i++) { await site.keyboard.press("ArrowRight"); stops.push((await now()).split(",")[3]); }
+  await site.keyboard.press("PageDown"); stops.push((await now()).split(",")[3]);
+  ok(stops.join() === "150,175,200,225,250,200", `era slider: keys go by quarters and eras from wherever a drag stopped (${stops})`);
+  await site.locator(".era-marks a").nth(1).click();
+  ok(await now() === "system7,,system7,100", `era slider: a name under it goes to that era (${await now()})`);
+  await site.close();
 }
 
 ok(errors.length === 0, "no page errors: " + errors.join("; "));

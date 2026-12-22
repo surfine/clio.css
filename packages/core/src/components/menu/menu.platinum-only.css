@@ -1,5 +1,5 @@
 
 
 [data-era="platinum"] .clio-popup-menu > li:is(.checked, [aria-checked="true"])::before {
-  left: 3px;
+  inset-inline-start: 3px;
 }
