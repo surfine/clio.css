@@ -532,10 +532,11 @@ await page.emulateMedia({ reducedMotion: "reduce" });
 const still = await page.evaluate(async () => {
   const f1 = document.querySelector("#f1") as HTMLInputElement; f1.focus(); f1.setSelectionRange(1, 1);
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  // Placing it again writes the class too: what counts is that it never goes out.
   const c = document.querySelector(".clio-caret") as HTMLElement; let n = 0;
-  const mo = new MutationObserver(() => n++); mo.observe(c, { attributes: true, attributeFilter: ["class"] });
+  const mo = new MutationObserver(() => { if (c.classList.contains("clio-caret-off")) n++; }); mo.observe(c, { attributes: true, attributeFilter: ["class"] });
   await new Promise((r) => setTimeout(r, 800)); mo.disconnect();
-  return n === 0 && !c.classList.contains("clio-caret-off");
+  return n === 0 && c.isConnected && !c.hidden && !c.classList.contains("clio-caret-off");
 });
 await page.emulateMedia({ reducedMotion: "no-preference" });
 ok(still, "insertion point: lit and still under reduced motion");
