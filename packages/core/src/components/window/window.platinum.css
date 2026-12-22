@@ -204,8 +204,7 @@
   right: 0;
 }
 
-:is([data-era="platinum"], [data-era="drawingboard"]) .window.utility > .title-bar > :is(button, .close, .resize, .zoom, .shade, .collapse)::before,
-:is([data-era="platinum"], [data-era="drawingboard"]) .window.utility > .title-bar > :is(button, .close, .resize, .zoom, .shade, .collapse)::after {
+:is([data-era="platinum"], [data-era="drawingboard"]) .window.utility > .title-bar > :is(button, .close, .resize, .zoom, .shade, .collapse)::before {
   content: none;
 }
 

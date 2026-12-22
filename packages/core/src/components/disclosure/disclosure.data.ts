@@ -18,6 +18,7 @@ const component: Component = {
     { era: "system6", claim: "System 6 had no disclosure triangle; it uses System 7's", status: "adapted", source: "clio.css", upstream: "Macintosh Human Interface Guidelines (1992), ch. 7 (outline triangles)" },
     { era: "platinum", claim: "13px with its shadow, closed and open (the Finder list view)", status: "measured", source: "clio.css capture, Mac OS 9.0 in Infinite Mac (driven by hand, frames in .fidelity/hig/platinum9), frames list and list-open; tooling/hig-art.py", upstream: "100% identical, both states" },
     { era: "drawingboard", claim: "The theme's 11px pictures, closed (340) and open (343, drawn through 16 bits)", status: "measured", source: "the theme file's pxm# and ppat resources (tooling/db-art.py)", upstream: "both found 1:1 in the Finder list view" },
+    { era: "both", claim: "On touch screens the triangle takes taps up to 14px round its art, less on the side of its label", status: "adapted", source: "clio.css", upstream: "the art keeps its measured size" },
   ],
 };
 
