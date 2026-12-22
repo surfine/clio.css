@@ -15,7 +15,10 @@ export const isUtility = (el: Element) => !!el.closest(".window.utility");
 export const layerFor = (el: Element): Element => el.closest("[data-era], dialog[open], [popover]") ?? document.body;
 /** Viewport pixels to one of the element's own, under a scaled or zoomed ancestor
     (offsetWidth is rounded: less than a pixel apart is no scale). */
-export const scaleOf = (el: HTMLElement) => { const { width } = el.getBoundingClientRect(); return Math.abs(width - el.offsetWidth) < 1 ? 1 : width / el.offsetWidth; };
+export const scaleOf = (el: HTMLElement) => {
+  const { width } = el.getBoundingClientRect(), zoom = el.currentCSSZoom || 1;
+  return Math.abs(width / zoom - el.offsetWidth) < 1 ? zoom : width / el.offsetWidth;   // offsetWidth is rounded: the zoom itself, where it is all there is
+};
 /** Puts the top left corner of an absolute or fixed element at a point of the viewport, whatever its
     containing block (a dialog, or an ancestor with a transform), and returns the scale it is drawn at. */
 export const place = (el: HTMLElement, x: number, y: number) => {

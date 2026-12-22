@@ -1,4 +1,4 @@
-/*! clio.css 2.1.1 (System 6 only) | MIT | https://clio-css.aaronlau.me/
+/*! clio.css 2.2.0 (System 6 only) | MIT | https://clio-css.aaronlau.me/
  * clio.css draws five eras: System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum and NeXTSTEP 3.3.
  * This file: System 6 only.
  * Measured values traced to AI System 6; see EVIDENCE.md.
@@ -1899,7 +1899,8 @@
     :where(select)::picker-icon {
       content: "";
       position: absolute;
-      inset: -1px;   /* the frame's width: the art is placed from the same edges */
+      inset: auto -1px -1px;   /* the frame's width: the art is placed from the same edges. From the foot up: WebKit puts the top 3px too high */
+      height: calc(100% + 2px);
       box-sizing: border-box;
       padding: inherit;
       border: inherit;

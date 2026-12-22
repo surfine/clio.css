@@ -96,6 +96,7 @@ function slide(): void {
 }
 if (slider) {
   (slider.parentElement as HTMLElement).hidden = false;
+  slider.addEventListener("pointerup", () => slider.focus({ preventScroll: true }));   // Safari's drag leaves the keys elsewhere
   place();
   slider.addEventListener("input", slide);
   slider.addEventListener("change", () => {

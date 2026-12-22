@@ -887,7 +887,9 @@ default Times, so its inline controls no longer land on quarter-pixel baselines:
 2x and 3x, against 111 and 105 with the default wrapper (the three progress bars keep the old
 wrapper: with the metrics WebKit lays them on half pixels at 2x).
 
-Two differences are left. The Drawing Board pop-up menu (below) is text antialiased over the paper.
+Few differences are left. The Drawing Board pop-up menu (below) is text antialiased over the paper.
+The Open and Save dialogs differ in button labels that start on half a pixel, which clio.js moves and
+these specimens do without. Firefox draws a list view's header text 1px lower.
 WebKit's dimmed System 7 pop-up menu has no shadow: the shadow lies outside the border box, and
 WebKit does not honour \`mask-clip: no-clip\`, so the 50% gray mask cuts it off. A centred label
 whose text starts on a half pixel (each engine rounds it its own way) is moved onto a whole pixel by

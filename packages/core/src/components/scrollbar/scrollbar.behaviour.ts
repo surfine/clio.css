@@ -100,6 +100,11 @@ class Bars {
     }
     this.m = m;
     this.anchor.style.cssText = m.rtl ? "left:auto;right:0" : "";
+    if (m.rtl) {   // WebKit lets a sticky element scroll away with right-to-left content: put it back
+      const r = this.host.getBoundingClientRect(), k = r.width / this.host.offsetWidth || 1;
+      const off = (r.left - this.anchor.getBoundingClientRect().left) / k + this.host.clientLeft + m.at;
+      if (Math.abs(off) > 1) this.anchor.style.transform = `translateX(${off}px)`;
+    }
     const { cw, ch, size } = m, smart = m.smart && m.live;   // Smart Scrolling is Mac OS 8/9's
     const sl = m.rtl ? m.sl + m.sw - cw : m.sl;   // right to left, scrollLeft counts down from 0
     if (m.left) {   // the bar sits in the left padding, which grew by its width

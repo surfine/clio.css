@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.2.0 (unreleased)
+## 2.2.0 (2026-12-22)
 
 Fixes found by checking clio.css against open-source libraries of the same kind, plus the states
 and layouts real pages need. Existing markup keeps working.
@@ -55,6 +55,8 @@ and layouts real pages need. Existing markup keeps working.
   Right-aligned, centred and right-to-left fields keep the browser's own.
 - Typing in a window no longer gets slower as the page gains buttons, and removed windows no
   longer stay in memory.
+- A window in a zoomed container no longer creeps past its edge, a pixel with each arrow key, in Safari.
+- In Safari, scroll bars stay in place when right-to-left content scrolls sideways.
 - A split bar can be dragged with a finger.
 - Titles and button labels sit on whole pixels again after a page changes to an era whose fonts
   were not loaded yet.

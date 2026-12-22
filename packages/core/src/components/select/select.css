@@ -69,7 +69,8 @@
     :where(select)::picker-icon {
       content: "";
       position: absolute;
-      inset: -1px;   /* the frame's width: the art is placed from the same edges */
+      inset: auto -1px -1px;   /* the frame's width: the art is placed from the same edges. From the foot up: WebKit puts the top 3px too high */
+      height: calc(100% + 2px);
       box-sizing: border-box;
       padding: inherit;
       border: inherit;
