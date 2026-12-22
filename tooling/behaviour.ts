@@ -1505,6 +1505,50 @@ ${["checkbox", "radio", "range"].map((t) => `<input type="${t}"><input type="${t
   }
 }
 
+// Layout again, in all five eras: a finger lands on the control it touches, in both
+// directions, and what is chosen or dimmed can be read in forced colours and on paper.
+for (const era of ["system6", "system7", "drawingboard", "platinum", "nextstep"]) {
+  const show = (body: string) => era === "nextstep" ? loadNx(body) : load(era, body);
+  const phone = ENGINE === "firefox" ? null : await browser.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
+  for (const way of phone ? ["ltr", "rtl"] : []) {
+    await show(`<div dir="${way}"><div class="window" style="width:300px"><div class="title-bar"><button class="close" aria-label="Close"></button><h2 class="title">T</h2><button class="resize" id="zoom" aria-label="Zoom"></button><button class="shade" id="shade" aria-label="Collapse"></button></div></div><br>
+<table class="list-view"><tbody>${["t1", "t2", "t3"].map((id) => `<tr><td><button class="disclosure" id="${id}" aria-label="Show"></button> <span class="name">Row</span></td></tr>`).join("")}</tbody></table><br>
+<div style="display:flex;gap:4px"><input type="text" id="field" value="32K" style="width:60px"><span class="little-arrows"><button class="up" aria-label="Up"></button><button class="down" aria-label="Down"></button></span></div><br>
+${["checkbox", "radio"].map((t) => `<div>${[1, 2].map((n) => `<input type="${t}" id="${t}${n}"><label for="${t}${n}" id="${t}-label${n}">R${n}</label>`).join(" ")}</div>`).join("<br>")}</div>`);
+    const tap = await phone!.newPage();
+    await tap.goto(page.url());
+    const lost = await tap.evaluate(() => ["zoom", "shade", "t1", "t2", "field", "checkbox-label1", "radio-label1"].filter((id) => {
+      const r = document.getElementById(id)!.getBoundingClientRect();
+      for (let y = r.top + 0.5; y < r.bottom; y++) for (let x = r.left + 0.5; x < r.right; x++) {
+        const hit = document.elementFromPoint(x, y)?.closest("button, input, label");
+        if (hit && hit.id !== id && hit.id !== id.replace("-label", "")) return true;
+      }
+      return false;
+    }));
+    ok(!lost.length, `${era}: touch, ${way}: no control takes a tap on the one beside it (lost: ${lost})`);
+    await tap.close();
+  }
+  await phone?.close();
+
+  await show(`<table class="list-view"><tbody><tr aria-selected="true"><td class="sorted"><span class="name" id="name">One</span></td></tr><tr aria-selected="true"><td class="sorted" id="cell">Two</td></tr><tr><td class="sorted"><span class="name" id="plain">Three</span></td></tr></tbody></table>
+<button aria-disabled="true" id="dim">A</button><button disabled id="off">A</button><button id="push">A</button><button aria-disabled="true" aria-pressed="true" id="held">A</button>
+<ul class="listbox" id="list"><li>One</li></ul><select id="popup"><option>Geneva</option></select>`);
+  const looks = () => page.evaluate(() => Object.fromEntries(["name", "cell", "plain", "dim", "off", "push", "held", "list"].map((id) => { const c = getComputedStyle(document.getElementById(id)!); return [id, { fg: c.color, bg: c.backgroundColor, adjust: c.forcedColorAdjust, paper: c.printColorAdjust }]; })));
+  if (ENGINE === "chromium") {
+    await page.emulateMedia({ forcedColors: "active" });
+    const c = await looks();
+    ok([c.name, c.cell].every((x) => x.adjust === "none" && x.bg !== c.plain.bg && x.fg !== x.bg), `${era}: forced colours mark a selected list-view row, its text readable (${JSON.stringify([c.name, c.cell, c.plain])})`);
+    ok(c.dim.fg === c.off.fg && c.dim.fg !== c.push.fg && c.held.bg === c.dim.bg, `${era}: forced colours dim an aria-disabled button, pressed or not (${JSON.stringify([c.dim, c.off, c.push, c.held])})`);
+    await page.emulateMedia({ forcedColors: null });
+  }
+  await page.emulateMedia({ media: "print" });
+  const p = await looks();
+  ok(p.name.paper === "exact" && p.cell.paper === "exact" && p.plain.paper !== "exact", `${era}: a selected list-view row is printed as chosen`);
+  if (era === "nextstep") ok(p.list.paper === "exact", "nextstep: a list box is printed with its edge");
+  ok(["none", ""].includes(await page.evaluate(() => CSS.supports("selector(::picker-icon)") ? getComputedStyle(document.getElementById("popup")!, "::picker-icon").content : "")), `${era}: nothing is printed over a pop-up's title`);
+  await page.emulateMedia({ media: null });
+}
+
 ok(errors.length === 0, "no page errors: " + errors.join("; "));
 await browser.close();
 console.log(failed ? `FAIL ${failed} of ${passed + failed} behaviour checks (${ENGINE})` : `ok ${passed} behaviour checks (${ENGINE})`);
