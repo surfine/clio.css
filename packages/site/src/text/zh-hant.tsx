@@ -40,7 +40,7 @@ export const zhHant: Text = {
         只用 CSS 和小幅 SVG。<code>clio.js</code> 可以不裝；裝了以後，按住控制項、對話框裡的 Return 和 Esc、捲動方塊大小固定的捲軸都會照當年的方式運作。
       </>,
       <>
-        每條規則都用 <code>:where()</code> 或單一類別，所以你自己的 CSS 優先。每個數值都是一個 <code>--clio-*</code> 自訂屬性。
+        每個數值都是一個 <code>--clio-*</code> 自訂屬性。用 <code>layer(clio)</code> 匯入 clio.css，你自己的類別在每個年代都優先。
       </>,
       <>不含截圖、圖像和 Apple 字體。MIT 授權。</>,
     ],
@@ -324,7 +324,7 @@ export const zhHant: Text = {
     },
     typography: {
       summary: "字體、調色盤，以及每一個可以覆寫的 --clio-* 自訂屬性。",
-      accessibility: "文字顏色和底色的對比至少 4.5:1；停用的文字至少 3:1。",
+      accessibility: "內文和控制項文字與底色的對比至少 4.5:1，NeXTSTEP 工作區裡的圖像名稱例外（約 3:1）。停用的文字保留 Mac 當年的灰色，在 Drawing Board 裡可低至 1.6:1；如果需要讓人看清，就調整 --clio-disabled。",
     },
   },
 };

@@ -7,7 +7,7 @@ const component: Component = {
   summary: "The fonts, the palette and every --clio-* custom property you can override.",
   selectors: [".clio", ".text", ".heading", ".display", "[data-era=system6]", "[data-era=platinum]"],
   tokens: ["--clio-ink", "--clio-paper", "--clio-font-chrome", "--clio-font-text", "--clio-font-display", "--clio-font-cjk", "--clio-font-size", "--clio-selection-bg", "--clio-focus-outline"],
-  accessibility: "Text colours keep at least 4.5:1 on their grounds; disabled text keeps 3:1 or more.",
+  accessibility: "Body and control text keeps at least 4.5:1 on its ground, except NeXTSTEP icon names on the workspace (about 3:1). Dimmed text keeps the greys the Mac drew, which can be as low as 1.6:1 in Drawing Board; raise --clio-disabled if people must read it.",
   html: `<div class="clio" style="padding: 12px; background: var(--clio-pane-bg)">
   <h2 class="heading">Clio Sans '84 is the system font</h2>
   <p class="text">Clio Text '84 (Geneva) is the application font. Every value is a --clio-* custom property you can override on any element.</p>

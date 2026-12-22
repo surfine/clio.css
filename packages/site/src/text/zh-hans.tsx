@@ -40,7 +40,7 @@ export const zhHans: Text = {
         只用 CSS 和小幅 SVG。<code>clio.js</code> 可以不装；装了以后，按住控件、对话框里的 Return 和 Esc、滚动块大小固定的滚动条都会照当年的方式工作。
       </>,
       <>
-        每条规则都用 <code>:where()</code> 或单个类名，所以你自己的 CSS 优先。每个数值都是一个 <code>--clio-*</code> 自定义属性。
+        每个数值都是一个 <code>--clio-*</code> 自定义属性。用 <code>layer(clio)</code> 导入 clio.css，你自己的类名在每个年代都优先。
       </>,
       <>不含截图、图标和 Apple 字体。MIT 许可。</>,
     ],
@@ -324,7 +324,7 @@ export const zhHans: Text = {
     },
     typography: {
       summary: "字体、调色板，以及每一个可以覆盖的 --clio-* 自定义属性。",
-      accessibility: "文字颜色和底色的对比度至少 4.5:1；停用的文字至少 3:1。",
+      accessibility: "正文和控件文字与底色的对比度至少 4.5:1，NeXTSTEP 工作区里的图标名称例外（约 3:1）。停用的文字保留 Mac 当年的灰色，在 Drawing Board 里可低至 1.6:1；如果需要让人看清，就调整 --clio-disabled。",
     },
   },
 };

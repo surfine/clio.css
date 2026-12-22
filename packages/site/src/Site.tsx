@@ -460,6 +460,7 @@ export function Site({ pkg, components, examples, script, page, lang }: SiteProp
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={t.ogAlt} />
         <meta name="twitter:card" content="summary_large_image" />
+        <link rel="icon" type="image/svg+xml" href={`${root}favicon.svg`} />
         <link rel="alternate" type="text/plain" title="llms.txt" href={`${root}llms.txt`} />
         <link rel="alternate" type="application/json" title="Component index" href={`${root}components.json`} />
         <link rel="stylesheet" href={`${root}dist/clio.css`} id="clio-sheet" />

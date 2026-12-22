@@ -3483,7 +3483,7 @@
         "--clio-selection-bg",
         "--clio-focus-outline"
       ],
-      "accessibility": "Text colours keep at least 4.5:1 on their grounds; disabled text keeps 3:1 or more.",
+      "accessibility": "Body and control text keeps at least 4.5:1 on its ground, except NeXTSTEP icon names on the workspace (about 3:1). Dimmed text keeps the greys the Mac drew, which can be as low as 1.6:1 in Drawing Board; raise --clio-disabled if people must read it.",
       "html": "<div class=\"clio\" style=\"padding: 12px; background: var(--clio-pane-bg)\">\n  <h2 class=\"heading\">Clio Sans '84 is the system font</h2>\n  <p class=\"text\">Clio Text '84 (Geneva) is the application font. Every value is a --clio-* custom property you can override on any element.</p>\n  <p class=\"display\" style=\"font-size: 28px; line-height: 34px; margin: 0\">Display: any other size</p>\n  <p class=\"text\" lang=\"zh-Hant\">繁體中文、<span lang=\"ja\">日本語</span>、<span lang=\"ko\">한국어</span>：lang 屬性換上像素字型</p>\n</div>",
       "evidence": [
         {

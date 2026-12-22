@@ -82,8 +82,8 @@ No other NeXTSTEP CSS library was found (searched 2026-11-27). "Not stated" mean
   so keyboard, forms and screen readers keep the browser's behaviour. Focus rings,
   forced-colours mode and a 45px touch hit area on title-bar boxes are
   [labelled adaptations](#what-the-era-did-not-have).
-- Every rule uses `:where()` or a single class, and every value is a `--clio-*` custom
-  property, so your CSS wins without `!important` ([Theming](#theming)).
+- Every value is a `--clio-*` custom property. Import clio.css into a cascade layer and any
+  class of yours wins without `!important` ([Theming](#theming)).
 - You can re-run the pixel check yourself with `npm run fidelity:public` ([Fidelity](#fidelity)).
 
 ## Install & Bundles
@@ -364,6 +364,21 @@ block, then overrides it). Override any of them on any element:
   --clio-button-radius: 4px;
 }
 ```
+
+To restyle a part with a class of your own, import clio.css into a layer. Styles outside a
+layer beat styles inside one, so your class wins in every era:
+
+```css
+@import "clio.css" layer(clio);            /* before any other rule */
+
+.my-window { background: ivory; }
+```
+
+Without the layer a plain class wins almost everywhere in System 6 and 7, but it loses to many
+of the Drawing Board, Platinum and NeXTSTEP rules, which are scoped by `data-era`. The layer
+works both ways: an unlayered reset (`* { padding: 0 }`) then beats clio.css too, so put a reset
+in an earlier layer. With Tailwind 4, name the order first:
+`@layer theme, base, clio, components, utilities;`.
 
 The full list is in the docs under [Type and tokens](https://clio-css.aaronlau.me/typography.html)
 and in each component's `tokens` in `dist/components.json`.

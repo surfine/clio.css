@@ -77,7 +77,7 @@ npm install clio.css   # 0 运行时依赖；可选 clio.js、clio.css-preact、
 
 - 每个数值在 [EVIDENCE.md](EVIDENCE.md) 里都有一行，写明来源和状态：384 行中 271 行是从当年系统的真实像素**实测**的，53 行是**推断**，56 行为网页做了**改编**，4 行来自**第三方**。
 - 控件直接套在 `button`、`input`、`select`、`textarea`、`fieldset` 和 `progress` 上，键盘、表单和读屏软件都保留浏览器原本的行为。焦点框、强制颜色模式，以及标题栏按钮 45px 的触控范围，都是[标明的改编](#当年没有的东西)。
-- 每条规则都用 `:where()` 或单个 class，每个数值都是 `--clio-*` 自定义属性，你的 CSS 不用 `!important` 就能覆盖（见[主题](#主题)）。
+- 每个数值都是 `--clio-*` 自定义属性。把 clio.css 导入一个层叠层（cascade layer），你自己的 class 不用 `!important` 就能覆盖它（见[主题](#主题)）。
 - 像素比对可以自己重跑：`npm run fidelity:public`（见[还原度](#还原度)）。
 
 ## 安装与产物
@@ -280,6 +280,16 @@ token 声明在 `:root`（System 6）上，并在 `[data-era="system7"]`、`[dat
   --clio-button-radius: 4px;
 }
 ```
+
+想用自己的 class 改某个部件，就把 clio.css 导入一个层。层外的样式优先于层内的样式，所以你的 class 在每个年代都生效：
+
+```css
+@import "clio.css" layer(clio);            /* 写在所有规则之前 */
+
+.my-window { background: ivory; }
+```
+
+不用层的话，单个 class 在 System 6 和 7 里几乎都能覆盖，但会输给 Drawing Board、Platinum 和 NeXTSTEP 里许多由 `data-era` 限定的规则。层也有另一面：没有放进层的重置样式（`* { padding: 0 }`）同样会盖过 clio.css，所以要把重置放进更靠前的层。用 Tailwind 4 时，先写明顺序：`@layer theme, base, clio, components, utilities;`。
 
 完整列表见文档的[字体和 token](https://clio-css.aaronlau.me/typography.html)，以及 `dist/components.json` 中每个组件的 `tokens`。
 

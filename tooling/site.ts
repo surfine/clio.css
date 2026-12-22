@@ -70,7 +70,7 @@ Optional JS: \`<script src="https://unpkg.com/${pkg.name}@${pkg.version}/dist/cl
 - \`dist/clio.css\` contains the 4 Classic Mac OS eras. System 6 is default; set \`data-era="system6"\`, \`data-era="system7"\`, \`data-era="drawingboard"\`, or \`data-era="platinum"\` on \`<html>\` or any element (multiple Classic eras can coexist on one page).
 - Single-era Classic builds: \`dist/clio.system6.css\`, \`dist/clio.system7.css\`, \`dist/clio.drawingboard.css\`, \`dist/clio.platinum.css\`.
 - NeXTSTEP 3.3 is **only** in \`dist/clio.nextstep.css\` (never in \`dist/clio.css\`). Load \`dist/clio.nextstep.css\` and set \`data-era="nextstep"\` on \`<html>\` or a container.
-- All rules have zero (\`:where()\`) or single-class specificity; author CSS always wins without \`!important\`.
+- To restyle with your own classes, import the library into a layer: \`@import "clio.css" layer(clio);\` (before any other rule). Your unlayered CSS then wins in every era without \`!important\`. Without the layer, many \`[data-era]\` rules outrank a single class. With Tailwind 4: \`@layer theme, base, clio, components, utilities;\`.
 
 ## Key CSS custom properties (--clio-*)
 

@@ -8,7 +8,8 @@ For AI coding agents using or changing this repository.
   any element for Mac OS 9 Platinum. Copy markup from `dist/components.json`
   (`components[].html`); it is the same markup the docs render.
 - Override styles through `--clio-*` custom properties rather than restating rules.
-  Library rules have zero or one-class specificity, so a plain class in your CSS wins.
+  To restyle with classes, `@import "clio.css" layer(clio);`: unlayered, a plain class loses
+  to many `[data-era]` rules. New rules still aim for zero or one-class specificity.
 - Push buttons have no hover effect, because the era had none; the state model is
   pressed-on-pointer-down only.
 

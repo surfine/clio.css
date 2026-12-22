@@ -41,7 +41,7 @@ export const en: Text = {
         CSS and small SVGs. <code>clio.js</code> is optional: it adds held controls, Return and Esc in dialogs, and scroll bars with the era's fixed scroll box.
       </>,
       <>
-        Every rule uses <code>:where()</code> or a single class, so your own CSS wins. Every value is a <code>--clio-*</code> custom property.
+        Every value is a <code>--clio-*</code> custom property. Import clio.css with <code>layer(clio)</code> and your own classes win in every era.
       </>,
       <>No screenshots, icons or Apple fonts. MIT.</>,
     ],
