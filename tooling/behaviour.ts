@@ -4,7 +4,7 @@
 //   CLIO_ENGINE=webkit|firefox npm run behaviour   (default chromium)
 import { createServer } from "node:http";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, extname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -41,6 +41,7 @@ declare global {
 }
 
 const css = pathToFileURL(join(root, "dist/clio.css")).href;
+const nxcss = pathToFileURL(join(root, "dist/clio.nextstep.css")).href;
 const js = pathToFileURL(join(root, process.env.CLIO_JS === "min" ? "dist/clio.min.js" : "dist/clio.js")).href;   // CLIO_JS=min checks the minified build
 const dir = join(root, ".fidelity/behaviour");
 mkdirSync(dir, { recursive: true });
@@ -297,7 +298,18 @@ for (const era of ["system7", "platinum"]) {
   } else ok(!stays, "system7: a clicked menu closes again (the button must be held)");
 }
 // keyboard and Command keys
-await load("platinum", bar("data-clio-shortcuts"));
+await load("platinum", bar("data-clio-shortcuts") + '<input type="checkbox" id="below" style="position:fixed;left:300px;top:200px">');
+await page.click("#t");
+const opened = await shown("#m");
+await page.keyboard.press("Escape");
+ok(opened && !(await shown("#m")), "menu: Esc closes a menu the pointer opened");
+await page.hover("#t"); await page.mouse.down(); await page.waitForTimeout(60);
+await page.keyboard.press("Escape"); await page.waitForTimeout(60);
+const unlit = await page.evaluate(() => { const t = document.querySelector("#t")!, u = document.createElement("button"); t.parentElement!.append(u); u.className = t.className; const same = getComputedStyle(t).backgroundColor === getComputedStyle(u).backgroundColor && getComputedStyle(t).color === getComputedStyle(u).color; u.remove(); return same; });
+await page.mouse.up();
+ok(unlit && !(await shown("#m")) && await page.evaluate(() => !document.querySelector("[data-clio-off]")), "menu: Esc while the button is held leaves no title lit");
+await page.click("#below");
+ok(await page.isChecked("#below"), "menu: after Esc the next click reaches the page");
 await page.focus("#t");
 await page.keyboard.press("ArrowDown");
 ok(await shown("#m") && await page.evaluate(() => (document.activeElement as HTMLElement).id) === "new", "keyboard: Down opens the menu on its first item");
@@ -542,6 +554,41 @@ const still = await page.evaluate(async () => {
 await page.emulateMedia({ reducedMotion: "no-preference" });
 ok(still, "insertion point: lit and still under reduced motion");
 
+// It stands just after the letter before it, in every era and at every width of text (an r's arm
+// and a few wide letters reach under it, as they did in System 7.5.3).
+// (clio.js moves it in the next frame, which can be a long one on a busy machine)
+const drawn = () => page.evaluate(() => new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 60)));
+for (const era of ["system6", "system7", "drawingboard", "platinum", "nextstep"]) {
+  await load(era, `<div class="window" style="width:300px"><div class="window-pane" style="padding:12px"><input type="text" id="t" style="width:200px"></div></div>`);
+  if (era === "nextstep") await page.evaluate((href) => new Promise((done) => { const l = document.querySelector("link")!; l.onload = done; l.href = href; }), nxcss);
+  const gaps: string[] = [];
+  for (const word of ["Still H", "iiiii", "Hamburg", "will"]) {
+    await page.fill("#t", ""); await page.focus("#t"); await page.keyboard.type(word); await drawn();
+    const box = (await page.locator("#t").boundingBox())!, line = (await page.locator(".clio-caret").boundingBox())!;
+    await page.evaluate(() => { document.querySelector<HTMLElement>(".clio-caret")!.style.visibility = "hidden"; });
+    const shot = (await page.screenshot({ clip: { x: box.x + 4, y: box.y + 4, width: 120, height: box.height - 8 } })).toString("base64");
+    const ink = await page.evaluate(async (data) => {
+      const img = new Image(); img.src = `data:image/png;base64,${data}`; await img.decode();
+      const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
+      const g = c.getContext("2d")!; g.drawImage(img, 0, 0);
+      const { data: p } = g.getImageData(0, 0, c.width, c.height), paper = p[(c.width - 1) * 4]!;
+      let last = -1; for (let i = 0; i < p.length; i += 4) if (p[i]! < paper / 2) last = Math.max(last, (i / 4) % c.width);
+      return last;
+    }, shot) + box.x + 4;
+    await page.evaluate(() => { document.querySelector<HTMLElement>(".clio-caret")!.style.visibility = ""; });
+    gaps.push(String(line.x - ink));
+  }
+  const first = async (style: string) => {
+    await page.evaluate((s) => { const t = document.querySelector<HTMLInputElement>("#t")!; t.style.cssText = `width:200px;${s}`; t.value = "Hill"; t.focus(); t.setSelectionRange(1, 1); }, style);
+    await drawn();
+    await page.evaluate(() => { document.querySelector<HTMLInputElement>("#t")!.setSelectionRange(0, 0); document.dispatchEvent(new Event("selectionchange")); }); await drawn();
+    return page.evaluate(() => { const c = document.querySelector<HTMLElement>(".clio-caret"); return c && !c.hidden ? c.getBoundingClientRect().left - document.querySelector("#t")!.getBoundingClientRect().left : null; });
+  };
+  const starts = [await first(""), await first("border:0;padding:1px;box-shadow:none"), await first("border:0;padding:0;box-shadow:none")];
+  ok(starts.join() === `${era === "nextstep" || era === "drawingboard" ? 3 : 2},0,0`, `insertion point: at the start of a line, inside the field and off its frame (${era}: ${starts})`);
+  ok(gaps.every((n) => Number(n) >= 1 && Number(n) <= 3), `insertion point: just after the letter before it (${era}: ${gaps})`);
+}
+
 // CJK (96-cjk.css): a page without CJK text loads none of the stand-ins; a Traditional Chinese
 // option in a pop-up clio.js draws keeps its language, so its row gets the TC stand-in, and
 // only that one is fetched.
@@ -757,7 +804,6 @@ ok(still, "insertion point: lit and still under reduced motion");
 }
 
 // NeXTSTEP (dist/clio.nextstep.css, its own file). The same markup as the Classic eras.
-const nxcss = pathToFileURL(join(root, "dist/clio.nextstep.css")).href;
 async function loadNx(body: string): Promise<void> {
   const file = join(dir, `nextstep-${ENGINE}.html`);
   writeFileSync(file, `<!doctype html><html data-era="nextstep"><head><meta charset="utf-8"><link rel="stylesheet" href="${nxcss}"></head><body style="margin:20px">${body}<script src="${js}"></script></body></html>`);
@@ -1638,6 +1684,26 @@ ${["checkbox", "radio"].map((t) => `<div>${[1, 2].map((n) => `<input type="${t}"
     await load(era, `<table class="list-view"><tr aria-selected="true"><td class="sorted"><span class="name" id="n"><a href="#" id="k">Report</a></span></td></tr></table>`);
     ok(await page.evaluate(() => getComputedStyle(document.querySelector("#k")!).color === getComputedStyle(document.querySelector("#n")!).color), `${era}: a link in a selected row takes the selection's ink`);
   }
+}
+
+{ // Over a network, the first drag to an era finds its pictures already there.
+  const server = createServer((q, r) => {
+    const file = join(root, "docs", decodeURIComponent(new URL(q.url!, "http://x").pathname).replace(/\/$/, "/index.html"));
+    const type = ({ ".html": "text/html", ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml" } as Record<string, string>)[extname(file)];
+    if (!existsSync(file)) return void r.writeHead(404).end();
+    r.writeHead(200, { "cache-control": "public, max-age=0, must-revalidate", ...(type && { "content-type": type }) }); r.end(readFileSync(file));
+  });
+  await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+  const site = await browser.newPage({ viewport: { width: 1100, height: 760 } }), asked: string[] = [];
+  site.on("request", (q) => { if (/\/art\/.*\.(png|svg)$/.test(q.url())) asked.push(q.url()); });
+  await site.goto(`http://127.0.0.1:${(server.address() as { port: number }).port}/`, { waitUntil: "load" });
+  let n = 0;   // until no more pictures arrive, 10 s at most
+  for (let i = 0; i < 20 && (n < 40 || asked.length > n); i++) { n = asked.length; await site.waitForTimeout(500); }
+  n = asked.length;
+  for (const v of ["200", "100", "0", "300"]) { await site.locator("#era-slider").evaluate((s, v) => { (s as HTMLInputElement).value = v; s.dispatchEvent(new Event("input", { bubbles: true })); }, v); await site.waitForTimeout(150); }
+  const late = asked.slice(n).map((u) => u.split("/").pop());
+  ok(n > 40 && !late.length, `era slider: the eras' pictures are loaded before the first drag (${n}; late: ${late})`);
+  await site.close(); await new Promise((done) => server.close(done));
 }
 
 { // The website's era slider: a drag mixes two eras, a stop near one is that era as it always is.

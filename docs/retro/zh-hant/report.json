@@ -162,9 +162,9 @@
  {
   "page": "index.html",
   "segs": 17,
-  "gifBytes": 42317,
+  "gifBytes": 42337,
   "html": 9203,
-  "total": 54520,
+  "total": 54540,
   "imgs": 13
  },
  {
@@ -370,17 +370,17 @@
  {
   "page": "text-field.html",
   "segs": 7,
-  "gifBytes": 6606,
+  "gifBytes": 6603,
   "html": 5070,
-  "total": 14676,
+  "total": 14673,
   "imgs": 6
  },
  {
   "page": "text-field_2.html",
   "segs": 1,
-  "gifBytes": 51217,
-  "html": 4626,
-  "total": 58843,
+  "gifBytes": 53892,
+  "html": 4627,
+  "total": 61519,
   "imgs": 9
  },
  {

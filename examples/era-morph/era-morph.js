@@ -37,6 +37,20 @@ export function setEra(progress, el = document.documentElement) {
   return s;
 }
 
+// Load the eras' small pictures before the first drag, so no window waits for its frame.
+// `href` is the clio.css the page uses. Resolves when they are ready; a failure changes nothing.
+const kept = new Map();
+export async function preload(href) {
+  if (new URL(href, document.baseURI).protocol === "file:") return;   // a file cannot be fetched, and needs no wait
+  const css = await fetch(href).then((r) => (r.ok ? r.text() : "")).catch(() => "");
+  const base = new URL(href, document.baseURI);
+  await Promise.all([...css.matchAll(/url\("?(art\/[^")]+\.(?:png|svg))"?\)/g)].map(([, file]) => {
+    const { href: src } = new URL(file, base);
+    if (!kept.has(src)) kept.set(src, Object.assign(new Image(), { src }));
+    return kept.get(src).decode().catch(() => {});
+  }));
+}
+
 // Tour every era: dwell on each, then travel to the next (ZeroKit's AppleUIEraTour).
 // The travel is linear here; eraState's smoothstep already eases it.
 export function tour({ dwell = 1200, travel = 1600, onFrame = setEra } = {}) {

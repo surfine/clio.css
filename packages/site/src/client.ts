@@ -2,7 +2,7 @@
 // in a component's Info window, and the About and Find boxes. tooling/build-site.ts bundles this with
 // Vite and inlines the result at the end of every page. The era itself is applied before the first
 // paint by the script in <head> (Site.tsx, EARLY_ERA); this file keeps the pop-up in step with it.
-import { ERAS as MORPH, setEra, snapped } from "../../../examples/era-morph/era-morph.js";
+import { ERAS as MORPH, preload, setEra, snapped } from "../../../examples/era-morph/era-morph.js";
 import { type Sheet, type Use, installCode } from "./install.ts";
 
 const root = document.documentElement;
@@ -99,6 +99,17 @@ if (slider) {
   slider.addEventListener("pointerup", () => slider.focus({ preventScroll: true }));   // Safari's drag leaves the keys elsewhere
   place();
   slider.addEventListener("input", slide);
+  // The other eras' pictures: when the page is idle, or sooner if someone reaches for the slider.
+  let ready = false;
+  const warm = (): void => {
+    if (ready) return;
+    ready = true;
+    void preload((sheet?.href ?? "").replace("clio.nextstep.css", "clio.css"));
+  };
+  for (const type of ["pointerenter", "pointerdown", "focus"]) slider.addEventListener(type, warm, { once: true });
+  const idle = (): void => void ("requestIdleCallback" in window ? requestIdleCallback(warm) : setTimeout(warm, 500));
+  if (document.readyState === "complete") idle();
+  else addEventListener("load", idle, { once: true });
   slider.addEventListener("change", () => {
     slider.value = String(snapped(slider.valueAsNumber / 100) * 100);
   });

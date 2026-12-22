@@ -400,6 +400,19 @@ export function install(): void {
     if (e.defaultPrevented || e.isComposing || e.keyCode === 229) return;   // 229: an input method's key (dialog.behaviour.ts)
     const f = document.activeElement instanceof Element ? document.activeElement : null;
     if (e.metaKey || e.ctrlKey) return shortcut(e);
+    // a menu the pointer opened leaves the focus in the page, and Esc still closes it
+    if (e.key === "Escape" && track && track.mode !== "blink" && !(f && track.bar.contains(f))) {
+      e.preventDefault(); e.stopPropagation();
+      const held = track.mode === "press" ? titlesOf(track.bar).map((li) => titleOf(li)!) : [];
+      closeAll();
+      // the title the button is still down on stays :active: keep it unlit until the release
+      if (held.length) {
+        const up = new AbortController(), release = () => { up.abort(); for (const t of held) t.removeAttribute(OFF); };
+        for (const t of held) t.setAttribute(OFF, "");
+        for (const type of ["pointerup", "pointercancel", "pointerdown"]) document.addEventListener(type, release, { capture: true, signal: up.signal });
+      }
+      return;
+    }
     if (!f) return;
     const tli = f.closest<HTMLElement>(`:is(${BAR}) > li`);
     if (!tli || optedOut(tli)) return;
