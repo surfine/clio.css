@@ -7,7 +7,7 @@
   It was a pixel or two too far left and cut through the letter.
 - **Era slider:** the website loads the other eras' pictures before the first drag, so windows no
   longer appear without their frames for a moment. In `examples/era-morph/`, call
-  `preload()`.
+  `preload()`. It asks for them in batches, and again for any the host refused.
 
 ## 2.2.0 (2026-12-22)
 
