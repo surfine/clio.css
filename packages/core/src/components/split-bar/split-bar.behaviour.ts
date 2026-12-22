@@ -17,8 +17,7 @@ const start = (e: PointerEvent) => {
   pointer = e.pointerId;
   band = make("clio-split-outline", layerFor(bar));
   band.setAttribute("aria-hidden", "true");
-  band.style.width = `${Math.round(r.width)}px`;
-  place(band, r.left, e.clientY - 1);
+  band.style.width = `${Math.round(r.width / place(band, r.left, e.clientY - 1))}px`;
   left = r.left;
   e.preventDefault();
 };

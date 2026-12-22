@@ -1289,6 +1289,84 @@ for (const era of ["system6", "platinum"]) for (const dir of ["ltr", "rtl"]) {
   ok(out === 0, `${era}: every menu of a ${dir} bar opens on the screen (${out} off it)`);
 }
 
+// Windows, the insertion point and scroll bars under a page's own transitions, scale,
+// overflow and direction.
+{
+  const settle = (ms = 50) => page.waitForTimeout(ms);
+  const at = (sel: string) => page.locator(sel).evaluate((el) => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round) as [number, number, number, number]; });
+  const drag = async (dx: number, dy: number, during?: () => Promise<unknown>) => {
+    const [x, y] = await at("#w .title"); await page.mouse.move(x + 5, y + 5); await page.mouse.down(); await page.mouse.move(x + 5 + dx, y + 5 + dy);
+    const seen = during && await during(); await page.mouse.up(); await settle(300); return seen;
+  };
+  const win = (style: string, inner = "text") => `<div class="window" id="w" style="position:absolute;width:240px;${style}"><div class="title-bar"><h2 class="title">Doc</h2></div><div class="window-pane">${inner}</div></div>`;
+  const moves = async (what: string) => {
+    const a = await at("#w"); await drag(60, 40); const b = await at("#w");
+    await page.focus("#w .clio-move"); await page.keyboard.press("ArrowRight"); await settle(300); const c = await at("#w");
+    ok([b[0] - a[0], b[1] - a[1], c[0] - b[0]].join() === "60,40,16", `${what}: a window goes as far as it is dragged, 16px by key (${a} ${b} ${c})`);
+  };
+  await load("platinum", win("left:50px;top:50px;transition:all .2s")); await moves("a transition on left and top");
+  for (const by of ["transform:scale(2);transform-origin:0 0", "zoom:2", "transform:scale(.5);transform-origin:0 0"]) {
+    await load("platinum", `<div style="${by};position:relative;width:600px;height:400px">${win("left:50px;top:50px")}</div>`); await moves(by);
+  }
+
+  const field = `<input id="f" value="abc" style="width:120px"><div class="split-view" id="v" style="height:40px"><div class="split-bar"></div></div>`;
+  for (const by of ["transform:scale(2);transform-origin:0 0", "zoom:1.5"]) {
+    await load("platinum", `<div data-era="platinum" style="${by};position:relative;width:390px;height:250px">${win("left:20px;top:20px", field)}</div>`);
+    await page.focus("#f"); await page.keyboard.press("End"); await settle();
+    const [f, c] = [await at("#f"), await at(".clio-caret")];
+    ok(c[0] > f[0] && c[0] < f[0] + f[2] / 2 && c[1] >= f[1] && c[1] + c[3] <= f[1] + f[3] && c[3] > f[3] / 2, `${by} on the era: the insertion point is in its field (${f} ${c})`);
+    const w = await at("#w"), o = await drag(30, 20, () => at(".clio-outline")) as number[];
+    ok(Math.abs(o[0]! - w[0] - 30) <= 1 && Math.abs(o[1]! - w[1] - 20) <= 1 && Math.abs(o[2]! - w[2]) <= 4, `${by} on the era: the dragged outline is the window's size and follows the pointer (${w} ${o})`);
+    const [sx, sy] = await center(".split-bar"); await page.mouse.move(sx, sy); await page.mouse.down();
+    const [v, s] = [await at("#v"), await at(".clio-split-outline")]; await page.mouse.up();
+    ok(Math.abs(v[0] - s[0]) <= 1 && Math.abs(v[2] - s[2]) <= 2, `${by} on the era: the split bar's band spans its view (${v} ${s})`);
+  }
+
+  // A long page that hides one direction still scrolls the other.
+  await load("platinum", `<style>body { overflow-x: hidden }</style><div style="height:4000px"></div>${win("left:50px;top:2000px")}`);
+  await page.evaluate(() => scrollTo(0, 1900)); await drag(60, 40);
+  ok((await at("#w")).slice(0, 2).join() === "110,140", `overflow-x: hidden: a window far down the page is dragged from where it is (${await at("#w")})`);
+
+  // Right to left, the page scrolls to the left of its start.
+  await load("platinum", `<script>document.documentElement.dir = "rtl"</script>${win("left:-300px;top:50px")}`);
+  await page.evaluate(() => scrollTo(-9999, 0)); await settle(); await drag(30, 40);
+  const left = await page.evaluate(() => document.querySelector<HTMLElement>("#w")!.offsetLeft);
+  ok(left === -270, `right to left: a window dragged in the scrolled part goes as far as the pointer (${left})`);
+
+  const phone = ENGINE === "firefox" ? null : await browser.newContext({ viewport: { width: 390, height: 500 }, hasTouch: true, isMobile: true });
+  if (phone) {
+    await load("platinum", `<script>document.documentElement.dir = "rtl"</script><dialog class="window movable-modal" id="d" style="width:200px"><div class="title-bar"><h2 class="title">Doc</h2></div><div class="window-pane">x</div></dialog>`);
+    const p = await phone.newPage(); await p.goto(page.url());
+    const x = () => p.evaluate(() => document.querySelector("#d")!.getBoundingClientRect().left);
+    await p.evaluate(() => document.querySelector<HTMLDialogElement>("#d")!.showModal()); await p.waitForTimeout(100);
+    const from = await x(), t = (await p.locator("#d .title").boundingBox())!;
+    await p.mouse.move(t.x + 5, t.y + 5); await p.mouse.down(); await p.mouse.move(t.x - 15, t.y + 5); await p.mouse.up();
+    ok(await x() === from - 20, `right to left on a phone: a modal dialog dragged 20px left goes 20px (${from} ${await x()})`);
+    await phone.close();
+  }
+
+  // A textarea's text wraps beside its scroll bar, and so does the copy the insertion point is
+  // measured in. (Headless Chromium hides its own bars: a narrower clientWidth stands for one.)
+  await load("platinum", win("left:20px;top:20px", `<textarea id="f" style="width:140px;height:70px;overflow-y:scroll"></textarea>`));
+  const wraps = await page.evaluate(async () => {
+    const f = document.querySelector<HTMLTextAreaElement>("#f")!, cs = getComputedStyle(f), bar = 17;
+    Object.defineProperty(f, "clientWidth", { value: f.offsetWidth - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth) - bar });
+    const seen: number[] = [], mo = new MutationObserver((l) => { for (const r of l) for (const n of r.addedNodes) if (n instanceof HTMLElement && n.className === "clio-caret-measure") seen.push(f.offsetWidth - parseFloat(n.style.width)); });
+    mo.observe(document.body, { childList: true }); f.focus();
+    await new Promise((r) => setTimeout(r, 60)); mo.disconnect(); return seen;
+  });
+  ok(wraps.length > 0 && wraps.every((n) => n === 17), `insertion point: a textarea's scroll bar is left out of the width its text wraps in (${wraps})`);
+
+  // Bars let go in the frame their content changed do not come back.
+  await load("platinum", `<div class="clio-scroll" id="s" style="width:200px;height:100px;overflow:auto">${"<p>line</p>".repeat(20)}</div>`);
+  const bars = await page.evaluate(async () => {
+    const s = document.querySelector("#s")!, js = clio as unknown as Record<"scrollbars" | "unscroll", (el: Element) => void>, n = () => s.querySelectorAll(".clio-sb-anchor").length;
+    s.append("more"); await 0; js.unscroll(s); await new Promise((r) => setTimeout(r, 60));
+    const off = n(); js.scrollbars(s); return [off, n()];
+  });
+  ok(bars.join() === "0,1", `clio.unscroll() right after a change leaves no bar behind (${bars})`);
+}
+
 ok(errors.length === 0, "no page errors: " + errors.join("; "));
 await browser.close();
 console.log(failed ? `FAIL ${failed} of ${passed + failed} behaviour checks (${ENGINE})` : `ok ${passed} behaviour checks (${ENGINE})`);

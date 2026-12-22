@@ -1,6 +1,6 @@
 import { beginDrag, dragMove, endDrag, play } from "../../runtime/sounds.ts";
 import { live } from "../scrollbar/scrollbar.behaviour.ts";
-import { ALERT, TICK, isUtility, layerFor, optedOut, place, px, reduced } from "../../runtime/shared.ts";
+import { ALERT, TICK, isUtility, layerFor, optedOut, place, px, reduced, scaleOf } from "../../runtime/shared.ts";
 
 type Timed = typeof announce & { t?: number };   // announce keeps its timer on itself
 
@@ -25,17 +25,20 @@ const outlineWidth = (el: Element) => px(getComputedStyle(el).getPropertyValue("
 // The room a window keeps to, in viewport coordinates: the viewport (a fixed window), its container
 // or the page. Moving reaches all that scrolls; `still` leaves out what only the windows
 // themselves stretch.
-interface Room { of: Element; left: number; top: number; width: number; height: number }
+interface Room { of: HTMLElement; left: number; top: number; width: number; height: number }
 function roomFor(win: HTMLElement, still = false): Room {
-  const root = document.documentElement, op = win.offsetParent;
+  const root = document.documentElement, op = win.offsetParent as HTMLElement | null;
   const view = { of: root, left: 0, top: 0, width: root.clientWidth, height: innerHeight };
   if (getComputedStyle(win).position === "fixed") return view;
   const page = !op || op === document.body || op === root, of = page ? root : op;
-  const r = of.getBoundingClientRect(), body = document.body.getBoundingClientRect();
-  const room = page ? { ...view, left: -scrollX, top: -scrollY } : { of, left: r.left + of.clientLeft - of.scrollLeft, top: r.top + of.clientTop - of.scrollTop, width: of.clientWidth, height: of.clientHeight };
-  const [w, h] = !still ? [of.scrollWidth, of.scrollHeight] : page ? [body.right + scrollX, body.bottom + scrollY] : [0, 0];
-  const hides = [of, ...(page ? [document.body] : [])].some((el) => /hidden|clip/.test(getComputedStyle(el).overflow));   // nobody can scroll there
-  return hides ? room : { ...room, width: Math.max(room.width, w), height: Math.max(room.height, h) };
+  const r = of.getBoundingClientRect(), k = page ? 1 : scaleOf(of), body = document.body.getBoundingClientRect();
+  const room = page ? { ...view, left: -scrollX, top: -scrollY } : { of, left: r.left + (of.clientLeft - of.scrollLeft) * k, top: r.top + (of.clientTop - of.scrollTop) * k, width: of.clientWidth * k, height: of.clientHeight * k };
+  const [w, h] = !still ? [of.scrollWidth * k, of.scrollHeight * k] : page ? [body.right + scrollX, body.bottom + scrollY] : [0, 0];
+  const scrolls = (axis: "overflowX" | "overflowY") => ![of, ...(page ? [document.body] : [])].some((el) => /hidden|clip/.test(getComputedStyle(el)[axis]));
+  const width = scrolls("overflowX") ? Math.max(room.width, w) : room.width, height = scrolls("overflowY") ? Math.max(room.height, h) : room.height;
+  // right to left, what scrolls lies to the left
+  const before = !still && getComputedStyle(page ? document.body : of).direction === "rtl" ? width - room.width : 0;
+  return { ...room, left: room.left - before, width, height };
 }
 // A native dialog opens in its own place again, as the Mac's did: what moving it wrote, undone on close.
 const PLACE = ["left", "top", "right", "bottom", "margin", "width", "height"] as const;
@@ -44,13 +47,16 @@ const opened = new WeakMap<Element, string[]>();
 function moveBy(win: HTMLElement, dx: number, dy: number, say?: string, room = roomFor(win)) {
   const s = win.style, cs = getComputedStyle(win), from = win.getBoundingClientRect(), { width, height, position } = cs;
   if (win.matches("dialog") && !opened.has(win)) opened.set(win, PLACE.map((p) => s[p]));
-  const to = (at: number, d: number, size: number, start: number, length: number) => Math.max(start, Math.min(at + d, start + length - size)) - at;
-  const left = px(cs.left), top = px(cs.top);
+  // left and top count in the container's pixels: a scale or turn of the window's own is not in them
+  const own = !/^(none|matrix\(1, 0, 0, 1,)/.test(cs.transform) || cs.scale !== "none" || cs.rotate !== "none", k = scaleOf(own ? room.of : win);
+  const to = (at: number, d: number, size: number, start: number, length: number) => (Math.max(start, Math.min(at + d, start + length - size)) - at) / k;
+  const left = px(cs.left), top = px(cs.top), { offsetLeft, offsetTop } = win, { transition } = s;
   const x = Math.round(left + to(from.left, dx, from.width, room.left, room.width)), y = Math.round(top + to(from.top, dy, from.height, room.top, room.height));
+  s.transition = "none";   // what is measured next is the new place
   s.left = `${x}px`; s.top = `${y}px`;
   // Auto margins or the right and bottom edges may hold it too: let go of them and keep its size.
-  const off = () => { const r = win.getBoundingClientRect(); return { x: from.left + x - left - r.left, y: from.top + y - top - r.top, w: r.width - from.width, h: r.height - from.height }; };
-  const is = (n: number) => Math.abs(n) > 0.5;
+  const off = () => { const r = win.getBoundingClientRect(); return { x: offsetLeft + x - left - win.offsetLeft, y: offsetTop + y - top - win.offsetTop, w: r.width - from.width, h: r.height - from.height }; };
+  const is = (n: number) => Math.abs(n) > 1;   // offsets are rounded
   if (/absolute|fixed/.test(position) && Object.values(off()).some(is)) {
     s.right = s.bottom = "auto"; s.margin = "0";
     const o = off();
@@ -58,6 +64,8 @@ function moveBy(win: HTMLElement, dx: number, dy: number, say?: string, room = r
     if (is(o.h)) s.height = height;
     s.left = `${Math.round(x + o.x)}px`; s.top = `${Math.round(y + o.y)}px`;
   }
+  win.getBoundingClientRect();   // lay it out there before a transition is back
+  s.transition = transition;
   for (const b of live) if (win.contains(b.host)) b.schedule();   // the lanes' patterns keep to the page
   if (say) announce(`${windowName(win)} ${say}`);
   win.dispatchEvent(new CustomEvent("clio:move", { bubbles: true, detail: { dx, dy } }));
@@ -208,10 +216,11 @@ export function install(): void {
       Object.assign(o.style, { border: "0", right: "auto", bottom: "auto" });   // the popover's own frame and place
       o.popover = "manual"; o.showPopover();
     }
-    place(o, r.left, r.top);
+    const k = place(o, r.left, r.top);
+    o.style.width = `${Math.round(r.width / k)}px`; o.style.height = `${Math.round(r.height / k)}px`;
     const x0 = e.clientX, y0 = e.clientY; let dx = 0, dy = 0;
     beginDrag(win.matches(ALERT) || win.querySelector(ALERT) ? "amov" : win.matches(".modal-dialog, .movable-modal, .standard-dialog, .modeless-dialog") ? "dmov" : isUtility(win) ? "umov" : "wmov", win);
-    const move = (ev: PointerEvent) => { if (ev.pointerId !== e.pointerId) return; dragMove(); dx = Math.round(ev.clientX - x0); dy = Math.round(ev.clientY - y0); /* a finger reports fractions */ o.style.transform = `translate(${dx}px, ${dy}px)`; grayPhase(o, Math.round(r.left) + dx, Math.round(r.top) + dy); };
+    const move = (ev: PointerEvent) => { if (ev.pointerId !== e.pointerId) return; dragMove(); dx = Math.round(ev.clientX - x0); dy = Math.round(ev.clientY - y0); /* a finger reports fractions */ o.style.transform = `translate(${dx / k}px, ${dy / k}px)`; grayPhase(o, Math.round(r.left) + dx, Math.round(r.top) + dy); };
     const up = (ev: PointerEvent) => {
       if (ev.pointerId !== e.pointerId) return;
       document.removeEventListener("pointermove", move, true); document.removeEventListener("pointerup", up, true); document.removeEventListener("pointercancel", up, true);
