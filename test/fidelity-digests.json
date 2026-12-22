@@ -587,6 +587,15 @@
       "mono": false,
       "digest": "9ff18495ba59c9dda35c8321dadc6eca33190e3d622e48dce6f008894f5910dc"
     },
+    "db-nav-dialog-top": {
+      "era": "drawingboard",
+      "size": [
+        300,
+        34
+      ],
+      "mono": false,
+      "digest": "eb11f96a305cf682b841377ae4feb160972afda8c57cdb9299b0b4363f90b7e6"
+    },
     "db-sort-direction": {
       "era": "drawingboard",
       "size": [
