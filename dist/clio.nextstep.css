@@ -588,6 +588,7 @@
   --clio-field-shadow: none;
   /* Edit text: 1px frame, text inset 3px (Control Panel RAM cache field). */
   --clio-field-padding: 3px;
+  --clio-invalid: var(--clio-ink);   /* [A] an aria-invalid field; the eras in colour have a red */
   --clio-field-focus-shadow: none;
   --clio-field-focus-outline: var(--clio-focus-outline);
 
@@ -751,19 +752,23 @@
      view, 11px, black with a blue and white checker). */
   --clio-disclosure-size: 11px;
   --clio-disclosure-gap: 4px;
-  --clio-art-disclosure: url("art/system7/disclosure.png");
-  --clio-art-disclosure-open: url("art/system7/disclosure-open.png");
+  --clio-art-disclosure: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALAgMAAADUwp+1AAAADFBMVEUAAAAAAACZmf////8NLRWfAAAAAXRSTlMAQObYZgAAADFJREFUeNoFwbENgCAABMDLa0OIHS7CJIxMwzRYmLiAdwzRxO3QS1zj9K2oM7Z4xAt+c1QGcfYZ0Z8AAAAASUVORK5CYII=");
+  --clio-art-disclosure-open: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALAgMAAADUwp+1AAAADFBMVEUAAAAAAACZmf////8NLRWfAAAAAXRSTlMAQObYZgAAACVJREFUeNpjYIAAxlCG/8wfmzkZ2N45MDDuZGBm4DjHwCDAgAwAmSEFrSTnirIAAAAASUVORK5CYII=");
 
   /* List view (Finder, View by Name; System 7.5.3): headers on the window's
      white, the sorted one underlined, a double rule (black, white, black) below. */
   --clio-list-view-bg: var(--clio-paper);
   --clio-list-view-row: 16px;
   --clio-list-view-header-height: 20px;
-  --clio-list-view-header-padding: 0 4px 3px;
-  --clio-list-view-header-bg: linear-gradient(var(--clio-ink), var(--clio-ink)) 0 calc(100% - 2px) / 100% 1px no-repeat, linear-gradient(var(--clio-ink), var(--clio-ink)) 0 100% / 100% 1px no-repeat;
+  --clio-list-view-header-padding: 2px 4px 1px;
+  --clio-list-view-header-bg: linear-gradient(var(--clio-ink), var(--clio-ink)) 0 calc(100% - 2px) / 100% 1px no-repeat, linear-gradient(var(--clio-ink), var(--clio-ink)) 0 100% / 100% 1px no-repeat, var(--clio-list-view-bg);
   --clio-list-view-sorted-header-bg: var(--clio-list-view-header-bg);
   --clio-list-view-sorted-decoration: underline;
   --clio-list-view-sorted-bg: transparent;
+  --clio-list-view-selection-bg: var(--clio-selection-bg);
+  --clio-list-view-selection-fg: var(--clio-selection-fg);
+  /* An outline's level: 0 for a flat list; set 1, 2... on a row (list view) */
+  --clio-level: 0;
   --clio-list-view-sort-width: 0;
 
   /* Slider: System 6 had none; it takes Platinum's (Mouse control panel,
@@ -775,8 +780,11 @@
   --clio-slider-track-slice-n: 3;
   --clio-slider-thumb-width: 15px;
   --clio-slider-thumb-height: 16px;
-  --clio-art-slider-track: url("art/platinum/slider-track.png");
-  --clio-art-slider-thumb: url("art/platinum/slider-thumb.png");
+  --clio-art-slider-track: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHAgMAAAC5PL9AAAAADFBMVEUAAAAiIiKqqqr////a57rhAAAAAXRSTlMAQObYZgAAAB1JREFUeNpj1Apjqn7A9NWGiYGBiYGB+YUIA/8HADbVBRR2u+bNAAAAAElFTkSuQmCC");
+  --clio-art-slider-thumb: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAQBAMAAAA7eDg3AAAAFVBMVEUAAAAAAAAzM5nu7u7MzP9mZsyZmf8ck8xyAAAAAXRSTlMAQObYZgAAAFZJREFUeNp9y7ENwkAQAMH504UEhgqQK4D+g88dUchbvgIsPYGJ2Wi10ra2gCMfb4gt2wpzSz68SG4g/PgjyfMqe2WmUTE7ZhdGMUqY3ewk4zjrOu8LvsPgF6516JlSAAAAAElFTkSuQmCC");
+  --clio-art-slider-track-vertical: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHAgMAAAC5PL9AAAAADFBMVEUAAAAiIiKqqqr////a57rhAAAAAXRSTlMAQObYZgAAAB1JREFUeNpj1Apjqv7A9FWHiYGBiYGB+YYMA/8HADbVBQzporvqAAAAAElFTkSuQmCC");
+  --clio-art-slider-thumb-vertical: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAPBAMAAAAfXVIcAAAAFVBMVEUAAAAAAAAzM5nu7u7MzP9mZsyZmf8ck8xyAAAAAXRSTlMAQObYZgAAAF9JREFUeNo1zdEJwjAYAOHvj3kVgnQA6QaOUHBfR8gCnSE4QKFZoNQH09fjuIso2MmPF9Yux4z7RwJTkRytfWOR3RrPqWTHLIllEAZxOWfNvLH1f+esI7h1Oe2oxHX/Af8CF9/qBORrAAAAAElFTkSuQmCC");
+  --clio-slider-disabled-filter: none;   /* System 6 and 7 dim it through the 50% gray, as a pop-up menu */
   --clio-slider-tick-gap: 0px;
   --clio-slider-tick-count: 5;
   --clio-slider-tick-offset: 9px;
@@ -790,7 +798,7 @@
      screens and keep the normal picture. */
   --clio-little-arrows-width: 15px;
   --clio-little-arrows-height: 25px;
-  --clio-art-little-arrows: url("art/system7/little-arrows.png");
+  --clio-art-little-arrows: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAZAgMAAACTN5xfAAAACVBMVEUAAAAAAAD///+D3c/SAAAAAXRSTlMAQObYZgAAAGNJREFUeNo1x7ENggAABMDjgY5CE9mDERiBxj0ZgQkMlSPYYKIFhQlRbPS6K+rBUrVntwycYifek1g7MTeyPx+qoicQ2yTa4V/EMoq6/3WfNikOR9GtoplF2YuCjNzL1+d6+QILeRlc5ikqSQAAAABJRU5ErkJggg==");
   --clio-art-little-arrows-up: var(--clio-art-little-arrows);
   --clio-art-little-arrows-down: var(--clio-art-little-arrows);
   --clio-art-little-arrows-disabled: var(--clio-art-little-arrows);
@@ -801,17 +809,17 @@
   --clio-bevel-padding: 0 2px;
   --clio-bevel-slice: 3px;
   --clio-bevel-slice-n: 3;
-  --clio-art-bevel: url("art/platinum/bevel.png");
-  --clio-art-bevel-held: url("art/platinum/bevel-held.png");
-  --clio-art-bevel-menu-arrow: url("art/platinum/bevel-menu-arrow.png");
-  --clio-art-bevel-menu-arrow-dimmed: url("art/platinum/bevel-menu-arrow-dimmed.png");
+  --clio-art-bevel: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHBAMAAAA2fErgAAAAGFBMVEV3d3eZmZnMzMxVVVVmZmaqqqozMzP////wqiHMAAAALElEQVR42mN0YWB4w/LvAbM1E0PobwYmht8fGJgY1jMwsDDfZ2BgNDNg+AUAs7cJiUtv9QAAAAAASUVORK5CYII=");
+  --clio-art-bevel-held: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAHBAMAAAA2fErgAAAAGFBMVEV3d3eZmZm7u7tmZmYREREiIiKIiIhEREQ0n1t7AAAALElEQVR42mN0YWDgYWE2+MnAxLDnEwMTA/MGBiYGbQYGpp8HBRhY2EMZfgIAcMYHOUBAmpgAAAAASUVORK5CYII=");
+  --clio-art-bevel-menu-arrow: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAADAQMAAABh+Fe7AAAABlBMVEUAAAAAAAClZ7nPAAAAAXRSTlMAQObYZgAAAA5JREFUeNpj+MH8hfkFAAi0AtvQ9sXIAAAAAElFTkSuQmCC");
+  --clio-art-bevel-menu-arrow-dimmed: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAADAQMAAABh+Fe7AAAABlBMVEUAAAB3d3daxsy0AAAAAXRSTlMAQObYZgAAAA5JREFUeNpj+MH8hfkFAAi0AtvQ9sXIAAAAAElFTkSuQmCC");
   --clio-bevel-arrow-right: 4px;
   --clio-bevel-arrow-bottom: 4px;
   --clio-bevel-arrow-width: 5px;
   --clio-bevel-arrow-height: 3px;
 
   /* Chasing arrows: Platinum's three frames (Network Browser, Mac OS 9.0). */
-  --clio-art-chasing-arrows: url("art/platinum/chasing-arrows.png");
+  --clio-art-chasing-arrows: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAQAQMAAABqYG7yAAAABlBMVEUAAAAAAAClZ7nPAAAAAXRSTlMAQObYZgAAAGlJREFUeNolzLENgzAURdHr5xQuImRakuKXjMEIGcmjMIpLKsQeaaIUgKKfkIIzwCEAIAqANIQaa7x2dXnOtORE0pEMUPbBzQUTjxt2sfveCHj3a+Tn38+qV8FBoffdTcpb2UbCWR8A/AHRFx5i7mWWOgAAAABJRU5ErkJggg==");
   --clio-chasing-arrows-frames: 3;
 
   /* Separator: a 1px ink line. */
@@ -820,7 +828,7 @@
   --clio-separator-bg: var(--clio-ink);
 
   /* Help button: Platinum's (Keyboard control panel, Mac OS 9.0). */
-  --clio-art-help-button: url("art/platinum/help-button.png");
+  --clio-art-help-button: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAUCAMAAABVlYYBAAAAaVBMVEVeXl6xsbEzMzOqqqowMDBkZGQRERFiYmJxcXGampoAAACZmZlTU1MHBwePj48iIiL///9ERESkpKR0dHQtLS2dnZ1cXFzMzMxVVVVmZmZNTU2goKBnZ2d3d3d7e3tRUVFhYWFfX19sbGy82/D3AAAAtklEQVR42m3QURKCMAwEUAwKEpQoKCE2RfT+hzQw7YDAfnUeTNpsIjvpEuFNUjC9rcJ+UvvsciBL7uxcRm2AxHsvgDprQ1JMEwsxDurAsEHEIxdD5oIq9fb7630hZI8aFNqKT8h8pitXXRaUpB6H9oBfrlv80/6BcliqTWD+jGgToir4Oiz79BRvczQY9ySGA8aXsY58x6Q21HljtQqswZxosbG1o9YOos7tcLnKqKnfBJIOdvIDbJ0eioKA//4AAAAASUVORK5CYII=");
   --clio-image-well-bg: #ffffff;
 
   /* Utility window: the document window's parts at the size of System 7's
@@ -832,13 +840,13 @@
   --clio-utility-title-size: 9px;
 
   /* Help balloon: Mac OS 9.0's (Balloon Help), the same in every era. */
-  --clio-art-balloon: url("art/platinum/balloon.png");
-  --clio-art-balloon-tail: url("art/platinum/balloon-tail.png");
+  --clio-art-balloon: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAVAgMAAADUeU0FAAAACVBMVEUAAAAAAAD///+D3c/SAAAAAXRSTlMAQObYZgAAAE9JREFUeNqdx7ENgzAQAMDz6wcIBfu4ID170jCC96HAPZacgg1Sna5Yq0OW7z6fM3JXNrFgEQmiImt83vmHIfq7ht5ioIm7eaYc12GIidMPLUgUvwCWE8IAAAAASUVORK5CYII=");
+  --clio-art-balloon-tail: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAOAgMAAABm0xV/AAAACVBMVEUAAAAAAAD///+D3c/SAAAAAXRSTlMAQObYZgAAADVJREFUeNoFwQEJgEAQBMC59QL8VzCHgqDBjWQAQWcAFTqMcESJ/mKK800N6e3JJJd72df6AWFABXkmn5xbAAAAAElFTkSuQmCC");
 
   /* Scrolling menu arrows: System 6 and 7 (Control Panels submenu, System
      7.5.3), black, 5px in from the item's left (up arrow inferred, mirrored). */
-  --clio-art-menu-scroll-down: url("art/system7/menu-scroll-down.png");
-  --clio-art-menu-scroll-up: url("art/system7/menu-scroll-up.png");
+  --clio-art-menu-scroll-down: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAGAQMAAAAv/Pa7AAAABlBMVEUAAAAAAAClZ7nPAAAAAXRSTlMAQObYZgAAABpJREFUeNpj/P+QmUGQmYGRQZ6B+f9PBhYGACpMBBjspPHZAAAAAElFTkSuQmCC");
+  --clio-art-menu-scroll-up: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAGAQMAAAAv/Pa7AAAABlBMVEUAAAAAAAClZ7nPAAAAAXRSTlMAQObYZgAAABpJREFUeNpjYGFg4mJgEmRgtHdkcnBg/P8QAArJAwgd9gL0AAAAAElFTkSuQmCC");
   --clio-menu-scroll-left: 5px;
 
   /* Frames cut from captures by tooling/frame-art.py. */
@@ -948,6 +956,17 @@
   color: var(--clio-selection-fg);
 }
 
+/* Closed and hidden things stay hidden: the parts set display themselves, and any
+   author display beats the browser's own rules for these three. */
+:where([hidden]:not([hidden="until-found"])),
+:where(dialog:not([open])):where(.window, .modal-dialog, .alert-box, .standard-dialog, .modal, .rounded-window) {
+  display: none !important;
+}
+
+:where([popover]:not(:popover-open, dialog[open])):where(.menu, [role="menu"], .window, .modal-dialog, .alert-box, .standard-dialog, .rounded-window, .balloon) {
+  display: none !important;
+}
+
 /* A row of controls with their label (system.css name kept). */
 :where(.field-row, .field-row-stacked) {
   display: flex;
@@ -983,9 +1002,9 @@
    (hot spot 8,8); clio.js spins its seven frames four ticks a frame, as the
    System's 'acur' resource -6078 does. */
 :where(:root) {
-  --clio-cursor-arrow: image-set(url("art/cursors/arrow.png") 1x, url("art/cursors/arrow-2x.png") 2x, url("art/cursors/arrow-3x.png") 3x) 1 1, default;
-  --clio-cursor-text: image-set(url("art/cursors/ibeam.png") 1x, url("art/cursors/ibeam-2x.png") 2x, url("art/cursors/ibeam-3x.png") 3x) 3 4, text;
-  --clio-cursor-wait: image-set(url("art/cursors/watch.png") 1x, url("art/cursors/watch-2x.png") 2x, url("art/cursors/watch-3x.png") 3x) 8 8, wait;
+  --clio-cursor-arrow: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAQCAYAAADAvYV+AAAAZklEQVR42o2SSwoAMQhDk9D7X9nZKCOira6s5MUPhXlgEQIAktgAimQDKD9egGrhBqgrToCmlh2g20IV0OtcGTiTqI5sZnaqgGR2ZTuzCxmO44IhfH6O7p5eM0//a6wcY4dNxzD8AC/CUQE74tioAAAAAElFTkSuQmCC") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAgCAYAAAAWl4iLAAAAfklEQVR42s3WSw7AIAgE0Jmm978yXZkQ0kar/Ni6eYwBpYgIVJEkHOpCUN1KCgAYHZzK48Xe8jyxlzxffCqvE+/K68V/5X3Eq/J+4pm8j9g8OG/nUiMesq8B6zN5Skpz280mz0rb/iu4ul9t1rNO4zL2yjQv441dISuTGCZ+ABMkS3Ve2LAYAAAAAElFTkSuQmCC") 2x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAwCAYAAACfbhNRAAAAnUlEQVR42u3XsQrAIAwEUK/4/7+cbiJimqqJFXqZHByCjzMKEZHUKQBIm+pKB9QRTeSGoKxrpmgacnQ5vqIhh8mxk4YcQxzRNOSY5oigIYcLhxcNOdw5VmjIEcoxSkMOdw7lN/m0X8gxxVEf9ZspzVHuztEQQLlwOMrjODSCX5zEEU1g5b+gJWWUmBwlHTtTwHSY6XB8WZlPK6bDqhsZckuV2UbPYQAAAABJRU5ErkJggg==") 3x) 1 1, default;
+  --clio-cursor-text: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAQCAYAAADagWXwAAAAKklEQVR42mNkYGD4zwABjAwI8J8BDfzHJYFVBxMDHjAqSUgSb8Az4osyANM4CRKaLLYAAAAAAElFTkSuQmCC") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAgCAYAAAAi7kmXAAAAOklEQVR42mNkYGD4z4AKGBmwAxR1TAxUBP/RTP+PxVXUtRGvTRTbOKpxVOOoxlGNw1sj/UtyRrrXVgD5bA4tzK4u7AAAAABJRU5ErkJggg==") 2x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAwCAYAAAD+djETAAAAR0lEQVR42u3XMQoAMAhD0aT3v3N7AaE6ONT+jIIPMsaStuJY94S/Sw1pQZ2s5sR9WH1VKr9ZHxQUFBQUFBQUFHQ8yuT5efAePxIJWgjukoMAAAAASUVORK5CYII=") 3x) 3 4, text;
+  --clio-cursor-wait: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAQCAYAAADAvYV+AAAAS0lEQVR42mNkQID/DNgBI4zBxEACoJ1imHv+//+P3cmMjIxwdUzYFEIVwEyBe55mbv7Pgst6bABFMS5Pwswi2c2M+KxHDjrGIZg2AKrHEiWY9mZLAAAAAElFTkSuQmCC") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAgCAYAAAAWl4iLAAAAXklEQVR42u2WQQrAIBADk9L/fzmeKsVacQ+LLCRHkSHorEh8I8TC2eKFpBhs8NpBAYAU05jk1OfUxltNn2Z/+8bmtqLnTmDqTOPXLRc54+gEjtNsj4u/bv5XGFwd3AAP4xVC52WWagAAAABJRU5ErkJggg==") 2x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAwCAYAAACfbhNRAAAAd0lEQVR42u2WQQrAIAwEs8X/fzm9FSkNtiFFhclZyeBgNrK43GpKowOHLVBAAAEEEEBk5/qVF+410SFpmCPo6J8nraB/6jd3IzXoAGJJiDaxt6MjpeM2ZPgdc3VUxXq0RqADCBZdFt2vOh7V/NgDHUAAAQQQ+0Gc7NoVYo14ic4AAAAASUVORK5CYII=") 3x) 8 8, wait;
   --clio-cursor-watch-count: 7;
   cursor: var(--clio-cursor-arrow);
 }
@@ -994,7 +1013,7 @@
    frames in the System file's 'CURS' 258-263 (tooling/s6-watch-art.py), not the
    round watch of System 7.5.3 and Mac OS 9.0 ('CURS' -20721..-20715). */
 :where([data-era="system6"]) {
-  --clio-cursor-wait: image-set(url("art/cursors/watch6.png") 1x, url("art/cursors/watch6-2x.png") 2x, url("art/cursors/watch6-3x.png") 3x) 8 8, wait;
+  --clio-cursor-wait: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAU0lEQVR4nMWSOw4AIAhDi/H+V8ZNjaEV40BHePxCDUuOWEbiAICmki9i02+5HKCY7xPSDdw93KKfXMDIL7CiNFP/xv2+GifWN5g+ID6BmbbB9wYDHf8SDxuRR5UAAAAASUVORK5CYII=") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAcklEQVR4nO2WSwrAIAwFJ6X3v3K66cKiSEOEtPhm6Y8xYhKjxwdjMyy4/sGR2bwCCbQ48ffP7AM+EoHUDbLnlEdAAssF/KZMIMo5mXt7i3/XAlAe2F2gZc9qOPrD6gklIIG9BLp+INDMAGCWSgP1EZDABXUFHiO2LTczAAAAAElFTkSuQmCC") 2x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAnElEQVR4nO3Y2wqAIBBFUSf6/1+e3iQkxbwdBvZ6DYzNhKSW6rzx7A9btM6na+fiJxCgRoBauUN449moHWtm4ScQPsDS5hEXlr8r/AQIUCNA7Va92N3zjmRmwztS+AmED+j9hGZOZ5zIWsIH8C+kRoAaAWoc6tXCB7RGyu30CQSoEaBGgBoBagSoVe+FXjd/UyZuDbuEnwABagSoPYqVEmEUao1VAAAAAElFTkSuQmCC") 3x) 8 8, wait;
   --clio-cursor-watch-count: 6;
 }
 
@@ -1205,6 +1224,13 @@
   white-space: nowrap;
 }
 
+:where(.details-bar) > :where(span) {
+  min-width: 0;
+  overflow: clip;
+  overflow-clip-margin: 1px;   /* the first letter's ink can start before its box */
+  text-overflow: ellipsis;
+}
+
 /* A separator line between groups in a window or dialog (Mac OS 8 HIG:
    "Separator Lines"): <hr class="separator"> or <div class="separator">. */
 :where(.separator) {
@@ -1311,7 +1337,7 @@
 
 /* ---- Menu panel ----------------------------------------------------------
    System 6: paper, a 1px ink frame and a 1px ink drop shadow. */
-:where(.menu, ul[role="menu"]) {
+:where(.menu:not(.bevel), ul[role="menu"]) {   /* .bevel.menu is a button */
   z-index: 10;
   touch-action: none;
   -webkit-touch-callout: none;
@@ -1334,13 +1360,13 @@
 :where(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) li > :is(.menu, ul[role="menu"]) {
   position: absolute;
   top: calc(100% + 1px);
-  left: 0;
+  inset-inline-start: 0;
   display: none;
 }
 
 :where(.menu, [role="menu"]) li > :is(.menu, ul[role="menu"]) {
   top: -1px;
-  left: 100%;
+  inset-inline-start: 100%;
 }
 
 :where(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) li:is(.open, :focus-within) > :is(.menu, ul[role="menu"]),
@@ -1386,14 +1412,14 @@
   box-shadow: none;
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   appearance: none;
   -webkit-appearance: none;
   cursor: var(--clio-cursor-arrow);
 }
 
-:where(.menu, [role="menu"]) > li:not(.disabled, [aria-disabled="true"], .separator, [role="separator"], :has(> :is(:disabled, [aria-disabled="true"]))):is(:hover, :focus-within, .active):where(:not([data-clio-blink])),
+:where(.menu, [role="menu"]) > li:not(.disabled, [aria-disabled="true"], .separator, [role="separator"], .scroll-up, .scroll-down, :has(> :is(:disabled, [aria-disabled="true"]))):is(:hover, :focus-within, .active):where(:not([data-clio-blink])),
 :where(.menu, [role="menu"]) > li > :is(a, button):not([aria-disabled="true"], :disabled):is(:hover, :focus-visible, .active):where(:not([data-clio-blink])) {
   background: var(--clio-menu-item-active-bg);
   box-shadow: var(--clio-menu-item-active-shadow);
@@ -1412,10 +1438,10 @@
   -webkit-text-fill-color: var(--clio-disabled-fill);
 }
 
-/* Keyboard shortcut column, right-aligned. */
+/* Keyboard shortcut column, at the line's end. */
 :where(.menu, [role="menu"]) :is(kbd, .shortcut) {
-  margin-left: auto;
-  padding-left: 24px;
+  margin-inline-start: auto;
+  padding-inline-start: 24px;
   font: inherit;
 }
 
@@ -1425,7 +1451,7 @@
   content: "";
   position: absolute;
   top: 50%;
-  left: 3px;
+  inset-inline-start: 3px;
   width: 9px;
   height: 8px;
   margin-top: -4px;
@@ -1443,11 +1469,15 @@
   content: "";
   position: absolute;
   top: 50%;
-  right: 4px;
+  inset-inline-end: 4px;
   width: 6px;
   height: 11px;
   margin-top: -5.5px;
   background: var(--clio-art-s6-submenu) 0 0 / 6px 11px no-repeat;
+}
+
+:where(.menu, [role="menu"]) :where(li, [aria-haspopup="true"]):dir(rtl)::after {
+  scale: -1 1;   /* it points the way the submenu opens */
 }
 
 :where(.menu, [role="menu"]) > li:has(> :is(.menu, ul[role="menu"])):is(:hover, :focus-within, .active):where(:not([data-clio-blink]))::after {
@@ -1486,13 +1516,22 @@
 }
 
 :where(.menu-bar, [role="menubar"]) > :where(li.menu-extras) {
-  margin-left: auto;
+  margin-inline-start: auto;
+}
+
+/* Their menus hang from the title's far edge and open inwards, so they stay on screen. */
+:where(.menu-bar, [role="menubar"]) > li:where(.menu-extras) > :is(.menu, ul[role="menu"]) {
+  inset-inline: auto 0;
+}
+
+:where(li.menu-extras) li > :is(.menu, ul[role="menu"]) {
+  inset-inline: auto 100%;
 }
 
 :where(.menu-bar, [role="menubar"], .menu, [role="menu"]) :where(img) {
   width: 16px;
   height: 16px;
-  margin-right: 4px;
+  margin-inline-end: 4px;
   vertical-align: -3px;
   image-rendering: pixelated;
 }
@@ -1503,7 +1542,8 @@
    Enter (:active) or from the .active class; disabled keeps full geometry. */
 
 /* ---- Push buttons -------------------------------------------------------- */
-:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]) {
+:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]),
+:where(input[type="file"])::file-selector-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1535,11 +1575,23 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled, .disabled):is(:active:where(:not([data-clio-off])), .active) {
+:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled, .disabled, [aria-disabled="true"]):is(:active:where(:not([data-clio-off])), .active),
+:where(input[type="file"]:not(:disabled))::file-selector-button:active {
   background: var(--clio-button-active-bg);
   box-shadow: var(--clio-button-active-shadow);
   border-image-source: var(--clio-button-frame-held);
   color: var(--clio-button-active-fg);
+}
+
+/* A file input: its button is the era's push button, the file name in the chrome font. */
+:where(input[type="file"]) {
+  color: var(--clio-ink);
+  font-family: var(--clio-font-chrome);
+  font-size: var(--clio-font-size);
+}
+
+:where(input[type="file"])::file-selector-button {
+  margin-inline-end: 8px;
 }
 
 /* Default button: the ring that says Return will press it. Drawn as its own
@@ -1560,7 +1612,9 @@
   pointer-events: none;
 }
 
-:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):is(:disabled, .disabled) {
+/* Not the buttons that are no push buttons: tabs, menu items and the small art buttons dim their own way. */
+:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):not(:where([role="tab"], .tabs > *, [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .disclosure, .help-button, .little-arrows > *)):is(:disabled, .disabled, [aria-disabled="true"]:where(:not(.icon, .title-bar > *, .rounded-title > *, .control-strip *, .placard))),
+:where(input[type="file"]:disabled)::file-selector-button {
   border: var(--clio-button-disabled-border);
   color: var(--clio-button-disabled-fg);
   /* System 6: the label through the 50% pattern, the frame left solid. */
@@ -1681,7 +1735,7 @@
 /* ---- Text fields ---------------------------------------------------------- */
 :where(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="password"],
   input[type="number"], input[type="url"], input[type="tel"], input[type="date"], input[type="time"],
-  input[type="datetime-local"], input[type="month"], input[type="week"], textarea) {
+  input[type="datetime-local"], input[type="month"], input[type="week"], input[type="color"], textarea) {
   box-sizing: border-box;
   min-height: var(--clio-field-height);
   margin: 0;
@@ -1697,6 +1751,41 @@
   line-height: 14px;
   appearance: none;
   -webkit-appearance: none;
+}
+
+/* .little-arrows is the era's stepper; the arrow keys step the value all the same. */
+:where(input[type="number"]) {
+  appearance: textfield;
+}
+
+:where(input[type="number"])::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+/* Chrome's own parts stand taller than the 14px line. */
+:where(input)::-webkit-datetime-edit-fields-wrapper,
+:where(input)::-webkit-calendar-picker-indicator {
+  padding-block: 0;
+}
+
+/* A colour input: the swatch alone, sunk in the era's field frame. */
+:where(input[type="color"]) {
+  width: 44px;
+  height: var(--clio-field-height);
+}
+
+:where(input[type="color"])::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+:where(input[type="color"])::-webkit-color-swatch {
+  border: 0;
+  border-radius: 0;
+}
+
+:where(input[type="color"])::-moz-color-swatch {
+  border: 0;
+  border-radius: 0;
 }
 
 :where(textarea) {
@@ -1744,7 +1833,7 @@
   -webkit-font-smoothing: var(--clio-font-smoothing);
   -moz-osx-font-smoothing: grayscale;   /* Firefox on macOS otherwise thickens the pixel squares with a grey fringe */
   line-height: 16px;
-  white-space: nowrap;   /* one line, cut short with an ellipsis, as the Mac truncated a pop-up's title */
+  white-space: nowrap;   /* one line, cut short before the arrow: with an ellipsis, as the Mac truncated a pop-up's title, unless the browser draws base-select */
   overflow: hidden;
   text-overflow: ellipsis;
   appearance: none;
@@ -1781,14 +1870,25 @@
     /* keep the closed button laid out as before (the base-select default is a
        centred inline-flex box, a pixel off the measured text) */
     :where(select:not([multiple], [size]:not([size="1"]))) {
+      position: relative;
       display: inline-block;
       align-items: normal;
       gap: normal;
       text-align: start;
     }
 
+    /* The era's arrow is the button's own art, and base-select takes no ellipsis: a long
+       title would run across it. This lays the button's background over the title again,
+       in the padding only, so the title is cut there and nothing moves. */
     :where(select)::picker-icon {
-      display: none;   /* the era's arrow is the button's own art */
+      content: "";
+      position: absolute;
+      inset: -1px;   /* the frame's width: the art is placed from the same edges */
+      box-sizing: border-box;
+      padding: inherit;
+      border: inherit;
+      background: inherit;
+      mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;
     }
 
     :where(select)::picker(select) {
@@ -1820,6 +1920,10 @@
       outline: none;
     }
 
+    :where(select) option[hidden] {
+      display: none;
+    }
+
     :where(select) option:is(:hover, :focus-visible):not(:disabled) {
       background: var(--clio-menu-item-active-bg);
       box-shadow: var(--clio-menu-item-active-shadow);
@@ -1834,7 +1938,7 @@
       content: "";
       position: absolute;
       top: 50%;
-      left: 3px;
+      inset-inline-start: 3px;
       width: 9px;
       height: 8px;
       margin-top: -4px;
@@ -1856,16 +1960,25 @@
   background: var(--clio-list-bg);
   box-shadow: var(--clio-list-shadow);
   font-family: var(--clio-font-text);
+  font-weight: 400;
 }
 
 :where(select[multiple], select[size]:not([size="1"])) option {
   min-height: var(--clio-list-row);
   padding: 0 4px;
+  font-weight: inherit;
 }
 
 :where(select[multiple], select[size]:not([size="1"])) option:checked {
   background: var(--clio-selection-bg) linear-gradient(var(--clio-selection-bg), var(--clio-selection-bg));
   color: var(--clio-selection-fg);
+}
+
+/* An invalid field or pop-up: a 2px frame, its own pixel and one more outside it. */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select):where([aria-invalid]):not([aria-invalid="false"]) {
+  border-color: var(--clio-invalid);
+  border-image: none;
+  box-shadow: 0 0 0 1px var(--clio-invalid);
 }
 
 /* Combo box (Appearance Manager): an editable field with an attached 20px arrow button.
@@ -1896,7 +2009,7 @@
   position: absolute;
   z-index: 1;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
   width: 20px;
   background-image: var(--clio-combo-arrow, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h11v1H0zM1 1h9v1H1zM2 2h7v1H2zM3 3h5v1H3zM4 4h3v1H4zM5 5h1v1H5z'/%3E%3C/svg%3E"));
@@ -1908,6 +2021,10 @@
 
 :where(.combo-box):has(> button:is(:active:where(:not([data-clio-off])), .active))::after {
   filter: var(--clio-combo-arrow-held, invert(1));
+}
+
+:where(.combo-box):has(> button:disabled)::after {
+  mask: var(--clio-popup-disabled-mask);
 }
 
 /* ---- List boxes ------------------------------------------------------------ */
@@ -1941,6 +2058,13 @@
   outline: var(--clio-focus-outline);
   outline-offset: -2px;
 }
+
+:where(.listbox, [role="listbox"]) :where(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 
 /* ---- Group boxes (fieldset) ---------------------------------------------- */
 :where(fieldset) {
@@ -1991,6 +2115,7 @@
    boxed label that joins its panel). Platinum draws the real Mac OS 9 tab. */
 :where([role="tablist"], .tabs) {
   display: flex;
+  flex-wrap: wrap;   /* a second row rather than labels over each other */
   align-items: flex-end;
   gap: 0;
   margin: 0;
@@ -2025,6 +2150,16 @@
   color: var(--clio-ink);
 }
 
+:where([role="tablist"], .tabs) > :is([role="tab"], li, button):is(:disabled, .disabled, [aria-disabled="true"]) {
+  background-image: var(--clio-disabled-dither), none;   /* the second layer lets the tab's colour fill its box */
+  background-size: 2px 2px;
+  background-attachment: fixed;
+  -webkit-background-clip: text, border-box;
+  background-clip: text, border-box;
+  color: var(--clio-disabled);
+  -webkit-text-fill-color: var(--clio-disabled-fill);
+}
+
 :where([role="tabpanel"], .tab-panel) {
   padding: 10px;
   border: var(--clio-tab-panel-border);
@@ -2051,6 +2186,8 @@
   font-family: var(--clio-font-small);
   font-size: var(--clio-font-size-small);
   text-align: center;
+  white-space: normal;   /* a <button> would keep a long name on one line */
+  overflow-wrap: anywhere;
   cursor: var(--clio-cursor-arrow);
 }
 
@@ -2131,6 +2268,13 @@
   background-image: var(--clio-art-disclosure-open);
 }
 
+/* An outline: --clio-level: 1 on the outer <details> moves each one inside it in
+   by the Finder's 24px. Without it they are not moved. */
+:where(details details) {
+  margin-inline-start: calc(var(--clio-level) * 24px);
+}
+
+
 /* ---- List view --------------------------------------------------------------
    The Finder's list view: column headers, the sorted column marked, rows of
    name and details. Markup: <table class="list-view"> with <th aria-sort> on
@@ -2164,7 +2308,7 @@
 :where(.list-view) :where(th[aria-sort]:not([aria-sort="none"])) {
   background: var(--clio-list-view-sorted-header-bg);
   text-decoration: var(--clio-list-view-sorted-decoration);
-  text-underline-offset: 2px;
+  text-underline-offset: 1px;
 }
 
 :where(.list-view) :where(td) {
@@ -2183,6 +2327,51 @@
   padding: 0;
 }
 
+/* In a scroller the headers stay in view and the rows pass under them. */
+:where(.clio-scroll, .window-pane, .nav-files) :where(.list-view > thead) :where(th) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* A selected row lights its name alone (Finder, Navigation Services):
+   <tr aria-selected="true"> with the name in <span class="name">. */
+:where(.list-view) :where(.name) {
+  display: inline-block;
+  line-height: 13px;
+}
+
+:where(.list-view) :where(tr:is([aria-selected="true"], .selected)) :where(.name) {
+  background: var(--clio-list-view-selection-bg);
+  box-shadow: -2px 0 var(--clio-list-view-selection-bg), 2px 0 var(--clio-list-view-selection-bg);
+  color: var(--clio-list-view-selection-fg);
+}
+
+:where(.list-view) :where(tr:is([aria-selected="true"], .selected)) :where(img, svg) {
+  filter: var(--clio-icon-selected-filter, invert(1));
+}
+
+/* With no .name the sorted cell is lit; its triangle keeps the list's colour behind it. */
+:where(.list-view) :where(tr:is([aria-selected="true"], .selected):not(:has(.name)) > td.sorted) {
+  background: var(--clio-list-view-selection-bg);
+  color: var(--clio-list-view-selection-fg);
+}
+
+:where(.list-view) :where(tr:is([aria-selected="true"], .selected):not(:has(.name)) .disclosure) {
+  background-color: var(--clio-list-view-bg);
+}
+
+/* An outline: --clio-level: 1, 2... on a row moves its icon and name in by 24px a
+   level; the triangles stay in one column. */
+:where(.list-view) :where(td:first-child) {
+  padding-inline-start: calc(4px + var(--clio-level) * 24px);
+}
+
+:where(.list-view) :where(td:first-child > .disclosure) {
+  margin-inline: calc(var(--clio-level) * -24px) calc(var(--clio-level) * 24px);
+}
+
+
 /* ---- Slider ------------------------------------------------------------------
    <input type="range">, the Appearance slider (Mac OS 8 HIG: "Sliders and Tick
    Marks"). Add class "ticks" and --clio-slider-tick-count for tick marks under
@@ -2190,11 +2379,12 @@
    control panels drew their own (see the System 7 layer). */
 :where(input[type="range"]) {
   box-sizing: border-box;
-  height: var(--clio-slider-height);
+  block-size: var(--clio-slider-height);
   margin: 0;
   /* Chrome centres the track in the content box: the padding puts it
      --clio-slider-track-top below the thumb's top. */
-  padding: 0 0 calc(var(--clio-slider-height) - var(--clio-slider-track-height) - 2 * var(--clio-slider-track-top));
+  padding: 0;
+  padding-block-end: calc(var(--clio-slider-height) - var(--clio-slider-track-height) - 2 * var(--clio-slider-track-top));
   background: transparent;
   appearance: none;
   -webkit-appearance: none;
@@ -2204,15 +2394,35 @@
 :where(input[type="range"].ticks) {
   /* A whole number of pixels: each engine rounds a fractional period its own way. */
   --clio-slider-tick-spacing: round((100% - var(--clio-slider-tick-run)) / (var(--clio-slider-tick-count) - 1), 1px);
-  height: calc(var(--clio-slider-height) + var(--clio-slider-tick-gap) + 4px);
+  block-size: calc(var(--clio-slider-height) + var(--clio-slider-tick-gap) + 4px);
   background:
     repeating-linear-gradient(to right, var(--clio-slider-tick-light) 0 1px, var(--clio-slider-tick-ink) 1px 2px, var(--clio-slider-tick-shade) 2px 3px, transparent 3px var(--clio-slider-tick-spacing)) var(--clio-slider-tick-offset) 100% / 100% 3px no-repeat,
     repeating-linear-gradient(to right, var(--clio-slider-tick-light) 0 2px, transparent 2px var(--clio-slider-tick-spacing)) var(--clio-slider-tick-offset) calc(100% - 3px) / 100% 1px no-repeat;
 }
 
+/* Upright, the most at the top: the parts are sized along the control, so only the
+   direction, the art and the tick marks turn. The thumb points right, to the marks. */
+:where(input[type="range"].vertical) {
+  --clio-art-slider-track: var(--clio-art-slider-track-vertical);
+  --clio-art-slider-thumb: var(--clio-art-slider-thumb-vertical);
+  writing-mode: vertical-lr;
+  direction: rtl;
+}
+
+:where(input[type="range"].ticks.vertical) {
+  background:
+    repeating-linear-gradient(var(--clio-slider-tick-light) 0 1px, var(--clio-slider-tick-ink) 1px 2px, var(--clio-slider-tick-shade) 2px 3px, transparent 3px var(--clio-slider-tick-spacing)) 100% var(--clio-slider-tick-offset) / 3px 100% no-repeat,
+    repeating-linear-gradient(var(--clio-slider-tick-light) 0 2px, transparent 2px var(--clio-slider-tick-spacing)) calc(100% - 3px) var(--clio-slider-tick-offset) / 1px 100% no-repeat;
+}
+
+:where(input[type="range"]:disabled) {
+  filter: var(--clio-slider-disabled-filter);
+  mask: var(--clio-popup-disabled-mask);
+}
+
 :where(input[type="range"])::-webkit-slider-runnable-track {
   box-sizing: border-box;
-  height: var(--clio-slider-track-height);
+  block-size: var(--clio-slider-track-height);
   border-style: solid;
   border-width: var(--clio-slider-track-slice);
   border-color: transparent;
@@ -2220,10 +2430,10 @@
 }
 
 :where(input[type="range"])::-webkit-slider-thumb {
-  width: var(--clio-slider-thumb-width);
-  height: var(--clio-slider-thumb-height);
+  inline-size: var(--clio-slider-thumb-width);
+  block-size: var(--clio-slider-thumb-height);
   /* the thumb sits in the track's content box, inside the border-image slice */
-  margin-top: calc(-1 * (var(--clio-slider-track-top) + var(--clio-slider-track-slice)));
+  margin-block-start: calc(-1 * (var(--clio-slider-track-top) + var(--clio-slider-track-slice)));
   border: 0;
   background: var(--clio-art-slider-thumb) 0 0 / 100% 100% no-repeat;
   appearance: none;
@@ -2246,7 +2456,7 @@
 
 :where(input[type="range"])::-moz-range-track {
   box-sizing: border-box;
-  height: var(--clio-slider-track-height);
+  block-size: var(--clio-slider-track-height);
   border-style: solid;
   border-width: var(--clio-slider-track-slice);
   border-color: transparent;
@@ -2255,8 +2465,8 @@
 
 :where(input[type="range"])::-moz-range-thumb {
   box-sizing: border-box;
-  width: var(--clio-slider-thumb-width);
-  height: var(--clio-slider-thumb-height);
+  inline-size: var(--clio-slider-thumb-width);
+  block-size: var(--clio-slider-thumb-height);
   border: 0;
   border-radius: 0;
   background: var(--clio-art-slider-thumb) 0 0 / 100% 100% no-repeat;
@@ -2264,6 +2474,11 @@
      above, then on the pixel below); this brings its top to the content box's. */
   translate: 0 round(down, (var(--clio-slider-thumb-height) - var(--clio-slider-track-height) - 2 * var(--clio-slider-track-top)) / 2, 1px);
 }
+
+:where(input[type="range"].vertical)::-moz-range-thumb {
+  translate: round(down, (var(--clio-slider-thumb-height) - var(--clio-slider-track-height) - 2 * var(--clio-slider-track-top)) / 2, 1px) 0;
+}
+
 
 /* ---- Little arrows -----------------------------------------------------------
    The up/down pair beside a number or clock field (Mac OS 8 HIG: "Little
@@ -2338,7 +2553,7 @@
   cursor: var(--clio-cursor-arrow);
 }
 
-:where(.bevel):is(:active:where(:not([data-clio-off])), .active, [aria-pressed="true"]):not(:disabled) {
+:where(.bevel):is(:active:where(:not([data-clio-off])), .active, [aria-pressed="true"]):not(:disabled, [aria-disabled="true"]) {
   border-image-source: var(--clio-art-bevel-held);
 }
 
@@ -2475,6 +2690,22 @@
 
 :where(.window.utility) > :where(.title-bar) > :is(.title, h1, h2, h3) {
   font-size: var(--clio-utility-title-size);
+}
+
+/* A window's icon before its name: <h2 class="title"><img src="…" alt=""> Games</h2>,
+   16px, its foot 4px under the baseline and 4px from the text (Mac OS 9.0, frame
+   collapsed); the row stays as tall as it was. */
+:where(.title-bar > :is(.title, h1, h2, h3)) > :where(img) {
+  width: 16px;
+  height: 16px;
+  margin: -4px 4px -4px 0;
+  vertical-align: baseline;
+  image-rendering: pixelated;
+}
+
+/* the icon is taller than the row: only the title's ends are cut */
+.title-bar.title-bar > :is(.title, h1, h2, h3):has(> img) {
+  overflow: clip visible;
 }
 
 /* ---- Help balloon ------------------------------------------------------------------
@@ -2639,6 +2870,7 @@
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
+  max-width: 100%;
   min-height: 16px;
   margin: 0;
   padding: 0 4px;
@@ -2651,6 +2883,7 @@
   font-size: var(--clio-font-size-small);
   line-height: 12px;
   white-space: nowrap;
+  overflow: hidden;
 }
 
 /* While a split bar is dragged the split line's place shows as a 3-row grey band
@@ -2690,6 +2923,7 @@
   height: var(--clio-split-bar-height, 5px);
   background: var(--clio-split-ink, var(--clio-ink));
   cursor: row-resize;
+  touch-action: none;   /* a finger on it drags the split, not the page */
 }
 
 :where(.split-line) {
@@ -2733,6 +2967,11 @@
   background: var(--clio-dialog-bg);
   box-shadow: var(--clio-plain-dialog-shadow);
   color: var(--clio-ink);
+}
+
+/* Opened with showModal(): centred, as the browser centres its own. */
+:where(dialog:modal):where(.modal-dialog, .alert-box, .standard-dialog, .modal) {
+  margin: auto;
 }
 
 :where(dialog):is(.modal-dialog, .alert-box, .standard-dialog, .modal)::backdrop {
@@ -2850,12 +3089,6 @@
   width: 100%;
 }
 
-:where(.nav-files) > :where(.list-view) > :where(thead) :where(th) {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-}
-
 :where(.nav-name) {
   display: flex;
   flex: none;
@@ -2907,7 +3140,8 @@
 :where(.standard-file) {
   --sf-w: 364px;
   --sf-h: 216px;
-  --sf-pad: 24px 0 8px 19px;
+  --sf-pad: 24px 8px;
+  --sf-pad-x: 19px 0;
   --sf-list-w: 218px;
   --sf-list-h: 146px;
   --sf-row: 16px;
@@ -2950,7 +3184,8 @@
   box-sizing: border-box;
   width: var(--sf-w);
   min-height: var(--sf-h);
-  padding: var(--sf-pad);
+  padding-block: var(--sf-pad);
+  padding-inline: var(--sf-pad-x);
   font-family: var(--clio-font-chrome);
 }
 
@@ -2958,7 +3193,8 @@
 :where(.standard-file:has(> .sf-browse > input[type="text"])) {
   --sf-w: 320px;
   --sf-h: 200px;
-  --sf-pad: 14px 8px 8px 21px;
+  --sf-pad: 14px 8px;
+  --sf-pad-x: 21px 8px;
   --sf-list-w: 183px;
   --sf-list-h: 98px;
   --sf-side-gap: 1px;
@@ -2996,7 +3232,7 @@
 .standard-file > .sf-browse > .listbox > li {
   position: relative;
   min-height: var(--sf-row);
-  padding-left: var(--sf-li-pad);
+  padding-inline-start: var(--sf-li-pad);
   overflow: hidden;
   line-height: var(--sf-row);
   text-overflow: ellipsis;
@@ -3023,7 +3259,7 @@
 :where(.standard-file) > :where(.sf-browse) > :where(.listbox) > :where(li.sf-folder)::before {
   --sf-icon: var(--sf-folder);
   top: 3px;
-  left: 5px;
+  inset-inline-start: 5px;
   width: 12px;
   height: 9px;
 }
@@ -3031,7 +3267,7 @@
 :where(.standard-file) > :where(.sf-browse) > :where(.listbox) > :where(li.sf-document)::before {
   --sf-icon: var(--sf-document);
   top: 2px;
-  left: 6px;
+  inset-inline-start: 6px;
   width: 9px;
   height: 12px;
 }
@@ -3047,7 +3283,7 @@
 /* Save: the prompt, the name field and an option (System 7's Save As Stationery). */
 :where(.standard-file) > :where(.sf-browse) > :where(label) {
   margin-top: var(--sf-prompt-top);
-  padding-left: var(--sf-prompt-x);
+  padding-inline-start: var(--sf-prompt-x);
   line-height: 16px;
   white-space: nowrap;
 }
@@ -3062,7 +3298,7 @@
   display: flex;
   gap: 4px;
   margin-top: var(--sf-option-top);
-  padding-left: 5px;
+  padding-inline-start: 5px;
 }
 
 :where(.standard-file) > :where(.sf-side) {
@@ -3071,7 +3307,7 @@
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  margin-left: var(--sf-side-gap);
+  margin-inline-start: var(--sf-side-gap);
 }
 
 :where(.standard-file) > :where(.sf-side) > :where(.sf-disk) {
@@ -3080,8 +3316,9 @@
   box-sizing: border-box;
   max-width: 100%;
   margin-top: var(--sf-disk-top);
-  /* 1px on the right keeps the last letter's ink, which the tracking pulls past its advance. */
-  padding: 0 1px 0 19px;
+  /* 1px at the end keeps the last letter's ink, which the tracking pulls past its advance. */
+  padding: 0;
+  padding-inline: 19px 1px;
   overflow: hidden;
   letter-spacing: var(--sf-disk-tracking);
   line-height: 16px;
@@ -3092,7 +3329,7 @@
 :where(.standard-file) > :where(.sf-side) > :where(.sf-disk)::before {
   --sf-icon: var(--sf-drive);
   top: 5px;
-  left: 0;
+  inset-inline-start: 0;
   width: 16px;
   height: 6px;
 }
@@ -3103,7 +3340,8 @@
   min-width: 0;
   height: var(--sf-button-h);
   min-height: 0;
-  margin: var(--sf-step) 0 0 var(--sf-button-in);
+  margin: var(--sf-step) 0 0;
+  margin-inline-start: var(--sf-button-in);
 }
 
 .standard-file > .sf-side > .sf-disk + button {
@@ -3113,7 +3351,8 @@
 .standard-file > .sf-side > hr {
   width: var(--sf-rule-w);
   height: 1px;
-  margin: var(--sf-rule-before) 0 var(--sf-rule-after) var(--sf-rule-x);
+  margin: var(--sf-rule-before) 0 var(--sf-rule-after);
+  margin-inline-start: var(--sf-rule-x);
   border: 0;
   background: var(--sf-rule) var(--sf-rule-phase) 0;
 }
@@ -3137,7 +3376,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  padding-left: var(--sf-new-pad);
+  padding-inline-start: var(--sf-new-pad);
 }
 
 :where(.standard-file) > :where(.sf-side) > :where(.sf-new-folder)::after {
@@ -3145,7 +3384,7 @@
   position: static;
   width: 12px;
   height: 9px;
-  margin-left: 10px;
+  margin-inline-start: 10px;
 }
 
 /* Scroll bars, for scroll areas clio.css owns (.window-pane, .listbox,
@@ -3408,6 +3647,7 @@
   padding: 0;
   border: 0;
   float: none;
+  direction: ltr;   /* clio.js places the parts from their left edges */
 }
 
 .clio-sb-anchor > :is(.clio-sb, .clio-sb-corner) {
@@ -3799,6 +4039,8 @@
   --clio-nx-light: #aaaaaa;
   /* Dimmed text is #555555, solid: NeXT had no 50% pattern. */
   --clio-disabled: #555555;
+  --clio-invalid: #990000;
+  --clio-slider-disabled-filter: contrast(0.5);
   --clio-disabled-dither: none;
   --clio-disabled-fill: #555555;
   --clio-popup-disabled-mask: none;
@@ -4021,10 +4263,23 @@
   --clio-details-font-size: 10px;
   --clio-details-height: 16px;
   --clio-details-padding: 0 8px;
-  --clio-list-bg: #ffffff;
-  --clio-list-border: 1px solid #000000;
+  /* A list (Preferences, System Beep): a 2px sunken edge, #555555 then black at the
+     top and left, #aaaaaa then white at the bottom and right; #555555 where the
+     black lines end. */
+  --clio-list-border: 2px solid transparent;
+  --clio-list-bg:
+    linear-gradient(#555555, #555555) right 1px top 1px / 1px 1px no-repeat border-box,
+    linear-gradient(#555555, #555555) left 1px bottom 1px / 1px 1px no-repeat border-box,
+    linear-gradient(#ffffff, #ffffff) 100% 0 / 1px 100% no-repeat border-box,
+    linear-gradient(#ffffff, #ffffff) 0 100% / 100% 1px no-repeat border-box,
+    linear-gradient(#555555, #555555) 0 0 / 100% 1px no-repeat border-box,
+    linear-gradient(#555555, #555555) 0 0 / 1px 100% no-repeat border-box,
+    linear-gradient(#000000, #000000) 1px 1px / calc(100% - 2px) 1px no-repeat border-box,
+    linear-gradient(#000000, #000000) 1px 1px / 1px calc(100% - 2px) no-repeat border-box,
+    #aaaaaa;
   --clio-list-shadow: none;
-  --clio-list-row: 16px;
+  --clio-list-row: 15px;
+  --clio-bevel-slice: 0px;   /* a bevel button's edge is the push button's shadow */
   --clio-group-border: 1px solid #555555;
   --clio-group-shadow: none;
   --clio-group-bg: transparent;
@@ -4063,31 +4318,32 @@
   --clio-drag-outline-width: 0px;
 
   /* nx-art:begin (tooling/nx-art.py writes this block) */
-  --clio-art-nx-miniaturize: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M14 1h1v1H14zM2 2h10v1H2zM14 2h1v1H14zM2 3h10v1H2zM14 3h1v1H14zM2 4h10v1H2zM14 4h1v1H14zM2 5h1v1H2zM11 5h1v1H11zM14 5h1v1H14zM2 6h1v1H2zM11 6h1v1H11zM14 6h1v1H14zM2 7h1v1H2zM11 7h1v1H11zM14 7h1v1H14zM2 8h1v1H2zM11 8h1v1H11zM14 8h1v1H14zM2 9h1v1H2zM11 9h1v1H11zM14 9h1v1H14zM2 10h1v1H2zM11 10h1v1H11zM14 10h1v1H14zM2 11h10v1H2zM14 11h1v1H14zM14 12h1v1H14zM14 13h1v1H14zM1 14h14v1H1z'/%3E%3Cpath fill='%23555' d='M14 0h1v1H14zM13 1h1v1H13zM13 2h1v1H13zM13 3h1v1H13zM13 4h1v1H13zM13 5h1v1H13zM13 6h1v1H13zM13 7h1v1H13zM13 8h1v1H13zM13 9h1v1H13zM13 10h1v1H13zM13 11h1v1H13zM13 12h1v1H13zM1 13h13v1H1zM0 14h1v1H0z'/%3E%3Cpath fill='%23aaa' d='M1 1h12v1H1zM1 2h1v1H1zM12 2h1v1H12zM1 3h1v1H1zM12 3h1v1H12zM1 4h1v1H1zM12 4h1v1H12zM1 5h1v1H1zM3 5h8v1H3zM12 5h1v1H12zM1 6h1v1H1zM3 6h8v1H3zM12 6h1v1H12zM1 7h1v1H1zM3 7h8v1H3zM12 7h1v1H12zM1 8h1v1H1zM3 8h8v1H3zM12 8h1v1H12zM1 9h1v1H1zM3 9h8v1H3zM12 9h1v1H12zM1 10h1v1H1zM3 10h8v1H3zM12 10h1v1H12zM1 11h1v1H1zM12 11h1v1H12zM1 12h12v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h14v1H0zM0 1h1v1H0zM0 2h1v1H0zM0 3h1v1H0zM0 4h1v1H0zM0 5h1v1H0zM0 6h1v1H0zM0 7h1v1H0zM0 8h1v1H0zM0 9h1v1H0zM0 10h1v1H0zM0 11h1v1H0zM0 12h1v1H0zM0 13h1v1H0z'/%3E%3C/svg%3E");
-  --clio-art-nx-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M14 0h1v1H14zM14 1h1v1H14zM2 2h1v1H2zM11 2h1v1H11zM14 2h1v1H14zM3 3h1v1H3zM10 3h1v1H10zM14 3h1v1H14zM4 4h1v1H4zM9 4h1v1H9zM14 4h1v1H14zM5 5h1v1H5zM8 5h1v1H8zM14 5h1v1H14zM6 6h2v1H6zM14 6h1v1H14zM6 7h2v1H6zM14 7h1v1H14zM5 8h1v1H5zM8 8h1v1H8zM14 8h1v1H14zM4 9h1v1H4zM9 9h1v1H9zM14 9h1v1H14zM3 10h1v1H3zM10 10h1v1H10zM14 10h1v1H14zM2 11h1v1H2zM11 11h1v1H11zM14 11h1v1H14zM14 12h1v1H14zM14 13h1v1H14zM0 14h15v1H0z'/%3E%3Cpath fill='%23555' d='M13 1h1v1H13zM3 2h1v1H3zM10 2h1v1H10zM13 2h1v1H13zM2 3h1v1H2zM4 3h1v1H4zM9 3h1v1H9zM11 3h1v1H11zM13 3h1v1H13zM3 4h1v1H3zM5 4h1v1H5zM8 4h1v1H8zM10 4h1v1H10zM13 4h1v1H13zM4 5h1v1H4zM6 5h2v1H6zM9 5h1v1H9zM13 5h1v1H13zM5 6h1v1H5zM8 6h1v1H8zM13 6h1v1H13zM5 7h1v1H5zM8 7h1v1H8zM13 7h1v1H13zM4 8h1v1H4zM6 8h2v1H6zM9 8h1v1H9zM13 8h1v1H13zM3 9h1v1H3zM5 9h1v1H5zM8 9h1v1H8zM10 9h1v1H10zM13 9h1v1H13zM2 10h1v1H2zM4 10h1v1H4zM9 10h1v1H9zM11 10h1v1H11zM13 10h1v1H13zM3 11h1v1H3zM10 11h1v1H10zM13 11h1v1H13zM13 12h1v1H13zM1 13h13v1H1z'/%3E%3Cpath fill='%23aaa' d='M1 1h12v1H1zM1 2h1v1H1zM4 2h6v1H4zM12 2h1v1H12zM1 3h1v1H1zM5 3h4v1H5zM12 3h1v1H12zM1 4h2v1H1zM6 4h2v1H6zM11 4h2v1H11zM1 5h3v1H1zM10 5h3v1H10zM1 6h4v1H1zM9 6h4v1H9zM1 7h4v1H1zM9 7h4v1H9zM1 8h3v1H1zM10 8h3v1H10zM1 9h2v1H1zM6 9h2v1H6zM11 9h2v1H11zM1 10h1v1H1zM5 10h4v1H5zM12 10h1v1H12zM1 11h1v1H1zM4 11h6v1H4zM12 11h1v1H12zM1 12h12v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h14v1H0zM0 1h1v1H0zM0 2h1v1H0zM0 3h1v1H0zM0 4h1v1H0zM0 5h1v1H0zM0 6h1v1H0zM0 7h1v1H0zM0 8h1v1H0zM0 9h1v1H0zM0 10h1v1H0zM0 11h1v1H0zM0 12h1v1H0zM0 13h1v1H0z'/%3E%3C/svg%3E");
-  --clio-art-nx-close-held: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M14 0h1v1H14zM14 1h1v1H14zM14 2h1v1H14zM14 3h1v1H14zM14 4h1v1H14zM14 5h1v1H14zM14 6h1v1H14zM14 7h1v1H14zM14 8h1v1H14zM14 9h1v1H14zM14 10h1v1H14zM14 11h1v1H14zM14 12h1v1H14zM14 13h1v1H14zM0 14h15v1H0z'/%3E%3Cpath fill='%23555' d='M2 2h1v1H2zM11 2h1v1H11zM3 3h1v1H3zM10 3h1v1H10zM4 4h1v1H4zM9 4h1v1H9zM5 5h1v1H5zM8 5h1v1H8zM6 6h1v1H6zM6 7h1v1H6zM5 8h1v1H5zM8 8h1v1H8zM4 9h1v1H4zM9 9h1v1H9zM3 10h1v1H3zM10 10h1v1H10zM2 11h1v1H2zM11 11h1v1H11z'/%3E%3Cpath fill='%23aaa' d='M13 1h1v1H13zM3 2h1v1H3zM10 2h1v1H10zM13 2h1v1H13zM2 3h1v1H2zM4 3h1v1H4zM9 3h1v1H9zM11 3h1v1H11zM13 3h1v1H13zM3 4h1v1H3zM5 4h1v1H5zM8 4h1v1H8zM10 4h1v1H10zM13 4h1v1H13zM4 5h1v1H4zM6 5h2v1H6zM9 5h1v1H9zM13 5h1v1H13zM5 6h1v1H5zM13 6h1v1H13zM5 7h1v1H5zM13 7h1v1H13zM4 8h1v1H4zM6 8h2v1H6zM9 8h1v1H9zM13 8h1v1H13zM3 9h1v1H3zM5 9h1v1H5zM8 9h1v1H8zM10 9h1v1H10zM13 9h1v1H13zM2 10h1v1H2zM4 10h1v1H4zM9 10h1v1H9zM11 10h1v1H11zM13 10h1v1H13zM3 11h1v1H3zM10 11h1v1H10zM13 11h1v1H13zM13 12h1v1H13zM1 13h13v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h14v1H0zM0 1h13v1H0zM0 2h2v1H0zM4 2h6v1H4zM12 2h1v1H12zM0 3h2v1H0zM5 3h4v1H5zM12 3h1v1H12zM0 4h3v1H0zM6 4h2v1H6zM11 4h2v1H11zM0 5h4v1H0zM10 5h3v1H10zM0 6h5v1H0zM7 6h6v1H7zM0 7h5v1H0zM7 7h6v1H7zM0 8h4v1H0zM10 8h3v1H10zM0 9h3v1H0zM6 9h2v1H6zM11 9h2v1H11zM0 10h2v1H0zM5 10h4v1H5zM12 10h1v1H12zM0 11h2v1H0zM4 11h6v1H4zM12 11h1v1H12zM0 12h13v1H0zM0 13h1v1H0z'/%3E%3C/svg%3E");
-  --clio-art-nx-close-edited: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M14 0h1v1H14zM14 1h1v1H14zM2 2h1v1H2zM11 2h1v1H11zM14 2h1v1H14zM3 3h1v1H3zM10 3h1v1H10zM14 3h1v1H14zM4 4h1v1H4zM9 4h1v1H9zM14 4h1v1H14zM14 5h1v1H14zM14 6h1v1H14zM14 7h1v1H14zM14 8h1v1H14zM4 9h1v1H4zM9 9h1v1H9zM14 9h1v1H14zM3 10h1v1H3zM10 10h1v1H10zM14 10h1v1H14zM2 11h1v1H2zM11 11h1v1H11zM14 11h1v1H14zM14 12h1v1H14zM14 13h1v1H14zM0 14h15v1H0z'/%3E%3Cpath fill='%23555' d='M13 1h1v1H13zM3 2h1v1H3zM10 2h1v1H10zM13 2h1v1H13zM2 3h1v1H2zM4 3h1v1H4zM9 3h1v1H9zM11 3h1v1H11zM13 3h1v1H13zM3 4h1v1H3zM10 4h1v1H10zM13 4h1v1H13zM13 5h1v1H13zM13 6h1v1H13zM13 7h1v1H13zM13 8h1v1H13zM3 9h1v1H3zM10 9h1v1H10zM13 9h1v1H13zM2 10h1v1H2zM4 10h1v1H4zM9 10h1v1H9zM11 10h1v1H11zM13 10h1v1H13zM3 11h1v1H3zM10 11h1v1H10zM13 11h1v1H13zM13 12h1v1H13zM1 13h13v1H1z'/%3E%3Cpath fill='%23aaa' d='M1 1h12v1H1zM1 2h1v1H1zM4 2h6v1H4zM12 2h1v1H12zM1 3h1v1H1zM5 3h4v1H5zM12 3h1v1H12zM1 4h2v1H1zM5 4h4v1H5zM11 4h2v1H11zM1 5h12v1H1zM1 6h12v1H1zM1 7h12v1H1zM1 8h12v1H1zM1 9h2v1H1zM5 9h4v1H5zM11 9h2v1H11zM1 10h1v1H1zM5 10h4v1H5zM12 10h1v1H12zM1 11h1v1H1zM4 11h6v1H4zM12 11h1v1H12zM1 12h12v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h14v1H0zM0 1h1v1H0zM0 2h1v1H0zM0 3h1v1H0zM0 4h1v1H0zM0 5h1v1H0zM0 6h1v1H0zM0 7h1v1H0zM0 8h1v1H0zM0 9h1v1H0zM0 10h1v1H0zM0 11h1v1H0zM0 12h1v1H0zM0 13h1v1H0z'/%3E%3C/svg%3E");
-  --clio-art-nx-submenu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h1v1H0zM0 1h1v1H0zM0 2h1v1H0zM0 3h1v1H0zM0 4h1v1H0zM0 5h1v1H0zM0 6h1v1H0z'/%3E%3Cpath fill='%23555' d='M1 0h1v1H1zM2 1h2v1H2zM4 2h2v1H4z'/%3E%3Cpath fill='%23fff' d='M6 3h1v1H6zM4 4h2v1H4zM2 5h2v1H2zM1 6h1v1H1z'/%3E%3C/svg%3E");
-  --clio-art-nx-submenu-lit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h1v1H0zM0 1h1v1H0zM0 2h1v1H0zM0 3h1v1H0zM0 4h1v1H0zM0 5h1v1H0zM0 6h1v1H0z'/%3E%3Cpath fill='%23555' d='M1 0h1v1H1zM2 1h2v1H2zM4 2h2v1H4z'/%3E%3Cpath fill='%23aaa' d='M6 3h1v1H6zM4 4h2v1H4zM2 5h2v1H2zM1 6h1v1H1z'/%3E%3C/svg%3E");
-  --clio-art-nx-popup-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='8' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M8 0h1v1H8zM8 1h1v1H8zM8 2h1v1H8zM8 3h1v1H8zM8 4h1v1H8zM0 5h9v1H0z'/%3E%3Cpath fill='%23555' d='M7 1h1v1H7zM7 2h1v1H7zM9 2h2v1H9zM7 3h1v1H7zM9 3h2v1H9zM1 4h7v1H1zM9 4h2v1H9zM9 5h2v1H9zM2 6h9v1H2zM2 7h9v1H2z'/%3E%3Cpath fill='%23aaa' d='M1 1h6v1H1zM1 2h6v1H1zM1 3h6v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h8v1H0zM0 1h1v1H0zM0 2h1v1H0zM0 3h1v1H0zM0 4h1v1H0z'/%3E%3C/svg%3E");
-  --clio-art-nx-dimple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M2 0h3v1H2zM1 1h1v1H1zM0 2h1v1H0zM0 3h1v1H0zM0 4h1v1H0z'/%3E%3Cpath fill='%23555' d='M1 0h1v1H1zM0 1h1v1H0zM2 1h4v1H2zM1 2h2v1H1zM1 3h1v1H1zM1 4h1v1H1zM1 5h1v1H1z'/%3E%3Cpath fill='%23fff' d='M4 3h2v1H4zM3 4h3v1H3zM3 5h2v1H3z'/%3E%3C/svg%3E");
-  --clio-art-nx-arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M15 0h1v1H15zM15 1h1v1H15zM15 2h1v1H15zM15 3h1v1H15zM7 4h1v1H7zM15 4h1v1H15zM7 5h1v1H7zM15 5h1v1H15zM6 6h3v1H6zM15 6h1v1H15zM6 7h3v1H6zM15 7h1v1H15zM5 8h5v1H5zM15 8h1v1H15zM5 9h5v1H5zM15 9h1v1H15zM4 10h7v1H4zM15 10h1v1H15zM4 11h7v1H4zM15 11h1v1H15zM15 12h1v1H15zM15 13h1v1H15zM15 14h1v1H15zM0 15h16v1H0z'/%3E%3Cpath fill='%23555' d='M14 1h1v1H14zM14 2h1v1H14zM7 3h1v1H7zM14 3h1v1H14zM14 4h1v1H14zM6 5h1v1H6zM8 5h1v1H8zM14 5h1v1H14zM14 6h1v1H14zM5 7h1v1H5zM9 7h1v1H9zM14 7h1v1H14zM14 8h1v1H14zM4 9h1v1H4zM10 9h1v1H10zM14 9h1v1H14zM14 10h1v1H14zM3 11h1v1H3zM11 11h1v1H11zM14 11h1v1H14zM14 12h1v1H14zM14 13h1v1H14zM1 14h14v1H1z'/%3E%3Cpath fill='%23aaa' d='M1 1h13v1H1zM1 2h13v1H1zM1 3h6v1H1zM8 3h6v1H8zM1 4h6v1H1zM8 4h6v1H8zM1 5h5v1H1zM9 5h5v1H9zM1 6h5v1H1zM9 6h5v1H9zM1 7h4v1H1zM10 7h4v1H10zM1 8h4v1H1zM10 8h4v1H10zM1 9h3v1H1zM11 9h3v1H11zM1 10h3v1H1zM11 10h3v1H11zM1 11h2v1H1zM12 11h2v1H12zM1 12h13v1H1zM1 13h13v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h15v1H0zM0 1h1v1H0zM0 2h1v1H0zM0 3h1v1H0zM0 4h1v1H0zM0 5h1v1H0zM0 6h1v1H0zM0 7h1v1H0zM0 8h1v1H0zM0 9h1v1H0zM0 10h1v1H0zM0 11h1v1H0zM0 12h1v1H0zM0 13h1v1H0zM0 14h1v1H0z'/%3E%3C/svg%3E");
+  --clio-art-nx-miniaturize: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M14 1h1v13H14zM2 2h10v3H2zM2 5h1v6H2zM11 5h1v6H11zM2 11h10v1H2zM1 14h14v1H1z'/%3E%3Cpath fill='%23555' d='M14 0h1v1H14zM13 1h1v12H13zM1 13h13v1H1zM0 14h1v1H0z'/%3E%3Cpath fill='%23aaa' d='M1 1h12v1H1zM1 2h1v10H1zM12 2h1v10H12zM3 5h8v6H3zM1 12h12v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h14v1H0zM0 1h1v13H0z'/%3E%3C/svg%3E");
+  --clio-art-nx-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M14 0h1v14H14zM2 2h1v1H2zM11 2h1v1H11zM3 3h1v1H3zM10 3h1v1H10zM4 4h1v1H4zM9 4h1v1H9zM5 5h1v1H5zM8 5h1v1H8zM6 6h2v2H6zM5 8h1v1H5zM8 8h1v1H8zM4 9h1v1H4zM9 9h1v1H9zM3 10h1v1H3zM10 10h1v1H10zM2 11h1v1H2zM11 11h1v1H11zM0 14h15v1H0z'/%3E%3Cpath fill='%23555' d='M13 1h1v12H13zM3 2h1v1H3zM10 2h1v1H10zM2 3h1v1H2zM4 3h1v1H4zM9 3h1v1H9zM11 3h1v1H11zM3 4h1v1H3zM5 4h1v1H5zM8 4h1v1H8zM10 4h1v1H10zM4 5h1v1H4zM6 5h2v1H6zM9 5h1v1H9zM5 6h1v2H5zM8 6h1v2H8zM4 8h1v1H4zM6 8h2v1H6zM9 8h1v1H9zM3 9h1v1H3zM5 9h1v1H5zM8 9h1v1H8zM10 9h1v1H10zM2 10h1v1H2zM4 10h1v1H4zM9 10h1v1H9zM11 10h1v1H11zM3 11h1v1H3zM10 11h1v1H10zM1 13h13v1H1z'/%3E%3Cpath fill='%23aaa' d='M1 1h12v1H1zM1 2h1v2H1zM4 2h6v1H4zM12 2h1v2H12zM5 3h4v1H5zM1 4h2v1H1zM6 4h2v1H6zM11 4h2v1H11zM1 5h3v1H1zM10 5h3v1H10zM1 6h4v2H1zM9 6h4v2H9zM1 8h3v1H1zM10 8h3v1H10zM1 9h2v1H1zM6 9h2v1H6zM11 9h2v1H11zM1 10h1v2H1zM5 10h4v1H5zM12 10h1v2H12zM4 11h6v1H4zM1 12h12v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h14v1H0zM0 1h1v13H0z'/%3E%3C/svg%3E");
+  --clio-art-nx-close-held: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M14 0h1v14H14zM0 14h15v1H0z'/%3E%3Cpath fill='%23555' d='M2 2h1v1H2zM11 2h1v1H11zM3 3h1v1H3zM10 3h1v1H10zM4 4h1v1H4zM9 4h1v1H9zM5 5h1v1H5zM8 5h1v1H8zM6 6h1v2H6zM5 8h1v1H5zM8 8h1v1H8zM4 9h1v1H4zM9 9h1v1H9zM3 10h1v1H3zM10 10h1v1H10zM2 11h1v1H2zM11 11h1v1H11z'/%3E%3Cpath fill='%23aaa' d='M13 1h1v12H13zM3 2h1v1H3zM10 2h1v1H10zM2 3h1v1H2zM4 3h1v1H4zM9 3h1v1H9zM11 3h1v1H11zM3 4h1v1H3zM5 4h1v1H5zM8 4h1v1H8zM10 4h1v1H10zM4 5h1v1H4zM6 5h2v1H6zM9 5h1v1H9zM5 6h1v2H5zM4 8h1v1H4zM6 8h2v1H6zM9 8h1v1H9zM3 9h1v1H3zM5 9h1v1H5zM8 9h1v1H8zM10 9h1v1H10zM2 10h1v1H2zM4 10h1v1H4zM9 10h1v1H9zM11 10h1v1H11zM3 11h1v1H3zM10 11h1v1H10zM1 13h13v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h14v1H0zM0 1h13v1H0zM0 2h2v2H0zM4 2h6v1H4zM12 2h1v2H12zM5 3h4v1H5zM0 4h3v1H0zM6 4h2v1H6zM11 4h2v1H11zM0 5h4v1H0zM10 5h3v1H10zM0 6h5v2H0zM7 6h6v2H7zM0 8h4v1H0zM10 8h3v1H10zM0 9h3v1H0zM6 9h2v1H6zM11 9h2v1H11zM0 10h2v2H0zM5 10h4v1H5zM12 10h1v2H12zM4 11h6v1H4zM0 12h13v1H0zM0 13h1v1H0z'/%3E%3C/svg%3E");
+  --clio-art-nx-close-edited: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M14 0h1v14H14zM2 2h1v1H2zM11 2h1v1H11zM3 3h1v1H3zM10 3h1v1H10zM4 4h1v1H4zM9 4h1v1H9zM4 9h1v1H4zM9 9h1v1H9zM3 10h1v1H3zM10 10h1v1H10zM2 11h1v1H2zM11 11h1v1H11zM0 14h15v1H0z'/%3E%3Cpath fill='%23555' d='M13 1h1v12H13zM3 2h1v1H3zM10 2h1v1H10zM2 3h1v1H2zM4 3h1v1H4zM9 3h1v1H9zM11 3h1v1H11zM3 4h1v1H3zM10 4h1v1H10zM3 9h1v1H3zM10 9h1v1H10zM2 10h1v1H2zM4 10h1v1H4zM9 10h1v1H9zM11 10h1v1H11zM3 11h1v1H3zM10 11h1v1H10zM1 13h13v1H1z'/%3E%3Cpath fill='%23aaa' d='M1 1h12v1H1zM1 2h1v2H1zM4 2h6v1H4zM12 2h1v2H12zM5 3h4v2H5zM1 4h2v1H1zM11 4h2v1H11zM1 5h12v4H1zM1 9h2v1H1zM5 9h4v2H5zM11 9h2v1H11zM1 10h1v2H1zM12 10h1v2H12zM4 11h6v1H4zM1 12h12v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h14v1H0zM0 1h1v13H0z'/%3E%3C/svg%3E");
+  --clio-art-nx-submenu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h1v7H0z'/%3E%3Cpath fill='%23555' d='M1 0h1v1H1zM2 1h2v1H2zM4 2h2v1H4z'/%3E%3Cpath fill='%23fff' d='M6 3h1v1H6zM4 4h2v1H4zM2 5h2v1H2zM1 6h1v1H1z'/%3E%3C/svg%3E");
+  --clio-art-nx-submenu-lit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h1v7H0z'/%3E%3Cpath fill='%23555' d='M1 0h1v1H1zM2 1h2v1H2zM4 2h2v1H4z'/%3E%3Cpath fill='%23aaa' d='M6 3h1v1H6zM4 4h2v1H4zM2 5h2v1H2zM1 6h1v1H1z'/%3E%3C/svg%3E");
+  --clio-art-nx-popup-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='8' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M8 0h1v5H8zM0 5h9v1H0z'/%3E%3Cpath fill='%23555' d='M7 1h1v3H7zM9 2h2v4H9zM1 4h7v1H1zM2 6h9v2H2z'/%3E%3Cpath fill='%23aaa' d='M1 1h6v3H1z'/%3E%3Cpath fill='%23fff' d='M0 0h8v1H0zM0 1h1v4H0z'/%3E%3C/svg%3E");
+  --clio-art-nx-dimple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M2 0h3v1H2zM1 1h1v1H1zM0 2h1v3H0z'/%3E%3Cpath fill='%23555' d='M1 0h1v1H1zM0 1h1v1H0zM2 1h4v1H2zM1 2h2v1H1zM1 3h1v3H1z'/%3E%3Cpath fill='%23fff' d='M4 3h2v1H4zM3 4h3v1H3zM3 5h2v1H3z'/%3E%3C/svg%3E");
+  --clio-art-nx-arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M15 0h1v15H15zM7 4h1v2H7zM6 6h3v2H6zM5 8h5v2H5zM4 10h7v2H4zM0 15h16v1H0z'/%3E%3Cpath fill='%23555' d='M14 1h1v13H14zM7 3h1v1H7zM6 5h1v1H6zM8 5h1v1H8zM5 7h1v1H5zM9 7h1v1H9zM4 9h1v1H4zM10 9h1v1H10zM3 11h1v1H3zM11 11h1v1H11zM1 14h14v1H1z'/%3E%3Cpath fill='%23aaa' d='M1 1h13v2H1zM1 3h6v2H1zM8 3h6v2H8zM1 5h5v2H1zM9 5h5v2H9zM1 7h4v2H1zM10 7h4v2H10zM1 9h3v2H1zM11 9h3v2H11zM1 11h2v1H1zM12 11h2v1H12zM1 12h13v2H1z'/%3E%3Cpath fill='%23fff' d='M0 0h15v1H0zM0 1h1v14H0z'/%3E%3C/svg%3E");
   --clio-art-nx-lane: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2' shape-rendering='crispEdges'%3E%3Cpath fill='%23555' d='M1 0h1v1H1zM0 1h1v1H0z'/%3E%3Cpath fill='%23aaa' d='M0 0h1v1H0zM1 1h1v1H1z'/%3E%3C/svg%3E");
-  --clio-art-nx-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M14 0h1v1H14zM14 1h1v1H14zM14 2h1v1H14zM11 3h1v1H11zM14 3h1v1H14zM10 4h1v1H10zM14 4h1v1H14zM4 5h1v1H4zM9 5h1v1H9zM14 5h1v1H14zM4 6h1v1H4zM8 6h1v1H8zM14 6h1v1H14zM4 7h1v1H4zM7 7h1v1H7zM14 7h1v1H14zM6 8h1v1H6zM14 8h1v1H14zM5 9h1v1H5zM14 9h1v1H14zM4 10h1v1H4zM14 10h1v1H14zM3 11h1v1H3zM14 11h1v1H14zM14 12h1v1H14zM14 13h1v1H14zM0 14h15v1H0z'/%3E%3Cpath fill='%23555' d='M13 1h1v1H13zM13 2h1v1H13zM13 3h1v1H13zM11 4h1v1H11zM13 4h1v1H13zM10 5h1v1H10zM13 5h1v1H13zM9 6h1v1H9zM13 6h1v1H13zM5 7h1v1H5zM8 7h1v1H8zM13 7h1v1H13zM4 8h1v1H4zM7 8h1v1H7zM13 8h1v1H13zM6 9h1v1H6zM13 9h1v1H13zM5 10h1v1H5zM13 10h1v1H13zM4 11h1v1H4zM13 11h1v1H13zM13 12h1v1H13zM1 13h13v1H1z'/%3E%3Cpath fill='%23aaa' d='M1 1h12v1H1zM1 2h10v1H1zM12 2h1v1H12zM1 3h9v1H1zM12 3h1v1H12zM1 4h8v1H1zM12 4h1v1H12zM1 5h2v1H1zM5 5h3v1H5zM11 5h2v1H11zM1 6h2v1H1zM5 6h2v1H5zM10 6h3v1H10zM1 7h2v1H1zM9 7h4v1H9zM1 8h2v1H1zM8 8h5v1H8zM1 9h2v1H1zM7 9h6v1H7zM1 10h2v1H1zM6 10h7v1H6zM1 11h2v1H1zM5 11h8v1H5zM1 12h12v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h14v1H0zM0 1h1v1H0zM0 2h1v1H0zM11 2h1v1H11zM0 3h1v1H0zM10 3h1v1H10zM0 4h1v1H0zM9 4h1v1H9zM0 5h1v1H0zM3 5h1v1H3zM8 5h1v1H8zM0 6h1v1H0zM3 6h1v1H3zM7 6h1v1H7zM0 7h1v1H0zM3 7h1v1H3zM6 7h1v1H6zM0 8h1v1H0zM3 8h1v1H3zM5 8h1v1H5zM0 9h1v1H0zM3 9h2v1H3zM0 10h1v1H0zM3 10h1v1H3zM0 11h1v1H0zM0 12h1v1H0zM0 13h1v1H0z'/%3E%3C/svg%3E");
-  --clio-art-nx-switch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M14 0h1v1H14zM14 1h1v1H14zM14 2h1v1H14zM14 3h1v1H14zM14 4h1v1H14zM14 5h1v1H14zM14 6h1v1H14zM14 7h1v1H14zM14 8h1v1H14zM14 9h1v1H14zM14 10h1v1H14zM14 11h1v1H14zM14 12h1v1H14zM14 13h1v1H14zM0 14h15v1H0z'/%3E%3Cpath fill='%23555' d='M13 1h1v1H13zM13 2h1v1H13zM13 3h1v1H13zM13 4h1v1H13zM13 5h1v1H13zM13 6h1v1H13zM13 7h1v1H13zM13 8h1v1H13zM13 9h1v1H13zM13 10h1v1H13zM13 11h1v1H13zM13 12h1v1H13zM1 13h13v1H1z'/%3E%3Cpath fill='%23aaa' d='M1 1h12v1H1zM1 2h12v1H1zM1 3h12v1H1zM1 4h12v1H1zM1 5h12v1H1zM1 6h12v1H1zM1 7h12v1H1zM1 8h12v1H1zM1 9h12v1H1zM1 10h12v1H1zM1 11h12v1H1zM1 12h12v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h14v1H0zM0 1h1v1H0zM0 2h1v1H0zM0 3h1v1H0zM0 4h1v1H0zM0 5h1v1H0zM0 6h1v1H0zM0 7h1v1H0zM0 8h1v1H0zM0 9h1v1H0zM0 10h1v1H0zM0 11h1v1H0zM0 12h1v1H0zM0 13h1v1H0z'/%3E%3C/svg%3E");
-  --clio-art-nx-return: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='10' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M10 0h4v1H10zM4 1h2v1H4zM10 1h1v1H10zM3 2h1v1H3zM10 2h1v1H10zM2 3h1v1H2zM6 3h5v1H6zM1 4h1v1H1zM0 5h1v1H0zM1 6h1v1H1zM2 7h1v1H2zM3 8h1v1H3zM4 9h1v1H4z'/%3E%3Cpath fill='%23555' d='M14 0h1v1H14zM4 2h2v1H4zM3 3h1v1H3zM5 3h1v1H5zM2 4h1v1H2zM1 5h1v1H1z'/%3E%3Cpath fill='%23aaa' d='M4 3h1v1H4z'/%3E%3Cpath fill='%23fff' d='M14 1h1v1H14zM14 2h1v1H14zM14 3h1v1H14zM14 4h1v1H14zM14 5h1v1H14zM14 6h1v1H14zM5 7h10v1H5zM5 8h1v1H5zM5 9h1v1H5z'/%3E%3C/svg%3E");
+  --clio-art-nx-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M14 0h1v14H14zM11 3h1v1H11zM10 4h1v1H10zM4 5h1v3H4zM9 5h1v1H9zM8 6h1v1H8zM7 7h1v1H7zM6 8h1v1H6zM5 9h1v1H5zM4 10h1v1H4zM3 11h1v1H3zM0 14h15v1H0z'/%3E%3Cpath fill='%23555' d='M13 1h1v12H13zM11 4h1v1H11zM10 5h1v1H10zM9 6h1v1H9zM5 7h1v1H5zM8 7h1v1H8zM4 8h1v1H4zM7 8h1v1H7zM6 9h1v1H6zM5 10h1v1H5zM4 11h1v1H4zM1 13h13v1H1z'/%3E%3Cpath fill='%23aaa' d='M1 1h12v1H1zM1 2h10v1H1zM12 2h1v3H12zM1 3h9v1H1zM1 4h8v1H1zM1 5h2v7H1zM5 5h3v1H5zM11 5h2v1H11zM5 6h2v1H5zM10 6h3v1H10zM9 7h4v1H9zM8 8h5v1H8zM7 9h6v1H7zM6 10h7v1H6zM5 11h8v1H5zM1 12h12v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h14v1H0zM0 1h1v13H0zM11 2h1v1H11zM10 3h1v1H10zM9 4h1v1H9zM3 5h1v4H3zM8 5h1v1H8zM7 6h1v1H7zM6 7h1v1H6zM5 8h1v1H5zM3 9h2v1H3zM3 10h1v1H3z'/%3E%3C/svg%3E");
+  --clio-art-nx-switch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M14 0h1v14H14zM0 14h15v1H0z'/%3E%3Cpath fill='%23555' d='M13 1h1v12H13zM1 13h13v1H1z'/%3E%3Cpath fill='%23aaa' d='M1 1h12v12H1z'/%3E%3Cpath fill='%23fff' d='M0 0h14v1H0zM0 1h1v13H0z'/%3E%3C/svg%3E");
+  --clio-art-nx-return: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='10' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M10 0h4v1H10zM4 1h2v1H4zM10 1h1v2H10zM3 2h1v1H3zM2 3h1v1H2zM6 3h5v1H6zM1 4h1v1H1zM0 5h1v1H0zM1 6h1v1H1zM2 7h1v1H2zM3 8h1v1H3zM4 9h1v1H4z'/%3E%3Cpath fill='%23555' d='M14 0h1v1H14zM4 2h2v1H4zM3 3h1v1H3zM5 3h1v1H5zM2 4h1v1H2zM1 5h1v1H1z'/%3E%3Cpath fill='%23aaa' d='M4 3h1v1H4z'/%3E%3Cpath fill='%23fff' d='M14 1h1v6H14zM5 7h10v1H5zM5 8h1v2H5z'/%3E%3C/svg%3E");
   --clio-art-nx-dock-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='2' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M0 0h2v1H0zM5 0h2v1H5zM10 0h2v1H10zM0 1h1v1H0zM5 1h1v1H5zM10 1h1v1H10z'/%3E%3Cpath fill='%23fff' d='M2 0h1v1H2zM7 0h1v1H7zM12 0h1v1H12zM1 1h2v1H1zM6 1h2v1H6zM11 1h2v1H11z'/%3E%3C/svg%3E");
-  --clio-art-nx-slider-knob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M18 0h1v1H18zM18 1h1v1H18zM18 2h1v1H18zM18 3h1v1H18zM18 4h1v1H18zM18 5h1v1H18zM18 6h1v1H18zM18 7h1v1H18zM18 8h1v1H18zM18 9h1v1H18zM18 10h1v1H18zM18 11h1v1H18zM18 12h1v1H18zM0 13h19v1H0z'/%3E%3Cpath fill='%23555' d='M17 0h1v1H17zM19 0h1v1H19zM8 1h1v1H8zM17 1h1v1H17zM19 1h1v1H19zM8 2h1v1H8zM17 2h1v1H17zM19 2h1v1H19zM8 3h1v1H8zM17 3h1v1H17zM19 3h1v1H19zM8 4h1v1H8zM17 4h1v1H17zM19 4h1v1H19zM8 5h1v1H8zM17 5h1v1H17zM19 5h1v1H19zM8 6h1v1H8zM17 6h1v1H17zM19 6h1v1H19zM8 7h1v1H8zM17 7h1v1H17zM19 7h1v1H19zM8 8h1v1H8zM17 8h1v1H17zM19 8h1v1H19zM8 9h1v1H8zM17 9h1v1H17zM19 9h1v1H19zM8 10h1v1H8zM17 10h1v1H17zM19 10h1v1H19zM8 11h1v1H8zM17 11h1v1H17zM19 11h1v1H19zM1 12h8v1H1zM10 12h8v1H10zM19 12h1v1H19zM19 13h1v1H19z'/%3E%3Cpath fill='%23aaa' d='M2 1h6v1H2zM10 1h7v1H10zM2 2h6v1H2zM10 2h7v1H10zM2 3h6v1H2zM10 3h7v1H10zM2 4h6v1H2zM10 4h7v1H10zM2 5h6v1H2zM10 5h7v1H10zM2 6h6v1H2zM10 6h7v1H10zM2 7h6v1H2zM10 7h7v1H10zM2 8h6v1H2zM10 8h7v1H10zM2 9h6v1H2zM10 9h7v1H10zM2 10h6v1H2zM10 10h7v1H10zM2 11h6v1H2zM10 11h7v1H10zM9 12h1v1H9z'/%3E%3Cpath fill='%23fff' d='M0 0h17v1H0zM0 1h2v1H0zM9 1h1v1H9zM0 2h2v1H0zM9 2h1v1H9zM0 3h2v1H0zM9 3h1v1H9zM0 4h2v1H0zM9 4h1v1H9zM0 5h2v1H0zM9 5h1v1H9zM0 6h2v1H0zM9 6h1v1H9zM0 7h2v1H0zM9 7h1v1H9zM0 8h2v1H0zM9 8h1v1H9zM0 9h2v1H0zM9 9h1v1H9zM0 10h2v1H0zM9 10h1v1H9zM0 11h2v1H0zM9 11h1v1H9zM0 12h1v1H0z'/%3E%3C/svg%3E");
-  --clio-art-nx-radio: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M5 1h5v1H5zM3 2h2v1H3zM2 3h1v1H2zM2 4h1v1H2zM1 5h1v1H1zM1 6h1v1H1zM1 7h1v1H1zM1 8h1v1H1zM1 9h1v1H1z'/%3E%3Cpath fill='%23555' d='M5 0h5v1H5zM3 1h2v1H3zM10 1h2v1H10zM2 2h1v1H2zM12 2h1v1H12zM1 3h1v1H1zM3 3h1v1H3zM1 4h1v1H1zM0 5h1v1H0zM0 6h1v1H0zM0 7h1v1H0zM0 8h1v1H0zM0 9h1v1H0zM1 10h2v1H1zM1 11h1v1H1zM2 12h1v1H2z'/%3E%3Cpath fill='%23fff' d='M14 5h1v1H14zM14 6h1v1H14zM14 7h1v1H14zM14 8h1v1H14zM14 9h1v1H14zM13 10h1v1H13zM13 11h1v1H13zM12 12h1v1H12zM4 13h1v1H4zM10 13h2v1H10zM5 14h5v1H5z'/%3E%3C/svg%3E");
-  --clio-art-nx-radio-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M5 1h5v1H5zM3 2h2v1H3zM2 3h1v1H2zM2 4h1v1H2zM1 5h1v1H1zM1 6h1v1H1zM1 7h1v1H1zM1 8h1v1H1zM1 9h1v1H1z'/%3E%3Cpath fill='%23555' d='M5 0h5v1H5zM3 1h2v1H3zM10 1h2v1H10zM2 2h1v1H2zM10 2h1v1H10zM12 2h1v1H12zM1 3h1v1H1zM3 3h1v1H3zM1 4h1v1H1zM0 5h1v1H0zM0 6h1v1H0zM0 7h1v1H0zM0 8h1v1H0zM0 9h1v1H0zM1 10h2v1H1zM1 11h1v1H1zM2 12h1v1H2z'/%3E%3Cpath fill='%23aaa' d='M5 2h5v1H5zM4 3h2v1H4zM3 4h1v1H3zM2 5h2v1H2zM2 6h1v1H2zM2 7h1v1H2zM2 8h1v1H2zM2 9h1v1H2zM12 10h1v1H12zM12 11h1v1H12zM10 12h2v1H10z'/%3E%3Cpath fill='%23fff' d='M6 3h4v1H6zM4 4h8v1H4zM4 5h8v1H4zM14 5h1v1H14zM3 6h10v1H3zM14 6h1v1H14zM3 7h10v1H3zM14 7h1v1H14zM3 8h10v1H3zM14 8h1v1H14zM3 9h10v1H3zM14 9h1v1H14zM4 10h8v1H4zM13 10h1v1H13zM4 11h8v1H4zM13 11h1v1H13zM6 12h4v1H6zM12 12h1v1H12zM4 13h1v1H4zM10 13h2v1H10zM5 14h5v1H5z'/%3E%3C/svg%3E");
-  --clio-art-nx-arrow-up-held: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23555' d='M15 0h1v1H15zM15 1h1v1H15zM15 2h1v1H15zM15 3h1v1H15zM7 4h1v1H7zM15 4h1v1H15zM7 5h1v1H7zM15 5h1v1H15zM6 6h3v1H6zM15 6h1v1H15zM6 7h3v1H6zM15 7h1v1H15zM5 8h5v1H5zM15 8h1v1H15zM5 9h5v1H5zM15 9h1v1H15zM4 10h7v1H4zM15 10h1v1H15zM4 11h7v1H4zM15 11h1v1H15zM15 12h1v1H15zM15 13h1v1H15zM15 14h1v1H15zM0 15h16v1H0z'/%3E%3Cpath fill='%23aaa' d='M14 1h1v1H14zM14 2h1v1H14zM7 3h1v1H7zM14 3h1v1H14zM14 4h1v1H14zM6 5h1v1H6zM8 5h1v1H8zM14 5h1v1H14zM14 6h1v1H14zM5 7h1v1H5zM9 7h1v1H9zM14 7h1v1H14zM14 8h1v1H14zM4 9h1v1H4zM10 9h1v1H10zM14 9h1v1H14zM14 10h1v1H14zM3 11h1v1H3zM11 11h1v1H11zM14 11h1v1H14zM14 12h1v1H14zM14 13h1v1H14zM1 14h14v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h15v1H0zM0 1h14v1H0zM0 2h14v1H0zM0 3h7v1H0zM8 3h6v1H8zM0 4h7v1H0zM8 4h6v1H8zM0 5h6v1H0zM9 5h5v1H9zM0 6h6v1H0zM9 6h5v1H9zM0 7h5v1H0zM10 7h4v1H10zM0 8h5v1H0zM10 8h4v1H10zM0 9h4v1H0zM11 9h3v1H11zM0 10h4v1H0zM11 10h3v1H11zM0 11h3v1H0zM12 11h2v1H12zM0 12h14v1H0zM0 13h14v1H0zM0 14h1v1H0z'/%3E%3C/svg%3E");
-  --clio-art-nx-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M15 0h1v1H15zM15 1h1v1H15zM15 2h1v1H15zM15 3h1v1H15zM3 4h2v1H3zM15 4h1v1H15zM3 5h4v1H3zM15 5h1v1H15zM3 6h6v1H3zM15 6h1v1H15zM3 7h8v1H3zM15 7h1v1H15zM3 8h6v1H3zM15 8h1v1H15zM3 9h4v1H3zM15 9h1v1H15zM3 10h2v1H3zM15 10h1v1H15zM15 11h1v1H15zM15 12h1v1H15zM15 13h1v1H15zM15 14h1v1H15zM0 15h16v1H0z'/%3E%3Cpath fill='%23555' d='M14 1h1v1H14zM14 2h1v1H14zM3 3h1v1H3zM14 3h1v1H14zM5 4h1v1H5zM14 4h1v1H14zM7 5h1v1H7zM14 5h1v1H14zM9 6h1v1H9zM14 6h1v1H14zM11 7h1v1H11zM14 7h1v1H14zM9 8h1v1H9zM14 8h1v1H14zM7 9h1v1H7zM14 9h1v1H14zM5 10h1v1H5zM14 10h1v1H14zM3 11h1v1H3zM14 11h1v1H14zM14 12h1v1H14zM14 13h1v1H14zM1 14h14v1H1z'/%3E%3Cpath fill='%23aaa' d='M1 1h13v1H1zM1 2h13v1H1zM1 3h2v1H1zM4 3h10v1H4zM1 4h2v1H1zM6 4h8v1H6zM1 5h2v1H1zM8 5h6v1H8zM1 6h2v1H1zM10 6h4v1H10zM1 7h2v1H1zM12 7h2v1H12zM1 8h2v1H1zM10 8h4v1H10zM1 9h2v1H1zM8 9h6v1H8zM1 10h2v1H1zM6 10h8v1H6zM1 11h2v1H1zM4 11h10v1H4zM1 12h13v1H1zM1 13h13v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h15v1H0zM0 1h1v1H0zM0 2h1v1H0zM0 3h1v1H0zM0 4h1v1H0zM0 5h1v1H0zM0 6h1v1H0zM0 7h1v1H0zM0 8h1v1H0zM0 9h1v1H0zM0 10h1v1H0zM0 11h1v1H0zM0 12h1v1H0zM0 13h1v1H0zM0 14h1v1H0z'/%3E%3C/svg%3E");
-  --clio-art-nx-arrow-right-held: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23555' d='M15 0h1v1H15zM15 1h1v1H15zM15 2h1v1H15zM15 3h1v1H15zM3 4h2v1H3zM15 4h1v1H15zM3 5h4v1H3zM15 5h1v1H15zM3 6h6v1H3zM15 6h1v1H15zM3 7h8v1H3zM15 7h1v1H15zM3 8h6v1H3zM15 8h1v1H15zM3 9h4v1H3zM15 9h1v1H15zM3 10h2v1H3zM15 10h1v1H15zM15 11h1v1H15zM15 12h1v1H15zM15 13h1v1H15zM15 14h1v1H15zM0 15h16v1H0z'/%3E%3Cpath fill='%23aaa' d='M14 1h1v1H14zM14 2h1v1H14zM3 3h1v1H3zM14 3h1v1H14zM5 4h1v1H5zM14 4h1v1H14zM7 5h1v1H7zM14 5h1v1H14zM9 6h1v1H9zM14 6h1v1H14zM11 7h1v1H11zM14 7h1v1H14zM9 8h1v1H9zM14 8h1v1H14zM7 9h1v1H7zM14 9h1v1H14zM5 10h1v1H5zM14 10h1v1H14zM3 11h1v1H3zM14 11h1v1H14zM14 12h1v1H14zM14 13h1v1H14zM1 14h14v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h15v1H0zM0 1h14v1H0zM0 2h14v1H0zM0 3h3v1H0zM4 3h10v1H4zM0 4h3v1H0zM6 4h8v1H6zM0 5h3v1H0zM8 5h6v1H8zM0 6h3v1H0zM10 6h4v1H10zM0 7h3v1H0zM12 7h2v1H12zM0 8h3v1H0zM10 8h4v1H10zM0 9h3v1H0zM8 9h6v1H8zM0 10h3v1H0zM6 10h8v1H6zM0 11h3v1H0zM4 11h10v1H4zM0 12h14v1H0zM0 13h14v1H0zM0 14h1v1H0z'/%3E%3C/svg%3E");
-  --clio-art-nx-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M15 0h1v1H15zM15 1h1v1H15zM15 2h1v1H15zM4 3h7v1H4zM15 3h1v1H15zM4 4h7v1H4zM15 4h1v1H15zM5 5h5v1H5zM15 5h1v1H15zM5 6h5v1H5zM15 6h1v1H15zM6 7h3v1H6zM15 7h1v1H15zM6 8h3v1H6zM15 8h1v1H15zM7 9h1v1H7zM15 9h1v1H15zM7 10h1v1H7zM15 10h1v1H15zM15 11h1v1H15zM15 12h1v1H15zM15 13h1v1H15zM15 14h1v1H15zM0 15h16v1H0z'/%3E%3Cpath fill='%23555' d='M14 1h1v1H14zM14 2h1v1H14zM3 3h1v1H3zM11 3h1v1H11zM14 3h1v1H14zM14 4h1v1H14zM4 5h1v1H4zM10 5h1v1H10zM14 5h1v1H14zM14 6h1v1H14zM5 7h1v1H5zM9 7h1v1H9zM14 7h1v1H14zM14 8h1v1H14zM6 9h1v1H6zM8 9h1v1H8zM14 9h1v1H14zM14 10h1v1H14zM7 11h1v1H7zM14 11h1v1H14zM14 12h1v1H14zM14 13h1v1H14zM1 14h14v1H1z'/%3E%3Cpath fill='%23aaa' d='M1 1h13v1H1zM1 2h13v1H1zM1 3h2v1H1zM12 3h2v1H12zM1 4h3v1H1zM11 4h3v1H11zM1 5h3v1H1zM11 5h3v1H11zM1 6h4v1H1zM10 6h4v1H10zM1 7h4v1H1zM10 7h4v1H10zM1 8h5v1H1zM9 8h5v1H9zM1 9h5v1H1zM9 9h5v1H9zM1 10h6v1H1zM8 10h6v1H8zM1 11h6v1H1zM8 11h6v1H8zM1 12h13v1H1zM1 13h13v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h15v1H0zM0 1h1v1H0zM0 2h1v1H0zM0 3h1v1H0zM0 4h1v1H0zM0 5h1v1H0zM0 6h1v1H0zM0 7h1v1H0zM0 8h1v1H0zM0 9h1v1H0zM0 10h1v1H0zM0 11h1v1H0zM0 12h1v1H0zM0 13h1v1H0zM0 14h1v1H0z'/%3E%3C/svg%3E");
-  --clio-art-nx-arrow-down-held: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23555' d='M15 0h1v1H15zM15 1h1v1H15zM15 2h1v1H15zM4 3h7v1H4zM15 3h1v1H15zM4 4h7v1H4zM15 4h1v1H15zM5 5h5v1H5zM15 5h1v1H15zM5 6h5v1H5zM15 6h1v1H15zM6 7h3v1H6zM15 7h1v1H15zM6 8h3v1H6zM15 8h1v1H15zM7 9h1v1H7zM15 9h1v1H15zM7 10h1v1H7zM15 10h1v1H15zM15 11h1v1H15zM15 12h1v1H15zM15 13h1v1H15zM15 14h1v1H15zM0 15h16v1H0z'/%3E%3Cpath fill='%23aaa' d='M14 1h1v1H14zM14 2h1v1H14zM3 3h1v1H3zM11 3h1v1H11zM14 3h1v1H14zM14 4h1v1H14zM4 5h1v1H4zM10 5h1v1H10zM14 5h1v1H14zM14 6h1v1H14zM5 7h1v1H5zM9 7h1v1H9zM14 7h1v1H14zM14 8h1v1H14zM6 9h1v1H6zM8 9h1v1H8zM14 9h1v1H14zM14 10h1v1H14zM7 11h1v1H7zM14 11h1v1H14zM14 12h1v1H14zM14 13h1v1H14zM1 14h14v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h15v1H0zM0 1h14v1H0zM0 2h14v1H0zM0 3h3v1H0zM12 3h2v1H12zM0 4h4v1H0zM11 4h3v1H11zM0 5h4v1H0zM11 5h3v1H11zM0 6h5v1H0zM10 6h4v1H10zM0 7h5v1H0zM10 7h4v1H10zM0 8h6v1H0zM9 8h5v1H9zM0 9h6v1H0zM9 9h5v1H9zM0 10h7v1H0zM8 10h6v1H8zM0 11h7v1H0zM8 11h6v1H8zM0 12h14v1H0zM0 13h14v1H0zM0 14h1v1H0z'/%3E%3C/svg%3E");
-  --clio-art-nx-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M15 0h1v1H15zM15 1h1v1H15zM15 2h1v1H15zM15 3h1v1H15zM10 4h2v1H10zM15 4h1v1H15zM8 5h4v1H8zM15 5h1v1H15zM6 6h6v1H6zM15 6h1v1H15zM4 7h8v1H4zM15 7h1v1H15zM6 8h6v1H6zM15 8h1v1H15zM8 9h4v1H8zM15 9h1v1H15zM10 10h2v1H10zM15 10h1v1H15zM15 11h1v1H15zM15 12h1v1H15zM15 13h1v1H15zM15 14h1v1H15zM0 15h16v1H0z'/%3E%3Cpath fill='%23555' d='M14 1h1v1H14zM14 2h1v1H14zM11 3h1v1H11zM14 3h1v1H14zM9 4h1v1H9zM14 4h1v1H14zM7 5h1v1H7zM14 5h1v1H14zM5 6h1v1H5zM14 6h1v1H14zM3 7h1v1H3zM14 7h1v1H14zM5 8h1v1H5zM14 8h1v1H14zM7 9h1v1H7zM14 9h1v1H14zM9 10h1v1H9zM14 10h1v1H14zM11 11h1v1H11zM14 11h1v1H14zM14 12h1v1H14zM14 13h1v1H14zM1 14h14v1H1z'/%3E%3Cpath fill='%23aaa' d='M1 1h13v1H1zM1 2h13v1H1zM1 3h10v1H1zM12 3h2v1H12zM1 4h8v1H1zM12 4h2v1H12zM1 5h6v1H1zM12 5h2v1H12zM1 6h4v1H1zM12 6h2v1H12zM1 7h2v1H1zM12 7h2v1H12zM1 8h4v1H1zM12 8h2v1H12zM1 9h6v1H1zM12 9h2v1H12zM1 10h8v1H1zM12 10h2v1H12zM1 11h10v1H1zM12 11h2v1H12zM1 12h13v1H1zM1 13h13v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h15v1H0zM0 1h1v1H0zM0 2h1v1H0zM0 3h1v1H0zM0 4h1v1H0zM0 5h1v1H0zM0 6h1v1H0zM0 7h1v1H0zM0 8h1v1H0zM0 9h1v1H0zM0 10h1v1H0zM0 11h1v1H0zM0 12h1v1H0zM0 13h1v1H0zM0 14h1v1H0z'/%3E%3C/svg%3E");
-  --clio-art-nx-arrow-left-held: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23555' d='M15 0h1v1H15zM15 1h1v1H15zM15 2h1v1H15zM15 3h1v1H15zM10 4h2v1H10zM15 4h1v1H15zM8 5h4v1H8zM15 5h1v1H15zM6 6h6v1H6zM15 6h1v1H15zM4 7h8v1H4zM15 7h1v1H15zM6 8h6v1H6zM15 8h1v1H15zM8 9h4v1H8zM15 9h1v1H15zM10 10h2v1H10zM15 10h1v1H15zM15 11h1v1H15zM15 12h1v1H15zM15 13h1v1H15zM15 14h1v1H15zM0 15h16v1H0z'/%3E%3Cpath fill='%23aaa' d='M14 1h1v1H14zM14 2h1v1H14zM11 3h1v1H11zM14 3h1v1H14zM9 4h1v1H9zM14 4h1v1H14zM7 5h1v1H7zM14 5h1v1H14zM5 6h1v1H5zM14 6h1v1H14zM3 7h1v1H3zM14 7h1v1H14zM5 8h1v1H5zM14 8h1v1H14zM7 9h1v1H7zM14 9h1v1H14zM9 10h1v1H9zM14 10h1v1H14zM11 11h1v1H11zM14 11h1v1H14zM14 12h1v1H14zM14 13h1v1H14zM1 14h14v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h15v1H0zM0 1h14v1H0zM0 2h14v1H0zM0 3h11v1H0zM12 3h2v1H12zM0 4h9v1H0zM12 4h2v1H12zM0 5h7v1H0zM12 5h2v1H12zM0 6h5v1H0zM12 6h2v1H12zM0 7h3v1H0zM12 7h2v1H12zM0 8h5v1H0zM12 8h2v1H12zM0 9h7v1H0zM12 9h2v1H12zM0 10h9v1H0zM12 10h2v1H12zM0 11h11v1H0zM12 11h2v1H12zM0 12h14v1H0zM0 13h14v1H0zM0 14h1v1H0z'/%3E%3C/svg%3E");
-  --clio-art-nx-miniaturize-held: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M14 1h1v1H14zM2 2h10v1H2zM14 2h1v1H14zM2 3h10v1H2zM14 3h1v1H14zM2 4h10v1H2zM14 4h1v1H14zM2 5h1v1H2zM11 5h1v1H11zM14 5h1v1H14zM2 6h1v1H2zM11 6h1v1H11zM14 6h1v1H14zM2 7h1v1H2zM11 7h1v1H11zM14 7h1v1H14zM2 8h1v1H2zM11 8h1v1H11zM14 8h1v1H14zM2 9h1v1H2zM11 9h1v1H11zM14 9h1v1H14zM2 10h1v1H2zM11 10h1v1H11zM14 10h1v1H14zM2 11h10v1H2zM14 11h1v1H14zM14 12h1v1H14zM14 13h1v1H14zM1 14h14v1H1z'/%3E%3Cpath fill='%23555' d='M14 0h1v1H14zM0 14h1v1H0z'/%3E%3Cpath fill='%23aaa' d='M13 1h1v1H13zM13 2h1v1H13zM13 3h1v1H13zM13 4h1v1H13zM13 5h1v1H13zM13 6h1v1H13zM13 7h1v1H13zM13 8h1v1H13zM13 9h1v1H13zM13 10h1v1H13zM13 11h1v1H13zM13 12h1v1H13zM1 13h13v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h14v1H0zM0 1h13v1H0zM0 2h2v1H0zM12 2h1v1H12zM0 3h2v1H0zM12 3h1v1H12zM0 4h2v1H0zM12 4h1v1H12zM0 5h2v1H0zM3 5h8v1H3zM12 5h1v1H12zM0 6h2v1H0zM3 6h8v1H3zM12 6h1v1H12zM0 7h2v1H0zM3 7h8v1H3zM12 7h1v1H12zM0 8h2v1H0zM3 8h8v1H3zM12 8h1v1H12zM0 9h2v1H0zM3 9h8v1H3zM12 9h1v1H12zM0 10h2v1H0zM3 10h8v1H3zM12 10h1v1H12zM0 11h2v1H0zM12 11h1v1H12zM0 12h13v1H0zM0 13h1v1H0z'/%3E%3C/svg%3E");
+  --clio-art-nx-slider-knob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M18 0h1v13H18zM0 13h19v1H0z'/%3E%3Cpath fill='%23555' d='M17 0h1v12H17zM19 0h1v14H19zM8 1h1v11H8zM1 12h8v1H1zM10 12h8v1H10z'/%3E%3Cpath fill='%23aaa' d='M2 1h6v11H2zM10 1h7v11H10zM9 12h1v1H9z'/%3E%3Cpath fill='%23fff' d='M0 0h17v1H0zM0 1h2v11H0zM9 1h1v11H9zM0 12h1v1H0z'/%3E%3C/svg%3E");
+  --clio-art-nx-radio: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M5 1h5v1H5zM3 2h2v1H3zM2 3h1v2H2zM1 5h1v5H1z'/%3E%3Cpath fill='%23555' d='M5 0h5v1H5zM3 1h2v1H3zM10 1h2v1H10zM2 2h1v1H2zM12 2h1v1H12zM1 3h1v2H1zM3 3h1v1H3zM0 5h1v5H0zM1 10h2v1H1zM1 11h1v1H1zM2 12h1v1H2z'/%3E%3Cpath fill='%23fff' d='M14 5h1v5H14zM13 10h1v2H13zM12 12h1v1H12zM4 13h1v1H4zM10 13h2v1H10zM5 14h5v1H5z'/%3E%3C/svg%3E");
+  --clio-art-nx-radio-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M5 1h5v1H5zM3 2h2v1H3zM2 3h1v2H2zM1 5h1v5H1z'/%3E%3Cpath fill='%23555' d='M5 0h5v1H5zM3 1h2v1H3zM10 1h2v1H10zM2 2h1v1H2zM10 2h1v1H10zM12 2h1v1H12zM1 3h1v2H1zM3 3h1v1H3zM0 5h1v5H0zM1 10h2v1H1zM1 11h1v1H1zM2 12h1v1H2z'/%3E%3Cpath fill='%23aaa' d='M5 2h5v1H5zM4 3h2v1H4zM3 4h1v1H3zM2 5h2v1H2zM2 6h1v4H2zM12 10h1v2H12zM10 12h2v1H10z'/%3E%3Cpath fill='%23fff' d='M6 3h4v1H6zM4 4h8v2H4zM14 5h1v5H14zM3 6h10v4H3zM4 10h8v2H4zM13 10h1v2H13zM6 12h4v1H6zM12 12h1v1H12zM4 13h1v1H4zM10 13h2v1H10zM5 14h5v1H5z'/%3E%3C/svg%3E");
+  --clio-art-nx-arrow-up-held: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23555' d='M15 0h1v15H15zM7 4h1v2H7zM6 6h3v2H6zM5 8h5v2H5zM4 10h7v2H4zM0 15h16v1H0z'/%3E%3Cpath fill='%23aaa' d='M14 1h1v13H14zM7 3h1v1H7zM6 5h1v1H6zM8 5h1v1H8zM5 7h1v1H5zM9 7h1v1H9zM4 9h1v1H4zM10 9h1v1H10zM3 11h1v1H3zM11 11h1v1H11zM1 14h14v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h15v1H0zM0 1h14v2H0zM0 3h7v2H0zM8 3h6v2H8zM0 5h6v2H0zM9 5h5v2H9zM0 7h5v2H0zM10 7h4v2H10zM0 9h4v2H0zM11 9h3v2H11zM0 11h3v1H0zM12 11h2v1H12zM0 12h14v2H0zM0 14h1v1H0z'/%3E%3C/svg%3E");
+  --clio-art-nx-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M15 0h1v15H15zM3 4h2v1H3zM3 5h4v1H3zM3 6h6v1H3zM3 7h8v1H3zM3 8h6v1H3zM3 9h4v1H3zM3 10h2v1H3zM0 15h16v1H0z'/%3E%3Cpath fill='%23555' d='M14 1h1v13H14zM3 3h1v1H3zM5 4h1v1H5zM7 5h1v1H7zM9 6h1v1H9zM11 7h1v1H11zM9 8h1v1H9zM7 9h1v1H7zM5 10h1v1H5zM3 11h1v1H3zM1 14h14v1H1z'/%3E%3Cpath fill='%23aaa' d='M1 1h13v2H1zM1 3h2v9H1zM4 3h10v1H4zM6 4h8v1H6zM8 5h6v1H8zM10 6h4v1H10zM12 7h2v1H12zM10 8h4v1H10zM8 9h6v1H8zM6 10h8v1H6zM4 11h10v1H4zM1 12h13v2H1z'/%3E%3Cpath fill='%23fff' d='M0 0h15v1H0zM0 1h1v14H0z'/%3E%3C/svg%3E");
+  --clio-art-nx-arrow-right-held: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23555' d='M15 0h1v15H15zM3 4h2v1H3zM3 5h4v1H3zM3 6h6v1H3zM3 7h8v1H3zM3 8h6v1H3zM3 9h4v1H3zM3 10h2v1H3zM0 15h16v1H0z'/%3E%3Cpath fill='%23aaa' d='M14 1h1v13H14zM3 3h1v1H3zM5 4h1v1H5zM7 5h1v1H7zM9 6h1v1H9zM11 7h1v1H11zM9 8h1v1H9zM7 9h1v1H7zM5 10h1v1H5zM3 11h1v1H3zM1 14h14v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h15v1H0zM0 1h14v2H0zM0 3h3v9H0zM4 3h10v1H4zM6 4h8v1H6zM8 5h6v1H8zM10 6h4v1H10zM12 7h2v1H12zM10 8h4v1H10zM8 9h6v1H8zM6 10h8v1H6zM4 11h10v1H4zM0 12h14v2H0zM0 14h1v1H0z'/%3E%3C/svg%3E");
+  --clio-art-nx-arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M15 0h1v15H15zM4 3h7v2H4zM5 5h5v2H5zM6 7h3v2H6zM7 9h1v2H7zM0 15h16v1H0z'/%3E%3Cpath fill='%23555' d='M14 1h1v13H14zM3 3h1v1H3zM11 3h1v1H11zM4 5h1v1H4zM10 5h1v1H10zM5 7h1v1H5zM9 7h1v1H9zM6 9h1v1H6zM8 9h1v1H8zM7 11h1v1H7zM1 14h14v1H1z'/%3E%3Cpath fill='%23aaa' d='M1 1h13v2H1zM1 3h2v1H1zM12 3h2v1H12zM1 4h3v2H1zM11 4h3v2H11zM1 6h4v2H1zM10 6h4v2H10zM1 8h5v2H1zM9 8h5v2H9zM1 10h6v2H1zM8 10h6v2H8zM1 12h13v2H1z'/%3E%3Cpath fill='%23fff' d='M0 0h15v1H0zM0 1h1v14H0z'/%3E%3C/svg%3E");
+  --clio-art-nx-arrow-down-held: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23555' d='M15 0h1v15H15zM4 3h7v2H4zM5 5h5v2H5zM6 7h3v2H6zM7 9h1v2H7zM0 15h16v1H0z'/%3E%3Cpath fill='%23aaa' d='M14 1h1v13H14zM3 3h1v1H3zM11 3h1v1H11zM4 5h1v1H4zM10 5h1v1H10zM5 7h1v1H5zM9 7h1v1H9zM6 9h1v1H6zM8 9h1v1H8zM7 11h1v1H7zM1 14h14v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h15v1H0zM0 1h14v2H0zM0 3h3v1H0zM12 3h2v1H12zM0 4h4v2H0zM11 4h3v2H11zM0 6h5v2H0zM10 6h4v2H10zM0 8h6v2H0zM9 8h5v2H9zM0 10h7v2H0zM8 10h6v2H8zM0 12h14v2H0zM0 14h1v1H0z'/%3E%3C/svg%3E");
+  --clio-art-nx-arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M15 0h1v15H15zM10 4h2v1H10zM8 5h4v1H8zM6 6h6v1H6zM4 7h8v1H4zM6 8h6v1H6zM8 9h4v1H8zM10 10h2v1H10zM0 15h16v1H0z'/%3E%3Cpath fill='%23555' d='M14 1h1v13H14zM11 3h1v1H11zM9 4h1v1H9zM7 5h1v1H7zM5 6h1v1H5zM3 7h1v1H3zM5 8h1v1H5zM7 9h1v1H7zM9 10h1v1H9zM11 11h1v1H11zM1 14h14v1H1z'/%3E%3Cpath fill='%23aaa' d='M1 1h13v2H1zM1 3h10v1H1zM12 3h2v9H12zM1 4h8v1H1zM1 5h6v1H1zM1 6h4v1H1zM1 7h2v1H1zM1 8h4v1H1zM1 9h6v1H1zM1 10h8v1H1zM1 11h10v1H1zM1 12h13v2H1z'/%3E%3Cpath fill='%23fff' d='M0 0h15v1H0zM0 1h1v14H0z'/%3E%3C/svg%3E");
+  --clio-art-nx-arrow-left-held: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23555' d='M15 0h1v15H15zM10 4h2v1H10zM8 5h4v1H8zM6 6h6v1H6zM4 7h8v1H4zM6 8h6v1H6zM8 9h4v1H8zM10 10h2v1H10zM0 15h16v1H0z'/%3E%3Cpath fill='%23aaa' d='M14 1h1v13H14zM11 3h1v1H11zM9 4h1v1H9zM7 5h1v1H7zM5 6h1v1H5zM3 7h1v1H3zM5 8h1v1H5zM7 9h1v1H7zM9 10h1v1H9zM11 11h1v1H11zM1 14h14v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h15v1H0zM0 1h14v2H0zM0 3h11v1H0zM12 3h2v9H12zM0 4h9v1H0zM0 5h7v1H0zM0 6h5v1H0zM0 7h3v1H0zM0 8h5v1H0zM0 9h7v1H0zM0 10h9v1H0zM0 11h11v1H0zM0 12h14v2H0zM0 14h1v1H0z'/%3E%3C/svg%3E");
+  --clio-art-nx-miniaturize-held: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M14 1h1v13H14zM2 2h10v3H2zM2 5h1v6H2zM11 5h1v6H11zM2 11h10v1H2zM1 14h14v1H1z'/%3E%3Cpath fill='%23555' d='M14 0h1v1H14zM0 14h1v1H0z'/%3E%3Cpath fill='%23aaa' d='M13 1h1v12H13zM1 13h13v1H1z'/%3E%3Cpath fill='%23fff' d='M0 0h14v1H0zM0 1h13v1H0zM0 2h2v10H0zM12 2h1v10H12zM3 5h8v6H3zM0 12h13v1H0zM0 13h1v1H0z'/%3E%3C/svg%3E");
+  --clio-art-nx-slider-knob-vertical: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='20' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M13 0h1v18H13zM0 18h14v1H0z'/%3E%3Cpath fill='%23555' d='M12 1h1v7H12zM1 8h12v1H1zM12 10h1v7H12zM0 17h13v1H0zM0 19h14v1H0z'/%3E%3Cpath fill='%23aaa' d='M1 2h11v6H1zM12 9h1v1H12zM1 10h11v7H1z'/%3E%3Cpath fill='%23fff' d='M0 0h13v1H0zM0 1h12v1H0zM0 2h1v7H0zM0 9h12v1H0zM0 10h1v7H0z'/%3E%3C/svg%3E");
   /* nx-art:end */
 }
 
@@ -4103,8 +4359,8 @@
    (hot spot 1, 1 as the Mac's: inferred), and its I-beam, black only, hot spot on
    the crossbar (3, 8). */
 :where(:root) {
-  --clio-cursor-arrow: image-set(url("art/cursors/nx-arrow.png") 1x, url("art/cursors/nx-arrow-2x.png") 2x, url("art/cursors/nx-arrow-3x.png") 3x) 1 1, default;
-  --clio-cursor-text: image-set(url("art/cursors/nx-ibeam.png") 1x, url("art/cursors/nx-ibeam-2x.png") 2x, url("art/cursors/nx-ibeam-3x.png") 3x) 3 8, text;
+  --clio-cursor-arrow: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAQCAYAAADAvYV+AAAAZElEQVR42o2S0Q5AMQRD22b//8vuC7kibDyZ9CgymAcWIQAgiQ2gSDaA8uMFqBZugLriBGiy7ADdFqqAXufKwJlEdWQzs1MFJHNXtjO7kNFxXDCEz8/R3dNr5ul/jVXHjWN1/QBpQVT42yCydwAAAABJRU5ErkJggg==") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAgCAYAAAAWl4iLAAAAfUlEQVR42s3WSw7AIAgE0Jmm978yXZkQ0kar/Ni6eYwBpYgIVJEkHOpCUN1KCgAYHZzK48Xe8jyxlzxffCqvE+/K68V/5X3Eq/J+4pm8j9g8OG/nUiMesq8B6zN5Skpz280mz0rb/iu4ul9t1rNO4zL2yjQv441dsfQ7DRM/E0RLdXYHYhoAAAAASUVORK5CYII=") 2x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAwCAYAAACfbhNRAAAAnklEQVR42u3YsQrAIAwEUK/0/385nSoipjaaWKGXycFBfJxRISKSGgUAaVEdaYPaYhFnRZDHJVM0DTmaHF/RkKPLsZKGHCaOaBpyDHNE0JDDhcOLhhzuHDM05AjlsNKQw51DeU0+zRdyDHGUW/2mS7OVu3NUBFAOHLbyOA6N4Bc7scUiMPNe0JJiJSZHTsfKFDAd3XQ43qyGP+rJcdcFGaJLlbNuXWYAAAAASUVORK5CYII=") 3x) 1 1, default;
+  --clio-cursor-text: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAQCAYAAADagWXwAAAALElEQVR42mNkYGD4zwABjAwI8J8BDfzHJYFVBxMDHjDQkoPfK3gDnhFflAEAOmQMDQRS5EIAAAAASUVORK5CYII=") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAgCAYAAAAi7kmXAAAAQklEQVR42mNkYGD4z4AKGBmwAxR1TAxUBP/RTP+PxVXUtRGvTRTbOKpxVCN5gJFQvsOldjR3jGqks0b6l+SMdK+tAGYeEShFUFA8AAAAAElFTkSuQmCC") 2x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAwCAYAAAD+djETAAAAUElEQVR42u2XSQoAMAgDk/7/z+0HhOpB6DI5Cg4MCBJLmopj7RPuDjWkBeqkmhPzx/RVUb5THyhQoEA/hGYfX2mfx8edAgUKlMpzsv7HhXcB3cMLWKWrh0AAAAAASUVORK5CYII=") 3x) 3 8, text;
 }
 
 :where(:root).clio-system-cursors {
@@ -4123,6 +4379,27 @@
   --clio-font-display: Helvetica, "Clio Sans NX", var(--clio-font-cjk), sans-serif;
   --clio-font-window-title: Helvetica, "Clio Sans NX", var(--clio-font-cjk), sans-serif;
 }
+
+/* An invalid field keeps its well (a pop-up its bevel) inside the red line: it has no border. */
+:root :is(input, textarea)[aria-invalid]:not([aria-invalid="false"]) {
+  box-shadow: var(--clio-field-shadow), 0 0 0 2px var(--clio-invalid);
+}
+
+:root select[aria-invalid]:not([aria-invalid="false"]) {
+  box-shadow: var(--clio-popup-shadow), 0 0 0 2px var(--clio-invalid);
+}
+
+/* A pop-up has no border here for its art to clear, and a bevel inside (select.css). */
+:root select::picker-icon {
+  inset: 0;
+  box-shadow: inherit;
+}
+
+/* The Standard File pop-up: its title clear of the bar mark. */
+:root .standard-file {
+  --sf-popup-right: 22px;
+}
+
 
 /* ---- Windows ------------------------------------------------------------- */
 :root :is(.window.main, .window.is-nextstep-main) {
@@ -4326,7 +4603,7 @@
   border-bottom: 0;
 }
 
-:root :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]):is([aria-label], .torn-off)::before {
+:root :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu:where(:not(.bevel)), [role="menu"]):is([aria-label], .torn-off)::before {
   content: attr(aria-label);
   display: block;
   flex: none;
@@ -4363,7 +4640,7 @@
 
 :root :is(.menu-bar, [role="menubar"], [role="menu-bar"]) > li > :is(button, a, span):is([aria-expanded="true"], .active),
 :root :is(.menu-bar, [role="menubar"], [role="menu-bar"]) > li.open > :is(button, a, span),
-:root :is(.menu, [role="menu"]) > li:not(.disabled, [aria-disabled="true"], .separator, [role="separator"], :has(> :is(:disabled, [aria-disabled="true"]))):is(:hover, :focus-within, .active):where(:not([data-clio-blink])),
+:root :is(.menu, [role="menu"]) > li:not(.disabled, [aria-disabled="true"], .separator, [role="separator"], .scroll-up, .scroll-down, :has(> :is(:disabled, [aria-disabled="true"]))):is(:hover, :focus-within, .active):where(:not([data-clio-blink])),
 :root :is(.menu, [role="menu"]) > li > :is(a, button):not([aria-disabled="true"], :disabled):is(:hover, :focus-visible, .active):where(:not([data-clio-blink])) {
   background: var(--clio-menu-item-active-bg);
   color: var(--clio-menu-item-active-fg);
@@ -4377,6 +4654,12 @@
   background: var(--clio-art-nx-submenu) right 5px center / 7px 7px no-repeat;
 }
 
+/* so the other eras' arrow, placed from the item, is not drawn as well */
+:root :is(.menu, [role="menu"]) > li::after,
+:root :is(.menu, [role="menu"]) > li > [aria-haspopup="true"]::after {
+  content: none;
+}
+
 :root :is(.menu-bar, [role="menubar"], [role="menu-bar"]) > li > :is(button, a)[aria-haspopup="true"]:is([aria-expanded="true"], .active),
 :root :is(.menu-bar, [role="menubar"], [role="menu-bar"]) > li.open > :is(button, a)[aria-haspopup="true"],
 :root :is(.menu, [role="menu"]) > li > :is(button, a)[aria-haspopup="true"]:not([aria-disabled="true"], :disabled):is(:hover, :focus-visible, .active, [aria-expanded="true"]):where(:not([data-clio-blink])) {
@@ -4386,7 +4669,7 @@
 /* A submenu opens right against its menu, level with that menu's top (whichever
    cell opened it): the cells do not position it, the menu does. */
 :root :is(.menu-bar, [role="menubar"], [role="menu-bar"]),
-:root :is(.menu, [role="menu"]):not(li > *) {
+:root :is(.menu:where(:not(.bevel)), [role="menu"]):not(li > *) {
   position: relative;
 }
 
@@ -4396,11 +4679,11 @@
 
 :root :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) li > :is(.menu, ul[role="menu"]) {
   top: 0;
-  left: 100%;
-  margin-left: 1px;
+  inset-inline-start: 100%;
+  margin-inline-start: 1px;
 }
 
-:root :is(.menu, ul[role="menu"]) {
+:root :is(.menu:where(:not(.bevel)), ul[role="menu"]) {
   min-width: 93px;
   border-left: 1px solid #555555;
   border-right: 1px solid #000000;
@@ -4458,6 +4741,26 @@
   content: none;
 }
 
+/* The pop-up list, too: the browser's check mark covered the item's first letter. */
+:root select option::checkmark {
+  display: none;
+}
+
+/* The pop-up list clio.js draws holds text, not buttons: the cell itself takes the padding. */
+:root .clio-popup-menu > li {
+  padding: var(--clio-menu-item-padding);
+  line-height: calc(var(--clio-menu-item-height) - 1px);
+}
+
+/* Scroll arrow rows are cells too. */
+:root :is(.menu, [role="menu"]) > li.scroll-down {
+  background: #aaaaaa var(--clio-art-menu-scroll-down) var(--clio-menu-scroll-left) 50% / auto no-repeat;
+}
+
+:root :is(.menu, [role="menu"]) > li.scroll-up {
+  background: #aaaaaa var(--clio-art-menu-scroll-up) var(--clio-menu-scroll-left) 50% / auto no-repeat;
+}
+
 :root :is(.menu, [role="menu"]) > li:is(.disabled, [aria-disabled="true"]),
 :root :is(.menu, [role="menu"]) > li > :is(a, button):is(:disabled, [aria-disabled="true"]) {
   color: var(--clio-disabled);
@@ -4466,8 +4769,8 @@
 }
 
 :root :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) :is(kbd, .shortcut) {
-  margin-left: auto;
-  padding-left: 12px;
+  margin-inline-start: auto;
+  padding-inline-start: 12px;
   font: inherit;
 }
 
@@ -4476,14 +4779,18 @@
   border-image: none;
 }
 
-:root :is(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled, .disabled):is(:active:where(:not([data-clio-off])), .active, .is-active) {
+:root :is(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled, .disabled, [aria-disabled="true"]):is(:active:where(:not([data-clio-off])), .active, .is-active) {
   background: var(--clio-button-active-bg);
   box-shadow: var(--clio-button-active-shadow);
   color: var(--clio-button-active-fg);
+}/* A bevel button: the push button's face and edge (its art border is Platinum's). */
+:root .bevel {
+  background: var(--clio-button-bg);
+  box-shadow: var(--clio-button-shadow);
 }
 
 /* A push-on/push-off button that is on. */
-:root :is(button, .btn, .standard-button, input[type="button"]):not(:disabled, .disabled)[aria-pressed="true"]:not(:active, .active, .is-active) {
+:root :is(button, .btn, .standard-button, input[type="button"]):not(:disabled, .disabled, [aria-disabled="true"])[aria-pressed="true"]:not(:active, .active, .is-active) {
   background: var(--clio-button-on-bg);
   box-shadow: var(--clio-button-on-shadow);
 }
@@ -4507,7 +4814,7 @@
   background: var(--clio-art-nx-return) 0 0 / 15px 10px no-repeat;
 }
 
-:root :is(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):is(:disabled, .disabled, .is-disabled) {
+:root :is(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):not(:where([role="tab"], .tabs > *, [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .disclosure, .help-button, .little-arrows > *)):is(:disabled, .disabled, .is-disabled, [aria-disabled="true"]:where(:not(.icon, .title-bar > *, .rounded-title > *, .control-strip *, .placard))) {
   background: var(--clio-button-bg);
   color: var(--clio-button-disabled-fg);
   -webkit-text-fill-color: var(--clio-button-disabled-fg);
@@ -4555,31 +4862,35 @@
    right, the 20x14 knob inside it. */
 :root input[type="range"] {
   box-sizing: border-box;
-  height: var(--clio-slider-height);
+  block-size: var(--clio-slider-height);
   padding: 1px;
   border: 0;
   background: var(--clio-art-nx-lane) 0 1px / 2px 2px, #aaaaaa;
   box-shadow: inset 0 1px 0 #000000, inset 1px 0 0 #000000, inset 0 -1px 0 #ffffff, inset -1px 0 0 #ffffff;
 }
 
+:root input[type="range"].vertical {
+  --clio-art-nx-slider-knob: var(--clio-art-nx-slider-knob-vertical);
+}
+
 :root input[type="range"]::-webkit-slider-runnable-track {
-  height: calc(var(--clio-slider-height) - 2px);
+  block-size: calc(var(--clio-slider-height) - 2px);
   border: 0;
   border-image: none;
   background: transparent;
 }
 
 :root input[type="range"]::-webkit-slider-thumb {
-  width: var(--clio-slider-thumb-width);
-  height: var(--clio-slider-thumb-height);
-  margin-top: 0;
+  inline-size: var(--clio-slider-thumb-width);
+  block-size: var(--clio-slider-thumb-height);
+  margin-block-start: 0;
   border: 0;
-  background: var(--clio-art-nx-slider-knob) 0 0 / 20px 14px no-repeat;
+  background: var(--clio-art-nx-slider-knob) 0 0 / 100% 100% no-repeat;
   box-shadow: none;
 }
 
 :root input[type="range"]::-moz-range-track {
-  height: calc(var(--clio-slider-height) - 2px);
+  block-size: calc(var(--clio-slider-height) - 2px);
   margin: 0;
   border: 0;
   border-image: none;
@@ -4588,11 +4899,11 @@
 
 :root input[type="range"]::-moz-range-thumb {
   box-sizing: border-box;
-  width: var(--clio-slider-thumb-width);
-  height: var(--clio-slider-thumb-height);
+  inline-size: var(--clio-slider-thumb-width);
+  block-size: var(--clio-slider-thumb-height);
   border: 0;
   border-radius: 0;
-  background: var(--clio-art-nx-slider-knob) 0 0 / 20px 14px no-repeat;
+  background: var(--clio-art-nx-slider-knob) 0 0 / 100% 100% no-repeat;
   box-shadow: none;
   /* Firefox puts the knob a row too high unless it is translated at all; a zero
      translate is enough at 1x, 2x and 3x (fidelity nx-slider). */
@@ -4812,8 +5123,11 @@
    application's 48px icon and the panel's title (its aria-label) in Helvetica 18,
    a groove (#555555 over white) 86 rows into the panel, the message centred, the
    buttons 8px from the lower right, 8px apart. */
+:root :is(.modal-dialog, .alert-box, dialog.modal):not(:modal) {
+  position: relative;   /* a modal one keeps the browser's fixed position */
+}
+
 :root :is(.modal-dialog, .alert-box, dialog.modal) {
-  position: relative;
   min-width: 300px;
   padding-top: calc(var(--clio-titlebar-height) + 12px);
 }
@@ -5014,7 +5328,7 @@
 }
 
 @media (forced-colors: active) {
-  :root :is(.menu-bar, [role="menubar"], .menu, [role="menu"])::before {
+  :root :is(.menu-bar, [role="menubar"], .menu:where(:not(.bevel)), [role="menu"])::before {
     forced-color-adjust: none;
   }
 }
@@ -5041,6 +5355,7 @@
     --clio-menu-item-height: 32px;
     --clio-list-row: 32px;
     --clio-tab-height: 32px;
+    --clio-popup-arrow-top: round(down, 50%, 1px);   /* Mac OS 8 and 9's arrow, centred again */
   }
 
   /* The title-bar boxes keep their 11px art; their hit area grows to 44px. */
@@ -5048,6 +5363,58 @@
     content: "";
     position: absolute;
     inset: -17px;
+  }
+
+  /* The zoom and collapse boxes stand side by side: each stops short of the other. */
+  .title-bar:has(> :is(.shade, .shade-box, .collapse)) > :is(.resize, .resize-box, .zoom)::after {
+    right: -2px;
+  }
+
+  .title-bar:has(> :is(.resize, .resize-box, .zoom)) > :is(.shade, .shade-box, .collapse)::after {
+    left: -2px;
+  }
+
+  .rounded-window > .rounded-title > :is(button.close, .close)::after {
+    content: "";
+    position: absolute;
+    inset: -17px;
+  }
+
+  /* So do the small controls': up to a finger's width of space round the art, less on the
+     side where a label or a field stands. The little arrows split theirs at the middle. */
+  :where(.disclosure, .little-arrows > button, input[type="radio"]) {
+    position: relative;
+  }
+
+  .disclosure::after,
+  .little-arrows > button::after,
+  :where(input[type="checkbox"], input[type="radio"])::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+
+  .disclosure::after {
+    inset: -10px -4px -10px -14px;
+  }
+
+  .little-arrows > .up::after {
+    inset: -14px -14px 0 -2px;
+  }
+
+  .little-arrows > .down::after {
+    inset: 0 -14px -14px -2px;
+  }
+
+  :where(input[type="checkbox"], input[type="radio"]) + label,
+  :where(label):has(> :is(input[type="checkbox"], input[type="radio"])),
+  :where(details) > :where(summary) {
+    min-height: 28px;
+  }
+
+  :where(input[type="checkbox"], input[type="radio"]) + label {
+    display: inline-flex;
+    align-items: center;
   }
 }
 
@@ -5068,6 +5435,25 @@
 @media print {
   :where(.window, .modal-dialog, .alert-box, .standard-dialog) {
     box-shadow: none;
+  }
+
+  /* Browsers print no backgrounds unless asked. Asked for here: the pictures that say
+     something is ticked, chosen, set or open, and those laid over a label (Drawing
+     Board's pencil lines), which Chrome otherwise prints as a white sheet across it.
+     Faces and frames stay the reader's choice. */
+  :where(input[type="checkbox"], input[type="radio"], input[type="range"], progress, .disclosure, option:checked),
+  :where(.listbox > li, [role="option"], [role="tab"]):where([aria-selected="true"], .selected),
+  :where(summary, .menu, [role="menu"], .menu > li, [role="menu"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::before,
+  :where(.menu, [role="menu"], .menu > li, [role="menu"] > li, button, .btn, .btn-default, .combo-box, .rounded-window)::after {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* System 6's dimmed text is a background showing through clear letters. */
+  :root,
+  [data-era] {
+    --clio-disabled-dither: none;
+    --clio-disabled-fill: currentcolor;
   }
 }
 
@@ -5147,4 +5533,124 @@
      drew 8px kanji here, from a 9-point Osaka clio.css does not have). */
   --clio-font-small: "Clio Text '84 9", var(--clio-font-cjk), Geneva, "Helvetica Neue", Arial, sans-serif;
   --clio-font-display: var(--clio-font-cjk), Chicago, "ChicagoFLF", Charcoal, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Forced colours, the last layer: every era's faces, frames and highlights are pictures,
+   gradients and shadows, which this mode drops or leaves in the wrong colour. The
+   declarations are !important because an era's own rules carry up to five classes. */
+@media (forced-colors: active) {
+  :root,
+  [data-era] {
+    --clio-font-button: var(--clio-font-chrome);   /* the "Exact" face carries its own colours */
+    --clio-disabled: GrayText;
+    --clio-disabled-dither: none;
+    --clio-disabled-fill: currentcolor;
+    --clio-popup-disabled-mask: none;
+    --clio-selection-bg: Highlight;
+    --clio-selection-fg: HighlightText;
+    --clio-menu-title-active-bg: Highlight;
+    --clio-menu-title-active-fg: HighlightText;
+    --clio-menu-item-active-bg: Highlight;
+    --clio-menu-item-active-fg: HighlightText;
+    --clio-button-bg: ButtonFace;
+    --clio-button-active-bg: Highlight;
+    --clio-focus-outline: 2px solid Highlight;
+  }
+
+  .clio-popup-menu > li,
+  .rounded-title > *,
+  select option {
+    font-family: var(--clio-font-chrome) !important;
+  }
+
+  /* The system draws the pop-up's arrow and the slider's thumb. */
+  select,
+  input[type="range"],
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: auto !important;
+    -webkit-appearance: auto !important;
+  }
+
+  :is(.window, .menu-bar, [role="menubar"], .menu, [role="menu"], .modal-dialog, .alert-box, dialog.modal, [role="tabpanel"], .tab-panel, .listbox, [role="listbox"], select, fieldset),
+  :is(.window, .menu, [role="menu"], .modal-dialog, .alert-box, dialog.modal)::before,
+  :is(.window, .menu, [role="menu"], .modal-dialog, .alert-box, dialog.modal)::after {
+    border-image: none !important;
+    background-image: none !important;
+  }
+
+  :is(.window, input, textarea, select, button, .btn, .btn-default, [role="tab"], .tabs > *, progress, .image-well, .miniwindow, .dock > *):where(:not([type="checkbox"], [type="radio"], [type="range"], [role^="menuitem"], .menu-bar button, .icon, .disclosure, .help-button, .title-bar > *, .rounded-title > *, .little-arrows > *, .control-strip *)) {
+    border: 1px solid !important;
+  }
+
+  :is(button, .btn, .btn-default):where(:not([role^="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .color-well))::before,
+  :is(button, .btn, .btn-default):where(:not([role^="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *))::after {
+    content: none !important;
+  }
+
+  .color-well {
+    forced-color-adjust: none;   /* its colour is its value */
+  }
+
+  :is(.default, .btn-default) {
+    border-width: 3px !important;
+  }
+
+  :is([role="tab"], .tabs > li) {
+    padding-inline: 12px !important;
+  }
+
+  :is(button, .btn, .btn-default, input):is(:disabled, .disabled) {
+    color: GrayText !important;
+  }
+
+  :is(button, .btn, input, select, textarea, .listbox, [role="listbox"]):focus-visible {
+    outline: var(--clio-focus-outline) !important;
+  }
+
+  /* What is selected, open or held. */
+  :is([role="option"], .listbox > li, [role="tab"], .tabs > *):is([aria-selected="true"], .selected, .active),
+  .icon:is([aria-selected="true"], [aria-pressed="true"], .selected) > :is(figcaption, span, .icon-label),
+  :is(button, .btn, .btn-default):where(:not(.icon, .title-bar > *, .rounded-title > *, :disabled)):is(:active, .active, [aria-pressed="true"], [aria-expanded="true"]),
+  :is(.menu-bar, [role="menubar"], [role="menu-bar"]) > li.open > :is(button, a, span),
+  :is(.menu, [role="menu"]) > li:not(.disabled, [aria-disabled="true"], .separator, [role="separator"], :has(> :is(:disabled, [aria-disabled="true"]))):is(:hover, :focus-within, .active) {
+    --clio-mark: HighlightText;
+    forced-color-adjust: none;
+    background-color: Highlight !important;
+    color: HighlightText !important;
+  }
+
+  progress::-webkit-progress-value {
+    background: Highlight !important;
+  }
+
+  progress::-moz-progress-bar {
+    background: Highlight !important;
+  }
+
+  :is(.menu, [role="menu"]) {
+    --clio-mark: CanvasText;
+    forced-color-adjust: auto;
+  }
+
+  /* Check marks and arrows, in the colour of the text beside them. */
+  :is(.menu, [role="menu"]) > li:is(.checked, [aria-checked="true"])::before,
+  :is(.menu, [role="menu"]) > li > :is([aria-checked="true"], .checked)::before,
+  :is(.menu, [role="menu"]) > li:has(> :is(.menu, [role="menu"]))::after,
+  :is(.menu, [role="menu"]) > li > [aria-haspopup="true"]::after,
+  .combo-box::after {
+    background: var(--clio-mark, ButtonText) !important;
+    mask: var(--clio-art-s6-menucheck) 0 0 / 9px 8px no-repeat;
+    filter: none !important;
+  }
+
+  :is(.menu, [role="menu"]) > li::after,
+  :is(.menu, [role="menu"]) > li > [aria-haspopup="true"]::after {
+    mask-image: var(--clio-art-s6-submenu);
+    mask-size: 6px 11px;
+  }
+
+  .combo-box::after {
+    mask: var(--clio-art-s6-submenu) center / 6px 11px no-repeat;
+    rotate: 90deg;
+  }
 }

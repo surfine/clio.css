@@ -59,15 +59,16 @@ const component: Component = {
       note: "An <img alt=\"\"> at the start of the title is drawn 16px square, as the Mac OS 8 and 9 Finder drew a folder window's icon.",
       html: `<div class="window" style="width: 300px">
   <div class="title-bar">
-    <button class="close" aria-label="Close"></button>
+    <button type="button" class="close" aria-label="Close"></button>
     <h3 class="title"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M1 3h6v2h8v9H1z' fill='%23000'/%3E%3Cpath d='M2 4h4v2h8v7H2z' fill='%23fff'/%3E%3C/svg%3E">Projects</h3>
-    <button class="resize" aria-label="Zoom"></button>
+    <button type="button" class="resize" aria-label="Zoom"></button>
   </div>
   <div class="window-pane" style="height: 48px"></div>
 </div>`,
     },
   ],
   evidence: [
+    { era: "platinum", claim: "Without a close box the title bar's ridges run to its left end, as they run to the right end without a zoom box", status: "inferred", source: "clio.css", upstream: "no window without a close box was captured, movable modals apart" },
     { era: "system7", claim: "clio.js: dragging the title bar moves a 1px grey outline around the window and its 1px shadow (the structure region); the gray inverts the pixels whose x + y is odd, kept to the page as QuickDraw kept it to the screen, and the window follows on release", status: "measured", source: "clio.css capture, System 7.5.3 in Infinite Mac, Infinite HD dragged by 80,116 (frames before and during, diffed); tooling/outline-check.ts: the same 614 pixels inverted in Chromium, WebKit and Firefox", upstream: "QuickDraw DragGrayRgn of the window's structure region" },
     { era: "system6", claim: "clio.js: as System 7: a 1px grey outline around the window and its shadow, the gray on the odd pixels", status: "measured", source: "clio.css capture, System 6.0.8 in Infinite Mac, Macintosh HD dragged by 80,113 (frames before and during, diffed); tooling/outline-check.ts: the same 365 pixels in all three engines", upstream: "QuickDraw DragGrayRgn" },
     { era: "platinum", claim: "clio.js: the dragged outline is a 2px band of the grey pattern (the odd pixels) round the window and its shadow; the shadow starts 2px in from the top-right and bottom-left corners, so the band steps in there", status: "measured", source: "clio.css capture, Mac OS 9.0 in Infinite Mac, Infinite HD dragged by 80,116 (frames before and during, diffed); tooling/outline-check.ts: the same 1260 pixels in Chromium, WebKit and Firefox", upstream: "Drawing Board assumed the same (inferred)" },

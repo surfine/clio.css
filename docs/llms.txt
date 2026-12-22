@@ -44,7 +44,7 @@
 - [Desktop and icons](https://clio-css.aaronlau.me/desktop.html): The desktop pattern and desktop icons with their name labels. Bring your own icon images; clio.css ships no Apple icons.
 - [Disclosure triangle](https://clio-css.aaronlau.me/disclosure.html): The triangle that shows and hides a list's or a dialog's details. A <details> summary gets it too.
 - [List view](https://clio-css.aaronlau.me/list-view.html): The Finder's list view: column headers with the sorted column marked, and rows of names and details.
-- [Slider](https://clio-css.aaronlau.me/slider.html): <input type=range> as the Appearance slider, with optional tick marks.
+- [Slider](https://clio-css.aaronlau.me/slider.html): <input type=range> as the Appearance slider, with optional tick marks (class ticks), across or upright (class vertical).
 - [Little arrows](https://clio-css.aaronlau.me/little-arrows.html): The up and down pair beside a number or a clock field.
 - [Bevel button](https://clio-css.aaronlau.me/bevel-button.html): A square bevelled button for an icon or a short label: push button, toggle (aria-pressed) or menu (class menu).
 - [Chasing arrows](https://clio-css.aaronlau.me/chasing-arrows.html): The asynchronous progress indicator: two arrows chasing round a circle.

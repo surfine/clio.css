@@ -26,8 +26,8 @@ const component: Component = {
       note: "data-clio-tabs on the tablist asks clio.js to switch: each tab names its panel with aria-controls. Leave it off where your framework keeps the tabs.",
       html: `<div style="width: 320px">
   <div role="tablist" aria-label="Sound" data-clio-tabs>
-    <button role="tab" id="clio-tab-alerts" aria-selected="true" aria-controls="clio-pane-alerts">Alerts</button>
-    <button role="tab" id="clio-tab-volumes" aria-selected="false" aria-controls="clio-pane-volumes">Volumes</button>
+    <button type="button" role="tab" id="clio-tab-alerts" aria-selected="true" aria-controls="clio-pane-alerts">Alerts</button>
+    <button type="button" role="tab" id="clio-tab-volumes" aria-selected="false" aria-controls="clio-pane-volumes">Volumes</button>
   </div>
   <div role="tabpanel" id="clio-pane-alerts" aria-labelledby="clio-tab-alerts">
     <p style="margin: 0">Choose an alert sound.</p>

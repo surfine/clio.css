@@ -16,6 +16,7 @@ declare const contract: {
         ".window.inactive",
         ".title-bar",
         ".title-bar > .title",
+        ".title-bar > .title > img",
         ".title-bar > .close",
         ".title-bar > .resize",
         ".title-bar > .shade",
@@ -94,7 +95,9 @@ declare const contract: {
         "button:active",
         "button.active",
         "button:disabled",
-        "input[type=submit]"
+        "button[aria-disabled=true]",
+        "input[type=submit]",
+        "input[type=file]"
       ],
       "aliases": {
         "system.css": [
@@ -153,6 +156,10 @@ declare const contract: {
         "input[type=email]",
         "input[type=password]",
         "input[type=number]",
+        "input[type=date]",
+        "input[type=time]",
+        "input[type=color]",
+        "[aria-invalid=true]",
         "textarea"
       ],
       "aliases": {},
@@ -162,7 +169,8 @@ declare const contract: {
         "--clio-field-shadow",
         "--clio-field-padding",
         "--clio-field-height",
-        "--clio-caret-height"
+        "--clio-caret-height",
+        "--clio-invalid"
       ]
     },
     {
@@ -170,14 +178,17 @@ declare const contract: {
       "selectors": [
         "select",
         "select[multiple]",
-        "select[size]"
+        "select[size]",
+        "select[aria-invalid=true]"
       ],
       "aliases": {},
       "tokens": [
         "--clio-popup-bg",
         "--clio-popup-border",
         "--clio-popup-shadow",
-        "--clio-popup-arrow"
+        "--clio-popup-arrow",
+        "--clio-popup-arrow-top",
+        "--clio-invalid"
       ]
     },
     {
@@ -273,6 +284,7 @@ declare const contract: {
         "[role=tablist]",
         "[role=tab]",
         "[aria-selected=true]",
+        "[role=tab][aria-disabled=true]",
         "[role=tabpanel]",
         ".tabs",
         ".tab-panel"
@@ -339,7 +351,8 @@ declare const contract: {
       "tokens": [
         "--clio-disclosure-size",
         "--clio-art-disclosure",
-        "--clio-art-disclosure-open"
+        "--clio-art-disclosure-open",
+        "--clio-level"
       ]
     },
     {
@@ -348,26 +361,36 @@ declare const contract: {
         ".list-view",
         ".list-view th[aria-sort]",
         ".list-view th.sort-direction",
-        ".list-view td.sorted"
+        ".list-view td.sorted",
+        ".list-view tr[aria-selected=true]",
+        ".list-view .name"
       ],
       "aliases": {},
       "tokens": [
         "--clio-list-view-row",
         "--clio-list-view-header-height",
-        "--clio-list-view-sorted-bg"
+        "--clio-list-view-sorted-bg",
+        "--clio-list-view-selection-bg",
+        "--clio-list-view-selection-fg",
+        "--clio-level"
       ]
     },
     {
       "id": "slider",
       "selectors": [
         "input[type=range]",
-        "input[type=range].ticks"
+        "input[type=range].ticks",
+        "input[type=range].vertical",
+        "input[type=range]:disabled"
       ],
       "aliases": {},
       "tokens": [
         "--clio-slider-height",
         "--clio-art-slider-track",
         "--clio-art-slider-thumb",
+        "--clio-art-slider-track-vertical",
+        "--clio-art-slider-thumb-vertical",
+        "--clio-slider-disabled-filter",
         "--clio-slider-tick-count"
       ]
     },
@@ -392,7 +415,9 @@ declare const contract: {
         ".bevel",
         ".bevel.menu",
         ".bevel[aria-pressed=true]",
-        ".bevel:active"
+        ".bevel:active",
+        ".bevel:disabled",
+        ".bevel[aria-disabled=true]"
       ],
       "aliases": {},
       "tokens": [
@@ -789,6 +814,7 @@ declare const contract: {
       "--clio-field-border": string;
       "--clio-field-shadow": string;
       "--clio-field-padding": string;
+      "--clio-invalid": string;
       "--clio-field-focus-shadow": string;
       "--clio-field-focus-outline": string;
       "--clio-popup-bg": string;
@@ -920,6 +946,9 @@ declare const contract: {
       "--clio-list-view-sorted-header-bg": string;
       "--clio-list-view-sorted-decoration": string;
       "--clio-list-view-sorted-bg": string;
+      "--clio-list-view-selection-bg": string;
+      "--clio-list-view-selection-fg": string;
+      "--clio-level": string;
       "--clio-list-view-sort-width": string;
       "--clio-slider-height": string;
       "--clio-slider-track-height": string;
@@ -930,6 +959,9 @@ declare const contract: {
       "--clio-slider-thumb-height": string;
       "--clio-art-slider-track": string;
       "--clio-art-slider-thumb": string;
+      "--clio-art-slider-track-vertical": string;
+      "--clio-art-slider-thumb-vertical": string;
+      "--clio-slider-disabled-filter": string;
       "--clio-slider-tick-gap": string;
       "--clio-slider-tick-count": string;
       "--clio-slider-tick-offset": string;
@@ -1128,6 +1160,7 @@ declare const contract: {
       "--clio-field-border": string;
       "--clio-field-shadow": string;
       "--clio-field-padding": string;
+      "--clio-invalid": string;
       "--clio-field-focus-shadow": string;
       "--clio-field-focus-outline": string;
       "--clio-popup-bg": string;
@@ -1259,6 +1292,9 @@ declare const contract: {
       "--clio-list-view-sorted-header-bg": string;
       "--clio-list-view-sorted-decoration": string;
       "--clio-list-view-sorted-bg": string;
+      "--clio-list-view-selection-bg": string;
+      "--clio-list-view-selection-fg": string;
+      "--clio-level": string;
       "--clio-list-view-sort-width": string;
       "--clio-slider-height": string;
       "--clio-slider-track-height": string;
@@ -1269,6 +1305,9 @@ declare const contract: {
       "--clio-slider-thumb-height": string;
       "--clio-art-slider-track": string;
       "--clio-art-slider-thumb": string;
+      "--clio-art-slider-track-vertical": string;
+      "--clio-art-slider-thumb-vertical": string;
+      "--clio-slider-disabled-filter": string;
       "--clio-slider-tick-gap": string;
       "--clio-slider-tick-count": string;
       "--clio-slider-tick-offset": string;
@@ -1477,6 +1516,7 @@ declare const contract: {
       "--clio-field-border": string;
       "--clio-field-shadow": string;
       "--clio-field-padding": string;
+      "--clio-invalid": string;
       "--clio-field-focus-shadow": string;
       "--clio-field-focus-outline": string;
       "--clio-popup-bg": string;
@@ -1608,6 +1648,9 @@ declare const contract: {
       "--clio-list-view-sorted-header-bg": string;
       "--clio-list-view-sorted-decoration": string;
       "--clio-list-view-sorted-bg": string;
+      "--clio-list-view-selection-bg": string;
+      "--clio-list-view-selection-fg": string;
+      "--clio-level": string;
       "--clio-list-view-sort-width": string;
       "--clio-slider-height": string;
       "--clio-slider-track-height": string;
@@ -1618,6 +1661,9 @@ declare const contract: {
       "--clio-slider-thumb-height": string;
       "--clio-art-slider-track": string;
       "--clio-art-slider-thumb": string;
+      "--clio-art-slider-track-vertical": string;
+      "--clio-art-slider-thumb-vertical": string;
+      "--clio-slider-disabled-filter": string;
       "--clio-slider-tick-gap": string;
       "--clio-slider-tick-count": string;
       "--clio-slider-tick-offset": string;
@@ -1698,9 +1744,11 @@ declare const contract: {
       "--clio-button-frame-disabled": string;
       "--clio-font-window-title": string;
       "--clio-font-button": string;
+      "--clio-art-sort-direction": string;
       "--clio-focus-ring-colour": string;
       "--clio-focus-ring": string;
       "--clio-list-focus-shadow": string;
+      "--clio-popup-arrow-top": string;
       "--clio-scrollbar-button-bevel-on": string;
       "--clio-scrollbar-thumb-bg-horizontal": string;
       "--clio-scrollbar-thumb-color": string;
@@ -1937,6 +1985,7 @@ declare const contract: {
       "--clio-field-border": string;
       "--clio-field-shadow": string;
       "--clio-field-padding": string;
+      "--clio-invalid": string;
       "--clio-field-focus-shadow": string;
       "--clio-field-focus-outline": string;
       "--clio-popup-bg": string;
@@ -2068,6 +2117,9 @@ declare const contract: {
       "--clio-list-view-sorted-header-bg": string;
       "--clio-list-view-sorted-decoration": string;
       "--clio-list-view-sorted-bg": string;
+      "--clio-list-view-selection-bg": string;
+      "--clio-list-view-selection-fg": string;
+      "--clio-level": string;
       "--clio-list-view-sort-width": string;
       "--clio-slider-height": string;
       "--clio-slider-track-height": string;
@@ -2078,6 +2130,9 @@ declare const contract: {
       "--clio-slider-thumb-height": string;
       "--clio-art-slider-track": string;
       "--clio-art-slider-thumb": string;
+      "--clio-art-slider-track-vertical": string;
+      "--clio-art-slider-thumb-vertical": string;
+      "--clio-slider-disabled-filter": string;
       "--clio-slider-tick-gap": string;
       "--clio-slider-tick-count": string;
       "--clio-slider-tick-offset": string;
@@ -2158,9 +2213,11 @@ declare const contract: {
       "--clio-button-frame-disabled": string;
       "--clio-font-window-title": string;
       "--clio-font-button": string;
+      "--clio-art-sort-direction": string;
       "--clio-focus-ring-colour": string;
       "--clio-focus-ring": string;
       "--clio-list-focus-shadow": string;
+      "--clio-popup-arrow-top": string;
       "--clio-scrollbar-button-bevel-on": string;
       "--clio-scrollbar-thumb-bg-horizontal": string;
       "--clio-scrollbar-thumb-color": string;
@@ -2322,6 +2379,7 @@ declare const contract: {
       "--clio-field-border": string;
       "--clio-field-shadow": string;
       "--clio-field-padding": string;
+      "--clio-invalid": string;
       "--clio-field-focus-shadow": string;
       "--clio-field-focus-outline": string;
       "--clio-popup-bg": string;
@@ -2453,6 +2511,9 @@ declare const contract: {
       "--clio-list-view-sorted-header-bg": string;
       "--clio-list-view-sorted-decoration": string;
       "--clio-list-view-sorted-bg": string;
+      "--clio-list-view-selection-bg": string;
+      "--clio-list-view-selection-fg": string;
+      "--clio-level": string;
       "--clio-list-view-sort-width": string;
       "--clio-slider-height": string;
       "--clio-slider-track-height": string;
@@ -2463,6 +2524,9 @@ declare const contract: {
       "--clio-slider-thumb-height": string;
       "--clio-art-slider-track": string;
       "--clio-art-slider-thumb": string;
+      "--clio-art-slider-track-vertical": string;
+      "--clio-art-slider-thumb-vertical": string;
+      "--clio-slider-disabled-filter": string;
       "--clio-slider-tick-gap": string;
       "--clio-slider-tick-count": string;
       "--clio-slider-tick-offset": string;
@@ -2596,6 +2660,7 @@ declare const contract: {
       "--clio-art-nx-arrow-left": string;
       "--clio-art-nx-arrow-left-held": string;
       "--clio-art-nx-miniaturize-held": string;
+      "--clio-art-nx-slider-knob-vertical": string;
     };
   }
 };

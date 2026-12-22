@@ -207,11 +207,13 @@ for (const f of outputs.filter((f) => f.endsWith(".css"))) ok(exported.includes(
 // eras, and Mac OS X eras ship as files of their own. 222 KB on 2026-11-18 for the
 // Drawing Board utility window's frame (17 placed pieces, ~1.5 KB of CSS). 227 KB for the
 // Open and Save dialog (2.1.0); 236 KB for Standard File (2026-12-03, ~7.6 KB: three eras' metrics).
-ok(statSync(join(root, "dist/clio.min.css")).size < 236000, "clio.min.css grew past 236 KB");
+// 256 KB on 2026-12-22 (~18.7 KB): forced colours, right to left, upright sliders, invalid and
+// dimmed states, Drawing Board's movable modal frame, list selection and outlines.
+ok(statSync(join(root, "dist/clio.min.css")).size < 256000, "clio.min.css grew past 256 KB");
 // NeXTSTEP's own file (D5, D14): the base files (about 99 KB minified, as clio.system6.min.css)
 // plus its layer. 160 KB (2026-11-26, D16) leaves the layer about 60 KB; 166 KB (2026-12-03)
 // for the base files' Standard File.
-ok(statSync(join(root, "dist/clio.nextstep.min.css")).size < 166000, "clio.nextstep.min.css grew past 166 KB");
+ok(statSync(join(root, "dist/clio.nextstep.min.css")).size < 177000, "clio.nextstep.min.css grew past 177 KB");
 const minJs = readFileSync(join(root, "dist/clio.min.js"), "utf8");
 ok(/^\/\*! clio\.js/.test(minJs) && minJs.length < js.length * 0.7, "dist/clio.min.js missing, without its banner, or not minified");
 

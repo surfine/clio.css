@@ -61,6 +61,7 @@
         ".window.inactive",
         ".title-bar",
         ".title-bar > .title",
+        ".title-bar > .title > img",
         ".title-bar > .close",
         ".title-bar > .resize",
         ".title-bar > .shade",
@@ -99,20 +100,32 @@
         "--clio-pane-bg"
       ],
       "accessibility": "Give each box an aria-label (Close, Zoom, Collapse). The title is a real heading; pick the level that fits your page (h1 for a full-screen app window). Buttons keep a visible focus ring. On touch screens each box gets a 45px hit area while its art stays 11px.",
-      "html": "<div class=\"window\" style=\"width: 300px\">\n  <div class=\"title-bar\">\n    <button class=\"close\" aria-label=\"Close\"></button>\n    <h3 class=\"title\">Macintosh HD</h3>\n    <button class=\"resize\" aria-label=\"Zoom\"></button>\n  </div>\n  <div class=\"details-bar\">\n    <span>12 items</span>\n    <span>232K in disk</span>\n    <span>167K available</span>\n  </div>\n  <div class=\"window-pane\" style=\"height: 96px\">\n    <p>A window pane scrolls with the era's scroll bars.</p>\n  </div>\n</div>",
+      "html": "<div class=\"window\" style=\"width: 300px\">\n  <div class=\"title-bar\">\n    <button type=\"button\" class=\"close\" aria-label=\"Close\"></button>\n    <h3 class=\"title\">Macintosh HD</h3>\n    <button type=\"button\" class=\"resize\" aria-label=\"Zoom\"></button>\n  </div>\n  <div class=\"details-bar\">\n    <span>12 items</span>\n    <span>232K in disk</span>\n    <span>167K available</span>\n  </div>\n  <div class=\"window-pane\" style=\"height: 96px\">\n    <p>A window pane scrolls with the era's scroll bars.</p>\n  </div>\n</div>",
       "variants": [
         {
           "name": "Inactive window",
           "note": "A background window keeps its title but erases its stripes and boxes.",
-          "html": "<div class=\"window inactive\" style=\"width: 300px\">\n  <div class=\"title-bar\">\n    <button class=\"close\" aria-label=\"Close\"></button>\n    <h3 class=\"title\">Untitled</h3>\n    <button class=\"resize\" aria-label=\"Zoom\"></button>\n  </div>\n  <div class=\"window-pane\" style=\"height: 48px\"></div>\n</div>"
+          "html": "<div class=\"window inactive\" style=\"width: 300px\">\n  <div class=\"title-bar\">\n    <button type=\"button\" class=\"close\" aria-label=\"Close\"></button>\n    <h3 class=\"title\">Untitled</h3>\n    <button type=\"button\" class=\"resize\" aria-label=\"Zoom\"></button>\n  </div>\n  <div class=\"window-pane\" style=\"height: 48px\"></div>\n</div>"
         },
         {
           "name": "With a WindowShade box",
           "note": "Platinum draws the collapse box at the far right. System 6 had none, so the box is hidden there.",
-          "html": "<div class=\"window\" style=\"width: 300px\">\n  <div class=\"title-bar\">\n    <button class=\"close\" aria-label=\"Close\"></button>\n    <h3 class=\"title\">Appearance</h3>\n    <button class=\"resize\" aria-label=\"Zoom\"></button>\n    <button class=\"shade\" aria-label=\"Collapse\"></button>\n  </div>\n  <div class=\"window-pane\" style=\"height: 48px\"></div>\n</div>"
+          "html": "<div class=\"window\" style=\"width: 300px\">\n  <div class=\"title-bar\">\n    <button type=\"button\" class=\"close\" aria-label=\"Close\"></button>\n    <h3 class=\"title\">Appearance</h3>\n    <button type=\"button\" class=\"resize\" aria-label=\"Zoom\"></button>\n    <button type=\"button\" class=\"shade\" aria-label=\"Collapse\"></button>\n  </div>\n  <div class=\"window-pane\" style=\"height: 48px\"></div>\n</div>"
+        },
+        {
+          "name": "With an icon in the title",
+          "note": "An <img alt=\"\"> at the start of the title is drawn 16px square, as the Mac OS 8 and 9 Finder drew a folder window's icon.",
+          "html": "<div class=\"window\" style=\"width: 300px\">\n  <div class=\"title-bar\">\n    <button type=\"button\" class=\"close\" aria-label=\"Close\"></button>\n    <h3 class=\"title\"><img alt=\"\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M1 3h6v2h8v9H1z' fill='%23000'/%3E%3Cpath d='M2 4h4v2h8v7H2z' fill='%23fff'/%3E%3C/svg%3E\">Projects</h3>\n    <button type=\"button\" class=\"resize\" aria-label=\"Zoom\"></button>\n  </div>\n  <div class=\"window-pane\" style=\"height: 48px\"></div>\n</div>"
         }
       ],
       "evidence": [
+        {
+          "era": "platinum",
+          "claim": "Without a close box the title bar's ridges run to its left end, as they run to the right end without a zoom box",
+          "status": "inferred",
+          "source": "clio.css",
+          "upstream": "no window without a close box was captured, movable modals apart"
+        },
         {
           "era": "system7",
           "claim": "clio.js: dragging the title bar moves a 1px grey outline around the window and its 1px shadow (the structure region); the gray inverts the pixels whose x + y is odd, kept to the page as QuickDraw kept it to the screen, and the window follows on release",
@@ -233,6 +246,13 @@
           "upstream": "the Mac moved windows only by dragging"
         },
         {
+          "era": "both",
+          "claim": "clio.js: when the page or its container shrinks, only a window that no longer fits is brought back; one still in view, hidden, or further down a long page stays. A native <dialog class=\"window\"> moves like any window and opens in its own place again after it closes",
+          "status": "adapted",
+          "source": "clio.css; tooling/behaviour.ts",
+          "upstream": "the Mac's screen did not change size under its windows; that the Dialog Manager placed a dialog anew each time is inferred"
+        },
+        {
           "era": "platinum",
           "claim": "clio.js: the collapse box folds the window to its title bar; a double click on the title bar does only with data-clio-shade=\"dblclick\"",
           "status": "measured",
@@ -258,7 +278,7 @@
           "claim": "Cursors: the arrow (11x16, white outline, hot spot 1,1) and the I-beam (7x16, black, no cross bar, hot spot 3,4), redrawn at 1x, 2x and 3x; links and buttons in clio.css windows keep the arrow (the Mac had no pointing hand)",
           "status": "measured",
           "source": "clio.css capture, System 7.5.3 and Mac OS 9.0 in Infinite Mac (identical arrows), Mac OS 9.0 Stickies (I-beam), System 6.0.8 (the same arrow on the desktop and the same I-beam in Find File); tooling/cursor-art.py",
-          "upstream": "System 6 assumed the same (inferred); Drawing Board has the theme's own arrow (next row); the watch was not captured"
+          "upstream": "Drawing Board has the theme's own arrow (next row); the watch has its own rows"
         },
         {
           "era": "drawingboard",
@@ -269,10 +289,17 @@
         },
         {
           "era": "both",
-          "claim": "Cursors: the watch (11x16, first frame of the spinning watch, hot spot 8,8) for aria-busy=\"true\", redrawn at 1x, 2x and 3x; its crown's two inverting pixels drawn black",
+          "claim": "Cursors: the watch (11x16, hot spot 8,8) for aria-busy=\"true\", redrawn at 1x, 2x and 3x; its crown's two inverting pixels drawn black. clio.js spins its hand through the System file's seven frames, one every 4 ticks",
           "status": "measured",
-          "source": "clio.css capture, System 7.5.3 and Mac OS 9.0 in Infinite Mac opening a Finder folder (identical frames; four of eight hand positions seen); tooling/cursor-art.py",
-          "upstream": "the animation is not drawn; System 6's watch not captured"
+          "source": "clio.css capture, System 7.5.3 and Mac OS 9.0 in Infinite Mac opening a Finder folder (identical frames); Mac OS 9.0's 'acur' -6078 and its 'CURS' frames; tooling/cursor-art.py",
+          "upstream": "CSS cannot animate a cursor: without clio.js the first frame stays"
+        },
+        {
+          "era": "system6",
+          "claim": "Cursors: System 6's watch is another drawing, a square face on a band, in six frames",
+          "status": "measured",
+          "source": "System 6.0.8's System file, 'CURS' 258-263; tooling/s6-watch-art.py",
+          "upstream": "clio.js spins it as the other watch; the 4 ticks between frames are Mac OS 9's (inferred)"
         },
         {
           "era": "system7",
@@ -485,6 +512,41 @@
           "upstream": "left end 100% identical; the right end not compared"
         },
         {
+          "era": "drawingboard",
+          "claim": "Movable modal window: the modal dialog's right, foot and left pictures (pxm 6136-6142) with a title bar's own top left corner and top (6168, 6169): 20 title rows between two pencil lines, the paper from 1px in and 22px down",
+          "status": "measured",
+          "source": "clio.css capture, Mac OS 8.5 with Drawing Board in Infinite Mac (frames in .fidelity/hig/drawingboard), frame nav (\"Choose a File\"); the theme file's layo 134",
+          "upstream": "tooling/theme-layout.py --check: all 15311 of the frame's pixels equal, the title left out; specimen db-movable-modal-top"
+        },
+        {
+          "era": "drawingboard",
+          "claim": "A movable modal window behind another: the same pictures' second set, as the theme's layo 135 names them",
+          "status": "inferred",
+          "source": "the theme file's layo and pxm#",
+          "upstream": "not on screen in any frame"
+        },
+        {
+          "era": "platinum",
+          "claim": "An icon in a title: 16px square, 4px before the name, its foot 4px under the baseline",
+          "status": "measured",
+          "source": "clio.css capture, Mac OS 9.0 in Infinite Mac (npm run capture:platinum), frame collapsed (Games)",
+          "upstream": "specimen p9-title-icon (the icon itself masked)"
+        },
+        {
+          "era": "drawingboard",
+          "claim": "An icon in a title: 16px square, 4px before the name",
+          "status": "measured",
+          "source": "clio.css capture, Mac OS 8.5 with Drawing Board in Infinite Mac (frames in .fidelity/hig/drawingboard), frame nav (the DrawingBoard and Infinite HD windows behind)",
+          "upstream": "read from the frame's pixels; its height on the row is Platinum's"
+        },
+        {
+          "era": "both",
+          "claim": "An icon in a title in System 6, System 7 and NeXTSTEP: placed as in Platinum",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "their windows had none"
+        },
+        {
           "era": "platinum",
           "claim": "A movable modal window's body below the rule: a #ddd ring inside the outline, white light top and left, then #999 and #555 right and below (the #555 outermost); the title bar's rows keep their #999 right column",
           "status": "measured",
@@ -588,6 +650,13 @@
           "status": "adapted",
           "source": "clio.css",
           "upstream": "AI System 6's coarse-pointer rule"
+        },
+        {
+          "era": "both",
+          "claim": "Counts that do not fit the info strip end in an ellipsis",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the Finder's own truncation of the strip was not captured"
         }
       ]
     },
@@ -624,7 +693,7 @@
         "--clio-menu-separator"
       ],
       "accessibility": "Use role=menubar, role=menu and role=menuitem with aria-haspopup and aria-expanded on titles. A menu opens while its title has aria-expanded=true, while its <li> has the class open, or while focus is inside it, so it works from the keyboard without script. Arrow-key movement between items is up to your script.",
-      "html": "<ul class=\"menu-bar\" role=\"menubar\" aria-label=\"Menu bar\">\n  <li role=\"none\" class=\"open\">\n    <button role=\"menuitem\" aria-haspopup=\"true\" aria-expanded=\"true\">File</button>\n    <ul class=\"menu\" role=\"menu\">\n      <li role=\"none\"><button role=\"menuitem\">New Folder <kbd>⌘N</kbd></button></li>\n      <li role=\"none\"><button role=\"menuitem\">Open <kbd>⌘O</kbd></button></li>\n      <li role=\"none\"><button role=\"menuitem\" aria-disabled=\"true\">Print</button></li>\n      <li role=\"none\"><button role=\"menuitem\">Close <kbd>⌘W</kbd></button></li>\n      <li role=\"separator\"></li>\n      <li role=\"none\"><button role=\"menuitemcheckbox\" aria-checked=\"true\">Show Clipboard</button></li>\n    </ul>\n  </li>\n  <li role=\"none\"><button role=\"menuitem\" aria-haspopup=\"true\" aria-expanded=\"false\">Edit</button></li>\n  <li role=\"none\"><button role=\"menuitem\" aria-haspopup=\"true\" aria-expanded=\"false\">View</button></li>\n  <li role=\"none\"><button role=\"menuitem\" aria-haspopup=\"true\" aria-expanded=\"false\">Special</button></li>\n</ul>",
+      "html": "<ul class=\"menu-bar\" role=\"menubar\" aria-label=\"Menu bar\">\n  <li role=\"none\" class=\"open\">\n    <button type=\"button\" role=\"menuitem\" aria-haspopup=\"true\" aria-expanded=\"true\">File</button>\n    <ul class=\"menu\" role=\"menu\">\n      <li role=\"none\"><button type=\"button\" role=\"menuitem\">New Folder <kbd>⌘N</kbd></button></li>\n      <li role=\"none\"><button type=\"button\" role=\"menuitem\">Open <kbd>⌘O</kbd></button></li>\n      <li role=\"none\"><button type=\"button\" role=\"menuitem\" aria-disabled=\"true\">Print</button></li>\n      <li role=\"none\"><button type=\"button\" role=\"menuitem\">Close <kbd>⌘W</kbd></button></li>\n      <li role=\"separator\"></li>\n      <li role=\"none\"><button type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"true\">Show Clipboard</button></li>\n    </ul>\n  </li>\n  <li role=\"none\"><button type=\"button\" role=\"menuitem\" aria-haspopup=\"true\" aria-expanded=\"false\">Edit</button></li>\n  <li role=\"none\"><button type=\"button\" role=\"menuitem\" aria-haspopup=\"true\" aria-expanded=\"false\">View</button></li>\n  <li role=\"none\"><button type=\"button\" role=\"menuitem\" aria-haspopup=\"true\" aria-expanded=\"false\">Special</button></li>\n</ul>",
       "reserveHeight": 150,
       "evidence": [
         {
@@ -682,6 +751,41 @@
           "status": "measured",
           "source": "clio.css capture scripts for Mac OS 9.0 (click opens the Apple menu) and System 7.5.3 (menus must be held); System 6.0.8 in Infinite Mac: a click on File leaves no menu open",
           "upstream": "--clio-menu-sticky"
+        },
+        {
+          "era": "both",
+          "claim": "clio.js: a menu opened with a tap (touch or pen) stays open until the next tap, in System 6 and 7 too",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "a finger cannot hold the menu open and read it; the mouse keeps each era's rule"
+        },
+        {
+          "era": "both",
+          "claim": "clio.js keeps an open menu in the window: one that would pass the right edge moves left, a submenu opens on the other side or moves up, each with 3px for the widest shadow",
+          "status": "inferred",
+          "source": "Inside Macintosh: Macintosh Toolbox Essentials (1992), Menu Manager: menus are kept on the screen",
+          "upstream": "distances adapted; a bar's menu that fits is not moved"
+        },
+        {
+          "era": "both",
+          "claim": "clio.js: a menu longer than the space under its title shows the era's scroll arrow rows and moves a row every 3 ticks while the pointer rests on one; the wheel and the arrow keys move it too",
+          "status": "adapted",
+          "source": "the arrow rows are measured (System 7.5.3, Control Panels submenu); the rate, the wheel and the keys are clio.css's",
+          "upstream": "not in a space under four rows: a menu bar low on a page that scrolls keeps its whole menu"
+        },
+        {
+          "era": "both",
+          "claim": "A scroll arrow row does not light under the pointer",
+          "status": "inferred",
+          "source": "clio.css capture, System 7.5.3 in Infinite Mac, frame hig/system7/cp (the arrow at rest)",
+          "upstream": "it is not an item"
+        },
+        {
+          "era": "both",
+          "claim": "clio.js: the Command key in data-clio-shortcuts and Cmd-. is Command on Apple's machines and Ctrl elsewhere",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "Ctrl-N on a Mac moves the insertion point down a line"
         },
         {
           "era": "both",
@@ -874,6 +978,13 @@
         },
         {
           "era": "nextstep",
+          "claim": "Scroll arrow rows are cells with System 7's arrows",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "no NeXT menu longer than the screen was captured"
+        },
+        {
+          "era": "nextstep",
           "claim": "A dimmed item does not highlight under the pointer",
           "status": "inferred",
           "source": "NeXTSTEP User Interface Guidelines, Release 3 p.100",
@@ -899,6 +1010,20 @@
           "status": "inferred",
           "source": "NeXTSTEP User Interface Guidelines, Release 3, ch. 6",
           "upstream": "AI System 6 reference notes (Menus)"
+        },
+        {
+          "era": "both",
+          "claim": "A menu-extras menu hangs from its title's far edge and its submenus open inwards, so they stay on screen",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the edge the Menu Manager lines a menu up with when it meets the screen's side was not captured"
+        },
+        {
+          "era": "both",
+          "claim": "Right to left, the check marks, shortcuts, submenus and their arrows change sides; NeXTSTEP's arrow stays on the right",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "no Arabic or Hebrew system was captured"
         }
       ]
     },
@@ -914,7 +1039,9 @@
         "button:active",
         "button.active",
         "button:disabled",
-        "input[type=submit]"
+        "button[aria-disabled=true]",
+        "input[type=submit]",
+        "input[type=file]"
       ],
       "aliases": {
         "system.css": [
@@ -952,6 +1079,13 @@
           "status": "measured",
           "source": "the Dialog Manager in the Mac IIx, Quadra 650 and New World ROMs (HiliteControl, Delay(8), HiliteControl); clio.css capture, System 7.5.3 in Infinite Mac, Find File's Find button after Return (dark at 76 ms, back at 211 ms)",
           "upstream": "Esc and Cmd-. from the Macintosh Human Interface Guidelines (1992), ch. 6"
+        },
+        {
+          "era": "both",
+          "claim": "clio.js: a control marked aria-disabled is not tracked, sounds nothing and is never the default or cancel button; keys in an open picker, in an input method's composition, or while the button is still flashing press nothing",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the web's equivalents of a dimmed control, which TrackControl and the Dialog Manager ignore"
         },
         {
           "era": "system7",
@@ -1127,6 +1261,34 @@
           "status": "inferred",
           "source": "AI System 6 69-nextstep-appearance.css (--theme-button-min-width)",
           "upstream": "AI System 6 reference widths"
+        },
+        {
+          "era": "both",
+          "claim": "A file input's button is the push button, with its held and dimmed states; the file name beside it is in the system font",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "no Mac control picked a file in a dialog; a push button opened Standard File"
+        },
+        {
+          "era": "drawingboard",
+          "claim": "A file input's button has the frame, face and hatch but not the pencil overruns at the corners, which take pseudo-elements it cannot have",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "no Mac control picked a file in a dialog; a push button opened Standard File"
+        },
+        {
+          "era": "nextstep",
+          "claim": "A file input's button is the push button",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "NeXT opened its Open panel from a menu or a push button"
+        },
+        {
+          "era": "both",
+          "claim": "aria-disabled=\"true\" draws as disabled and does not press",
+          "status": "inferred",
+          "source": "clio.css",
+          "upstream": "the measured dimmed button; the attribute leaves the button focusable, so the page must ignore its clicks"
         }
       ]
     },
@@ -1204,6 +1366,34 @@
           "status": "measured",
           "source": "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame prefs-dock (Workspace Manager Preferences, Dock), the Dock list's switches); tooling/nx-art.py check",
           "upstream": "fidelity nx-switch-on, nx-switch-off; AI System 6's 12px switch corrected"
+        },
+        {
+          "era": "drawingboard",
+          "claim": "Keyboard focus: a 2px #6666cc frame round the box",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "Mac OS 9 gave the keyboard focus to fields and lists only"
+        },
+        {
+          "era": "both",
+          "claim": "On touch screens the box takes taps up to 8px round its art and its label is 28px tall",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the art keeps its measured size"
+        },
+        {
+          "era": "both",
+          "claim": "In forced colours every era keeps its layout and takes the system's colours: 1px frames, the highlight colour for chosen, open and held things, grey for dimmed ones, and the browser's own check boxes, sliders and pop-ups",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "checked in Chrome's emulation, dark and light"
+        },
+        {
+          "era": "both",
+          "claim": "On paper the state is always printed (check marks, radio buttons, sliders, progress, triangles, the chosen row); faces and frames follow the print dialog's background setting",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "print-color-adjust: exact on those parts only"
         }
       ]
     },
@@ -1256,6 +1446,27 @@
           "status": "measured",
           "source": "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame prefsapp-moved (Preferences, Mouse), Menu Button: Enabled on, Disabled off); tooling/nx-art.py check",
           "upstream": "fidelity nx-radio-on, nx-radio-off; AI System 6's 12px ring corrected"
+        },
+        {
+          "era": "platinum",
+          "claim": "Keyboard focus: a 2px #6666cc frame round the button",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "Mac OS 9 gave the keyboard focus to fields and lists only"
+        },
+        {
+          "era": "drawingboard",
+          "claim": "Keyboard focus: a 2px #6666cc frame round the button",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "Mac OS 9 gave the keyboard focus to fields and lists only"
+        },
+        {
+          "era": "both",
+          "claim": "On touch screens the button takes taps up to 8px round its art and its label is 28px tall",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the art keeps its measured size"
         }
       ]
     },
@@ -1269,6 +1480,10 @@
         "input[type=email]",
         "input[type=password]",
         "input[type=number]",
+        "input[type=date]",
+        "input[type=time]",
+        "input[type=color]",
+        "[aria-invalid=true]",
         "textarea"
       ],
       "tokens": [
@@ -1277,9 +1492,10 @@
         "--clio-field-shadow",
         "--clio-field-padding",
         "--clio-field-height",
-        "--clio-caret-height"
+        "--clio-caret-height",
+        "--clio-invalid"
       ],
-      "accessibility": "Keyboard focus draws a ring around the field in addition to the caret.",
+      "accessibility": "Keyboard focus draws a ring around the field in addition to the caret (Drawing Board shows the caret only). Set aria-invalid=\"true\" on a field with an error and point aria-describedby at the message: the frame alone does not explain it.",
       "html": "<div class=\"field-row-stacked\" style=\"width: 240px\">\n  <label for=\"clio-name\">Name:</label>\n  <input id=\"clio-name\" type=\"text\" value=\"Untitled\" style=\"width: 100%\">\n  <label for=\"clio-notes\">Notes:</label>\n  <textarea id=\"clio-notes\" rows=\"3\" style=\"width: 100%\">Text areas scroll with the era's scroll bar.</textarea>\n</div>",
       "evidence": [
         {
@@ -1304,11 +1520,32 @@
           "upstream": "specimen s7-js-caret 100% identical in all three engines; npm run behaviour checks the blink, the hand-over and the opt-out"
         },
         {
-          "era": "both",
-          "claim": "clio.js: the same insertion point shape in every era (System 6, Mac OS 8 and 9 use TextEdit's)",
+          "era": "platinum",
+          "claim": "clio.js: the insertion point is the same 1px line, 16px tall for 12pt text",
+          "status": "measured",
+          "source": "clio.css capture, Mac OS 9.0 in Infinite Mac (frames in .fidelity/a5b), a new SimpleText document: the pixels that change as it blinks are x 35, y 44-59",
+          "upstream": "read from the difference of two frames"
+        },
+        {
+          "era": "system6",
+          "claim": "clio.js: the same insertion point as System 7",
           "status": "inferred",
-          "source": "the System 7 measurement",
-          "upstream": "the shape not measured outside System 7.5.3; the blink is (row below)"
+          "source": "the System 7 and Mac OS 9 measurements",
+          "upstream": "the shape not measured in System 6.0.8; the blink is (row below)"
+        },
+        {
+          "era": "drawingboard",
+          "claim": "clio.js: the same insertion point as Mac OS 9",
+          "status": "inferred",
+          "source": "the System 7 and Mac OS 9 measurements",
+          "upstream": "not measured with the theme on"
+        },
+        {
+          "era": "both",
+          "claim": "clio.js: right-aligned, centred and right-to-left fields keep the browser's insertion point, and a field scrolled out of its pane shows none",
+          "status": "adapted",
+          "source": "clio.css; tooling/behaviour.ts",
+          "upstream": "clio.js places its line by measuring the text before it from the left edge"
         },
         {
           "era": "platinum",
@@ -1358,6 +1595,48 @@
           "status": "adapted",
           "source": "clio.css",
           "upstream": "NeXT marked the key field with its blinking caret only"
+        },
+        {
+          "era": "both",
+          "claim": "Date, time, month and week fields take the text field's frame and height; the browser's picker button stays",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "no era had these controls: Date & Time edited its fields with little arrows"
+        },
+        {
+          "era": "both",
+          "claim": "A number field hides the browser's own spinner; .little-arrows is the era's control and the arrow keys still step the value",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "Cache Size and Date & Time set their little arrows beside the field"
+        },
+        {
+          "era": "both",
+          "claim": "A colour field is a plain framed swatch, 44px wide and as tall as a field",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the Mac chose colours in the Color Picker dialog"
+        },
+        {
+          "era": "both",
+          "claim": "A field, text area or pop-up menu marked aria-invalid=\"true\" has a 2px frame in --clio-invalid: ink in System 6, #cc0000 in the later eras",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the Mac reported a bad entry in an alert; check boxes, radio buttons and sliders draw nothing"
+        },
+        {
+          "era": "nextstep",
+          "claim": "A field marked aria-invalid=\"true\" keeps its well and has a 2px #990000 frame outside it",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "NeXT reported a bad entry in a panel"
+        },
+        {
+          "era": "drawingboard",
+          "claim": "A focused text field draws no ring: the insertion point is the mark, as in the theme",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "date and time fields are the same; controls without an insertion point take the ring"
         }
       ]
     },
@@ -1368,15 +1647,18 @@
       "selectors": [
         "select",
         "select[multiple]",
-        "select[size]"
+        "select[size]",
+        "select[aria-invalid=true]"
       ],
       "tokens": [
         "--clio-popup-bg",
         "--clio-popup-border",
         "--clio-popup-shadow",
-        "--clio-popup-arrow"
+        "--clio-popup-arrow",
+        "--clio-popup-arrow-top",
+        "--clio-invalid"
       ],
-      "accessibility": "Native <select>, so the open list is the browser's own and works everywhere.",
+      "accessibility": "Native <select>: it keeps the focus and speaks for itself. Where clio.js draws the open menu, the menu is hidden from assistive technology and the arrow keys, Home, End, Return, Space and Esc work in it.",
       "html": "<div class=\"field-row\">\n  <label for=\"clio-font\">Font:</label>\n  <select id=\"clio-font\">\n    <option>Chicago</option>\n    <option selected>Geneva</option>\n    <option>New York</option>\n  </select>\n</div>",
       "evidence": [
         {
@@ -1385,6 +1667,34 @@
           "status": "inferred",
           "source": "clio.css capture, Mac OS 9.0 in Infinite Mac, SimpleText Text Style (frame platinum9/cl-size-popup)",
           "upstream": "drawn with appearance: base-select where supported (Chrome 135, Safari 27; clio.js lines it up), by clio.js elsewhere; the row alignment is checked by npm run behaviour, not against pixels"
+        },
+        {
+          "era": "both",
+          "claim": "The current item covers the button's own text, pixel on pixel, whatever stands above it: group labels, rules, taller rows (System 6, System 7 and NeXTSTEP drew it 1px high before)",
+          "status": "inferred",
+          "source": "Inside Macintosh: Macintosh Toolbox Essentials (1992), PopUpMenuSelect: the current item appears over the control",
+          "upstream": "npm run behaviour"
+        },
+        {
+          "era": "both",
+          "claim": "<optgroup> labels are dimmed rows and <hr> is the era's separator in the menu clio.js draws; hidden options are left out",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the Mac grouped items with separators and dimmed items; it had no group element"
+        },
+        {
+          "era": "both",
+          "claim": "clio.js: a pop-up menu longer than the window scrolls behind the menu's scroll arrow rows, the current item still on the button unless that leaves the menu less than half the window",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the rows are the menu's (see Menu bar and menus)"
+        },
+        {
+          "era": "both",
+          "claim": "clio.js: the open menu takes the arrow keys, Home, End, Return, Space and Esc, and closes when the page scrolls or the button goes away",
+          "status": "adapted",
+          "source": "WAI-ARIA Authoring Practices, select-only combobox",
+          "upstream": "the Mac had no keyboard pop-ups"
         },
         {
           "era": "platinum",
@@ -1465,10 +1775,38 @@
         },
         {
           "era": "nextstep",
+          "claim": "No check mark on the open list's current item; the list clio.js draws has the menu cell's text inset",
+          "status": "inferred",
+          "source": "NeXTSTEP User Interface Guidelines, Release 3, ch. 6: menus have no check marks",
+          "upstream": "no open pop-up list was captured"
+        },
+        {
+          "era": "nextstep",
           "claim": "Pop-up list: a 20px push button with the raised 11x8 bar mark 4px from its right and 5px from its top; no frame of its own",
           "status": "measured",
           "source": "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame prefs-dock (Workspace Manager Preferences, Dock), the Dock pop-up, 130x20); tooling/nx-art.py check",
           "upstream": "fidelity nx-popup"
+        },
+        {
+          "era": "both",
+          "claim": "A title too long for the pop-up menu is cut before the arrow, with no ellipsis where the browser draws it with base-select",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the Mac made its pop-up menus as wide as their longest item"
+        },
+        {
+          "era": "platinum",
+          "claim": "A list box (multiple, or size over 1) has the list's font and indent, not the menu's",
+          "status": "inferred",
+          "source": "clio.css",
+          "upstream": "the list box component (class listbox)"
+        },
+        {
+          "era": "both",
+          "claim": "On touch screens the pop-up menu grows to 36px and its arrow stays centred",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the measured arrow, moved down with the taller box"
         }
       ]
     },
@@ -1497,10 +1835,10 @@
       "evidence": [
         {
           "era": "system7",
-          "claim": "As System 6: a selected row inverts across the list",
-          "status": "inferred",
-          "source": "seen in the Keyboard control panel during capture; the Color control panel's highlight colour is Black & White (System 7.5.3 in Infinite Mac); the row itself not pixel-checked",
-          "upstream": "System 7.5.3"
+          "claim": "White list, 1px black frame, 16px rows; a selected row inverts across the whole list width",
+          "status": "measured",
+          "source": "clio.css capture, System 7.5.3 in Infinite Mac (frames in .fidelity/hig/system7), frame keyboard (Keyboard control panel, the U.S. layout)",
+          "upstream": "specimen s7-listbox-selected"
         },
         {
           "era": "system6",
@@ -1532,10 +1870,10 @@
         },
         {
           "era": "nextstep",
-          "claim": "Lists: white, 1px black frame, 16px rows; a selected row is white on a light-grey cell in a browser, light grey in a plain list",
-          "status": "inferred",
-          "source": "AI System 6 69-nextstep-appearance.css",
-          "upstream": "not captured"
+          "claim": "Lists: #aaaaaa in a 2px sunken edge (#555555 then black at the top and left, #aaaaaa then white at the bottom and right, #555555 where the black lines end), 15px rows; a selected row is white with black text",
+          "status": "measured",
+          "source": "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame prefs5 (Preferences, System Beep: 108x92 at 500,636)",
+          "upstream": "specimen nx-listbox; the scroller sat at the left, clio.css leaves it where the browser puts it"
         }
       ]
     },
@@ -1684,6 +2022,13 @@
           "status": "adapted",
           "source": "clio.css capture, System 6.0.8 Finder list in Infinite Mac: one click scrolled one 16px row; the Mac stepped as fast as the application could scroll (no fixed rate in the Toolbox), so the rate is chosen",
           "upstream": "applications chose their own step and page"
+        },
+        {
+          "era": "both",
+          "claim": "clio.js: in right-to-left content the bars keep their places (the vertical one on the right, on the left in NeXTSTEP) and the horizontal scroll box starts at the right end",
+          "status": "adapted",
+          "source": "clio.css; tooling/behaviour.ts",
+          "upstream": "no right-to-left system was captured"
         },
         {
           "era": "platinum",
@@ -1928,6 +2273,20 @@
           "status": "inferred",
           "source": "NeXTSTEP User Interface Guidelines, Release 3 p.84",
           "upstream": "AI System 6 shows none either"
+        },
+        {
+          "era": "both",
+          "claim": "A closed <dialog>, a closed popover and anything with the hidden attribute are not drawn, whatever the class on them (hidden=\"until-found\" stays searchable)",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the class's display would otherwise override the browser's"
+        },
+        {
+          "era": "both",
+          "claim": "A dialog opened with showModal() sits in the middle of the window, wherever the page is scrolled",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the browser's own placing; the Dialog Manager's alert position is a third of the way down"
         }
       ]
     },
@@ -2086,6 +2445,7 @@
         "[role=tablist]",
         "[role=tab]",
         "[aria-selected=true]",
+        "[role=tab][aria-disabled=true]",
         "[role=tabpanel]",
         ".tabs",
         ".tab-panel"
@@ -2095,9 +2455,30 @@
         "--clio-tab-panel-bg",
         "--clio-tab-panel-border"
       ],
-      "accessibility": "Use role=tablist, role=tab with aria-selected and aria-controls, and role=tabpanel; arrow keys between tabs are up to your script.",
-      "html": "<div style=\"width: 320px\">\n  <div role=\"tablist\" aria-label=\"Appearance\">\n    <button role=\"tab\" aria-selected=\"true\">Appearance</button>\n    <button role=\"tab\" aria-selected=\"false\">Fonts</button>\n    <button role=\"tab\" aria-selected=\"false\">Sound</button>\n  </div>\n  <div role=\"tabpanel\">\n    <div class=\"field-row\"><label for=\"clio-theme\">Theme:</label>\n      <select id=\"clio-theme\"><option>Mac OS Default</option></select>\n    </div>\n  </div>\n</div>",
+      "accessibility": "Use role=tablist, role=tab with aria-selected and aria-controls, and role=tabpanel; switching panes is up to your script or framework, or to clio.js where the tablist carries data-clio-tabs: a click on a tab with aria-controls then shows its panel, and the arrow keys, Home and End move between tabs.",
+      "html": "<div style=\"width: 320px\">\n  <div role=\"tablist\" aria-label=\"Appearance\">\n    <button type=\"button\" role=\"tab\" aria-selected=\"true\">Appearance</button>\n    <button type=\"button\" role=\"tab\" aria-selected=\"false\">Fonts</button>\n    <button type=\"button\" role=\"tab\" aria-selected=\"false\">Sound</button>\n  </div>\n  <div role=\"tabpanel\">\n    <div class=\"field-row\"><label for=\"clio-theme\">Theme:</label>\n      <select id=\"clio-theme\"><option>Mac OS Default</option></select>\n    </div>\n  </div>\n</div>",
+      "variants": [
+        {
+          "name": "Panes switched by clio.js",
+          "note": "data-clio-tabs on the tablist asks clio.js to switch: each tab names its panel with aria-controls. Leave it off where your framework keeps the tabs.",
+          "html": "<div style=\"width: 320px\">\n  <div role=\"tablist\" aria-label=\"Sound\" data-clio-tabs>\n    <button type=\"button\" role=\"tab\" id=\"clio-tab-alerts\" aria-selected=\"true\" aria-controls=\"clio-pane-alerts\">Alerts</button>\n    <button type=\"button\" role=\"tab\" id=\"clio-tab-volumes\" aria-selected=\"false\" aria-controls=\"clio-pane-volumes\">Volumes</button>\n  </div>\n  <div role=\"tabpanel\" id=\"clio-pane-alerts\" aria-labelledby=\"clio-tab-alerts\">\n    <p style=\"margin: 0\">Choose an alert sound.</p>\n  </div>\n  <div role=\"tabpanel\" id=\"clio-pane-volumes\" aria-labelledby=\"clio-tab-volumes\" hidden>\n    <p style=\"margin: 0\">Set the volume of each output.</p>\n  </div>\n</div>"
+        }
+      ],
       "evidence": [
+        {
+          "era": "platinum",
+          "claim": "clio.js, on a tablist marked data-clio-tabs: clicking a tab brings its pane to the front",
+          "status": "inferred",
+          "source": "Mac OS 8 Human Interface Guidelines, tab controls",
+          "upstream": "opt-in, because a framework may already switch the panes"
+        },
+        {
+          "era": "both",
+          "claim": "clio.js, on a tablist marked data-clio-tabs: the row is one Tab stop; Left, Right, Home and End move along it and switch",
+          "status": "adapted",
+          "source": "WAI-ARIA Authoring Practices, tabs pattern",
+          "upstream": "the Mac had no keyboard tabs"
+        },
         {
           "era": "system7",
           "claim": "System 7 had no tab control; the System 6 adaptation is used",
@@ -2132,6 +2513,27 @@
           "status": "adapted",
           "source": "clio.css",
           "upstream": "NeXTSTEP User Interface Guidelines, Release 3 has no tab view"
+        },
+        {
+          "era": "both",
+          "claim": "A disabled tab (disabled, .disabled or aria-disabled=\"true\") keeps its shape and dims its label as the era's buttons do: the 50% gray in System 6, the era's disabled grey elsewhere; it does not press",
+          "status": "inferred",
+          "source": "clio.css",
+          "upstream": "the measured dimmed push button; no dimmed tab was captured"
+        },
+        {
+          "era": "nextstep",
+          "claim": "A disabled tab's label is #555555",
+          "status": "inferred",
+          "source": "clio.css",
+          "upstream": "the measured dimmed push button; NeXTSTEP 3.3 had no tabs"
+        },
+        {
+          "era": "both",
+          "claim": "Tabs that do not fit their row make a second row",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "Mac OS 8 HIG asks for fewer tabs or shorter labels; before, the labels overlapped"
         }
       ]
     },
@@ -2162,12 +2564,12 @@
         "--clio-strip-handle"
       ],
       "accessibility": "role=toolbar on .control-strip-modules with an aria-label; every module and arrow is a <button> with an aria-label; a module that opens a menu carries aria-haspopup=\"menu\" and aria-expanded. Disable the scroll arrows when there is nothing to scroll. Folding (.is-collapsed) and positioning are up to your script.",
-      "html": "<div class=\"control-strip\">\n  <button class=\"control-strip-scroll control-strip-scroll-back\" disabled aria-label=\"Scroll back\"></button>\n  <div class=\"control-strip-modules\" role=\"toolbar\" aria-label=\"Control Strip\">\n    <div class=\"control-strip-module-track\">\n      <button class=\"control-strip-module\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Monitor bit depth\"><svg viewBox='0 0 16 16' aria-hidden='true'><rect x='2' y='3' width='12' height='9' fill='none' stroke='currentColor'/><rect x='4' y='5' width='8' height='5' fill='#ff0000'/><rect x='6' y='12' width='4' height='2' fill='currentColor'/></svg></button>\n      <button class=\"control-strip-module\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Sound volume\"><svg viewBox='0 0 16 16' aria-hidden='true'><rect x='2' y='3' width='12' height='9' fill='none' stroke='currentColor'/><rect x='4' y='5' width='8' height='5' fill='currentColor'/><rect x='6' y='12' width='4' height='2' fill='currentColor'/></svg></button>\n      <button class=\"control-strip-module\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"File sharing\"><svg viewBox='0 0 16 16' aria-hidden='true'><rect x='2' y='3' width='12' height='9' fill='none' stroke='currentColor'/><rect x='4' y='5' width='8' height='5' fill='#3366cc'/><rect x='6' y='12' width='4' height='2' fill='currentColor'/></svg></button>\n    </div>\n  </div>\n  <button class=\"control-strip-scroll control-strip-scroll-forward\" disabled aria-label=\"Scroll forward\"></button>\n  <button class=\"control-strip-handle\" aria-label=\"Collapse Control Strip\"></button>\n</div>",
+      "html": "<div class=\"control-strip\">\n  <button type=\"button\" class=\"control-strip-scroll control-strip-scroll-back\" disabled aria-label=\"Scroll back\"></button>\n  <div class=\"control-strip-modules\" role=\"toolbar\" aria-label=\"Control Strip\">\n    <div class=\"control-strip-module-track\">\n      <button type=\"button\" class=\"control-strip-module\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Monitor bit depth\"><svg viewBox='0 0 16 16' aria-hidden='true'><rect x='2' y='3' width='12' height='9' fill='none' stroke='currentColor'/><rect x='4' y='5' width='8' height='5' fill='#ff0000'/><rect x='6' y='12' width='4' height='2' fill='currentColor'/></svg></button>\n      <button type=\"button\" class=\"control-strip-module\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Sound volume\"><svg viewBox='0 0 16 16' aria-hidden='true'><rect x='2' y='3' width='12' height='9' fill='none' stroke='currentColor'/><rect x='4' y='5' width='8' height='5' fill='currentColor'/><rect x='6' y='12' width='4' height='2' fill='currentColor'/></svg></button>\n      <button type=\"button\" class=\"control-strip-module\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"File sharing\"><svg viewBox='0 0 16 16' aria-hidden='true'><rect x='2' y='3' width='12' height='9' fill='none' stroke='currentColor'/><rect x='4' y='5' width='8' height='5' fill='#3366cc'/><rect x='6' y='12' width='4' height='2' fill='currentColor'/></svg></button>\n    </div>\n  </div>\n  <button type=\"button\" class=\"control-strip-scroll control-strip-scroll-forward\" disabled aria-label=\"Scroll forward\"></button>\n  <button type=\"button\" class=\"control-strip-handle\" aria-label=\"Collapse Control Strip\"></button>\n</div>",
       "variants": [
         {
           "name": "Folded",
           "note": "With .is-collapsed only the tab shows.",
-          "html": "<div class=\"control-strip is-collapsed\"><button class=\"control-strip-handle\" aria-label=\"Expand Control Strip\"></button></div>"
+          "html": "<div class=\"control-strip is-collapsed\"><button type=\"button\" class=\"control-strip-handle\" aria-label=\"Expand Control Strip\"></button></div>"
         }
       ],
       "evidence": [
@@ -2241,7 +2643,7 @@
         "--clio-icon-selected-filter"
       ],
       "accessibility": "Make each icon a <button> (or give it role=button and tabindex=0) with its name as the label.",
-      "html": "<div class=\"desktop\" style=\"min-height: 0; padding: 16px; display: flex; gap: 12px\">\n  <button class=\"icon\" aria-pressed=\"false\">\n    <svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"4\" y=\"6\" width=\"24\" height=\"20\" fill=\"#fff\" stroke=\"#000\"/><rect x=\"7\" y=\"9\" width=\"18\" height=\"11\" fill=\"#000\"/></svg>\n    <span>Macintosh HD</span>\n  </button>\n  <button class=\"icon selected\" aria-pressed=\"true\">\n    <svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M5 9h9l2 2h11v15H5z\" fill=\"#fff\" stroke=\"#000\"/></svg>\n    <span>Documents</span>\n  </button>\n</div>",
+      "html": "<div class=\"desktop\" style=\"min-height: 0; padding: 16px; display: flex; gap: 12px\">\n  <button type=\"button\" class=\"icon\" aria-pressed=\"false\">\n    <svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"4\" y=\"6\" width=\"24\" height=\"20\" fill=\"#fff\" stroke=\"#000\"/><rect x=\"7\" y=\"9\" width=\"18\" height=\"11\" fill=\"#000\"/></svg>\n    <span>Macintosh HD</span>\n  </button>\n  <button type=\"button\" class=\"icon selected\" aria-pressed=\"true\">\n    <svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M5 9h9l2 2h11v15H5z\" fill=\"#fff\" stroke=\"#000\"/></svg>\n    <span>Documents</span>\n  </button>\n</div>",
       "evidence": [
         {
           "era": "system7",
@@ -2319,6 +2721,13 @@
           "status": "measured",
           "source": "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame boot1 (the File Viewer's shelf, \"me\" selected)",
           "upstream": "the label's padding is inferred"
+        },
+        {
+          "era": "both",
+          "claim": "An icon's name wraps under it, inside its 80px, and a long word breaks",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the Finder keeps a name on one line; a web page's icons sit on a fixed column"
         }
       ]
     },
@@ -2335,10 +2744,11 @@
       "tokens": [
         "--clio-disclosure-size",
         "--clio-art-disclosure",
-        "--clio-art-disclosure-open"
+        "--clio-art-disclosure-open",
+        "--clio-level"
       ],
       "accessibility": "Use a <button> with aria-expanded and aria-controls, or <details>/<summary>, which keyboards and screen readers already understand.",
-      "html": "<details open>\n  <summary>Control Panels &amp; Extensions</summary>\n  <p style=\"margin: 4px 0 0 17px\">Appearance</p>\n</details>\n<button class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show Developer\"></button> Developer",
+      "html": "<details open>\n  <summary>Control Panels &amp; Extensions</summary>\n  <p style=\"margin: 4px 0 0 17px\">Appearance</p>\n</details>\n<button type=\"button\" class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show Developer\"></button> Developer",
       "evidence": [
         {
           "era": "system7",
@@ -2367,6 +2777,20 @@
           "status": "measured",
           "source": "the theme file's pxm# and ppat resources (tooling/db-art.py)",
           "upstream": "both found 1:1 in the Finder list view"
+        },
+        {
+          "era": "both",
+          "claim": "An outline of nested <details>: --clio-level: 1 on the outer one moves each inner one in by 24px; without it they are not moved",
+          "status": "adapted",
+          "source": "clio.css; the step is the Finder's list view's (evidence row in List view, frame list-open)",
+          "upstream": "opt-in, so accordions keep their layout; the Finder keeps its triangles in one column, which --clio-level on a list view's row does"
+        },
+        {
+          "era": "both",
+          "claim": "On touch screens the triangle takes taps up to 14px round its art, less on the side of its label",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the art keeps its measured size"
         }
       ]
     },
@@ -2378,29 +2802,41 @@
         ".list-view",
         ".list-view th[aria-sort]",
         ".list-view th.sort-direction",
-        ".list-view td.sorted"
+        ".list-view td.sorted",
+        ".list-view tr[aria-selected=true]",
+        ".list-view .name"
       ],
       "tokens": [
         "--clio-list-view-row",
         "--clio-list-view-header-height",
-        "--clio-list-view-sorted-bg"
+        "--clio-list-view-sorted-bg",
+        "--clio-list-view-selection-bg",
+        "--clio-list-view-selection-fg",
+        "--clio-level"
       ],
-      "accessibility": "A real <table>: give the sorted header aria-sort, keep scope on headers; the disclosure buttons need labels.",
-      "html": "<table class=\"list-view\" style=\"width: 340px\">\n  <thead><tr><th aria-sort=\"ascending\">Name</th><th>Date Modified</th><th class=\"sort-direction\" aria-label=\"Sort direction\"></th></tr></thead>\n  <tbody>\n    <tr><td class=\"sorted\"><button class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show\"></button> Developer</td><td colspan=\"2\">Thu, Apr 14, 2022</td></tr>\n    <tr><td class=\"sorted\"><button class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show\"></button> Games</td><td colspan=\"2\">Thu, Apr 14, 2022</td></tr>\n  </tbody>\n</table>",
+      "accessibility": "A real <table>: give the sorted header aria-sort, keep scope on headers; the disclosure buttons need labels. If rows can be selected, aria-selected on a <tr> needs role=\"grid\" on the table (and your script to move the selection); an outline's levels are drawn by --clio-level and told by role=\"treegrid\" with aria-level.",
+      "html": "<table class=\"list-view\" style=\"width: 340px\">\n  <thead><tr><th aria-sort=\"ascending\">Name</th><th>Date Modified</th><th class=\"sort-direction\" aria-label=\"Sort direction\"></th></tr></thead>\n  <tbody>\n    <tr><td class=\"sorted\"><button type=\"button\" class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show\"></button> <span class=\"name\">Developer</span></td><td colspan=\"2\">Thu, Apr 14, 2022</td></tr>\n    <tr><td class=\"sorted\"><button type=\"button\" class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show\"></button> <span class=\"name\">Games</span></td><td colspan=\"2\">Thu, Apr 14, 2022</td></tr>\n  </tbody>\n</table>",
+      "variants": [
+        {
+          "name": "Outline with a selected row",
+          "note": "The name goes in <span class=\"name\">, so a selected row lights the name alone, as the Finder does. --clio-level on a row moves its name in; the triangles stay in one column.",
+          "html": "<table class=\"list-view\" role=\"treegrid\" aria-label=\"Infinite HD\" style=\"width: 340px\">\n  <thead><tr><th aria-sort=\"ascending\">Name</th><th>Date Modified</th><th class=\"sort-direction\" aria-label=\"Sort direction\"></th></tr></thead>\n  <tbody>\n    <tr aria-level=\"1\" aria-expanded=\"true\"><td class=\"sorted\"><button type=\"button\" class=\"disclosure\" aria-expanded=\"true\" aria-label=\"Hide\"></button> <span class=\"name\">Developer</span></td><td colspan=\"2\">Thu, Apr 14, 2022</td></tr>\n    <tr aria-level=\"2\" aria-selected=\"true\" style=\"--clio-level: 1\"><td class=\"sorted\"><button type=\"button\" class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show\"></button> <span class=\"name\">Tools</span></td><td colspan=\"2\">Thu, Apr 14, 2022</td></tr>\n    <tr aria-level=\"1\"><td class=\"sorted\"><button type=\"button\" class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show\"></button> <span class=\"name\">Games</span></td><td colspan=\"2\">Thu, Apr 14, 2022</td></tr>\n  </tbody>\n</table>"
+        }
+      ],
       "evidence": [
         {
           "era": "system7",
           "claim": "Headers in the small font on the window's white, the sorted one underlined, a double rule (black, white, black) below",
           "status": "measured",
           "source": "clio.css capture, System 7.5.3 in Infinite Mac (frames in .fidelity/hig/system7), frame list",
-          "upstream": "Finder, View by Name"
+          "upstream": "Finder, View by Name; specimen s7-list-header"
         },
         {
           "era": "system6",
-          "claim": "System 6's list views have System 7's headers",
-          "status": "inferred",
-          "source": "clio.css",
-          "upstream": "not captured"
+          "claim": "Headers as System 7's: the small font on white, the sorted one underlined 2px below its letters, a double rule (black, white, black) at the foot",
+          "status": "measured",
+          "source": "clio.css capture, System 6.0.8 in Infinite Mac (npm run capture:system6), frame system-folder (System Folder, View by Name)",
+          "upstream": "specimen s6-list-header"
         },
         {
           "era": "platinum",
@@ -2415,21 +2851,96 @@
           "status": "adapted",
           "source": "clio.css capture, Mac OS 8.5 with Drawing Board in Infinite Mac (frames in .fidelity/hig/drawingboard), frame list-open",
           "upstream": "Finder list view"
+        },
+        {
+          "era": "platinum",
+          "claim": "A selected row lights its name alone: white on a black box 13px high, 2px wider than the text at each side; the icon at half brightness; the rest of the row unchanged",
+          "status": "measured",
+          "source": "clio.css capture, Mac OS 9.0 in Infinite Mac (frames in .fidelity/hig/platinum9), frame nav (Navigation Services, x 238-301, y 253-265)",
+          "upstream": "needs the name in .name"
+        },
+        {
+          "era": "drawingboard",
+          "claim": "A selected row: white on a #29394a box 13px high round the name, the icon darkened",
+          "status": "measured",
+          "source": "clio.css capture, Mac OS 8.5 with Drawing Board in Infinite Mac (frames in .fidelity/hig/drawingboard), frame nav (Choose a File, 3D Graphics)",
+          "upstream": "the box is #293942 to #31395a in the frame (16-bit colour); #29394a is its commonest"
+        },
+        {
+          "era": "system7",
+          "claim": "A selected row lights its name alone, in the highlight colour, black",
+          "status": "inferred",
+          "source": "clio.css",
+          "upstream": "Mac OS 9's list view; no frame shows a selected row"
+        },
+        {
+          "era": "system6",
+          "claim": "As System 7",
+          "status": "inferred",
+          "source": "clio.css",
+          "upstream": "no frame shows a selected row"
+        },
+        {
+          "era": "nextstep",
+          "claim": "A selected row lights its name alone, in the selection's light grey",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the Classic list view; NeXTSTEP's File Viewer lists in a browser"
+        },
+        {
+          "era": "both",
+          "claim": "With no .name in the row the whole sorted cell is lit",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "CSS cannot reach a bare text; the Mac lit the name"
+        },
+        {
+          "era": "drawingboard",
+          "claim": "The sort-direction cell's mark is Platinum's, 4px in and 6px down",
+          "status": "measured",
+          "source": "clio.css capture, Mac OS 8.5 with Drawing Board in Infinite Mac (frames in .fidelity/hig/drawingboard), frame nav (x 585-592, y 232-238)",
+          "upstream": "all 56 pixels equal art/platinum/sort-direction.png on the cell's #cdc6bd"
+        },
+        {
+          "era": "both",
+          "claim": "Descending (aria-sort=\"descending\"): the mark turned over",
+          "status": "inferred",
+          "source": "tooling/hig-art.py",
+          "upstream": "no frame shows a descending sort"
+        },
+        {
+          "era": "both",
+          "claim": "An outline's level (--clio-level on a row) moves the icon and the name in by 24px; the triangles stay in one column",
+          "status": "measured",
+          "source": "clio.css captures in Infinite Mac, frame list-open of System 7.5.3, Mac OS 9.0 and Mac OS 8.5 with Drawing Board (a folder opened in place)",
+          "upstream": "names at x 66 and 90 (System 7), 71 and 95 (the other two); System 6 and NeXTSTEP take the same step"
+        },
+        {
+          "era": "both",
+          "claim": "In a scroller (.clio-scroll, .window-pane, .nav-files) the headers stay at the top and the rows pass under them",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the Mac kept them out of the scrolling area; sticky headers keep the markup one table"
         }
       ]
     },
     {
       "id": "slider",
       "name": "Slider",
-      "summary": "<input type=range> as the Appearance slider, with optional tick marks.",
+      "summary": "<input type=range> as the Appearance slider, with optional tick marks (class ticks), across or upright (class vertical).",
       "selectors": [
         "input[type=range]",
-        "input[type=range].ticks"
+        "input[type=range].ticks",
+        "input[type=range].vertical",
+        "input[type=range]:disabled"
       ],
       "tokens": [
         "--clio-slider-height",
         "--clio-art-slider-track",
         "--clio-art-slider-thumb",
+        "--clio-art-slider-track-vertical",
+        "--clio-art-slider-thumb-vertical",
+        "--clio-slider-disabled-filter",
         "--clio-slider-tick-count"
       ],
       "accessibility": "Native range input: label it, and say the value with aria-valuetext when the number alone means little.",
@@ -2490,6 +3001,34 @@
           "status": "measured",
           "source": "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame prefs3 (Preferences, Display, Automatic Dimming, 170x16); tooling/nx-art.py check",
           "upstream": "fidelity nx-slider, identical in Chromium, WebKit and Firefox"
+        },
+        {
+          "era": "both",
+          "claim": "Disabled: the track and thumb fade: through the 50% gray in System 6 and 7, to pale greys in Mac OS 8 and 9 and Drawing Board; the tick marks fade with them",
+          "status": "inferred",
+          "source": "clio.css",
+          "upstream": "no dimmed slider was captured; the eras dim their other controls this way"
+        },
+        {
+          "era": "nextstep",
+          "claim": "Disabled: the lane and knob at half contrast",
+          "status": "inferred",
+          "source": "clio.css",
+          "upstream": "no dimmed slider was captured"
+        },
+        {
+          "era": "both",
+          "claim": "Vertical (class vertical): the same track and thumb turned a quarter, the least value at the foot, the thumb pointing right at the tick marks",
+          "status": "inferred",
+          "source": "tooling/hig-art.py and tooling/db-art.py, from the measured horizontal art",
+          "upstream": "Mac OS 8 Human Interface Guidelines (1997), ch. 2 (Sliders); no vertical slider was captured"
+        },
+        {
+          "era": "nextstep",
+          "claim": "Vertical (class vertical): the lane upright, the knob turned with its light still at the top left",
+          "status": "inferred",
+          "source": "tooling/nx-art.py, from the measured knob",
+          "upstream": "no vertical slider was captured"
         }
       ]
     },
@@ -2509,7 +3048,7 @@
         "--clio-art-little-arrows"
       ],
       "accessibility": "Two real buttons with labels; keep the field itself editable and announce the new value.",
-      "html": "<input type=\"text\" value=\"32K\" style=\"width: 60px\" aria-label=\"Cache size\">\n<span class=\"little-arrows\" role=\"group\" aria-label=\"Cache size\">\n  <button class=\"up\" aria-label=\"Increase\"></button><button class=\"down\" aria-label=\"Decrease\"></button>\n</span>",
+      "html": "<input type=\"text\" value=\"32K\" style=\"width: 60px\" aria-label=\"Cache size\">\n<span class=\"little-arrows\" role=\"group\" aria-label=\"Cache size\">\n  <button type=\"button\" class=\"up\" aria-label=\"Increase\"></button><button type=\"button\" class=\"down\" aria-label=\"Decrease\"></button>\n</span>",
       "evidence": [
         {
           "era": "system7",
@@ -2538,6 +3077,13 @@
           "status": "adapted",
           "source": "clio.css",
           "upstream": "—"
+        },
+        {
+          "era": "both",
+          "claim": "On touch screens each arrow takes taps up to 14px outside the pair; the two halves meet in the middle",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the art keeps its measured size"
         }
       ]
     },
@@ -2549,7 +3095,9 @@
         ".bevel",
         ".bevel.menu",
         ".bevel[aria-pressed=true]",
-        ".bevel:active"
+        ".bevel:active",
+        ".bevel:disabled",
+        ".bevel[aria-disabled=true]"
       ],
       "tokens": [
         "--clio-art-bevel",
@@ -2557,7 +3105,7 @@
         "--clio-bevel-slice"
       ],
       "accessibility": "A real button: label icon-only ones; a menu bevel needs aria-haspopup and aria-expanded.",
-      "html": "<button class=\"bevel menu\" style=\"width: 36px; height: 27px\" aria-label=\"Shortcuts\" aria-haspopup=\"menu\">☞</button>\n<button class=\"bevel\" aria-pressed=\"true\" style=\"width: 36px; height: 27px\">B</button>",
+      "html": "<button type=\"button\" class=\"bevel menu\" style=\"width: 36px; height: 27px\" aria-label=\"Shortcuts\" aria-haspopup=\"menu\">☞</button>\n<button type=\"button\" class=\"bevel\" aria-pressed=\"true\" style=\"width: 36px; height: 27px\">B</button>",
       "evidence": [
         {
           "era": "platinum",
@@ -2581,6 +3129,20 @@
           "upstream": "the Navigation Services bevel buttons were not matched pen for pen"
         },
         {
+          "era": "drawingboard",
+          "claim": "No pencil overruns at the corners; the menu arrow is Platinum's 5x3, black, 4px from the right and 4px up; #777 on a dimmed button",
+          "status": "measured",
+          "source": "clio.css capture, Mac OS 8.5 with Drawing Board in Infinite Mac (frames in .fidelity/hig/drawingboard), frame nav (Shortcuts and Recent)",
+          "upstream": "over the button's hatch"
+        },
+        {
+          "era": "nextstep",
+          "claim": "NeXTSTEP had none: the push button's face and edge, held and on as a push button, with Platinum's menu arrow",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "keeps the markup working in every era"
+        },
+        {
           "era": "system7",
           "claim": "Earlier eras had none; they use Platinum's",
           "status": "adapted",
@@ -2593,6 +3155,13 @@
           "status": "adapted",
           "source": "clio.css",
           "upstream": "—"
+        },
+        {
+          "era": "both",
+          "claim": "aria-disabled=\"true\" draws as disabled",
+          "status": "inferred",
+          "source": "clio.css",
+          "upstream": "the measured dimmed bevel button"
         }
       ]
     },
@@ -2651,7 +3220,7 @@
         "--clio-art-help-button"
       ],
       "accessibility": "aria-label=\"Help\"; it should open help about the dialog.",
-      "html": "<button class=\"help-button\" aria-label=\"Help\"></button>",
+      "html": "<button type=\"button\" class=\"help-button\" aria-label=\"Help\"></button>",
       "evidence": [
         {
           "era": "platinum",
@@ -2761,7 +3330,7 @@
         "--clio-art-rdoc-frame-tl"
       ],
       "accessibility": "Label the close box (aria-label=\"Close\") and keep the title a real heading. The corners are a mask: keep content 6px clear of them.",
-      "html": "<div class=\"rounded-window\" style=\"width: 160px; height: 90px\">\n  <div class=\"rounded-title\">\n    <button class=\"close\" aria-label=\"Close\"></button>\n    <h3>Calculator</h3>\n  </div>\n</div>",
+      "html": "<div class=\"rounded-window\" style=\"width: 160px; height: 90px\">\n  <div class=\"rounded-title\">\n    <button type=\"button\" class=\"close\" aria-label=\"Close\"></button>\n    <h3>Calculator</h3>\n  </div>\n</div>",
       "evidence": [
         {
           "era": "system6",
@@ -2797,6 +3366,13 @@
           "status": "inferred",
           "source": "Inside Macintosh: Macintosh Toolbox Essentials (1992), ch. 4 (rDocProc drawn with a plain frame)",
           "upstream": "the left edge is 1px in the same frames; no other rDocProc window was found"
+        },
+        {
+          "era": "both",
+          "claim": "On touch screens the close box takes taps up to 17px round its art",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "as the title bar's boxes do"
         }
       ]
     },
@@ -2810,7 +3386,7 @@
       ],
       "tokens": [],
       "accessibility": "The title is not drawn but stays in the markup for assistive technology; label both boxes.",
-      "html": "<div class=\"window utility side\" style=\"width: 200px; height: 80px\">\n  <div class=\"title-bar\">\n    <button class=\"close\" aria-label=\"Close\"></button>\n    <h3 class=\"title\">Tools</h3>\n    <button class=\"collapse\" aria-label=\"Collapse\"></button>\n  </div>\n  <div class=\"window-pane\"></div>\n</div>",
+      "html": "<div class=\"window utility side\" style=\"width: 200px; height: 80px\">\n  <div class=\"title-bar\">\n    <button type=\"button\" class=\"close\" aria-label=\"Close\"></button>\n    <h3 class=\"title\">Tools</h3>\n    <button type=\"button\" class=\"collapse\" aria-label=\"Collapse\"></button>\n  </div>\n  <div class=\"window-pane\"></div>\n</div>",
       "evidence": [
         {
           "era": "platinum",
@@ -2916,6 +3492,13 @@
           "status": "adapted",
           "source": "clio.css",
           "upstream": "—"
+        },
+        {
+          "era": "both",
+          "claim": "Text wider than the room for the placard is cut at its frame",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "—"
         }
       ]
     },
@@ -2964,6 +3547,13 @@
           "status": "inferred",
           "source": "Macintosh Human Interface Guidelines (1992), ch. 5",
           "upstream": "—"
+        },
+        {
+          "era": "both",
+          "claim": "A finger on the split bar drags it and does not scroll the page (touch-action: none)",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "the Mac had no touch screen"
         },
         {
           "era": "nextstep",
@@ -3030,7 +3620,7 @@
         "--clio-button-bg"
       ],
       "accessibility": "A <button class=\"pull-down\" aria-haspopup=\"menu\" aria-expanded=\"false\"> that opens a role=menu list.",
-      "html": "<button class=\"pull-down\" aria-haspopup=\"menu\" aria-expanded=\"false\">Operations</button>",
+      "html": "<button type=\"button\" class=\"pull-down\" aria-haspopup=\"menu\" aria-expanded=\"false\">Operations</button>",
       "evidence": [
         {
           "era": "nextstep",
@@ -3065,7 +3655,7 @@
         "--clio-dock-tile-bg"
       ],
       "accessibility": "A list of buttons labelled with the application's name; say whether it is running in the label.",
-      "html": "<ul class=\"dock\" aria-label=\"Dock\">\n  <li><button class=\"icon\" aria-label=\"Workspace (running)\" style=\"width: 64px\"><svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"32\" height=\"32\" fill=\"#000\"/></svg></button></li>\n  <li class=\"not-running\"><button class=\"icon\" aria-label=\"Edit (not running)\" style=\"width: 64px\"><svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><rect x=\"12\" y=\"8\" width=\"24\" height=\"32\" fill=\"#fff\" stroke=\"#000\"/></svg></button></li>\n</ul>",
+      "html": "<ul class=\"dock\" aria-label=\"Dock\">\n  <li><button type=\"button\" class=\"icon\" aria-label=\"Workspace (running)\" style=\"width: 64px\"><svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"32\" height=\"32\" fill=\"#000\"/></svg></button></li>\n  <li class=\"not-running\"><button type=\"button\" class=\"icon\" aria-label=\"Edit (not running)\" style=\"width: 64px\"><svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><rect x=\"12\" y=\"8\" width=\"24\" height=\"32\" fill=\"#fff\" stroke=\"#000\"/></svg></button></li>\n</ul>",
       "evidence": [
         {
           "era": "nextstep",
@@ -3133,7 +3723,7 @@
         "--clio-button-shadow"
       ],
       "accessibility": "A real <button class=\"color-well\" aria-label=\"...\">; toggle aria-pressed=\"true\" while the well is active for colour picking.",
-      "html": "<button class=\"color-well\" aria-label=\"Highlight colour\" style=\"--clio-color: #ffffff\"></button>",
+      "html": "<button type=\"button\" class=\"color-well\" aria-label=\"Highlight colour\" style=\"--clio-color: #ffffff\"></button>",
       "evidence": [
         {
           "era": "nextstep",
@@ -3240,6 +3830,41 @@
           "status": "adapted",
           "source": "clio.css",
           "upstream": "keeps the markup working in every Classic era"
+        },
+        {
+          "era": "platinum",
+          "claim": "Disabled: the arrow is the pop-up menu's dimmed one",
+          "status": "inferred",
+          "source": "clio.css",
+          "upstream": "reuses the disabled pop-up menu's arrow (--clio-art-p-dropdown-off); no combo box captured"
+        },
+        {
+          "era": "drawingboard",
+          "claim": "Disabled: the arrow is the pop-up menu's dimmed one",
+          "status": "inferred",
+          "source": "clio.css",
+          "upstream": "reuses --clio-art-db-popup-arrow-off; no combo box captured"
+        },
+        {
+          "era": "system7",
+          "claim": "Disabled: the arrow is drawn through the 50% gray, as a dimmed pop-up menu is",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "reuses --clio-popup-disabled-mask; System 7 had no combo box"
+        },
+        {
+          "era": "system6",
+          "claim": "Disabled: the same as System 7",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "reuses --clio-popup-disabled-mask; System 6 had no combo box"
+        },
+        {
+          "era": "both",
+          "claim": "Right to left, the arrow is on the button, at the left",
+          "status": "adapted",
+          "source": "clio.css",
+          "upstream": "no Arabic or Hebrew system was captured"
         }
       ]
     },
@@ -3259,12 +3884,12 @@
         "--clio-list-view-bg"
       ],
       "accessibility": "Use a native <dialog class=\"window movable-modal nav-dialog\"> opened with showModal() and aria-labelledby on its title. Label the location pop-up and each icon-only bevel button.",
-      "html": "<div class=\"window movable-modal nav-dialog\" role=\"dialog\" aria-labelledby=\"clio-nav-open\" style=\"width: 429px; height: 287px\">\n  <div class=\"title-bar\"><h2 class=\"title\" id=\"clio-nav-open\">Open</h2></div>\n  <div class=\"window-pane\">\n    <div class=\"nav-location\">\n      <select aria-label=\"Location\"><option>Desktop Pictures</option></select>\n      <div class=\"nav-shortcuts\">\n        <button class=\"bevel menu\" aria-haspopup=\"menu\" aria-label=\"Shortcuts\">☞</button>\n        <button class=\"bevel menu\" aria-haspopup=\"menu\" aria-label=\"Favorites\">★</button>\n        <button class=\"bevel menu\" aria-haspopup=\"menu\" aria-label=\"Recent\" disabled>◷</button>\n      </div>\n    </div>\n    <div class=\"nav-files clio-scroll\">\n      <table class=\"list-view\">\n        <thead><tr><th aria-sort=\"ascending\">Name</th><th>Date Modified</th><th class=\"sort-direction\" aria-label=\"Sort direction\"></th></tr></thead>\n        <tbody>\n          <tr><td class=\"sorted\"><button class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show\"></button> Documents</td><td colspan=\"2\">3/16/23</td></tr>\n          <tr><td class=\"sorted\"><button class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show\"></button> Pictures</td><td colspan=\"2\">3/16/23</td></tr>\n          <tr><td class=\"sorted\"><button class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show\"></button> Projects</td><td colspan=\"2\">3/16/23</td></tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"nav-options\"><button>Show Preview</button></div>\n    <hr class=\"separator\">\n    <div class=\"dialog-buttons\">\n      <button class=\"help-button\" aria-label=\"Help\"></button>\n      <button>Cancel</button>\n      <button class=\"default\">Open</button>\n    </div>\n  </div>\n</div>",
+      "html": "<div class=\"window movable-modal nav-dialog\" role=\"dialog\" aria-labelledby=\"clio-nav-open\" style=\"width: 429px; height: 287px\">\n  <div class=\"title-bar\"><h2 class=\"title\" id=\"clio-nav-open\">Open</h2></div>\n  <div class=\"window-pane\">\n    <div class=\"nav-location\">\n      <select aria-label=\"Location\"><option>Desktop Pictures</option></select>\n      <div class=\"nav-shortcuts\">\n        <button type=\"button\" class=\"bevel menu\" aria-haspopup=\"menu\" aria-label=\"Shortcuts\">☞</button>\n        <button type=\"button\" class=\"bevel menu\" aria-haspopup=\"menu\" aria-label=\"Favorites\">★</button>\n        <button type=\"button\" class=\"bevel menu\" aria-haspopup=\"menu\" aria-label=\"Recent\" disabled>◷</button>\n      </div>\n    </div>\n    <div class=\"nav-files clio-scroll\">\n      <table class=\"list-view\">\n        <thead><tr><th aria-sort=\"ascending\">Name</th><th>Date Modified</th><th class=\"sort-direction\" aria-label=\"Sort direction\"></th></tr></thead>\n        <tbody>\n          <tr><td class=\"sorted\"><button type=\"button\" class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show\"></button> <span class=\"name\">Documents</span></td><td colspan=\"2\">3/16/23</td></tr>\n          <tr><td class=\"sorted\"><button type=\"button\" class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show\"></button> <span class=\"name\">Pictures</span></td><td colspan=\"2\">3/16/23</td></tr>\n          <tr><td class=\"sorted\"><button type=\"button\" class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show\"></button> <span class=\"name\">Projects</span></td><td colspan=\"2\">3/16/23</td></tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"nav-options\"><button>Show Preview</button></div>\n    <hr class=\"separator\">\n    <div class=\"dialog-buttons\">\n      <button type=\"button\" class=\"help-button\" aria-label=\"Help\"></button>\n      <button>Cancel</button>\n      <button class=\"default\">Open</button>\n    </div>\n  </div>\n</div>",
       "variants": [
         {
           "name": "Save",
           "note": "The Save dialog adds a Name field under the list. Not captured: its layout follows the Open dialog's.",
-          "html": "<div class=\"window movable-modal nav-dialog\" role=\"dialog\" aria-labelledby=\"clio-nav-save\" style=\"width: 429px; height: 300px\">\n  <div class=\"title-bar\"><h2 class=\"title\" id=\"clio-nav-save\">Save</h2></div>\n  <div class=\"window-pane\">\n    <div class=\"nav-location\">\n      <select aria-label=\"Location\"><option>Documents</option></select>\n      <div class=\"nav-shortcuts\">\n        <button class=\"bevel menu\" aria-haspopup=\"menu\" aria-label=\"Shortcuts\">☞</button>\n        <button class=\"bevel menu\" aria-haspopup=\"menu\" aria-label=\"Favorites\">★</button>\n        <button class=\"bevel menu\" aria-haspopup=\"menu\" aria-label=\"Recent\" disabled>◷</button>\n      </div>\n    </div>\n    <div class=\"nav-files clio-scroll\">\n      <table class=\"list-view\">\n        <thead><tr><th aria-sort=\"ascending\">Name</th><th>Date Modified</th><th class=\"sort-direction\" aria-label=\"Sort direction\"></th></tr></thead>\n        <tbody>\n          <tr><td class=\"sorted\"><button class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show\"></button> Documents</td><td colspan=\"2\">3/16/23</td></tr>\n          <tr><td class=\"sorted\"><button class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show\"></button> Pictures</td><td colspan=\"2\">3/16/23</td></tr>\n          <tr><td class=\"sorted\"><button class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show\"></button> Projects</td><td colspan=\"2\">3/16/23</td></tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"nav-name\"><label for=\"clio-nav-name\">Name:</label><input id=\"clio-nav-name\" type=\"text\" value=\"untitled\"></div>\n    <hr class=\"separator\">\n    <div class=\"dialog-buttons\">\n      <button class=\"help-button\" aria-label=\"Help\"></button>\n      <button>Cancel</button>\n      <button class=\"default\">Save</button>\n    </div>\n  </div>\n</div>"
+          "html": "<div class=\"window movable-modal nav-dialog\" role=\"dialog\" aria-labelledby=\"clio-nav-save\" style=\"width: 429px; height: 300px\">\n  <div class=\"title-bar\"><h2 class=\"title\" id=\"clio-nav-save\">Save</h2></div>\n  <div class=\"window-pane\">\n    <div class=\"nav-location\">\n      <select aria-label=\"Location\"><option>Documents</option></select>\n      <div class=\"nav-shortcuts\">\n        <button type=\"button\" class=\"bevel menu\" aria-haspopup=\"menu\" aria-label=\"Shortcuts\">☞</button>\n        <button type=\"button\" class=\"bevel menu\" aria-haspopup=\"menu\" aria-label=\"Favorites\">★</button>\n        <button type=\"button\" class=\"bevel menu\" aria-haspopup=\"menu\" aria-label=\"Recent\" disabled>◷</button>\n      </div>\n    </div>\n    <div class=\"nav-files clio-scroll\">\n      <table class=\"list-view\">\n        <thead><tr><th aria-sort=\"ascending\">Name</th><th>Date Modified</th><th class=\"sort-direction\" aria-label=\"Sort direction\"></th></tr></thead>\n        <tbody>\n          <tr><td class=\"sorted\"><button type=\"button\" class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show\"></button> <span class=\"name\">Documents</span></td><td colspan=\"2\">3/16/23</td></tr>\n          <tr><td class=\"sorted\"><button type=\"button\" class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show\"></button> <span class=\"name\">Pictures</span></td><td colspan=\"2\">3/16/23</td></tr>\n          <tr><td class=\"sorted\"><button type=\"button\" class=\"disclosure\" aria-expanded=\"false\" aria-label=\"Show\"></button> <span class=\"name\">Projects</span></td><td colspan=\"2\">3/16/23</td></tr>\n        </tbody>\n      </table>\n    </div>\n    <div class=\"nav-name\"><label for=\"clio-nav-name\">Name:</label><input id=\"clio-nav-name\" type=\"text\" value=\"untitled\"></div>\n    <hr class=\"separator\">\n    <div class=\"dialog-buttons\">\n      <button type=\"button\" class=\"help-button\" aria-label=\"Help\"></button>\n      <button>Cancel</button>\n      <button class=\"default\">Save</button>\n    </div>\n  </div>\n</div>"
         }
       ],
       "evidence": [
@@ -3291,10 +3916,10 @@
         },
         {
           "era": "drawingboard",
-          "claim": "The same layout and list, in Drawing Board's own controls",
-          "status": "inferred",
+          "claim": "The same layout inside Drawing Board's frame, 2px thinner all round: the window 425x283, the pop-up at 13,33, the bevel buttons at y 30",
+          "status": "measured",
           "source": "clio.css capture, Mac OS 8.5 with Drawing Board in Infinite Mac (frames in .fidelity/hig/drawingboard), frame nav (\"Choose a File\")",
-          "upstream": "the frame shows the same arrangement; positions not compared pixel for pixel"
+          "upstream": "the frame's outline at 186,165; specimen db-nav-dialog-top (the paper and the pop-up)"
         },
         {
           "era": "platinum",
@@ -3453,10 +4078,17 @@
         },
         {
           "era": "drawingboard",
-          "claim": "New has no folder icon beside its label",
+          "claim": "New has a folder after its label",
+          "status": "measured",
+          "source": "clio.css capture, Mac OS 8.5 with the 8.5b6 Drawing Board theme in Infinite Mac (tooling/capture-drawingboard.ts), frame sf-save",
+          "upstream": "clio.css draws its own 12x9 folder centred on the Mac's, as a background: the theme's button frames take both pseudo-elements"
+        },
+        {
+          "era": "both",
+          "claim": "Right to left, the two columns, the icons and the names change sides; the pop-up's arrow stays on the right",
           "status": "adapted",
           "source": "clio.css",
-          "upstream": "Drawing Board's button frames take both pseudo-elements; Mac OS 8.5 draws a folder after the label"
+          "upstream": "no Arabic or Hebrew system was captured"
         }
       ]
     },

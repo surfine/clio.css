@@ -22,6 +22,9 @@
     #dddddd;
 }
 
+/* no close box: the ridges start where they do on the right without a zoom box */
+[data-era="platinum"] .title-bar:not(:has(> :is(.close, .close-box))) { --clio-tb-close: 0px; }
+
 [data-era="platinum"] .window.movable-modal > .title-bar {
   --clio-tb-close: 3px;
   --clio-tb-shade: 3px;

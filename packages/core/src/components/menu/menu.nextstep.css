@@ -57,6 +57,12 @@
 [data-era="nextstep"] :is(.menu-bar, [role="menubar"], [role="menu-bar"], .menu, [role="menu"]) > li > :is(button, a)[aria-haspopup="true"] {
   background: var(--clio-art-nx-submenu) right 5px center / 7px 7px no-repeat;
 }
+
+/* so the other eras' arrow, placed from the item, is not drawn as well */
+[data-era="nextstep"] :is(.menu, [role="menu"]) > li::after,
+[data-era="nextstep"] :is(.menu, [role="menu"]) > li > [aria-haspopup="true"]::after {
+  content: none;
+}
 /* clio:segment */
 
 
@@ -182,10 +188,5 @@
 @media (forced-colors: active) {
   [data-era="nextstep"] :is(.menu-bar, [role="menubar"], .menu:where(:not(.bevel)), [role="menu"])::before {
     forced-color-adjust: none;
-  }
-
-  [data-era="nextstep"] :is(.menu, [role="menu"]) > li::after,
-  [data-era="nextstep"] :is(.menu, [role="menu"]) > li > [aria-haspopup="true"]::after {
-    content: none;   /* the cell's button draws the arrow as its background */
   }
 }
