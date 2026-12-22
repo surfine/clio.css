@@ -3,7 +3,7 @@
 /* ---- Text fields ---------------------------------------------------------- */
 :where(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="password"],
   input[type="number"], input[type="url"], input[type="tel"], input[type="date"], input[type="time"],
-  input[type="datetime-local"], input[type="month"], input[type="week"], textarea) {
+  input[type="datetime-local"], input[type="month"], input[type="week"], input[type="color"], textarea) {
   box-sizing: border-box;
   min-height: var(--clio-field-height);
   margin: 0;
@@ -19,6 +19,41 @@
   line-height: 14px;
   appearance: none;
   -webkit-appearance: none;
+}
+
+/* .little-arrows is the era's stepper; the arrow keys step the value all the same. */
+:where(input[type="number"]) {
+  appearance: textfield;
+}
+
+:where(input[type="number"])::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+/* Chrome's own parts stand taller than the 14px line. */
+:where(input)::-webkit-datetime-edit-fields-wrapper,
+:where(input)::-webkit-calendar-picker-indicator {
+  padding-block: 0;
+}
+
+/* A colour input: the swatch alone, sunk in the era's field frame. */
+:where(input[type="color"]) {
+  width: 44px;
+  height: var(--clio-field-height);
+}
+
+:where(input[type="color"])::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+:where(input[type="color"])::-webkit-color-swatch {
+  border: 0;
+  border-radius: 0;
+}
+
+:where(input[type="color"])::-moz-color-swatch {
+  border: 0;
+  border-radius: 0;
 }
 
 :where(textarea) {

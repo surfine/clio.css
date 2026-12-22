@@ -5,7 +5,7 @@ const component: Component = {
   id: "button",
   name: "Push button",
   summary: "Push buttons, the default button with its ring, the pressed state and the disabled state. Styles <button>, .btn and input buttons.",
-  selectors: ["button", ".btn", ".default", ".btn-default", "button:active", "button.active", "button:disabled", "input[type=submit]"],
+  selectors: ["button", ".btn", ".default", ".btn-default", "button:active", "button.active", "button:disabled", "button[aria-disabled=true]", "input[type=submit]", "input[type=file]"],
   aliases: {
     "system.css": [".btn", ".btn-default", ".standard-button"],
     "AI System 6": [".btn.default"],
@@ -47,6 +47,10 @@ const component: Component = {
     { era: "nextstep", claim: "Disabled: the label #555555, the bevel kept", status: "measured", source: "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame prefs-dock (Workspace Manager Preferences, Dock), Revert and Set)", upstream: "fidelity nx-button-disabled" },
     { era: "nextstep", claim: "Keyboard focus: a 1px dotted frame 2px out", status: "adapted", source: "clio.css", upstream: "NeXTSTEP 3.3 had no control focus; OPENSTEP's dotted frame is the family's mark" },
     { era: "nextstep", claim: "Minimum width 82px", status: "inferred", source: "AI System 6 69-nextstep-appearance.css (--theme-button-min-width)", upstream: "AI System 6 reference widths" },
+    { era: "both", claim: "A file input's button is the push button, with its held and dimmed states; the file name beside it is in the system font", status: "adapted", source: "clio.css", upstream: "no Mac control picked a file in a dialog; a push button opened Standard File" },
+    { era: "drawingboard", claim: "A file input's button has the frame, face and hatch but not the pencil overruns at the corners, which take pseudo-elements it cannot have", status: "adapted", source: "clio.css", upstream: "no Mac control picked a file in a dialog; a push button opened Standard File" },
+    { era: "nextstep", claim: "A file input's button is the push button", status: "adapted", source: "clio.css", upstream: "NeXT opened its Open panel from a menu or a push button" },
+    { era: "both", claim: "aria-disabled=\"true\" draws as disabled and does not press", status: "inferred", source: "clio.css", upstream: "the measured dimmed button; the attribute leaves the button focusable, so the page must ignore its clicks" },
   ],
 };
 

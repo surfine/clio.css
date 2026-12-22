@@ -5,7 +5,7 @@
    column from its top, the right column from 1px higher (both of Date & Time's
    fields agree), and the corner pixels they leave (tooling/db-pens.py). A rule,
    not a token: the rows read the field's own --clio-db-phase. */
-[data-era="drawingboard"] :is(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="password"], input[type="number"], input[type="tel"], textarea) {
+[data-era="drawingboard"] :is(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="password"], input[type="number"], input[type="tel"], input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"], input[type="week"], input[type="color"], textarea) {
   border-image: url("art/drawingboard/pens/field-corners.png") 5 / 5px stretch;
   background:
     url("art/drawingboard/pens/field-left.png") left 0 top 2px / 1px 32px repeat-y border-box,
@@ -13,4 +13,10 @@
     url("art/drawingboard/pens/field-top.png") calc(2px - var(--clio-db-phase, 0px)) 0 / 128px 1px repeat-x border-box,
     url("art/drawingboard/pens/field-bottom.png") calc(2px - var(--clio-db-phase, 0px)) 100% / 128px 1px repeat-x border-box,
     #ffffff padding-box;
+}
+
+/* An invalid field: the pencil line gives way to the 2px frame in its own two pixels. */
+[data-era="drawingboard"] :is(input, textarea)[aria-invalid]:not([aria-invalid="false"]) {
+  border-image: none;
+  box-shadow: none;
 }

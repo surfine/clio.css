@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS = ROOT / "src/93-nextstep.css"
+CSS = ROOT / "packages/core/src/foundation/nextstep.css"
 COLOURS = {"#": "#000", "d": "#555", "a": "#aaa", ".": "#fff"}
 RGB = {(0, 0, 0): "#", (85, 85, 85): "d", (170, 170, 170): "a", (255, 255, 255): "."}
 
@@ -297,17 +297,22 @@ def svg(grid):
     w, h = len(g[0]), len(g)
     paths = []
     for letter, colour in COLOURS.items():
-        d = ""
+        runs = []   # [x, y, width, height]: a run the row above also has makes that one taller
         for y, r in enumerate(g):
             x = 0
             while x < w:
-                if r[x] == letter:
-                    s = x
-                    while x < w and r[x] == letter:
-                        x += 1
-                    d += f"M{s} {y}h{x - s}v1H{s}z"
+                s = x
+                while x < w and r[x] == letter:
+                    x += 1
+                if x > s:
+                    above = next((q for q in runs if q[0] == s and q[2] == x - s and q[1] + q[3] == y), None)
+                    if above:
+                        above[3] += 1
+                    else:
+                        runs.append([s, y, x - s, 1])
                 else:
                     x += 1
+        d = "".join(f"M{x} {y}h{rw}v{rh}H{x}z" for x, y, rw, rh in runs)
         if d:
             paths.append(f"<path fill='{colour}' d='{d}'/>")
     body = f"<svg xmlns='http://www.w3.org/2000/svg' width='{w}' height='{h}' shape-rendering='crispEdges'>{''.join(paths)}</svg>"
@@ -354,6 +359,8 @@ def tokens():
         # held: every pixel one grey lighter (measured on the right arrow, ns30b/arrow-held)
         parts[k + "-held"] = "\n".join("".join({"#": "d", "d": "a", "a": ".", ".": "."}[c] for c in r) for r in rows(parts[k]))
     parts["miniaturize-held"] = held(ART["miniaturize"][2])
+    # a vertical slider's knob: the knob turned over its diagonal, so the light stays at the top left
+    parts["slider-knob-vertical"] = "\n".join("".join(c) for c in zip(*rows(ART["slider-knob"][2])))
     lines = [f"  --clio-art-nx-{k}: {svg(v)};" for k, v in parts.items()]
     return "\n".join(lines)
 

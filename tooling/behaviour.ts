@@ -1159,6 +1159,83 @@ for (const era of ["system6", "system7", "platinum", "drawingboard", "nextstep"]
   ok(titles.bar === 0 && titles.text === 0 && titles.size === "16x16" && titles.inside && titles.gap === 4, `${era}: an icon in a title is 16px, in the bar, 4px before the name, and moves neither the bar nor the name's line (${JSON.stringify(titles)})`);
 }
 
+// st. Control states: focus, dimmed, invalid, long titles, upright sliders and touch.
+{
+  const at = (era: string, body: string) => (era === "nextstep" ? loadNx(body) : load(era, body));
+  const shot = async (sel: string) => {
+    const b = (await page.locator(sel).boundingBox())!;
+    return (await page.screenshot({ clip: { x: b.x - 6, y: b.y - 6, width: b.width + 12, height: b.height + 12 } })).toString("base64");
+  };
+  const eras = ["system6", "system7", "platinum", "drawingboard", "nextstep"];
+  for (const era of eras) {
+    // Every control without an insertion point shows the keyboard focus.
+    const kinds = ["checkbox", "radio", "range", "color", "file"];
+    await at(era, `<div style="display:grid;gap:20px;justify-items:start"><button id="start">Start</button>${kinds.map((t) => `<input type="${t}" id="${t}" aria-label="${t}">`).join("")}<select id="select" aria-label="s"><option>One</option></select><button id="end">End</button></div>`);
+    const idle: Record<string, string> = {};
+    for (const k of [...kinds, "select"]) idle[k] = await shot(`#${k}`);
+    await page.focus("#start");
+    for (const k of [...kinds, "select"]) {
+      await page.keyboard.press("Tab");
+      ok(await page.evaluate(() => document.activeElement!.id) === k && await shot(`#${k}`) !== idle[k], `${era}: Tab shows the focus on ${k}`);
+    }
+
+    // Dimmed controls look dimmed, however they are dimmed, and can still be read.
+    await at(era, `<div class="clio" style="display:grid;gap:12px;justify-items:start"><button id="b0">Eject</button><button id="b1" disabled>Eject</button><button id="b2" aria-disabled="true">Eject</button>
+      <div role="tablist">${["t0", "t1", "t2"].map((id, i) => `<button role="tab" id="${id}" aria-selected="false"${["", " disabled", ' aria-disabled="true"'][i]}>Fonts</button>`).join("")}</div>
+      <input type="range" id="r0" aria-label="r"><input type="range" id="r1" aria-label="r" disabled></div>`);
+    const look = (sel: string) => page.evaluate((x) => { const c = getComputedStyle(document.querySelector(x)!); return [c.color, c.webkitTextFillColor, c.backgroundImage, c.backgroundClip, c.borderTopColor].join("|"); }, sel);
+    ok(await look("#b2") === await look("#b1") && await look("#b2") !== await look("#b0"), `${era}: an aria-disabled button looks disabled`);
+    ok(await look("#t2") === await look("#t1") && await look("#t2") !== await look("#t0"), `${era}: disabled and aria-disabled tabs look disabled`);
+    ok(await shot("#r0") !== await shot("#r1"), `${era}: a disabled slider looks disabled`);
+    const flat = await page.locator("#t1").evaluate((t) => { const w = t.cloneNode() as HTMLElement; t.after(w); w.id = "blank"; w.style.width = `${t.getBoundingClientRect().width}px`; w.style.height = `${t.getBoundingClientRect().height}px`; return true; });
+    ok(flat && (await page.locator("#t1").screenshot()).toString("base64") !== (await page.locator("#blank").screenshot()).toString("base64"), `${era}: a disabled tab's label is drawn`);
+
+    // A field in error is framed; one marked aria-invalid="false" is not.
+    await at(era, ["true", "false"].map((v, i) => `<input type="text" value="a" id="i${i}" aria-invalid="${v}">`).join("<br><br>") + `<br><br><input type="text" value="a" id="i2">`);
+    const field = async (sel: string) => shot(sel);
+    ok(await field("#i0") !== await field("#i2") && await field("#i1") === await field("#i2"), `${era}: aria-invalid="true" frames the field, "false" does not`);
+
+    // An upright slider: the least value at the foot, up and Arrow Up raise it.
+    await at(era, `<input type="range" class="vertical" id="v" aria-label="v" min="0" max="100" value="50">`);
+    const [vx, , vb] = await center("#v");
+    ok(vb.height > vb.width * 3, `${era}: class vertical stands the slider up (${vb.width}x${vb.height})`);
+    const value = () => page.evaluate(() => Number(document.querySelector<HTMLInputElement>("#v")!.value));
+    await page.mouse.click(vx, vb.y + 3); const top = await value();
+    await page.mouse.click(vx, vb.y + vb.height - 3); const foot = await value();
+    await page.keyboard.press("ArrowUp");
+    ok(top === 100 && foot === 0 && await value() === 1, `${era}: an upright slider reads 100 at the top and 0 at the foot (${top}, ${foot})`);
+  }
+
+  // A highlighted check item without role=menuitem is white, as its neighbours are.
+  await load("platinum", `<ul class="menu" role="menu" aria-label="View"><li role="none"><button role="menuitemcheckbox" aria-checked="true" id="k">Show</button></li><li role="none"><button role="menuitem" id="m">Plain</button></li></ul>`);
+  for (const id of ["k", "m"]) {
+    await page.hover(`#${id}`);
+    ok(await page.evaluate((x) => getComputedStyle(document.getElementById(x)!).color, id) === "rgb(255, 255, 255)", `platinum: the highlighted item #${id} is white`);
+  }
+
+  // A long title stops before the pop-up's arrow: a longer one draws the same last 20px as a short one.
+  for (const era of ["system7", "platinum", "nextstep"]) {
+    await at(era, ["Go", "Northern regional headquarters"].map((t, i) => `<div style="margin-bottom:20px"><select id="p${i}" aria-label="p" style="width:110px"><option>${t}</option></select></div>`).join(""));
+    const end = async (sel: string) => { const b = (await page.locator(sel).boundingBox())!; return (await page.screenshot({ clip: { x: b.x + b.width - 18, y: b.y, width: 18, height: b.height } })).toString("base64"); };
+    ok(await end("#p0") === await end("#p1"), `${era}: a long title does not run over the pop-up's arrow`);
+  }
+
+  // Touch: the small controls take a finger, and the pop-up's arrow sits in the middle.
+  const phone = ENGINE === "firefox" ? null : await browser.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
+  if (phone) {
+    const tap = await phone.newPage();
+    await load("platinum", `<div style="padding:30px;display:grid;gap:40px;justify-items:start"><button class="disclosure" id="d" aria-label="d"></button><span class="little-arrows"><button class="up" id="u" aria-label="u"></button><button class="down" id="n" aria-label="n"></button></span><label><input type="checkbox" id="c"> Check</label><div class="rounded-window" style="width:160px;height:80px"><div class="rounded-title"><button class="close" id="x" aria-label="Close"></button><h3>Calc</h3></div></div></div>`);
+    await tap.goto(page.url());
+    const small = await tap.evaluate(() => ["d", "u", "n", "c", "x"].map((id) => {
+      const el = document.getElementById(id)!, r = el.getBoundingClientRect(), x = Math.round(r.x + r.width / 2), y = Math.round(r.y + r.height / 2);
+      const run = (dx: number, dy: number) => { let k = 0; while (document.elementFromPoint(x + dx * (k + 1), y + dy * (k + 1)) === el) k++; return k; };
+      return { id, w: run(-1, 0) + run(1, 0) + 1, h: run(0, -1) + run(0, 1) + 1 };
+    }).filter((r) => r.w < 24 || r.h < 24));
+    ok(!small.length, `touch: the small controls take taps in 24x24 or more (${JSON.stringify(small)})`);
+    await phone.close();
+  }
+}
+
 ok(errors.length === 0, "no page errors: " + errors.join("; "));
 await browser.close();
 console.log(failed ? `FAIL ${failed} of ${passed + failed} behaviour checks (${ENGINE})` : `ok ${passed} behaviour checks (${ENGINE})`);

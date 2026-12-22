@@ -65,7 +65,8 @@
 
 /* Disabled push button: not captured; the plain button's frame and face with
    the theme's grey label (inferred). */
-[data-era="drawingboard"] :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):is(:disabled, .disabled) {
+[data-era="drawingboard"] :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :where(.placard[aria-disabled])):is(:disabled, .disabled, [aria-disabled="true"]),
+[data-era="drawingboard"] input[type="file"]:disabled::file-selector-button {
   background: var(--clio-button-bg);
   color: #9f9a94;
   -webkit-text-fill-color: #9f9a94;
@@ -88,7 +89,7 @@
 /* clio:segment */
 
 
-[data-era="drawingboard"] :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role="menuitem"], .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button):is(:disabled, .disabled) {
+[data-era="drawingboard"] :is(button, .btn, .btn-default, input[type="button"], input[type="submit"], input[type="reset"]):not(.icon, [role="tab"], [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .title-bar > *, .rounded-title > *, .control-strip *, .disclosure, .little-arrows > *, .help-button, :where(.placard[aria-disabled])):is(:disabled, .disabled, [aria-disabled="true"]) {
   font-palette: --clio-aa-db-button-disabled;
 }
 /* clio:segment */

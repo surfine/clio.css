@@ -46,11 +46,11 @@
     clip-path: polygon(0 0, 100% 0, 100% 2px, calc(100% + 1px) 2px, calc(100% + 1px) calc(100% + 1px), 2px calc(100% + 1px), 2px 100%, 0 100%);
   }
 
-  [data-era="platinum"] select option {
+  [data-era="platinum"] select:where(:not([multiple], [size]:not([size="1"]))) option {
     padding-left: 20px;
   }
 
-  [data-era="platinum"] select option:not(:disabled, :hover, :focus-visible) {
+  [data-era="platinum"] select:where(:not([multiple], [size]:not([size="1"]))) option:not(:disabled, :hover, :focus-visible) {
     font-family: "Clio Sans '97 Exact", var(--clio-font-chrome);
     font-palette: --clio-aa-p9-button;
   }
@@ -64,13 +64,13 @@
    #555 then a #666 face, the arrows white, #777 and #888 below and to the right
    (frame fonts-popup-open). clio.js marks the select it opens a menu for. */
 [data-era="platinum"] select.clio-open {
-  background: var(--clio-art-p9-popup-open-arrows) right 0 top 0 / 19px 18px no-repeat, var(--clio-popup-arrow), var(--clio-popup-bg);
+  background: var(--clio-art-p9-popup-open-arrows) right 0 top max(0px, round(down, 50%, 1px)) / 19px 18px no-repeat, var(--clio-popup-arrow), var(--clio-popup-bg);
   border-image-source: var(--clio-art-frame-p9-popup-open);   /* the arrows' corners pressed too */
 }
 
 @supports selector(:open) {
   [data-era="platinum"] select:open {
-    background: var(--clio-art-p9-popup-open-arrows) right 0 top 0 / 19px 18px no-repeat, var(--clio-popup-arrow), var(--clio-popup-bg);
+    background: var(--clio-art-p9-popup-open-arrows) right 0 top max(0px, round(down, 50%, 1px)) / 19px 18px no-repeat, var(--clio-popup-arrow), var(--clio-popup-bg);
     border-image-source: var(--clio-art-frame-p9-popup-open);
   }
 }

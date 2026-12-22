@@ -23,6 +23,11 @@
 /* clio:segment */
 
 
+/* Keyboard focus: the round button takes no field ring (a shadow), so it gets the frame. */
+:is([data-era="platinum"], [data-era="drawingboard"]) :where(input[type="radio"]):focus-visible {
+  outline: var(--clio-focus-outline);
+}
+
 :is([data-era="platinum"], [data-era="drawingboard"]) :is(input[type="checkbox"], input[type="radio"]):disabled {
   border-color: #888888;
   opacity: 0.6;

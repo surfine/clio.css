@@ -21,7 +21,7 @@
 :is([data-era="platinum"], [data-era="drawingboard"]) select:disabled {
   border-color: #888888;
   background:
-    var(--clio-art-p-dropdown-off) right 7px top 4px / 7px 10px no-repeat,
+    var(--clio-art-p-dropdown-off) right 7px top var(--clio-popup-arrow-top) / 7px 10px no-repeat,
     linear-gradient(#aaaaaa, #aaaaaa) right 20px top 0 / 1px 100% no-repeat,
     #dddddd;
   background-clip: padding-box;

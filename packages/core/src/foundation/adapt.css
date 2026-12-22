@@ -12,6 +12,7 @@
     --clio-menu-item-height: 32px;
     --clio-list-row: 32px;
     --clio-tab-height: 32px;
+    --clio-popup-arrow-top: round(down, 50%, 1px);   /* Mac OS 8 and 9's arrow, centred again */
   }
 
   /* The title-bar boxes keep their 11px art; their hit area grows to 44px. */
@@ -19,6 +20,58 @@
     content: "";
     position: absolute;
     inset: -17px;
+  }
+
+  /* The zoom and collapse boxes stand side by side: each stops short of the other. */
+  .title-bar:has(> :is(.shade, .shade-box, .collapse)) > :is(.resize, .resize-box, .zoom)::after {
+    right: -2px;
+  }
+
+  .title-bar:has(> :is(.resize, .resize-box, .zoom)) > :is(.shade, .shade-box, .collapse)::after {
+    left: -2px;
+  }
+
+  .rounded-window > .rounded-title > :is(button.close, .close)::after {
+    content: "";
+    position: absolute;
+    inset: -17px;
+  }
+
+  /* So do the small controls': up to a finger's width of space round the art, less on the
+     side where a label or a field stands. The little arrows split theirs at the middle. */
+  :where(.disclosure, .little-arrows > button, input[type="radio"]) {
+    position: relative;
+  }
+
+  .disclosure::after,
+  .little-arrows > button::after,
+  :where(input[type="checkbox"], input[type="radio"])::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+
+  .disclosure::after {
+    inset: -10px -4px -10px -14px;
+  }
+
+  .little-arrows > .up::after {
+    inset: -14px -14px 0 -2px;
+  }
+
+  .little-arrows > .down::after {
+    inset: 0 -14px -14px -2px;
+  }
+
+  :where(input[type="checkbox"], input[type="radio"]) + label,
+  :where(label):has(> :is(input[type="checkbox"], input[type="radio"])),
+  :where(details) > :where(summary) {
+    min-height: 28px;
+  }
+
+  :where(input[type="checkbox"], input[type="radio"]) + label {
+    display: inline-flex;
+    align-items: center;
   }
 }
 

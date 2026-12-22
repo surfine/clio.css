@@ -29,3 +29,9 @@
 [data-era="drawingboard"] :is(input[type="checkbox"], input[type="radio"]):disabled {
   opacity: 1;
 }
+
+/* Keyboard focus: the theme's fields draw no ring (the caret marks them), so the controls
+   without a caret get the frame. */
+[data-era="drawingboard"] :where(input:is([type="checkbox"], [type="range"], [type="color"], [type="file"])):focus-visible {
+  outline: var(--clio-focus-outline);
+}

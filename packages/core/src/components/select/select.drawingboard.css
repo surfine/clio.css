@@ -20,7 +20,7 @@
   border-image: url("art/drawingboard/pens/popup-disabled-corners.png") 5 / 5px stretch;
   border-color: transparent;
   background:
-    var(--clio-art-db-popup-arrow-off) right 5px top 4px / 7px 9px no-repeat padding-box,
+    var(--clio-art-db-popup-arrow-off) right 5px top var(--clio-popup-arrow-top) / 7px 9px no-repeat padding-box,
     var(--clio-art-db-popup-corner-off) right 19px bottom / 24px 24px no-repeat padding-box,
     url("art/drawingboard/pens/popup-disabled-left.png") left 0 bottom 1px / 1px 16px repeat-y border-box,
     url("art/drawingboard/pens/popup-disabled-right.png") right 0 bottom 1px / 1px 16px repeat-y border-box,

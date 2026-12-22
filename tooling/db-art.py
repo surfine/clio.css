@@ -122,6 +122,8 @@ for k in [k for k in art if k.startswith(('db-thumb-', 'db-collapse'))]: art[k] 
 art['db-disclosure'] = pxm[340][0]; art['db-disclosure-open'] = five_bit(pxm[343][0])
 # Slider thumb pointing down (Keyboard, Key Repeat Rate), through 16 bits.
 art['db-slider-thumb'] = five_bit(pxm[1106][0])
+# A vertical slider's (inferred): the thumb turned over its diagonal, pointing right.
+art['db-slider-thumb-vertical'] = art['db-slider-thumb'].transpose(Image.TRANSPOSE)
 # Little arrows (Date & Time): normal, up held, down held, dimmed; through 16 bits.
 for i, st in enumerate(('', '-up', '-down', '-disabled')): art['db-little-arrows' + st] = five_bit(pxm[350][i])
 # Chasing arrows: the theme's six 16x16 frames side by side.
@@ -271,6 +273,7 @@ if '--files' in sys.argv:
     # which Mac OS drew half a tile along): edges ppat 7049 / 7046, the double
     # centre line ppat 7048 / 7045.
     save(rows(ppats[7024], 0), 'slider-track')   # the slider's 1px pencil track (Keyboard)
+    save(rows(ppats[7024], 0).transpose(Image.TRANSPOSE), 'slider-track-vertical')
     save(rows(ppats[7049], 0), 'track-h-top'); save(rows(ppats[7049], 1), 'track-h-bottom')
     save(rows(ppats[7048], 0), 'track-h-mid1'); save(rows(ppats[7048], 1), 'track-h-mid2')
     save(cols(ppats[7046], 0), 'track-v-left'); save(cols(ppats[7046], 1), 'track-v-right')

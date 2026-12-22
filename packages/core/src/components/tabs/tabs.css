@@ -34,6 +34,16 @@
 /* clio:segment */
 
 
+:where([role="tablist"], .tabs) > :is([role="tab"], li, button):is(:disabled, .disabled, [aria-disabled="true"]) {
+  background-image: var(--clio-disabled-dither), none;   /* the second layer lets the tab's colour fill its box */
+  background-size: 2px 2px;
+  background-attachment: fixed;
+  -webkit-background-clip: text, border-box;
+  background-clip: text, border-box;
+  color: var(--clio-disabled);
+  -webkit-text-fill-color: var(--clio-disabled-fill);
+}
+
 :where([role="tabpanel"], .tab-panel) {
   padding: 10px;
   border: var(--clio-tab-panel-border);

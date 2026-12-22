@@ -247,7 +247,9 @@
 /* clio:segment */
 
 
-:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):is(:disabled, .disabled) {
+/* Not the buttons that are no push buttons: tabs, menu items and the small art buttons dim their own way. */
+:where(button, .btn, .btn-default, .standard-button, input[type="button"], input[type="submit"], input[type="reset"]):not(:where([role="tab"], .tabs > *, [role^="menuitem"], :where(.menu, .menu-bar, [role^="menu"]) > li > *, .disclosure, .help-button, .little-arrows > *)):is(:disabled, .disabled, [aria-disabled="true"]:where(:not(.icon, .title-bar > *, .rounded-title > *, .control-strip *, .placard))),
+:where(input[type="file"]:disabled)::file-selector-button {
   border: var(--clio-button-disabled-border);
   color: var(--clio-button-disabled-fg);
   /* System 6: the label through the 50% pattern, the frame left solid. */

@@ -23,13 +23,18 @@
   line-height: 18px;
 }
 
-:is([data-era="platinum"], [data-era="drawingboard"]) :is([role="tablist"], .tabs) > :is([role="tab"], li, button):not(:disabled):active:where(:not([data-clio-off])) {
+:is([data-era="platinum"], [data-era="drawingboard"]) :is([role="tablist"], .tabs) > :is([role="tab"], li, button):not(:disabled, .disabled, [aria-disabled="true"]):active:where(:not([data-clio-off])) {
   border-image-source: var(--clio-art-p-tab-pressed);
   background: transparent;
   color: #ffffff;
 }
 /* clio:segment */
 
+
+:is([data-era="platinum"], [data-era="drawingboard"]) :is([role="tablist"], .tabs) > :is([role="tab"], li, button):is(:disabled, .disabled, [aria-disabled="true"]) {
+  color: var(--clio-disabled);
+  font-palette: --clio-aa-6f6f6f;
+}
 
 :is([data-era="platinum"], [data-era="drawingboard"]) :is([role="tabpanel"], .tab-panel) {
   border-top: 0;
