@@ -22,7 +22,7 @@ function show(list: Element, front: HTMLElement) {
 function claim(root: Document | Element) {
   const own = root instanceof Element && root.closest(LIST);   // a tab added to a row
   for (const list of own ? [own] : root.querySelectorAll(LIST)) {
-    const tabs = tabsOf(list), front = tabs.find((t) => t.getAttribute("aria-selected") === "true") ?? tabs[0];
+    const tabs = tabsOf(list), front = tabs.find((t) => t.getAttribute("aria-selected") === "true") ?? tabs.find((t) => t.matches(usable)) ?? tabs[0];
     if (front && !optedOut(list)) show(list, front);
   }
 }
@@ -54,7 +54,10 @@ export function install(): void {
   const start = () => {
     claim(document);
     new MutationObserver((records) => {
-      for (const r of records) for (const n of r.addedNodes) if (n instanceof Element) claim(n);
+      for (const r of records) {
+        for (const n of r.addedNodes) if (n instanceof Element) claim(n);
+        if (r.removedNodes.length && r.target instanceof Element && r.target.closest(LIST)) claim(r.target);   // perhaps the tab in front
+      }
     }).observe(document.documentElement, { childList: true, subtree: true });
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });

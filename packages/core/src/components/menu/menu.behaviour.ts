@@ -56,6 +56,14 @@ function draw(s: Scroll, first: number) {
 }
 // The up arrow takes the first row's place, so from the top a step is two rows.
 const step = (s: Scroll, d: 1 | -1) => draw(s, s.first + d === 1 ? 1 + d : s.first + d);
+// A focused row that scrolled out of view passes the focus to the nearest one in view: a
+// hidden element loses it, and a menu without the focus closes.
+function keepFocus(s: Scroll) {
+  const at = s.rows.findIndex((row) => row.contains(document.activeElement));
+  if (at < 0 || (at >= s.first && at < s.end)) return;
+  const view = s.rows.slice(s.first, s.end).filter(usable), li = at < s.first ? view[0] : view.at(-1);
+  if (li) focusItem(li);
+}
 
 /** Scroll `menu` inside `height`, starting at row `first`. */
 export function scrollMenu(menu: HTMLElement, height: number, first = 0) {
@@ -70,7 +78,12 @@ export function scrollMenu(menu: HTMLElement, height: number, first = 0) {
   let turned = 0;
   const s: Scroll = {
     rows, tall, shown: rows.map((r) => r.style.display), room, arrow, first, end: 0, top, up, down,
-    wheel: (e) => { e.preventDefault(); for (turned += e.deltaY; Math.abs(turned) >= arrow; turned -= Math.sign(turned) * arrow) step(s, turned > 0 ? 1 : -1); },
+    wheel: (e) => {
+      if ((e.target as Element).closest(MENU) !== menu) return;   // turned over a submenu
+      e.preventDefault();
+      for (turned += e.deltaY; Math.abs(turned) >= arrow; turned -= Math.sign(turned) * arrow) step(s, turned > 0 ? 1 : -1);
+      keepFocus(s);
+    },
   };
   menu.style.width = `${box.width}px`; menu.style.height = `${height}px`;   // neither changes as rows go by
   menu.addEventListener("wheel", s.wheel, { passive: false });
@@ -96,6 +109,7 @@ export function rest(li: Element | null, done?: () => void) {
   if (!s) return;
   rolling = setInterval(() => {
     step(s, li === s.up ? -1 : 1);
+    keepFocus(s);
     if ((li as HTMLElement).style.display === "none") { rest(null); done?.(); }
   }, SCROLL_STEP);
 }
@@ -154,6 +168,8 @@ function closeAll() {
   if (document.activeElement && track.bar.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
   track = null;
 }
+/** A menu bar taken out of the page takes its open menu with it. */
+export const letGo = () => { if (track && !track.bar.isConnected) closeAll(); };
 // Light an item; open its submenu after the delay, close siblings' submenus.
 function light(li: HTMLElement | null) {
   if (!track || track.hot === li) return;
@@ -271,16 +287,16 @@ const claimBar = (b: Element) => {
   b.setAttribute("data-clio-menus", "");
   vertical(b);
   roveBar(b);
-  new MutationObserver(() => roveBar(b)).observe(b, { childList: true });   // titles added or taken away
   for (const c of b.querySelectorAll<HTMLElement>(`:is(${MENU}) > li > :is(a, button)`)) if (!c.hasAttribute("tabindex")) c.tabIndex = -1;   // items are reached with the arrows
 };
 export const claimBars = (root: Document | Element) => { for (const b of root.querySelectorAll(BAR)) claimBar(b); if (root instanceof Element && root.matches(BAR)) claimBar(root); };
 
 // The click that follows a menu gesture must not reach the page. It may never come (a
-// scroll, a release elsewhere), so the next press or a cancelled one ends the wait.
+// scroll, a release elsewhere), so the next press or a cancelled one ends the wait. A click
+// a script makes, as choose() does, is not it.
 function dropClick(which: (target: EventTarget | null) => boolean) {
   const wait = new AbortController(), opts = { capture: true, signal: wait.signal };
-  document.addEventListener("click", (c) => { wait.abort(); if (c.isTrusted && which(c.target)) { c.preventDefault(); c.stopPropagation(); } }, opts);
+  document.addEventListener("click", (c) => { if (!c.isTrusted) return; wait.abort(); if (which(c.target)) { c.preventDefault(); c.stopPropagation(); } }, opts);
   for (const t of ["pointerdown", "pointercancel"]) document.addEventListener(t, () => wait.abort(), opts);
 }
 const itemUnder = () => { if (track) light(itemAt(track.last.x, track.last.y)); };
@@ -341,6 +357,9 @@ export function install(): void {
     if (!track || track.mode !== "press" || e.button !== 0) return;
     const el = document.elementFromPoint(e.clientX, e.clientY);
     const li = el && el.closest<HTMLElement>(`:is(${MENU}) > li`);
+    if (li && track.bar.contains(li) && usable(li) && submenuOf(li) && e.pointerType !== "mouse") {   // a finger cannot rest on the item
+      light(li); openSub(li); track.mode = "sticky"; return;
+    }
     if (li && track.bar.contains(li) && usable(li) && !submenuOf(li)) {
       // the press and release were both on the item (a click-opened menu, or a tap): the
       // browser's own click follows and must not run the item a second time
