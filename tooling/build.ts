@@ -183,7 +183,7 @@ async function bundleRuntime(entry: string, format: "iife" | "es"): Promise<stri
   // a script keeps "use strict" inside its own function, so concatenating it does not make its neighbours strict
   return format === "iife" ? chunk.code.replace(/^\(function\(\) \{\n/, '(function() {\n"use strict";\n') : chunk.code;
 }
-const version = (js: string): string => js.replace("0.11.0-dev", pkg.version);
+const version = (js: string): string => js.replace("0.0.0-source", pkg.version);
 write("dist/clio.js", version(jsBanner + await bundleRuntime("iife.ts", "iife")));
 write("dist/clio.mjs", version(jsBanner + await bundleRuntime("clio.ts", "es")));
 write("dist/clio-sounds-panel.js", emitted("clio-sounds-panel.js"));
