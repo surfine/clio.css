@@ -5,7 +5,7 @@
 }
 
 @supports (appearance: base-select) {
-  [data-era="platinum"] select option:not(:disabled, :hover, :focus-visible):is(:lang(zh), :lang(ja), :lang(ko)) {
+  [data-era="platinum"] select:where(:not([multiple], [size]:not([size="1"]))) option:not(:disabled, :hover, :focus-visible):is(:lang(zh), :lang(ja), :lang(ko)) {
     font-family: var(--clio-font-cjk), "Clio Sans '97 Exact", var(--clio-font-chrome);
   }
 }

@@ -5,8 +5,8 @@ const component: Component = {
   id: "select",
   name: "Pop-up menu",
   summary: "A <select> drawn as the era's pop-up menu; <select multiple> or size>1 becomes a list box.",
-  selectors: ["select", "select[multiple]", "select[size]"],
-  tokens: ["--clio-popup-bg", "--clio-popup-border", "--clio-popup-shadow", "--clio-popup-arrow"],
+  selectors: ["select", "select[multiple]", "select[size]", "select[aria-invalid=true]"],
+  tokens: ["--clio-popup-bg", "--clio-popup-border", "--clio-popup-shadow", "--clio-popup-arrow", "--clio-popup-arrow-top", "--clio-invalid"],
   accessibility: "Native <select>, so the open list is the browser's own and works everywhere.",
   html: `<div class="field-row">
   <label for="clio-font">Font:</label>
@@ -30,6 +30,9 @@ const component: Component = {
     { era: "drawingboard", claim: "Pop-up menu: 20px, four pattern pens (ppat 7095-7098; disabled: their other rows) tiled from the last column and row, the corner pixels they leave, #cec6b5 face; the 7x9 double arrow 5px from the right and 4px down; the hatched ButtonFaceCorner (image 2, disabled image 3) ends 19px from the right", status: "measured", source: "clio.css capture, Mac OS 8.5 with the 8.5b6 Drawing Board theme in Infinite Mac (npm run capture:drawingboard), frame appearance; the theme file's ppat and pxm# resources, decoded by tooling/theme-resources.py, written by tooling/db-art.py and tooling/db-pens.py", upstream: "Appearance, Highlight Color and Variation pop-ups" },
     { era: "drawingboard", claim: "Open pop-up menu: drawn by clio.js wherever it runs (the browser's picker cannot carry the theme's shade and corner pixels; without clio.js, base-select draws it plain): its top on the button's, as wide as the button less 20px of arrows, the top pen shifted with the button's phase, text 18px in and a pixel higher than in pull-down menus, the check 1px in and drawn in the menu ink #313131 (the menu font's glyph, not black: its solid pixels read 49,49,49), the underline on the item's last rows with its right piece ending 16px in, and no keyboard focus ring round the pressed button", status: "measured", source: "clio.css capture, Mac OS 8.5 with the theme in Infinite Mac, Appearance > Appearance held (frame popup-open)", upstream: "specimens db-js-popup-open and db-popup-open 97.3% same, 99.95% within 8/255, none structurally off (2026-11-23: the check's ink, the underline's right piece 1px left and the ring were the off pixels; what remains is antialiasing over the paper within a step)" },
     { era: "nextstep", claim: "Pop-up list: a 20px push button with the raised 11x8 bar mark 4px from its right and 5px from its top; no frame of its own", status: "measured", source: "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame prefs-dock (Workspace Manager Preferences, Dock), the Dock pop-up, 130x20); tooling/nx-art.py check", upstream: "fidelity nx-popup" },
+    { era: "both", claim: "A title too long for the pop-up menu is cut before the arrow, with no ellipsis where the browser draws it with base-select", status: "adapted", source: "clio.css", upstream: "the Mac made its pop-up menus as wide as their longest item" },
+    { era: "platinum", claim: "A list box (multiple, or size over 1) has the list's font and indent, not the menu's", status: "inferred", source: "clio.css", upstream: "the list box component (class listbox)" },
+    { era: "both", claim: "On touch screens the pop-up menu grows to 36px and its arrow stays centred", status: "adapted", source: "clio.css", upstream: "the measured arrow, moved down with the taller box" },
   ],
 };
 

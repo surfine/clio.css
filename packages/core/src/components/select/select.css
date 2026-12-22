@@ -19,7 +19,7 @@
   -webkit-font-smoothing: var(--clio-font-smoothing);
   -moz-osx-font-smoothing: grayscale;   /* Firefox on macOS otherwise thickens the pixel squares with a grey fringe */
   line-height: 16px;
-  white-space: nowrap;   /* one line, cut short with an ellipsis, as the Mac truncated a pop-up's title */
+  white-space: nowrap;   /* one line, cut short before the arrow: with an ellipsis, as the Mac truncated a pop-up's title, unless the browser draws base-select */
   overflow: hidden;
   text-overflow: ellipsis;
   appearance: none;
@@ -56,14 +56,25 @@
     /* keep the closed button laid out as before (the base-select default is a
        centred inline-flex box, a pixel off the measured text) */
     :where(select:not([multiple], [size]:not([size="1"]))) {
+      position: relative;
       display: inline-block;
       align-items: normal;
       gap: normal;
       text-align: start;
     }
 
+    /* The era's arrow is the button's own art, and base-select takes no ellipsis: a long
+       title would run across it. This lays the button's background over the title again,
+       in the padding only, so the title is cut there and nothing moves. */
     :where(select)::picker-icon {
-      display: none;   /* the era's arrow is the button's own art */
+      content: "";
+      position: absolute;
+      inset: -1px;   /* the frame's width: the art is placed from the same edges */
+      box-sizing: border-box;
+      padding: inherit;
+      border: inherit;
+      background: inherit;
+      mask: linear-gradient(#000000 0 0) exclude, linear-gradient(#000000 0 0) content-box;
     }
 
     :where(select)::picker(select) {
@@ -131,16 +142,25 @@
   background: var(--clio-list-bg);
   box-shadow: var(--clio-list-shadow);
   font-family: var(--clio-font-text);
+  font-weight: 400;
 }
 
 :where(select[multiple], select[size]:not([size="1"])) option {
   min-height: var(--clio-list-row);
   padding: 0 4px;
+  font-weight: inherit;
 }
 
 :where(select[multiple], select[size]:not([size="1"])) option:checked {
   background: var(--clio-selection-bg) linear-gradient(var(--clio-selection-bg), var(--clio-selection-bg));
   color: var(--clio-selection-fg);
+}
+
+/* An invalid field or pop-up: a 2px frame, its own pixel and one more outside it. */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select):where([aria-invalid]):not([aria-invalid="false"]) {
+  border-color: var(--clio-invalid);
+  border-image: none;
+  box-shadow: 0 0 0 1px var(--clio-invalid);
 }
 
 /* Combo box (Appearance Manager): an editable field with an attached 20px arrow button.
