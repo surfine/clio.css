@@ -1,6 +1,6 @@
 // Small single-element controls and chrome: bevel button, help button, little arrows, chasing
 // arrows, image well, balloon, placard, pull-down, disclosure triangle, type scale and scope.
-import type { Attrs, Style } from "clio-jsx";
+import type { Attrs } from "clio-jsx";
 import { classed, withVar } from "./cx.ts";
 
 export type BevelButtonProps = Attrs<"button"> & {
@@ -91,7 +91,7 @@ export function Miniwindow({ title, children, ...rest }: MiniwindowProps) {
   );
 }
 
-export type ColorWellProps = Omit<Attrs<"button">, "style"> & { color?: string; pressed?: boolean; style?: Style | undefined };
+export type ColorWellProps = Attrs<"button"> & { color?: string; pressed?: boolean };
 
 /** NeXTSTEP NSColorWell swatch button. */
 export function ColorWell({ color = "#aaaaaa", pressed, style, ...rest }: ColorWellProps) {
@@ -108,12 +108,11 @@ export function Shelf(props: Attrs<"div">) {
   return <div {...classed(props, "shelf")} />;
 }
 
-export type ComboBoxProps = Omit<Attrs<"input">, "type" | "style"> & {
+export type ComboBoxProps = Omit<Attrs<"input">, "type"> & {
   /** Names the field when no <label> does (or give `id` and a label of your own). */
   inputLabel?: string;
   buttonLabel?: string;
   onButtonClick?: () => void;
-  style?: Style | undefined;
 };
 
 /** Mac OS 8/9 Appearance Manager combo box. className and style go to the box, every other prop to the <input>. */

@@ -1,13 +1,13 @@
 // P5: the shared components, run once per framework (vitest.config.ts: projects "preact" and
 // "react"). Each example in packages/components/examples renders, on the server, to markup that
 // a browser parses into the same DOM as the component's html in components.json.
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, type Browser } from "playwright";
 import { buildSync } from "esbuild";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import { framework, render } from "clio-render";
+import { type ComponentProps, framework, render } from "clio-render";
 import { components } from "../packages/core/src/components.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -58,6 +58,28 @@ describe(`components (${framework})`, () => {
       render(C.Window({ title: "A", inactive: true, closable: false, zoomable: false, paneProps: both, ...both })))).toBeNull();
     expect(await compare('<input type="range" class="ticks" style="width: 90px; --clio-slider-tick-count: 5">', render(C.Slider({ ticks: 5, style: { width: "90px" } })))).toBeNull();
     if (!react) expect(await compare('<input type="range" class="ticks" style="width: 90px; --clio-slider-tick-count: 5">', render(C.Slider({ ticks: 5, style: "width: 90px" as never })))).toBeNull();
+  });
+
+  test("a wrapper hands a native element's props on, signals included", async () => {
+    const C = await import("../packages/components/src/index.ts");
+    // npm run typecheck compiles these under each framework.
+    const Push = (p: ComponentProps<"button">) => C.Button(p);
+    const Well = (p: ComponentProps<"button">) => C.ColorWell({ ...p, color: "red" });
+    const Range = (p: ComponentProps<"input">) => C.Slider({ ...p, ticks: 5 });
+    const Row = (p: ComponentProps<"tr">) => C.ListViewRow({ ...p, level: 1 });
+    expect(await compare('<button class="mine"></button>', render(Push({ className: "mine" })))).toBeNull();
+    const own = { style: react ? { color: "red" } : "color: red" } as ComponentProps<"tr">;
+    expect(await compare('<table><tr style="color: red; --clio-level: 1"></tr></table>', `<table>${render(Row(own))}</table>`)).toBeNull();
+    if (react) return;
+    const { signal } = await import("@preact/signals");
+    const signals = { class: signal("mine"), style: signal("color: red") } as object;
+    expect(await compare('<button class="mine" style="color: red"></button>', render(Push(signals)))).toBeNull();
+    expect(await compare('<button type="button" class="color-well mine" style="color: red; --clio-color: red"></button>', render(Well(signals)))).toBeNull();
+    expect(await compare('<input type="range" class="ticks mine" style="color: red; --clio-slider-tick-count: 5">', render(Range(signals)))).toBeNull();
+  });
+
+  test.runIf(react)("the built package starts with \"use client\", so a Server Component can import it", () => {
+    expect(readFileSync(join(root, "packages/react/dist/index.js"), "utf8")).toMatch(/^"use client";/);
   });
 
   test("ComboBox: the input takes the props, the box takes the class and style", async () => {
