@@ -1,8 +1,8 @@
-# clio.css 2.1.1 — full reference
+# clio.css 2.2.0 — full reference
 
 Zero-dependency CSS library for Classic Mac OS (System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 8/9 Platinum) and NeXTSTEP 3.3.
-Install: `npm install clio.css` or `<link rel="stylesheet" href="https://unpkg.com/clio.css@2.1.1/dist/clio.css">`
-Optional JS: `<script src="https://unpkg.com/clio.css@2.1.1/dist/clio.js" defer></script>`
+Install: `npm install clio.css` or `<link rel="stylesheet" href="https://unpkg.com/clio.css@2.2.0/dist/clio.css">`
+Optional JS: `<script src="https://unpkg.com/clio.css@2.2.0/dist/clio.js" defer></script>`
 
 ## Era switching rules
 
@@ -2824,7 +2824,8 @@ Accessibility: Body and control text keeps at least 4.5:1 on its ground, except 
     :where(select)::picker-icon {
       content: "";
       position: absolute;
-      inset: -1px;   /* the frame's width: the art is placed from the same edges */
+      inset: auto -1px -1px;   /* the frame's width: the art is placed from the same edges. From the foot up: WebKit puts the top 3px too high */
+      height: calc(100% + 2px);
       box-sizing: border-box;
       padding: inherit;
       border: inherit;

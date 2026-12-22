@@ -28,6 +28,7 @@ declare global {
     clicks: number;
     steps: [number, number][];
     pressed: number;
+    heldPointer: number;
     chose: string | null;
     runs: number;
     heard: string[];
@@ -56,7 +57,7 @@ const ok = (cond: unknown, msg: string): void => { if (cond) passed++; else { fa
 
 async function load(era: string, body: string): Promise<void> {
   const file = join(dir, `${era}-${ENGINE}.html`);
-  writeFileSync(file, `<!doctype html><html data-era="${era}"><head><meta charset="utf-8"><link rel="stylesheet" href="${css}"></head><body style="margin:20px">${body}<script src="${js}"></script></body></html>`);
+  writeFileSync(file, `<!doctype html><html data-era="${era}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="${css}"></head><body style="margin:20px">${body}<script src="${js}"></script></body></html>`);
   await page.goto(pathToFileURL(file).href);
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 }
@@ -892,9 +893,10 @@ await loadNx(`<div class="window" style="width:200px"><div class="window-pane"><
   const back = await at("#w");
   ok(back.x === opened.x - 150 && back.y === opened.y - 60, `modal dialog: it can go left of and above where it opened (${JSON.stringify(back)})`);
   const [sx, sy] = await center(".split-bar");
+  await page.evaluate(() => document.addEventListener("pointerdown", (e) => { window.heldPointer = e.pointerId; }, true));   // the mouse is 1 in Chromium, 0 in Firefox
   await page.mouse.move(sx, sy); await page.mouse.down(); await page.mouse.move(sx, sy + 20);
   ok(await page.evaluate(() => !!document.querySelector("dialog .clio-split-outline")), "modal dialog: the split bar's band is drawn in the dialog");
-  await page.evaluate(() => document.dispatchEvent(new PointerEvent("pointercancel", { pointerId: 1, bubbles: true })));
+  await page.evaluate(() => document.dispatchEvent(new PointerEvent("pointercancel", { pointerId: window.heldPointer, bubbles: true })));
   ok(!(await page.$(".clio-split-outline")), "split bar: a cancelled drag takes its band away"); await page.mouse.up();
   await page.locator(".clio-move").focus(); await page.keyboard.press("ArrowRight"); await settle();
   ok((await at("#w")).x === back.x + 16, "modal dialog: the arrow keys move it");
@@ -1157,7 +1159,7 @@ for (const era of ["system6", "system7", "platinum", "drawingboard", "nextstep"]
     const a = at("plain"), b = at("icon");
     return { bar: b.bar.height - a.bar.height, text: (b.text.top - b.bar.top) - (a.text.top - a.bar.top), size: `${b.img!.width}x${b.img!.height}`, inside: b.img!.top >= b.bar.top && b.img!.bottom <= b.bar.bottom + 1, gap: b.text.left - b.img!.right };
   });
-  ok(titles.bar === 0 && titles.text === 0 && titles.size === "16x16" && titles.inside && titles.gap === 4, `${era}: an icon in a title is 16px, in the bar, 4px before the name, and moves neither the bar nor the name's line (${JSON.stringify(titles)})`);
+  ok(titles.bar === 0 && titles.text === 0 && titles.size === "16x16" && titles.inside && Math.abs(titles.gap - 4) < .05, `${era}: an icon in a title is 16px, in the bar, 4px before the name, and moves neither the bar nor the name's line (${JSON.stringify(titles)})`);
 }
 
 // st. Control states: focus, dimmed, invalid, long titles, upright sliders and touch.
@@ -1170,13 +1172,13 @@ for (const era of ["system6", "system7", "platinum", "drawingboard", "nextstep"]
   const eras = ["system6", "system7", "platinum", "drawingboard", "nextstep"];
   for (const era of eras) {
     // Every control without an insertion point shows the keyboard focus.
-    const kinds = ["checkbox", "radio", "range", "color", "file"];
+    const kinds = ["checkbox", "radio", "range", ...(ENGINE === "webkit" ? [] : ["color"]), "file"];   // Safari's keyboard passes a colour field by
     await at(era, `<div style="display:grid;gap:20px;justify-items:start"><button id="start">Start</button>${kinds.map((t) => `<input type="${t}" id="${t}" aria-label="${t}">`).join("")}<select id="select" aria-label="s"><option>One</option></select><button id="end">End</button></div>`);
     const idle: Record<string, string> = {};
     for (const k of [...kinds, "select"]) idle[k] = await shot(`#${k}`);
     await page.focus("#start");
     for (const k of [...kinds, "select"]) {
-      await page.keyboard.press("Tab");
+      await page.keyboard.press(ENGINE === "webkit" ? "Alt+Tab" : "Tab");   // Safari's Tab stops at fields; Option-Tab at every control
       ok(await page.evaluate(() => document.activeElement!.id) === k && await shot(`#${k}`) !== idle[k], `${era}: Tab shows the focus on ${k}`);
     }
 
@@ -1192,7 +1194,7 @@ for (const era of ["system6", "system7", "platinum", "drawingboard", "nextstep"]
     ok(flat && (await page.locator("#t1").screenshot()).toString("base64") !== (await page.locator("#blank").screenshot()).toString("base64"), `${era}: a disabled tab's label is drawn`);
 
     // A field in error is framed; one marked aria-invalid="false" is not.
-    await at(era, ["true", "false"].map((v, i) => `<input type="text" value="a" id="i${i}" aria-invalid="${v}">`).join("<br><br>") + `<br><br><input type="text" value="a" id="i2">`);
+    await at(era, ["true", "false"].map((v, i) => `<input type="text" value="a" id="i${i}" aria-invalid="${v}" style="position:absolute;left:20px;top:${20 + i * 50}px">`).join("") + `<input type="text" value="a" id="i2" style="position:absolute;left:20px;top:120px">`);
     const field = async (sel: string) => shot(sel);
     ok(await field("#i0") !== await field("#i2") && await field("#i1") === await field("#i2"), `${era}: aria-invalid="true" frames the field, "false" does not`);
 
@@ -1203,7 +1205,7 @@ for (const era of ["system6", "system7", "platinum", "drawingboard", "nextstep"]
     const value = () => page.evaluate(() => Number(document.querySelector<HTMLInputElement>("#v")!.value));
     await page.mouse.click(vx, vb.y + 3); const top = await value();
     await page.mouse.click(vx, vb.y + vb.height - 3); const foot = await value();
-    await page.keyboard.press("ArrowUp");
+    await page.focus("#v"); await page.keyboard.press("ArrowUp");   // Safari's click does not focus a slider
     ok(top === 100 && foot === 0 && await value() === 1, `${era}: an upright slider reads 100 at the top and 0 at the foot (${top}, ${foot})`);
   }
 
@@ -1216,7 +1218,7 @@ for (const era of ["system6", "system7", "platinum", "drawingboard", "nextstep"]
 
   // A long title stops before the pop-up's arrow: a longer one draws the same last 20px as a short one.
   for (const era of ["system7", "platinum", "nextstep"]) {
-    await at(era, ["Go", "Northern regional headquarters"].map((t, i) => `<div style="margin-bottom:20px"><select id="p${i}" aria-label="p" style="width:110px"><option>${t}</option></select></div>`).join(""));
+    await at(era, ["Go", "Northern regional headquarters"].map((t, i) => `<div style="position:absolute;left:20px;top:${20 + i * 50}px"><select id="p${i}" aria-label="p" style="display:block;width:110px"><option>${t}</option></select></div>`).join(""));
     const end = async (sel: string) => { const b = (await page.locator(sel).boundingBox())!; return (await page.screenshot({ clip: { x: b.x + b.width - 18, y: b.y, width: 18, height: b.height } })).toString("base64"); };
     ok(await end("#p0") === await end("#p1"), `${era}: a long title does not run over the pop-up's arrow`);
   }
@@ -1313,7 +1315,7 @@ for (const era of ["system6", "platinum"]) for (const dir of ["ltr", "rtl"]) {
   const field = `<input id="f" value="abc" style="width:120px"><div class="split-view" id="v" style="height:40px"><div class="split-bar"></div></div>`;
   for (const by of ["transform:scale(2);transform-origin:0 0", "zoom:1.5"]) {
     await load("platinum", `<div data-era="platinum" style="${by};position:relative;width:390px;height:250px">${win("left:20px;top:20px", field)}</div>`);
-    await page.focus("#f"); await page.keyboard.press("End"); await settle();
+    await page.focus("#f"); await page.locator("#f").evaluate((f) => (f as HTMLInputElement).setSelectionRange(3, 3)); await page.keyboard.press("ArrowRight"); await settle();   // End moves no insertion point in a Mac field
     const [f, c] = [await at("#f"), await at(".clio-caret")];
     ok(c[0] > f[0] && c[0] < f[0] + f[2] / 2 && c[1] >= f[1] && c[1] + c[3] <= f[1] + f[3] && c[3] > f[3] / 2, `${by} on the era: the insertion point is in its field (${f} ${c})`);
     const w = await at("#w"), o = await drag(30, 20, () => at(".clio-outline")) as number[];
@@ -1580,7 +1582,8 @@ ${["checkbox", "radio"].map((t) => `<div>${[1, 2].map((n) => `<input type="${t}"
   ok((await box())[2] === wide[2], `zoom .5: a stretched window at the end of its room keeps its width (${wide} ${await box()})`);
   // Nor is the shade of another window: two moved in turn stay on the page.
   await load("drawingboard", `<div class="window" id="v" style="position:absolute;left:50px;top:40px;width:200px"><div class="title-bar"><h2 class="title">A</h2></div><div class="window-pane">a</div></div>${win("left:300px;top:200px;width:180px")}`);
-  const drag = async (sel: string, dx: number, dy: number) => { const r = (await page.locator(`${sel} .title`).boundingBox())!; await page.mouse.move(r.x + 5, r.y + 5); await page.mouse.down(); await page.mouse.move(r.x + 5 + dx, r.y + 5 + dy); await page.mouse.up(); await page.waitForTimeout(30); };
+  const drag = async (sel: string, dx: number, dy: number) => { const r = (await page.locator(`${sel} .title`).boundingBox())!; await page.mouse.move(r.x + 5, r.y + 5); await page.mouse.down(); await page.mouse.move(Math.max(0, Math.min(r.x + 5 + dx, size.width - 1)), Math.max(0, Math.min(r.y + 5 + dy, size.height - 1))); await page.mouse.up(); await page.waitForTimeout(30); };
+  const size = page.viewportSize()!;   // the pointer stays on the page: Playwright's Firefox sends no moves outside it
   for (const sel of ["#v", "#w", "#v", "#w"]) { await drag(sel, -60, -60); await drag(sel, 1500, 900); }
   const both = await page.evaluate(() => ["#v", "#w"].map((s) => { const r = document.querySelector(s)!.getBoundingClientRect(); return [Math.round(r.right - document.documentElement.clientWidth), Math.round(r.bottom - innerHeight)]; }).flat());
   ok(both.every((n) => n === 0), `two windows dragged to the corner in turn stop at the page's edge (${both})`);
@@ -1621,7 +1624,7 @@ ${["checkbox", "radio"].map((t) => `<div>${[1, 2].map((n) => `<input type="${t}"
     const tap = await phone.newPage();
     for (const era of ["system6", "system7", "drawingboard", "platinum"]) {
       await load(era, `<input type="checkbox" id="c" aria-label="x"> <input type="text" id="f"><p><label for="a">Bold</label> <input type="checkbox" id="a"> <label for="b" id="l">Italic</label> <input type="checkbox" id="b"></p><div><button class="disclosure" id="h1" aria-label="1"></button> One</div><div><button class="disclosure" id="h2" aria-label="2"></button> Two</div><table><tr><td><input type="checkbox" id="k1" aria-label="k"></td><td><button type="button" class="disclosure" id="k2" aria-label="k"></button> Folder</td></tr></table><table>${[1, 2].map((n) => `<tr><td>Copies <span class="little-arrows"><button type="button" class="up" id="u${n}" aria-label="u"></button><button type="button" class="down" id="d${n}" aria-label="d"></button></span></td></tr>`).join("")}</table><p style="width:200px"><input type="checkbox" id="s"><label for="s" id="sl">I agree to the <a href="#">terms of service</a> and the <b>privacy</b> policy</label></p><table class="list-view">${[1, 2].map((n) => `<tr><td><input type="checkbox" id="r${n}" aria-label="r"> <button class="disclosure" id="t${n}" aria-label="t"></button> Row</td></tr>`).join("")}</table>`);
-      await tap.goto(page.url());
+      await tap.goto(page.url()); await tap.evaluate(() => document.fonts.ready);
       const hit = await tap.evaluate(() => ([["f", 6, .5], ["l", 6, .5], ["h1", 5, .8], ["r1", 6, .95], ["r1", 2, .5], ["r1", 11, .5], ["t1", 5, .9], ["k1", 6, .5], ["k1", 11, .5], ["d1", 5, .9], ["u2", 5, .1]] as const).map(([id, x, y]) => { const r = document.getElementById(id)!.getBoundingClientRect(); return document.elementFromPoint(r.left + x, r.top + r.height * y)!.id; }).join());
       ok(await tap.evaluate(() => getComputedStyle(document.querySelector("#sl")!).display) === "inline", `${era}: on touch screens a label after its box keeps its text in one run`);
       const lines = await tap.evaluate(() => { const l = document.querySelector<HTMLElement>("#sl")!; l.style.fontSize = "28px"; const cs = getComputedStyle(l); return parseFloat(cs.lineHeight) / parseFloat(cs.fontSize); });

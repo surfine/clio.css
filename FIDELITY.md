@@ -319,17 +319,19 @@ its scroll-bar specimens load clio.js, whose element bars take the same rules.
 Each line is that engine's last run, dated; a run older than the tables above covers
 fewer specimens.
 
-- WebKit (run 2026-11-26): 203 of 210 identical; not identical: s7-popup-disabled (96.1%), db-js-popup-open (97.3%), db-popup-open (97.3%), nx-ais6-default-ok (63.8%), nx-ais6-scroll-thumb (76.7%), nx-ais6-popup-end (34.2%), nx-ais6-checkbox (24.3%)
-- Firefox (run 2026-11-26): 200 of 205 identical; not identical: db-js-popup-open (97.2%), nx-ais6-default-ok (63.8%), nx-ais6-scroll-thumb (9.6%), nx-ais6-popup-end (29.3%), nx-ais6-checkbox (24.3%)
-- 2x: Chromium 201/210 (run 2026-11-26), WebKit 198/210 (run 2026-11-26), Firefox 193/205 (run 2026-11-26)
-- 3x: Chromium 201/210 (run 2026-11-26), WebKit 193/210 (run 2026-11-26), Firefox 181/205 (run 2026-11-26)
+- WebKit (run 2026-12-22): 217 of 231 identical; not identical: s7-standard-file-open (98.9%), s7-standard-file-save (99.3%), s7-popup-disabled (96.1%), db-js-popup-open (97.3%), db-popup-open (97.3%), p9-nav-dialog-foot (98.4%), p9-standard-file-open (99.2%), p9-standard-file-save (99.4%), db-standard-file-open (99.2%), db-standard-file-save (99.4%), nx-ais6-default-ok (63.8%), nx-ais6-scroll-thumb (76.7%), nx-ais6-popup-end (34.2%), nx-ais6-checkbox (24.3%)
+- Firefox (run 2026-12-22): 210 of 226 identical; not identical: s6-list-header (94.8%), s6-standard-file-open (99.4%), s6-standard-file-save (99.4%), s7-list-header (94.8%), s7-standard-file-open (99.1%), s7-standard-file-save (99.3%), db-js-popup-open (97.2%), p9-nav-dialog-foot (98.4%), p9-standard-file-open (99.2%), p9-standard-file-save (99.5%), db-standard-file-open (99.2%), db-standard-file-save (99.5%), nx-ais6-default-ok (63.8%), nx-ais6-scroll-thumb (9.6%), nx-ais6-popup-end (29.3%), nx-ais6-checkbox (24.3%)
+- 2x: Chromium 213/231 (run 2026-12-22), WebKit 208/231 (run 2026-12-22), Firefox 206/226 (run 2026-12-22)
+- 3x: Chromium 213/231 (run 2026-12-22), WebKit 203/231 (run 2026-12-22), Firefox 190/226 (run 2026-12-22)
 
 Firefox's wrapper carries Clio's metrics (a Mac window's line box) instead of the page's
 default Times, so its inline controls no longer land on quarter-pixel baselines: 142 and 130 at
 2x and 3x, against 111 and 105 with the default wrapper (the three progress bars keep the old
 wrapper: with the metrics WebKit lays them on half pixels at 2x).
 
-Two differences are left. The Drawing Board pop-up menu (below) is text antialiased over the paper.
+Few differences are left. The Drawing Board pop-up menu (below) is text antialiased over the paper.
+The Open and Save dialogs differ in button labels that start on half a pixel, which clio.js moves and
+these specimens do without. Firefox draws a list view's header text 1px lower.
 WebKit's dimmed System 7 pop-up menu has no shadow: the shadow lies outside the border box, and
 WebKit does not honour `mask-clip: no-clip`, so the 50% gray mask cuts it off. A centred label
 whose text starts on a half pixel (each engine rounds it its own way) is moved onto a whole pixel by

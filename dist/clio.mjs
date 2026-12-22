@@ -21,8 +21,8 @@ const CANCEL = "[data-clio-cancel]:not(:disabled), button[value=cancel]:not(:dis
 const isUtility = (el) => !!el.closest(".window.utility");
 const layerFor = (el) => el.closest("[data-era], dialog[open], [popover]") ?? document.body;
 const scaleOf = (el) => {
-	const { width } = el.getBoundingClientRect();
-	return Math.abs(width - el.offsetWidth) < 1 ? 1 : width / el.offsetWidth;
+	const { width } = el.getBoundingClientRect(), zoom = el.currentCSSZoom || 1;
+	return Math.abs(width / zoom - el.offsetWidth) < 1 ? zoom : width / el.offsetWidth;
 };
 const place$1 = (el, x, y) => {
 	el.style.left = el.style.top = "0";
@@ -1471,6 +1471,11 @@ var Bars = class {
 		}
 		this.m = m;
 		this.anchor.style.cssText = m.rtl ? "left:auto;right:0" : "";
+		if (m.rtl) {
+			const r = this.host.getBoundingClientRect(), k = r.width / this.host.offsetWidth || 1;
+			const off = (r.left - this.anchor.getBoundingClientRect().left) / k + this.host.clientLeft + m.at;
+			if (Math.abs(off) > 1) this.anchor.style.transform = `translateX(${off}px)`;
+		}
 		const { cw, ch, size } = m, smart = m.smart && m.live;
 		const sl = m.rtl ? m.sl + m.sw - cw : m.sl;
 		if (m.left) {
@@ -2427,7 +2432,7 @@ function install$1() {
 }
 // packages/core/src/runtime/clio.ts
 const api = {
-	version: "2.1.1",
+	version: "2.2.0",
 	zoomRects,
 	collapse,
 	sounds: soundsApi,

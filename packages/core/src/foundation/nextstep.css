@@ -395,7 +395,8 @@
 
 /* A pop-up has no border here for its art to clear, and a bevel inside (select.css). */
 [data-era="nextstep"] select::picker-icon {
-  inset: 0;
+  inset: auto 0 0;
+  height: 100%;
   box-shadow: inherit;
 }
 
