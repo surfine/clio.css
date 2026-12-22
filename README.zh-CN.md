@@ -66,7 +66,7 @@ npm install clio.css   # 0 运行时依赖；可选 clio.js、clio.css-preact、
 
 | 库 | 覆盖年代 | 多年代切换 | Preact / React | 原生 `llms.txt` / Agent 规范 | 数值考据 |
 | --- | --- | --- | --- | --- | --- |
-| **clio.css** | System 6、System 7、Mac OS 8.5 Drawing Board、Mac OS 9 Platinum、NeXTSTEP 3.3 | 支持（任意元素 `data-era`） | 支持（`clio.css-preact`、`clio.css-react`） | 支持（`llms.txt`、`llms-full.txt`、`components.json`） | [EVIDENCE.md](EVIDENCE.md) 472 行中 286 行实测；[FIDELITY.md](FIDELITY.md) 逐像素比对 |
+| **clio.css** | System 6、System 7、Mac OS 8.5 Drawing Board、Mac OS 9 Platinum、NeXTSTEP 3.3 | 支持（任意元素 `data-era`） | 支持（`clio.css-preact`、`clio.css-react`） | 支持（`llms.txt`、`llms-full.txt`、`components.json`） | [EVIDENCE.md](EVIDENCE.md) 475 行中 289 行实测；[FIDELITY.md](FIDELITY.md) 逐像素比对 |
 | [system.css](https://github.com/sakofchit/system.css) | System 6 | 不支持（单年代） | 不支持 | 不支持 | 未注明 |
 | [98.css](https://github.com/jdan/98.css) | Windows 98 | 不支持（单年代） | 不支持 | 不支持 | 未注明 |
 | [7.css](https://github.com/khang-nd/7.css) | Windows 7 | 不支持（单年代） | 不支持 | 不支持 | 未注明 |
@@ -75,7 +75,7 @@ npm install clio.css   # 0 运行时依赖；可选 clio.js、clio.css-preact、
 
 没有找到其他 NeXTSTEP 的 CSS 库（2026-11-27 搜索）。“未注明”指在该项目的 README 和仓库根目录里没找到逐个数值的证据表。
 
-- 每个数值在 [EVIDENCE.md](EVIDENCE.md) 里都有一行，写明来源和状态：472 行中 286 行是从当年系统的真实像素**实测**的，71 行是**推断**，111 行为网页做了**改编**，4 行来自**第三方**。
+- 每个数值在 [EVIDENCE.md](EVIDENCE.md) 里都有一行，写明来源和状态：475 行中 289 行是从当年系统的真实像素**实测**的，71 行是**推断**，111 行为网页做了**改编**，4 行来自**第三方**。
 - 控件直接套在 `button`、`input`、`select`、`textarea`、`fieldset` 和 `progress` 上，键盘、表单和读屏软件都保留浏览器原本的行为。焦点框、强制颜色模式，以及标题栏按钮 45px 的触控范围，都是[标明的改编](#当年没有的东西)。
 - 每个数值都是 `--clio-*` 自定义属性。把 clio.css 导入一个层叠层（cascade layer），你自己的 class 不用 `!important` 就能覆盖它（见[主题](#主题)）。
 - 像素比对可以自己重跑：`npm run fidelity:public`（见[还原度](#还原度)）。
@@ -369,6 +369,8 @@ npm run fidelity:public    # 渲染每个样本，与它的摘要比较
 ### 当年没有的东西
 
 当年系统里没有的东西，做的是改编而不是模仿，并在 EVIDENCE.md 中标为**改编**：键盘焦点框；`pointer: coarse` 下更大的控件（标题栏按钮的点击范围是 45px，图像仍是 11px）；停用状态用纯灰而不是抖动点阵；强制颜色模式下用系统控件；无效输入框的外框；NeXTSTEP 以外的竖直滑块；从右到左排列的菜单；打印时保留每个控件的状态。转圈箭头、菜单闪烁、缩放矩形和插入点闪烁都遵循 `prefers-reduced-motion`。
+
+在 iPhone 上，点进字号小于 16px 的输入框时，Safari 会放大页面，而这些年代的文字是 12px。如果页面不该放大，请给输入框设更大的 `--clio-font-size`。
 
 ## 版本和维护
 

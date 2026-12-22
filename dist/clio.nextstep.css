@@ -4097,6 +4097,8 @@
   --clio-control-height: 24px;
   --clio-field-height: 21px;
   --clio-caret-height: 15px;
+  --clio-caret-start: 0px;    /* NeXTStep 3.0: an empty field's line is where the text starts (measured) */
+  --clio-caret-ticks: 42;     /* NeXTStep 3.0: about 700 ms (measured) */
   --clio-gap: 8px;
   /* Focus [A]: NeXTSTEP 3.3 had no keyboard focus for controls; OPENSTEP's
      dotted frame is the era family's own mark. */
@@ -4227,7 +4229,7 @@
      rows run to the right edge, the bottom rows from the left one (the order is the
      corners' order). */
   --clio-field-shadow: inset 0 1px 0 #555555, inset 0 -1px 0 #ffffff, inset 1px 0 0 #555555, inset -1px 0 0 #ffffff, inset 0 2px 0 #555555, inset 0 -2px 0 #aaaaaa, inset 2px 0 0 #555555, inset -2px 0 0 #aaaaaa;
-  --clio-field-padding: 3px 4px;
+  --clio-field-padding: 3px 4px 3px 5px;   /* text starts 5px in (measured) */
   --clio-field-focus-shadow: var(--clio-field-shadow);
   --clio-field-focus-outline: var(--clio-focus-outline);
 

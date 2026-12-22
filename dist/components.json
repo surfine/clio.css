@@ -1598,6 +1598,20 @@
         },
         {
           "era": "nextstep",
+          "claim": "clio.js: the insertion point is a 1px black line, 15px tall, 3px below the field's top; text starts 5px from the field's left edge, where the line stands in an empty field, and after text in the pixel before the next character",
+          "status": "measured",
+          "source": "clio.css capture, NeXTStep 3.0 in Infinite Mac, Edit's Open panel, the Name field: the pixels that change as it blinks, empty and after h, r, w, b, p, i, l, o and still",
+          "upstream": "tooling/behaviour.ts"
+        },
+        {
+          "era": "nextstep",
+          "claim": "clio.js: the insertion point is lit and dark for about 42 ticks each",
+          "status": "measured",
+          "source": "clio.css capture, NeXTStep 3.0 in Infinite Mac, Edit's Open panel: mean 699 ms over 12 changes",
+          "upstream": "measured in the emulator's time"
+        },
+        {
+          "era": "nextstep",
           "claim": "Keyboard focus: the dotted frame",
           "status": "adapted",
           "source": "clio.css",

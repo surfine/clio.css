@@ -66,7 +66,7 @@ Paste this block into `CLAUDE.md`, `.cursor/rules`, or Antigravity Rules so agen
 
 | Library | Era Coverage | Multi-Era Switching | Preact / React | Native `llms.txt` / Agent Spec | Measured Evidence |
 | --- | --- | --- | --- | --- | --- |
-| **clio.css** | System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum, NeXTSTEP 3.3 | Yes (`data-era` on any element) | Yes (`clio.css-preact`, `clio.css-react`) | Yes (`llms.txt`, `llms-full.txt`, `components.json`) | 286 of 472 rows measured in [EVIDENCE.md](EVIDENCE.md); pixel check in [FIDELITY.md](FIDELITY.md) |
+| **clio.css** | System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 9 Platinum, NeXTSTEP 3.3 | Yes (`data-era` on any element) | Yes (`clio.css-preact`, `clio.css-react`) | Yes (`llms.txt`, `llms-full.txt`, `components.json`) | 289 of 475 rows measured in [EVIDENCE.md](EVIDENCE.md); pixel check in [FIDELITY.md](FIDELITY.md) |
 | [system.css](https://github.com/sakofchit/system.css) | System 6 | No (single era) | No | No | Not stated |
 | [98.css](https://github.com/jdan/98.css) | Windows 98 | No (single era) | No | No | Not stated |
 | [7.css](https://github.com/khang-nd/7.css) | Windows 7 | No (single era) | No | No | Not stated |
@@ -76,7 +76,7 @@ Paste this block into `CLAUDE.md`, `.cursor/rules`, or Antigravity Rules so agen
 No other NeXTSTEP CSS library was found (searched 2026-11-27). "Not stated" means no per-value evidence table was found in the project's README or repository root.
 
 - Every value has a row in [EVIDENCE.md](EVIDENCE.md) with a source and a status:
-  287 of 473 rows are **measured** from real pixels of the era, 71 **inferred**, 111 **adapted**
+  289 of 475 rows are **measured** from real pixels of the era, 71 **inferred**, 111 **adapted**
   for the web and 4 **third-party**.
 - Controls are styled on `button`, `input`, `select`, `textarea`, `fieldset` and `progress`,
   so keyboard, forms and screen readers keep the browser's behaviour. Focus rings,
@@ -502,6 +502,9 @@ system controls in forced-colours mode, a frame round invalid fields, upright sl
 NeXTSTEP, mirrored right-to-left menus, and printed pages that keep the state of each control.
 The chasing arrows, menu blinks, zoom rectangles
 and caret blink honour `prefers-reduced-motion`.
+
+On an iPhone, Safari zooms in when someone taps a field whose text is under 16px, and the eras'
+text is 12px. If your page should not zoom, set a larger `--clio-font-size` on its fields.
 
 ## Versions and support
 

@@ -3,8 +3,13 @@
 ## Unreleased
 
 - **Menus:** Esc closes a menu opened with the mouse too, and the next click reaches the page.
+- **Menus:** on a page with two menu bars, opening a menu in one closes a menu the keyboard opened
+  in the other.
 - **Text fields:** the insertion point stands where the Mac drew it, just after the letter before it.
   It was a pixel or two too far left and cut through the letter.
+- **NeXTSTEP text fields:** text starts 1px further right, an empty field's insertion point stands
+  where the text starts, and it blinks about every 0.7 s. All three were measured in NeXTStep 3.0.
+- **Website:** on a phone held sideways, the camera area no longer covers the list of pages.
 - **Era slider:** the website loads the other eras' pictures before the first drag, so windows no
   longer appear without their frames for a moment. In `examples/era-morph/`, call
   `preload()`. It asks for them in batches, and again for any the host refused.

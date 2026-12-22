@@ -319,6 +319,7 @@ export function install(): void {
     if (!tli || optedOut(tli) || target.closest(MENU)) return;
     e.preventDefault();   // the title neither takes focus nor starts a selection
     const bar = tli.parentElement!;
+    if (track && track.bar !== bar) closeAll();   // a menu the keyboard opened in another bar
     track = { bar, li: tli, mode: "press", hot: null, fresh: true, last: { x: e.clientX, y: e.clientY } };
     openTitle(bar, tli);
   }, true);
