@@ -124,6 +124,7 @@ const component: Component = {
     { era: "nextstep", claim: "No window shadow: the window is its 1px black frame", status: "inferred", source: "AI System 6 69-nextstep-appearance.css (P18)", upstream: "NeXTSTEP User Interface Guidelines, Release 3, ch. 4" },
     { era: "nextstep", claim: "Window and pane background #aaaaaa", status: "measured", source: "clio.css capture, NeXTStep 3.0 in Infinite Mac (frames in .fidelity/ns30), frame boot1", upstream: "File Viewer" },
     { era: "nextstep", claim: "On touch screens each title-bar button gets a 45px hit area; its art stays 15px", status: "adapted", source: "clio.css", upstream: "AI System 6's coarse-pointer rule" },
+    { era: "both", claim: "Counts that do not fit the info strip end in an ellipsis", status: "adapted", source: "clio.css", upstream: "the Finder's own truncation of the strip was not captured" },
   ],
 };
 

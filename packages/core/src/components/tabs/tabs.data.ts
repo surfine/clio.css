@@ -26,6 +26,7 @@ const component: Component = {
     { era: "platinum", claim: "Tab art: sloped caps, #ccc tabs, the front tab #eee and 2px taller, drawn by tooling/tab-art.py from the measured geometry", status: "measured", source: "tooling/tab-art.py, from AI System 6 specimen selected-tab (GUIdebook Mac OS 9.0 Appearance)", upstream: "95.7% identical against GUIdebook (selected-tab)" },
     { era: "drawingboard", claim: "Tabs: the theme's left end (6px) and right end (17px, 2px taller) with the right end's first column stretched between; the front tab is the content colour and opens into the panel", status: "measured", source: "clio.css capture, Mac OS 8.5 with the 8.5b6 Drawing Board theme in Infinite Mac (npm run capture:drawingboard), frame appearance; the theme file's pxm# pixmaps, decoded by tooling/theme-resources.py and redrawn by tooling/db-art.py", upstream: "NTabLeft and NTabRight found 1:1 at (244,96) and (327,94)" },
     { era: "nextstep", claim: "NeXTSTEP 3.3 had no tab control; tabs take the button's bevel", status: "adapted", source: "clio.css", upstream: "NeXTSTEP User Interface Guidelines, Release 3 has no tab view" },
+    { era: "both", claim: "Tabs that do not fit their row make a second row", status: "adapted", source: "clio.css", upstream: "Mac OS 8 HIG asks for fewer tabs or shorter labels; before, the labels overlapped" },
   ],
 };
 
