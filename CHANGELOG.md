@@ -3,6 +3,8 @@
 ## Unreleased
 
 - **Menus:** Esc closes a menu opened with the mouse too, and the next click reaches the page.
+- **Menus:** the title keeps its highlight while the mouse button is held on it. It turned white on
+  the bar's own colour, so in System 6 and System 7 it disappeared.
 - **Menus:** on a page with two menu bars, opening a menu in one closes a menu the keyboard opened
   in the other.
 - **Text fields:** the insertion point stands where the Mac drew it, just after the letter before it.
