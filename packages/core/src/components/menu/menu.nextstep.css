@@ -135,6 +135,26 @@
   content: none;
 }
 
+/* The pop-up list, too: the browser's check mark covered the item's first letter. */
+[data-era="nextstep"] select option::checkmark {
+  display: none;
+}
+
+/* The pop-up list clio.js draws holds text, not buttons: the cell itself takes the padding. */
+[data-era="nextstep"] .clio-popup-menu > li {
+  padding: var(--clio-menu-item-padding);
+  line-height: calc(var(--clio-menu-item-height) - 1px);
+}
+
+/* Scroll arrow rows are cells too. */
+[data-era="nextstep"] :is(.menu, [role="menu"]) > li.scroll-down {
+  background: #aaaaaa var(--clio-art-menu-scroll-down) var(--clio-menu-scroll-left) 50% / auto no-repeat;
+}
+
+[data-era="nextstep"] :is(.menu, [role="menu"]) > li.scroll-up {
+  background: #aaaaaa var(--clio-art-menu-scroll-up) var(--clio-menu-scroll-left) 50% / auto no-repeat;
+}
+
 [data-era="nextstep"] :is(.menu, [role="menu"]) > li:is(.disabled, [aria-disabled="true"]),
 [data-era="nextstep"] :is(.menu, [role="menu"]) > li > :is(a, button):is(:disabled, [aria-disabled="true"]) {
   color: var(--clio-disabled);

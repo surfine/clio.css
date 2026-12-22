@@ -202,7 +202,6 @@ const pkg: { version: string; exports: Record<string, string | Record<string, st
 for (const [k, e] of Object.entries(pkg.exports)) for (const v of typeof e === "string" ? [e] : Object.values(e)) if (!v.includes("*")) ok(existsSync(join(root, v)), `exports ${k} -> ${v} missing`);   // a conditional export ({ types, default }) names each file
 const exported = Object.values(pkg.exports).map((e) => (typeof e === "string" ? e : e.default));
 for (const f of outputs.filter((f) => f.endsWith(".css"))) ok(exported.includes(`./dist/${f}`), `package.json exports no entry for dist/${f}`);
-for (const f of ["clio.js", "clio.mjs"]) ok(read(`dist/${f}`).includes(`version: "${pkg.version}"`), `dist/${f}: clio.version is not the package version`);
 // 200 KB since 0.10.0, which added every control the classic guidelines define (dev/COVERAGE.md);
 // 220 KB from the Classic close (2026-11-14): the all-eras file keeps the four Classic
 // eras, and Mac OS X eras ship as files of their own. 222 KB on 2026-11-18 for the

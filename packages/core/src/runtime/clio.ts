@@ -16,6 +16,7 @@ import { install as installButton } from "../components/button/button.behaviour.
 import { install as installDialog } from "../components/dialog/dialog.behaviour.ts";
 import { claimBars, install as installMenu } from "../components/menu/menu.behaviour.ts";
 import { install as installSelect } from "../components/select/select.behaviour.ts";
+import { install as installTabs } from "../components/tabs/tabs.behaviour.ts";
 import { live, refresh, scrollbars, unscroll } from "../components/scrollbar/scrollbar.behaviour.ts";
 import { claimWindows, collapse, createLiveRegion, install as installWindow, zoomRects } from "../components/window/window.behaviour.ts";
 import { install as installSplitBar } from "../components/split-bar/split-bar.behaviour.ts";
@@ -70,6 +71,7 @@ export function install(): void {
   installTextField();
   installSounds();
   installWatch();
+  installTabs();
   window.clio = api;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();
