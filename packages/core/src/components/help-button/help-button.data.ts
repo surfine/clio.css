@@ -8,7 +8,7 @@ const component: Component = {
   selectors: [".help-button"],
   tokens: ["--clio-art-help-button"],
   accessibility: "aria-label=\"Help\"; it should open help about the dialog.",
-  html: "<button class=\"help-button\" aria-label=\"Help\"></button>",
+  html: "<button type=\"button\" class=\"help-button\" aria-label=\"Help\"></button>",
   evidence: [
     { era: "platinum", claim: "21x20, a small bevel button with the help icon", status: "measured", source: "clio.css capture, Mac OS 9.0 in Infinite Mac (driven by hand, frames in .fidelity/hig/platinum9), frame keyboard", upstream: "100% identical" },
     { era: "drawingboard", claim: "As the Keyboard control panel draws it", status: "measured", source: "clio.css capture, Mac OS 8.5 with Drawing Board in Infinite Mac (frames in .fidelity/hig/drawingboard), frame keyboard", upstream: "the held state was not captured" },

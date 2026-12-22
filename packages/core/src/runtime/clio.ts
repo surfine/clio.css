@@ -26,7 +26,7 @@ import { install as installWatch } from "./watch.ts";
 
 /* The API, as window.clio. Importing this module installs nothing: call install(). */
 export const api = {
-  version: "1.0.2",
+  version: "0.11.0-dev",   // tooling/build.ts writes package.json's version here
   zoomRects,
   collapse,
   sounds: soundsApi,

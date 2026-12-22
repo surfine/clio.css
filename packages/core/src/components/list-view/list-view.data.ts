@@ -11,8 +11,8 @@ const component: Component = {
   html: `<table class="list-view" style="width: 340px">
   <thead><tr><th aria-sort="ascending">Name</th><th>Date Modified</th><th class="sort-direction" aria-label="Sort direction"></th></tr></thead>
   <tbody>
-    <tr><td class="sorted"><button class="disclosure" aria-expanded="false" aria-label="Show"></button> Developer</td><td colspan="2">Thu, Apr 14, 2022</td></tr>
-    <tr><td class="sorted"><button class="disclosure" aria-expanded="false" aria-label="Show"></button> Games</td><td colspan="2">Thu, Apr 14, 2022</td></tr>
+    <tr><td class="sorted"><button type="button" class="disclosure" aria-expanded="false" aria-label="Show"></button> Developer</td><td colspan="2">Thu, Apr 14, 2022</td></tr>
+    <tr><td class="sorted"><button type="button" class="disclosure" aria-expanded="false" aria-label="Show"></button> Games</td><td colspan="2">Thu, Apr 14, 2022</td></tr>
   </tbody>
 </table>`,
   evidence: [

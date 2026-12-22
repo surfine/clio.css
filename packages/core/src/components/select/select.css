@@ -184,6 +184,10 @@
 :where(.combo-box):has(> button:is(:active:where(:not([data-clio-off])), .active))::after {
   filter: var(--clio-combo-arrow-held, invert(1));
 }
+
+:where(.combo-box):has(> button:disabled)::after {
+  mask: var(--clio-popup-disabled-mask);
+}
 /* clio:segment */
 
 

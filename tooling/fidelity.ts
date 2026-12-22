@@ -670,7 +670,8 @@ mkdirSync(out, { recursive: true });
 type Engine = "chromium" | "webkit" | "firefox";
 const ENGINE = (process.env.CLIO_ENGINE || "chromium") as Engine;
 if (!["chromium", "webkit", "firefox"].includes(ENGINE)) { console.error(`CLIO_ENGINE must be chromium, webkit or firefox, not ${ENGINE}`); process.exit(2); }
-const browser = await playwright[ENGINE].launch(ENGINE === "chromium" ? { ignoreDefaultArgs: ["--hide-scrollbars"] } : {});
+// GPU rasterisation is off: with it Chrome draws some black borders as rgb(1,1,1), on some loads only.
+const browser = await playwright[ENGINE].launch(ENGINE === "chromium" ? { ignoreDefaultArgs: ["--hide-scrollbars"], args: ["--disable-gpu-rasterization"] } : {});
 const tag = (ENGINE === "chromium" ? "" : "-" + ENGINE);
 // FIDELITY_DPR=2 (or 3) renders at that device pixel ratio and compares against the
 // reference scaled up by nearest neighbour: every Mac pixel must become a solid 2x2
@@ -819,7 +820,7 @@ if (PUBLIC) {
   const na = publicRows.filter((r) => r.why && r.pass).length;
   const missing = Object.keys(published!.verifiable).filter((id) => !publicRows.some((r) => r.id === id) && (!ONLY || ONLY.test(id)));
   for (const id of missing) console.log(`FAIL ${id}: in the digests but no longer a specimen`);
-  console.log(`fidelity:public (${ENGINE}, 1x): ${publicRows.length - fail.length - na} of ${publicRows.length - na} publicly checkable specimens identical to their reference digests${na ? `; ${na} n/a in this engine` : ""}; ${Object.keys(published!.notVerifiable).length} not publicly checkable (test/fidelity-digests.json)`);
+  console.log(`fidelity:public (${ENGINE} ${browser.version()}, 1x): ${publicRows.length - fail.length - na} of ${publicRows.length - na} publicly checkable specimens identical to their reference digests${na ? `; ${na} n/a in this engine` : ""}; ${Object.keys(published!.notVerifiable).length} not publicly checkable (test/fidelity-digests.json)`);
   process.exit(fail.length || missing.length ? 1 : 0);
 }
 if (!ONLY && DPR === 1 && ENGINE === "chromium") {
@@ -833,7 +834,7 @@ for (const r of results) if (r.ink) console.log(`${r.name}: ink rows ${r.ink.map
 for (const r of results) console.log(`${r.name.padEnd(21)} ${r.size.join("x").padEnd(9)} ${String(r.same).padEnd(7)} ${String(r.exact).padEnd(7)} ${String(r.structural).padEnd(7)} ${r.meanAbs}${r.viaJs ? "  (clio.js bars)" : ""}`);
 if (ONLY) process.exit(0);
 writeFileSync(join(out, DPR === 1 ? `results${tag}.json` : `results${tag}-${DPR}x.json`), JSON.stringify(results, null, 2));
-if (DPR !== 1 || ENGINE !== "chromium") { console.log(`${results.filter((r) => r.same === 1).length} of ${results.length} identical at ${DPR}x in ${ENGINE}`); process.exit(0); }
+if (DPR !== 1 || ENGINE !== "chromium") { console.log(`${results.filter((r) => r.same === 1).length} of ${results.length} identical at ${DPR}x in ${ENGINE} ${browser.version()}`); process.exit(0); }
 const date = new Date().toISOString().slice(0, 10);
 // The other engines' last runs, if any, summarised for FIDELITY.md.
 function others(): string {

@@ -1,6 +1,6 @@
 # clio.css-preact
 
-clio.css's 32 components (windows, menus, controls, dialogs, the NeXTSTEP dock…) as Preact
+clio.css's 39 components (windows, menus, controls, dialogs, the NeXTSTEP dock…) as Preact
 components. Each renders exactly the markup documented at https://clio-css.aaronlau.me/,
 so the look comes from [clio.css](https://www.npmjs.com/package/clio.css) itself and the
 behaviour (menu tracking, scroll bars, dragged outlines) from its optional clio.js. The
@@ -31,14 +31,72 @@ export const App = () => (
 
 Set the era with `data-era` on any ancestor: `system6` (default), `system7`, `drawingboard`,
 `platinum`. NeXTSTEP needs `clio.css/nextstep` instead of the default stylesheet; `Browser`,
-`PullDown`, `Dock` and `DockItem` are drawn only there.
+`ColorWell`, `Dock`, `DockItem`, `Form`, `Miniwindow`, `PullDown` and `Shelf` are drawn only there.
+
+### Server-rendered pages
+
+clio.js adds elements and classes to windows and scroll areas. If it starts before hydration, the
+page no longer matches the server's HTML and the framework reports a mismatch. So in a
+server-rendered app, don't call `install()` at module level and don't load `dist/clio.js` with a
+`<script>`. Start it from an effect in the root component, which runs after hydration:
+
+```tsx
+import { useEffect } from "preact/hooks";
+import type { ComponentChildren } from "preact";
+import { install } from "clio.css/js.esm";
+
+export function Root({ children }: { children: ComponentChildren }) {
+  useEffect(install, []);
+  return <div data-era="platinum">{children}</div>;
+}
+```
+
+`install()` is safe to call twice, and clio.js picks up windows added later. Parts that hydrate
+after the root (under `<Suspense>`, or streamed) can still be reached too early: put
+`data-clio-js="off"` on them, or call `install()` once they are in place.
+
+### Lightning CSS
+
+Vite's default CSS pipeline and esbuild build every stylesheet. Lightning CSS (Vite's
+`css.transformer: "lightningcss"`; Parcel uses it too) rejects a relative `url()` inside a custom
+property, which decides what you can import under it:
+
+| Import | With Lightning CSS |
+| --- | --- |
+| `clio.css/system6`, `/system7`, `/platinum`, `/nextstep`, and their `.min` files | builds |
+| `clio.css`, `clio.css/min`, `clio.css/drawingboard`, `clio.css/drawingboard.min` | does not build: their Drawing Board art stays in files |
+
+For the second row, keep Vite's default transformer, or copy the package's `dist` folder to your
+static files and link the stylesheet from HTML.
 
 ## Components
 
-`AlertBox`, `Balloon`, `BevelButton`, `Browser`, `Button`, `ChasingArrows`, `Checkbox`, `ClioScope`, `ControlStrip`, `ControlStripModule`, `Desktop`, `DesktopIcon`, `Disclosure`, `Dock`, `DockItem`, `FieldRow`, `Fieldset`, `HelpButton`, `ImageWell`, `ListView`, `ListViewCell`, `ListViewHeader`, `Listbox`, `ListboxOption`, `LittleArrows`, `MenuBar`, `MenuBarItem`, `MenuItem`, `MenuSeparator`, `Placard`, `Progress`, `PullDown`, `Radio`, `RoundedWindow`, `ScrollArea`, `Select`, `Slider`, `SortDirectionHeader`, `SplitBar`, `SplitLine`, `SplitView`, `StandardDialog`, `Tab`, `TabList`, `TabPanel`, `Text`, `TextArea`, `TextField`, `UtilityWindow`, `Window`.
+`AlertBox`, `Balloon`, `BevelButton`, `Browser`, `Button`, `ChasingArrows`, `Checkbox`, `ClioScope`, `ColorWell`, `ComboBox`, `ControlStrip`, `ControlStripModule`, `Desktop`, `DesktopIcon`, `Disclosure`, `Dock`, `DockItem`, `FieldRow`, `Fieldset`, `Form`, `HelpButton`, `ImageWell`, `ListView`, `ListViewCell`, `ListViewHeader`, `Listbox`, `ListboxOption`, `LittleArrows`, `MenuBar`, `MenuBarItem`, `MenuItem`, `MenuSeparator`, `Miniwindow`, `NavDialog`, `Placard`, `Progress`, `PullDown`, `Radio`, `RoundedWindow`, `ScrollArea`, `Select`, `Shelf`, `Slider`, `SortDirectionHeader`, `SplitBar`, `SplitLine`, `SplitView`, `StandardDialog`, `StandardFile`, `Tab`, `TabList`, `TabPanel`, `Text`, `TextArea`, `TextField`, `UtilityWindow`, `Window`.
 
 Props are typed (`dist/types`); each component's markup, tokens and evidence are on the docs
 site under the same name, and `clio.css/components.json` lists them for tools.
+
+- **Forms.** Only `Button` submits the form around it. Every other control (title-bar boxes, tabs,
+  little arrows, menu items, …) is `type="button"`; pass `type` to change one that takes props.
+- **Collapsing a window.** Without the `collapsed` prop, clio.js folds a `Window` or
+  `UtilityWindow` when its box is clicked, and your next render that changes the window's classes
+  (`inactive`, say) unfolds it. Pass `collapsed` to own the state; clio.js then leaves the box alone:
+
+  ```tsx
+  <Window title="Notes" shade collapsed={folded} onShade={() => setFolded(!folded)} />
+  ```
+
+  clio.js still folds the window on a double click where you set `data-clio-shade="dblclick"`, and
+  from `clio.collapse()`. It then sends a bubbling `clio:collapse` event with `detail.collapsed`;
+  copy that into your state.
+- **Boxes.** `closable={false}` and `zoomable={false}` leave out a `Window`'s close and zoom boxes. In
+  NeXTSTEP `zoomable={false}` removes the resize bar, the look of a window with a fixed size.
+- **Labels.** `label` on `TextField`, `TextArea` and `Select` is tied to the control by `id`, or by a
+  generated one. Generated ids can repeat between separately rendered roots on one page: pass `id` there.
+- **`ComboBox`** passes `value`, `onChange`, `name`, `disabled`, `id`, `ref` and the rest to its
+  `<input>`; `className` and `style` go to the box around it. Name the field with `inputLabel`, or
+  with `id` and a label of your own.
+- **`Checkbox`** takes `indeterminate` for the mixed state.
 
 ## Versions
 

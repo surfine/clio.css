@@ -42,6 +42,10 @@
   --clio-combo-arrow-held: none;
 }
 
+:is([data-era="platinum"], [data-era="drawingboard"]) .combo-box:has(> button:disabled) {
+  --clio-combo-arrow: var(--clio-art-p-dropdown-off);
+}
+
 :is([data-era="platinum"], [data-era="drawingboard"]) .combo-box > button {
   width: 20px;
   min-width: 20px;

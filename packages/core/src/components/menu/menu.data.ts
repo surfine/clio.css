@@ -14,19 +14,19 @@ const component: Component = {
   accessibility: "Use role=menubar, role=menu and role=menuitem with aria-haspopup and aria-expanded on titles. A menu opens while its title has aria-expanded=true, while its <li> has the class open, or while focus is inside it, so it works from the keyboard without script. Arrow-key movement between items is up to your script.",
   html: `<ul class="menu-bar" role="menubar" aria-label="Menu bar">
   <li role="none" class="open">
-    <button role="menuitem" aria-haspopup="true" aria-expanded="true">File</button>
+    <button type="button" role="menuitem" aria-haspopup="true" aria-expanded="true">File</button>
     <ul class="menu" role="menu">
-      <li role="none"><button role="menuitem">New Folder <kbd>⌘N</kbd></button></li>
-      <li role="none"><button role="menuitem">Open <kbd>⌘O</kbd></button></li>
-      <li role="none"><button role="menuitem" aria-disabled="true">Print</button></li>
-      <li role="none"><button role="menuitem">Close <kbd>⌘W</kbd></button></li>
+      <li role="none"><button type="button" role="menuitem">New Folder <kbd>⌘N</kbd></button></li>
+      <li role="none"><button type="button" role="menuitem">Open <kbd>⌘O</kbd></button></li>
+      <li role="none"><button type="button" role="menuitem" aria-disabled="true">Print</button></li>
+      <li role="none"><button type="button" role="menuitem">Close <kbd>⌘W</kbd></button></li>
       <li role="separator"></li>
-      <li role="none"><button role="menuitemcheckbox" aria-checked="true">Show Clipboard</button></li>
+      <li role="none"><button type="button" role="menuitemcheckbox" aria-checked="true">Show Clipboard</button></li>
     </ul>
   </li>
-  <li role="none"><button role="menuitem" aria-haspopup="true" aria-expanded="false">Edit</button></li>
-  <li role="none"><button role="menuitem" aria-haspopup="true" aria-expanded="false">View</button></li>
-  <li role="none"><button role="menuitem" aria-haspopup="true" aria-expanded="false">Special</button></li>
+  <li role="none"><button type="button" role="menuitem" aria-haspopup="true" aria-expanded="false">Edit</button></li>
+  <li role="none"><button type="button" role="menuitem" aria-haspopup="true" aria-expanded="false">View</button></li>
+  <li role="none"><button type="button" role="menuitem" aria-haspopup="true" aria-expanded="false">Special</button></li>
 </ul>`,
   reserveHeight: 150,
   evidence: [

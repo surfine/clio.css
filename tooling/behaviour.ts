@@ -852,7 +852,10 @@ ok(await page.evaluate(() => [getComputedStyle(document.querySelector("#c")!).ba
 
 // nx6. NeXT's own cursors: the arrow on the page, the I-beam in a field.
 await loadNx(`<div class="window" style="width:200px"><div class="window-pane"><input type="text" id="f"></div></div>`);
-ok(await page.evaluate(() => getComputedStyle(document.documentElement).cursor.includes("nx-arrow") && getComputedStyle(document.querySelector("#f")!).cursor.includes("nx-ibeam")), "nextstep: the arrow and the I-beam are NeXT's");
+{
+  const art = ["nx-arrow", "nx-ibeam"].map((n) => readFileSync(join(root, `art/cursors/${n}.png`), "base64"));   // clio.nextstep.css carries its token art inline
+  ok(await page.evaluate(([arrow, ibeam]) => getComputedStyle(document.documentElement).cursor.includes(arrow) && getComputedStyle(document.querySelector("#f")!).cursor.includes(ibeam), art), "nextstep: the arrow and the I-beam are NeXT's");
+}
 
 // nx7. Chinese, Japanese and Korean keep NeXTSTEP's rows: Helvetica leads, the ideographs
 // fall to the language's stand-in.

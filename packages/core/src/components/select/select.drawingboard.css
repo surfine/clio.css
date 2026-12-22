@@ -82,3 +82,7 @@
   --clio-combo-arrow: var(--clio-art-db-popup-arrow);
   --clio-combo-arrow-size: 7px 9px;
 }
+
+[data-era="drawingboard"] .combo-box:has(> button:disabled) {
+  --clio-combo-arrow: var(--clio-art-db-popup-arrow-off);
+}

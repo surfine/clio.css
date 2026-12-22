@@ -10,7 +10,7 @@ const component: Component = {
   accessibility: "Label the close box (aria-label=\"Close\") and keep the title a real heading. The corners are a mask: keep content 6px clear of them.",
   html: `<div class="rounded-window" style="width: 160px; height: 90px">
   <div class="rounded-title">
-    <button class="close" aria-label="Close"></button>
+    <button type="button" class="close" aria-label="Close"></button>
     <h3>Calculator</h3>
   </div>
 </div>`,

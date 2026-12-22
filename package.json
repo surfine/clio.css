@@ -43,29 +43,90 @@
   "unpkg": "dist/clio.css",
   "jsdelivr": "dist/clio.css",
   "exports": {
-    ".": "./dist/clio.css",
-    "./system6": "./dist/clio.system6.css",
-    "./platinum": "./dist/clio.platinum.css",
-    "./min": "./dist/clio.min.css",
-    "./system6.min": "./dist/clio.system6.min.css",
-    "./platinum.min": "./dist/clio.platinum.min.css",
+    ".": {
+      "types": "./dist/css.d.ts",
+      "style": "./dist/clio.css",
+      "default": "./dist/clio.css"
+    },
+    "./system6": {
+      "types": "./dist/css.d.ts",
+      "style": "./dist/clio.system6.css",
+      "default": "./dist/clio.system6.css"
+    },
+    "./platinum": {
+      "types": "./dist/css.d.ts",
+      "style": "./dist/clio.platinum.css",
+      "default": "./dist/clio.platinum.css"
+    },
+    "./min": {
+      "types": "./dist/css.d.ts",
+      "style": "./dist/clio.min.css",
+      "default": "./dist/clio.min.css"
+    },
+    "./system6.min": {
+      "types": "./dist/css.d.ts",
+      "style": "./dist/clio.system6.min.css",
+      "default": "./dist/clio.system6.min.css"
+    },
+    "./platinum.min": {
+      "types": "./dist/css.d.ts",
+      "style": "./dist/clio.platinum.min.css",
+      "default": "./dist/clio.platinum.min.css"
+    },
     "./components.json": "./dist/components.json",
+    "./dist/*.css": {
+      "types": "./dist/css.d.ts",
+      "style": "./dist/*.css",
+      "default": "./dist/*.css"
+    },
     "./dist/*": "./dist/*",
     "./package.json": "./package.json",
-    "./system7": "./dist/clio.system7.css",
-    "./system7.min": "./dist/clio.system7.min.css",
-    "./nextstep": "./dist/clio.nextstep.css",
-    "./nextstep.min": "./dist/clio.nextstep.min.css",
+    "./system7": {
+      "types": "./dist/css.d.ts",
+      "style": "./dist/clio.system7.css",
+      "default": "./dist/clio.system7.css"
+    },
+    "./system7.min": {
+      "types": "./dist/css.d.ts",
+      "style": "./dist/clio.system7.min.css",
+      "default": "./dist/clio.system7.min.css"
+    },
+    "./drawingboard": {
+      "types": "./dist/css.d.ts",
+      "style": "./dist/clio.drawingboard.css",
+      "default": "./dist/clio.drawingboard.css"
+    },
+    "./drawingboard.min": {
+      "types": "./dist/css.d.ts",
+      "style": "./dist/clio.drawingboard.min.css",
+      "default": "./dist/clio.drawingboard.min.css"
+    },
+    "./nextstep": {
+      "types": "./dist/css.d.ts",
+      "style": "./dist/clio.nextstep.css",
+      "default": "./dist/clio.nextstep.css"
+    },
+    "./nextstep.min": {
+      "types": "./dist/css.d.ts",
+      "style": "./dist/clio.nextstep.min.css",
+      "default": "./dist/clio.nextstep.min.css"
+    },
     "./js": {
       "types": "./dist/clio.d.ts",
       "default": "./dist/clio.js"
     },
     "./js.esm": {
-      "types": "./dist/clio.d.ts",
+      "types": "./dist/clio.esm.d.ts",
       "default": "./dist/clio.mjs"
     },
-    "./js.min": "./dist/clio.min.js",
-    "./sounds-panel": "./dist/clio-sounds-panel.js",
+    "./js.min": {
+      "types": "./dist/clio.d.ts",
+      "default": "./dist/clio.min.js"
+    },
+    "./sounds-panel": {
+      "types": "./dist/clio.d.ts",
+      "default": "./dist/clio-sounds-panel.js"
+    },
     "./contract": {
       "types": "./dist/contract.d.ts",
       "default": "./dist/contract.js"
@@ -80,7 +141,10 @@
     "AGENTS.md"
   ],
   "sideEffects": [
-    "*.css"
+    "*.css",
+    "./dist/clio.js",
+    "./dist/clio.min.js",
+    "./dist/clio-sounds-panel.js"
   ],
   "scripts": {
     "build": "node tooling/build.ts",
