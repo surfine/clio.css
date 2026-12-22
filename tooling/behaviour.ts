@@ -1687,22 +1687,27 @@ ${["checkbox", "radio"].map((t) => `<div>${[1, 2].map((n) => `<input type="${t}"
 }
 
 { // Over a network, the first drag to an era finds its pictures already there.
+  const seen = new Set<string>(); let refused = 0, open = 0, most = 0;
   const server = createServer((q, r) => {
     const file = join(root, "docs", decodeURIComponent(new URL(q.url!, "http://x").pathname).replace(/\/$/, "/index.html"));
     const type = ({ ".html": "text/html", ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml" } as Record<string, string>)[extname(file)];
     if (!existsSync(file)) return void r.writeHead(404).end();
+    // like a busy host, it refuses every tenth picture once
+    if (/\/art\//.test(file) && !seen.has(file)) { seen.add(file); if (seen.size % 10 === 0) { refused++; return void r.writeHead(503).end(); } }
     r.writeHead(200, { "cache-control": "public, max-age=0, must-revalidate", ...(type && { "content-type": type }) }); r.end(readFileSync(file));
   });
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
   const site = await browser.newPage({ viewport: { width: 1100, height: 760 } }), asked: string[] = [];
-  site.on("request", (q) => { if (/\/art\/.*\.(png|svg)$/.test(q.url())) asked.push(q.url()); });
+  site.on("request", (q) => { if (/\/art\/.*\.(png|svg)$/.test(q.url())) { asked.push(q.url()); most = Math.max(most, ++open); } });
+  for (const over of ["requestfinished", "requestfailed"] as const) site.on(over as "requestfinished", (q) => { if (/\/art\/.*\.(png|svg)$/.test(q.url())) open--; });
   await site.goto(`http://127.0.0.1:${(server.address() as { port: number }).port}/`, { waitUntil: "load" });
-  let n = 0;   // until no more pictures arrive, 10 s at most
-  for (let i = 0; i < 20 && (n < 40 || asked.length > n); i++) { n = asked.length; await site.waitForTimeout(500); }
+  let n = 0;   // until no more pictures arrive for a second and a half, 30 s at most
+  for (let i = 0, quiet = 0; i < 60 && quiet < 3; i++) { quiet = n > 40 && asked.length === n && !open ? quiet + 1 : 0; n = asked.length; await site.waitForTimeout(500); }
   n = asked.length;
   for (const v of ["200", "100", "0", "300"]) { await site.locator("#era-slider").evaluate((s, v) => { (s as HTMLInputElement).value = v; s.dispatchEvent(new Event("input", { bubbles: true })); }, v); await site.waitForTimeout(150); }
   const late = asked.slice(n).map((u) => u.split("/").pop());
   ok(n > 40 && !late.length, `era slider: the eras' pictures are loaded before the first drag (${n}; late: ${late})`);
+  ok(refused > 5 && most <= 28, `era slider: the pictures are asked for in batches, and a refused one again (${refused} refused; at most ${most} at once)`);
   await site.close(); await new Promise((done) => server.close(done));
 }
 

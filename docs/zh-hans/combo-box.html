@@ -189,15 +189,36 @@
 		return s;
 	}
 	var kept = /* @__PURE__ */ new Map();
+	function picture(src) {
+		if (!kept.has(src)) kept.set(src, new Promise((done) => {
+			const img = new Image();
+			img.onload = () => done(img);
+			img.onerror = () => {
+				kept.delete(src);
+				done(null);
+			};
+			img.src = src;
+		}));
+		return kept.get(src);
+	}
 	async function preload(href) {
 		if (new URL(href, document.baseURI).protocol === "file:") return;
 		const css = await fetch(href).then((r) => r.ok ? r.text() : "").catch(() => "");
 		const base = new URL(href, document.baseURI);
-		await Promise.all([...css.matchAll(/url\("?(art\/[^")]+\.(?:png|svg))"?\)/g)].map(([, file]) => {
-			const { href: src } = new URL(file, base);
-			if (!kept.has(src)) kept.set(src, Object.assign(new Image(), { src }));
-			return kept.get(src).decode().catch(() => {});
-		}));
+		const drawn = [];
+		let left = [...new Set([...css.matchAll(/url\("?(art\/[^")]+\.(?:png|svg))"?\)/g)].map(([, file]) => new URL(file, base).href))];
+		for (let tries = 2; tries && left.length; tries--) {
+			const queue = left.values(), refused = [];
+			await Promise.all(Array.from({ length: 24 }, async () => {
+				for (const src of queue) {
+					const img = await picture(src);
+					if (img) drawn.push(img.decode().catch(() => {}));
+					else refused.push(src);
+				}
+			}));
+			left = refused;
+		}
+		await Promise.all(drawn);
 	}
 	// packages/site/src/install.ts
 	function installCode(o) {

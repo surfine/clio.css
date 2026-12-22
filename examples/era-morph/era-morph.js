@@ -39,16 +39,36 @@ export function setEra(progress, el = document.documentElement) {
 
 // Load the eras' small pictures before the first drag, so no window waits for its frame.
 // `href` is the clio.css the page uses. Resolves when they are ready; a failure changes nothing.
+// There are about 250 of them, and a host may refuse some when they are asked for all at once:
+// 24 at a time (fewer keeps Firefox waiting), and a refused one is asked for again after the others.
 const kept = new Map();
+function picture(src) {
+  if (!kept.has(src)) kept.set(src, new Promise((done) => {
+    const img = new Image();
+    img.onload = () => done(img);
+    img.onerror = () => { kept.delete(src); done(null); };
+    img.src = src;
+  }));
+  return kept.get(src);
+}
 export async function preload(href) {
   if (new URL(href, document.baseURI).protocol === "file:") return;   // a file cannot be fetched, and needs no wait
   const css = await fetch(href).then((r) => (r.ok ? r.text() : "")).catch(() => "");
   const base = new URL(href, document.baseURI);
-  await Promise.all([...css.matchAll(/url\("?(art\/[^")]+\.(?:png|svg))"?\)/g)].map(([, file]) => {
-    const { href: src } = new URL(file, base);
-    if (!kept.has(src)) kept.set(src, Object.assign(new Image(), { src }));
-    return kept.get(src).decode().catch(() => {});
-  }));
+  const drawn = [];
+  let left = [...new Set([...css.matchAll(/url\("?(art\/[^")]+\.(?:png|svg))"?\)/g)].map(([, file]) => new URL(file, base).href))];
+  for (let tries = 2; tries && left.length; tries--) {
+    const queue = left.values(), refused = [];
+    await Promise.all(Array.from({ length: 24 }, async () => {
+      for (const src of queue) {
+        const img = await picture(src);
+        if (img) drawn.push(img.decode().catch(() => {}));   // decoding holds up no other picture
+        else refused.push(src);
+      }
+    }));
+    left = refused;
+  }
+  await Promise.all(drawn);
 }
 
 // Tour every era: dwell on each, then travel to the next (ZeroKit's AppleUIEraTour).
