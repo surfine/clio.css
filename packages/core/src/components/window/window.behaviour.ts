@@ -30,11 +30,13 @@ const outlineWidth = (el: Element) => px(getComputedStyle(el).getPropertyValue("
 let bare: CSSStyleSheet | undefined;
 function content(of: HTMLElement): [number, number] {
   if (!bare) { bare = new CSSStyleSheet(); bare.replaceSync(":is(.window, .modal-dialog, .alert-box, .standard-dialog, .modeless-dialog, .rounded-window, .balloon, .menu) { contain: paint !important }"); }
-  const { scrollLeft, scrollTop } = of, sheets = [...document.adoptedStyleSheets];   // a copy: the list itself is live
+  const sheets = [...document.adoptedStyleSheets];   // a copy: the list itself is live
+  const held: [Element, number, number][] = [];   // the scrollers round it shrink for that moment too
+  for (let p: Element | null = of; p; p = p.parentElement) if (p.scrollLeft || p.scrollTop) held.push([p, p.scrollLeft, p.scrollTop]);
   document.adoptedStyleSheets = [...sheets, bare];
   const size: [number, number] = [of.scrollWidth, of.scrollHeight];
   document.adoptedStyleSheets = sheets;
-  if (of.scrollLeft !== scrollLeft || of.scrollTop !== scrollTop) of.scrollTo({ left: scrollLeft, top: scrollTop, behavior: "instant" });
+  for (const [p, left, top] of held.reverse()) if (p.scrollLeft !== left || p.scrollTop !== top) p.scrollTo({ left, top, behavior: "instant" });
   return size;
 }
 interface Room { of: HTMLElement; left: number; top: number; width: number; height: number }
@@ -43,8 +45,10 @@ function roomFor(win: HTMLElement, still = false): Room {
   const view = { of: root, left: 0, top: 0, width: root.clientWidth, height: innerHeight };
   if (getComputedStyle(win).position === "fixed") return view;
   const page = !op || op === document.body || op === root, of = page ? root : op;
+  // clientLeft and clientTop are whole pixels, a zoomed border is not: half a pixel too far out, and each move makes room for the next
+  const cs = getComputedStyle(of), edge = (client: number, border: string) => client - Math.round(px(border)) + px(border);
   const r = of.getBoundingClientRect(), k = page ? 1 : scaleOf(of), body = document.body.getBoundingClientRect();
-  const room = page ? { ...view, left: -scrollX, top: -scrollY } : { of, left: r.left + (of.clientLeft - of.scrollLeft) * k, top: r.top + (of.clientTop - of.scrollTop) * k, width: of.clientWidth * k, height: of.clientHeight * k };
+  const room = page ? { ...view, left: -scrollX, top: -scrollY } : { of, left: r.left + (edge(of.clientLeft, cs.borderLeftWidth) - of.scrollLeft) * k, top: r.top + (edge(of.clientTop, cs.borderTopWidth) - of.scrollTop) * k, width: of.clientWidth * k, height: of.clientHeight * k };
   const [w, h] = !still ? content(of).map((n) => n * k) as [number, number] : page ? [body.right + scrollX, body.bottom + scrollY] : [0, 0];
   const scrolls = (axis: "overflowX" | "overflowY") => ![of, ...(page ? [document.body] : [])].some((el) => /hidden|clip/.test(getComputedStyle(el)[axis]));
   const width = scrolls("overflowX") ? Math.max(room.width, w) : room.width, height = scrolls("overflowY") ? Math.max(room.height, h) : room.height;

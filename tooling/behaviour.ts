@@ -119,9 +119,9 @@ for (const era of Object.keys(lengths)) {
   ok(info.len === lengths[era], `${era}: the scroll box is ${lengths[era]}px whatever the content (${info.len})`);
   const [ax, ay] = await center("#s .clio-sb-v > .clio-sb-inc");
   // the steps' times, taken in the page (a slow engine round trip must not decide the pause)
-  await page.evaluate(() => { const s = document.querySelector("#s")!; window.steps = []; s.addEventListener("scroll", () => window.steps.push([performance.now(), s.scrollTop])); s.addEventListener("pointerdown", () => { window.pressed = performance.now(); }, true); });
+  await page.evaluate(() => { const s = document.querySelector("#s")!; window.steps = []; s.addEventListener("scroll", () => window.steps.push([performance.now(), s.scrollTop])); s.addEventListener("pointerdown", () => { window.pressed = performance.now(); setTimeout(() => { s.setAttribute("data-first", String(s.scrollTop)); }); }, true); });
   await page.mouse.move(ax, ay); await page.mouse.down();
-  const first = await page.evaluate(() => document.querySelector("#s")!.scrollTop);
+  const first = Number(await page.locator("#s").getAttribute("data-first"));
   ok(first === 16, `${era}: pressing the down arrow scrolls one step at once (${first})`);
   await page.waitForTimeout(120);
   const pause = await page.evaluate(() => { const s = window.steps.find(([, top]) => top > 16); return s ? Math.round(s[0] - window.pressed) : Infinity; });
@@ -1588,6 +1588,13 @@ ${["checkbox", "radio"].map((t) => `<div>${[1, 2].map((n) => `<input type="${t}"
   const inner = () => page.evaluate(() => { const w = document.querySelector<HTMLElement>("#w")!; return w.offsetLeft + w.offsetWidth; });
   for (let i = 0; i < 40; i++) await key("ArrowRight");
   ok(await inner() === 600, `a window moved by key reaches the end of what its container scrolls (${await inner()})`);
+  await load("system7", `<div style="position:relative;overflow:auto;width:420px;height:300px;border:3px solid;zoom:1.5">${win("left:250px;top:20px;width:160.5px")}</div>`);
+  const ends: number[] = []; for (let i = 0; i < 9; i++) { await key("ArrowRight"); if (i % 3 === 2) ends.push(await page.evaluate(() => document.querySelector<HTMLElement>("#w")!.offsetLeft)); }
+  ok(new Set(ends).size === 1, `a window of a broken width stops at a zoomed container's edge (${ends})`);
+  await load("platinum", `<div id="o" style="overflow:auto;width:400px;height:300px"><div style="position:relative;width:600px;height:500px"><div class="window" style="position:absolute;left:400px;top:380px;width:190px"><div class="title-bar"><h2 class="title">A</h2></div><div class="balloon" style="position:absolute;left:120px;top:0;width:200px">Help</div></div>${win("left:300px;top:300px;width:150px")}</div></div>`);
+  const outer = await page.evaluate(() => { const o = document.querySelector("#o")!; o.scrollLeft = 9999; return o.scrollLeft; });
+  await page.evaluate(() => document.querySelector<HTMLElement>("#w .clio-move")!.focus({ preventScroll: true })); await page.keyboard.press("ArrowLeft"); await page.waitForTimeout(60);
+  ok(outer > 200 && await page.evaluate(() => document.querySelector("#o")!.scrollLeft) === outer, "moving a window scrolls nothing round it");
   ok(await page.evaluate(() => document.adoptedStyleSheets.length) === 0, "moving a window leaves no style sheet behind");
   // The shade a frame throws is not room to move in.
   for (const era of ["platinum", "drawingboard"]) for (const dir of ["ltr", "rtl"]) {
@@ -1617,6 +1624,8 @@ ${["checkbox", "radio"].map((t) => `<div>${[1, 2].map((n) => `<input type="${t}"
       await tap.goto(page.url());
       const hit = await tap.evaluate(() => ([["f", 6, .5], ["l", 6, .5], ["h1", 5, .8], ["r1", 6, .95], ["r1", 2, .5], ["r1", 11, .5], ["t1", 5, .9], ["k1", 6, .5], ["k1", 11, .5], ["d1", 5, .9], ["u2", 5, .1]] as const).map(([id, x, y]) => { const r = document.getElementById(id)!.getBoundingClientRect(); return document.elementFromPoint(r.left + x, r.top + r.height * y)!.id; }).join());
       ok(await tap.evaluate(() => getComputedStyle(document.querySelector("#sl")!).display) === "inline", `${era}: on touch screens a label after its box keeps its text in one run`);
+      const lines = await tap.evaluate(() => { const l = document.querySelector<HTMLElement>("#sl")!; l.style.fontSize = "28px"; const cs = getComputedStyle(l); return parseFloat(cs.lineHeight) / parseFloat(cs.fontSize); });
+      ok(lines >= 1.25, `${era}: on touch screens the lines of a large label keep apart (${lines})`);
       ok(hit === "f,l,h1,r1,r1,r1,t1,k1,k1,d1,u2", `${era}: on touch screens a check box or triangle leaves its neighbours their taps (${hit})`);
     }
     await phone.close();
@@ -1632,7 +1641,7 @@ ${["checkbox", "radio"].map((t) => `<div>${[1, 2].map((n) => `<input type="${t}"
   const site = await browser.newPage({ viewport: { width: 1100, height: 760 } });
   site.on("pageerror", (e) => errors.push(e.message));
   await site.goto(pathToFileURL(join(root, "docs/zh-hans/index.html")).href);
-  const now = () => site.evaluate(() => { const h = document.documentElement, s = document.querySelector<HTMLInputElement>("#era-slider")!; return [h.dataset.era, h.dataset.eraMorph ?? "", document.querySelector<HTMLSelectElement>("#era")!.value, s.value].join(); });
+  const now = () => site.evaluate(() => { const h = document.documentElement, s = document.querySelector<HTMLInputElement>("#era-slider")!; return [h.dataset.era, h.dataset.eraMorph ?? "", document.querySelector<HTMLSelectElement>("#era")!.selectedOptions[0].text.replace("Mac OS 9 ", "").replace(" ", "").toLowerCase(), s.value].join(); });
   const paint = () => site.evaluate(() => { const c = getComputedStyle(document.documentElement); return [...c].filter((n) => n.startsWith("--clio-") && n !== "--clio-era-mix").sort().map((n) => c.getPropertyValue(n)).join("|"); });
   await site.selectOption("#era", "platinum");
   const plain = await paint();
@@ -1644,6 +1653,12 @@ ${["checkbox", "radio"].map((t) => `<div>${[1, 2].map((n) => `<input type="${t}"
   ok(await now() === "platinum,,platinum,300" && await paint() === plain, `era slider: let go near an era, the page is that era again (${await now()})`);
   await site.locator("#era-slider").press("ArrowLeft");
   ok(await now() === "platinum,drawingboard-platinum,platinum,275", `era slider: an arrow key goes a quarter of the way (${await now()})`);
+  await site.selectOption("#era", "platinum");
+  ok(await now() === "platinum,,platinum,300" && await paint() === plain, `era slider: between two eras the pop-up can still choose the nearest (${await now()})`);
+  await site.mouse.move(at(1), box.y + 7); await site.mouse.down(); await site.mouse.move(at(.45), box.y + 7, { steps: 4 }); await site.mouse.up();
+  const stops: string[] = []; for (let i = 0; i < 5; i++) { await site.keyboard.press("ArrowRight"); stops.push((await now()).split(",")[3]); }
+  await site.keyboard.press("PageDown"); stops.push((await now()).split(",")[3]);
+  ok(stops.join() === "150,175,200,225,250,200", `era slider: keys go by quarters and eras from wherever a drag stopped (${stops})`);
   await site.locator(".era-marks a").nth(1).click();
   ok(await now() === "system7,,system7,100", `era slider: a name under it goes to that era (${await now()})`);
   await site.close();

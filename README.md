@@ -122,7 +122,7 @@ jsDelivr works identically (`https://cdn.jsdelivr.net/npm/clio.css@2.1.1/dist/cl
 | File | Draws | Minified | gzip |
 | --- | --- | ---: | ---: |
 | `dist/clio.css` | The four Classic eras; System 6 by default, `data-era` switches any subtree | 257 kB | 42.9 kB |
-| `dist/clio.system6.css` | System 6 only | 127 kB | 25.1 kB |
+| `dist/clio.system6.css` | System 6 only | 127 kB | 25.2 kB |
 | `dist/clio.system7.css` | System 7 (colour) as the page default | 142 kB | 27.8 kB |
 | `dist/clio.drawingboard.css` | Drawing Board as the page default | 222 kB | 38.8 kB |
 | `dist/clio.platinum.css` | Platinum as the page default | 186 kB | 36.0 kB |

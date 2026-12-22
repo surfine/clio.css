@@ -56,6 +56,12 @@
     .era-marks a { grid-column: span 2; justify-self: center; }
     .era-marks a:first-child { grid-column: 1; justify-self: start; }
     .era-marks a:last-child { grid-column: 6; justify-self: end; }
+    @media (max-width: 399px) {
+      .era-marks a:nth-child(3) { white-space: normal; text-align: center; width: min-content; }
+    }
+    @media (max-width: 339px) {
+      .era-marks a:nth-child(2) { white-space: normal; text-align: center; width: min-content; }
+    }
     [data-era="nextstep"] .era-slide { display: none; }
     .overview { margin: 0 0 8px; }
     .overview dt { margin-top: 10px; font-weight: 600; }
@@ -243,8 +249,17 @@
 		readTokens();
 	}
 	var slider = $("era-slider");
-	function keep(era) {
-		if (popup) popup.value = era;
+	var between = popup && new Option("", "between");
+	if (between) between.hidden = true;
+	function keep(era, mixed = false) {
+		if (popup && between) {
+			popup.value = era;
+			if (mixed) {
+				between.text = popup.selectedOptions[0]?.text ?? "";
+				if (!between.parentNode) popup.append(between);
+				popup.value = "between";
+			} else between.remove();
+		}
 		try {
 			localStorage.setItem("clio-era", era);
 		} catch {}
@@ -281,7 +296,7 @@
 	function slide() {
 		if (!slider) return;
 		const at = snapped(slider.valueAsNumber / 100), state = setEra(at), i = Math.floor(at);
-		keep(state.era);
+		keep(state.era, !!state.morph);
 		const name = (era) => popup?.querySelector(`option[value="${era}"]`)?.text ?? "";
 		slider.setAttribute("aria-valuetext", state.morph ? `${name(ERAS[i])} – ${name(ERAS[i + 1])}, ${Math.round((at - i) * 100)}%` : name(state.era));
 	}
@@ -303,7 +318,8 @@
 			}[e.key];
 			if (!by || e.altKey || e.ctrlKey || e.metaKey) return;
 			e.preventDefault();
-			slider.value = String(slider.valueAsNumber + by);
+			const step = Math.abs(by), at = slider.valueAsNumber / step;
+			slider.value = String((by > 0 ? Math.floor(at) + 1 : Math.ceil(at) - 1) * step);
 			slide();
 		});
 	}

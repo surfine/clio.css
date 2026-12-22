@@ -40,6 +40,7 @@ export const queueCentre = () => { if (!centreQueued) { centreQueued = true; req
 
 export function install(): void {
   document.fonts.ready.then(queueCentre);
+  document.fonts.addEventListener("loadingdone", queueCentre);   // an era chosen later brings its own
   addEventListener("resize", queueCentre);
   new MutationObserver((records) => {
     for (const r of records) for (const n of r.addedNodes) if (n.nodeType === 3 || (n instanceof Element && !n.closest(OWN))) return queueCentre();

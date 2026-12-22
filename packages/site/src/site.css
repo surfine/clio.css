@@ -55,6 +55,12 @@
     .era-marks a { grid-column: span 2; justify-self: center; }
     .era-marks a:first-child { grid-column: 1; justify-self: start; }
     .era-marks a:last-child { grid-column: 6; justify-self: end; }
+    @media (max-width: 399px) {
+      .era-marks a:nth-child(3) { white-space: normal; text-align: center; width: min-content; }
+    }
+    @media (max-width: 339px) {
+      .era-marks a:nth-child(2) { white-space: normal; text-align: center; width: min-content; }
+    }
     [data-era="nextstep"] .era-slide { display: none; }
     .overview { margin: 0 0 8px; }
     .overview dt { margin-top: 10px; font-weight: 600; }

@@ -1726,13 +1726,19 @@ function content(of) {
 		bare = new CSSStyleSheet();
 		bare.replaceSync(":is(.window, .modal-dialog, .alert-box, .standard-dialog, .modeless-dialog, .rounded-window, .balloon, .menu) { contain: paint !important }");
 	}
-	const { scrollLeft, scrollTop } = of, sheets = [...document.adoptedStyleSheets];
+	const sheets = [...document.adoptedStyleSheets];
+	const held = [];
+	for (let p = of; p; p = p.parentElement) if (p.scrollLeft || p.scrollTop) held.push([
+		p,
+		p.scrollLeft,
+		p.scrollTop
+	]);
 	document.adoptedStyleSheets = [...sheets, bare];
 	const size = [of.scrollWidth, of.scrollHeight];
 	document.adoptedStyleSheets = sheets;
-	if (of.scrollLeft !== scrollLeft || of.scrollTop !== scrollTop) of.scrollTo({
-		left: scrollLeft,
-		top: scrollTop,
+	for (const [p, left, top] of held.reverse()) if (p.scrollLeft !== left || p.scrollTop !== top) p.scrollTo({
+		left,
+		top,
 		behavior: "instant"
 	});
 	return size;
@@ -1748,6 +1754,7 @@ function roomFor(win, still = false) {
 	};
 	if (getComputedStyle(win).position === "fixed") return view;
 	const page = !op || op === document.body || op === root, of = page ? root : op;
+	const cs = getComputedStyle(of), edge = (client, border) => client - Math.round(px(border)) + px(border);
 	const r = of.getBoundingClientRect(), k = page ? 1 : scaleOf(of), body = document.body.getBoundingClientRect();
 	const room = page ? {
 		...view,
@@ -1755,8 +1762,8 @@ function roomFor(win, still = false) {
 		top: -scrollY
 	} : {
 		of,
-		left: r.left + (of.clientLeft - of.scrollLeft) * k,
-		top: r.top + (of.clientTop - of.scrollTop) * k,
+		left: r.left + (edge(of.clientLeft, cs.borderLeftWidth) - of.scrollLeft) * k,
+		top: r.top + (edge(of.clientTop, cs.borderTopWidth) - of.scrollTop) * k,
 		width: of.clientWidth * k,
 		height: of.clientHeight * k
 	};
@@ -2375,6 +2382,7 @@ const queueCentre = () => {
 };
 function install$2() {
 	document.fonts.ready.then(queueCentre);
+	document.fonts.addEventListener("loadingdone", queueCentre);
 	addEventListener("resize", queueCentre);
 	new MutationObserver((records) => {
 		for (const r of records) for (const n of r.addedNodes) if (n.nodeType === 3 || n instanceof Element && !n.closest(OWN)) return queueCentre();

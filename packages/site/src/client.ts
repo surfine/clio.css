@@ -44,8 +44,19 @@ if (tokens) {
 
 /* ---- Era ---- */
 const slider = $<HTMLInputElement>("era-slider");
-function keep(era: string): void {
-  if (popup) popup.value = era;
+/* Between two eras the pop-up shows the nearest one's name on an item of its own, left out of the
+   menu, so that choosing the era itself is a change. */
+const between = popup && new Option("", "between");
+if (between) between.hidden = true;
+function keep(era: string, mixed = false): void {
+  if (popup && between) {
+    popup.value = era;
+    if (mixed) {
+      between.text = popup.selectedOptions[0]?.text ?? "";
+      if (!between.parentNode) popup.append(between);
+      popup.value = "between";
+    } else between.remove();
+  }
   try {
     localStorage.setItem("clio-era", era);
   } catch {}
@@ -79,7 +90,7 @@ function place(): void {
 function slide(): void {
   if (!slider) return;
   const at = snapped(slider.valueAsNumber / 100), state = setEra(at), i = Math.floor(at);
-  keep(state.era);
+  keep(state.era, !!state.morph);
   const name = (era: string | undefined): string => popup?.querySelector<HTMLOptionElement>(`option[value="${era}"]`)?.text ?? "";
   slider.setAttribute("aria-valuetext", state.morph ? `${name(MORPH[i])} – ${name(MORPH[i + 1])}, ${Math.round((at - i) * 100)}%` : name(state.era));
 }
@@ -90,12 +101,13 @@ if (slider) {
   slider.addEventListener("change", () => {
     slider.value = String(snapped(slider.valueAsNumber / 100) * 100);
   });
-  // An arrow key goes a quarter of the way, Page Up and Page Down a whole era.
+  // An arrow key goes to the next quarter of the way, Page Up and Page Down to the next era.
   slider.addEventListener("keydown", (e) => {
     const by = { ArrowRight: 25, ArrowUp: 25, ArrowLeft: -25, ArrowDown: -25, PageUp: 100, PageDown: -100 }[e.key];
     if (!by || e.altKey || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
-    slider.value = String(slider.valueAsNumber + by);
+    const step = Math.abs(by), at = slider.valueAsNumber / step;
+    slider.value = String((by > 0 ? Math.floor(at) + 1 : Math.ceil(at) - 1) * step);
     slide();
   });
 }

@@ -116,7 +116,7 @@ jsDelivr 的地址用法相同（`https://cdn.jsdelivr.net/npm/clio.css@2.1.1/di
 | 文件 | 画什么 | 压缩后 | gzip |
 | --- | --- | ---: | ---: |
 | `dist/clio.css` | 四个经典年代；默认 System 6，`data-era` 可切换任意子树 | 257 kB | 42.9 kB |
-| `dist/clio.system6.css` | 只有 System 6 | 127 kB | 25.1 kB |
+| `dist/clio.system6.css` | 只有 System 6 | 127 kB | 25.2 kB |
 | `dist/clio.system7.css` | 以 System 7（彩色）为页面默认 | 142 kB | 27.8 kB |
 | `dist/clio.drawingboard.css` | 以 Drawing Board 为页面默认 | 222 kB | 38.8 kB |
 | `dist/clio.platinum.css` | 以 Platinum 为页面默认 | 186 kB | 36.0 kB |

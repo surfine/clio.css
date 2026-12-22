@@ -7508,7 +7508,7 @@
 
   :where(input[type="checkbox"], input[type="radio"]) + label {
     padding-block: 2px;   /* the line's whole height, wrapped text included */
-    line-height: 24px;
+    line-height: max(24px, 1.3em);
     unicode-bidi: isolate;   /* its box stays on its own side in a right-to-left page */
   }
 }

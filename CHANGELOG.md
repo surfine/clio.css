@@ -56,6 +56,8 @@ and layouts real pages need. Existing markup keeps working.
 - Typing in a window no longer gets slower as the page gains buttons, and removed windows no
   longer stay in memory.
 - A split bar can be dragged with a finger.
+- Titles and button labels sit on whole pixels again after a page changes to an era whose fonts
+  were not loaded yet.
 
 **States**
 

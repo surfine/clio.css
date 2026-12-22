@@ -8,13 +8,14 @@
   <link rel="stylesheet" href="era-morph.css">
   <script src="../../dist/clio.js" defer></script>
   <style>
-    body { margin: 0; padding: 28px; min-height: 100vh; box-sizing: border-box; }
+    body { margin: 0; padding: clamp(8px, 4vw, 28px); min-height: 100vh; box-sizing: border-box; }
     .era-slider { width: 100%; }
+    .field-row { flex-wrap: wrap; }
     .era-marks { display: flex; justify-content: space-between; }
   </style>
 </head>
 <body class="desktop">
-  <div class="window" style="width: 460px; margin: 0 auto;">
+  <div class="window" style="width: min(460px, 100%); box-sizing: border-box; margin: 0 auto;">
     <div class="title-bar">
       <button class="close" aria-label="Close"></button>
       <h1 class="title">Era Morph</h1>
@@ -69,14 +70,18 @@
       label.textContent = s.era;
       mixLabel.textContent = s.morph ? `${s.morph} ${(s.mix * 100).toFixed(0)}%` : "at an era";
     };
-    slider.addEventListener("input", () => {
-      const raw = slider.valueAsNumber / 100;
-      show(detents.checked ? snapped(raw) : raw);
-    });
+    const value = () => detents.checked ? snapped(slider.valueAsNumber / 100) : slider.valueAsNumber / 100;
+    const settle = () => { slider.value = String(Math.round(value() * 100)); show(value()); };
+    slider.addEventListener("input", () => show(value()));
+    slider.addEventListener("change", settle);
+    detents.addEventListener("change", settle);
+    const button = document.getElementById("tour");
     let stopTour = null;
-    document.getElementById("tour").addEventListener("click", (e) => {
-      if (stopTour) { stopTour(); stopTour = null; e.currentTarget.textContent = "Tour"; return; }
-      e.currentTarget.textContent = "Stop";
+    const stop = () => { stopTour?.(); stopTour = null; button.textContent = "Tour"; };
+    for (const type of ["pointerdown", "keydown"]) slider.addEventListener(type, stop);
+    button.addEventListener("click", () => {
+      if (stopTour) return stop();
+      button.textContent = "Stop";
       stopTour = tour({ onFrame: (p) => { slider.value = String(Math.round(p * 100)); show(p); } });
     });
   </script>

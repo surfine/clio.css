@@ -3,7 +3,7 @@
    era, and data-era-morph and --clio-era-mix only between two eras. */
 @property --clio-era-mix { syntax: "<number>"; inherits: true; initial-value: 0; }
 
-/* system6 -> system7: 23 tokens morph, 30 switch at the midpoint, 10 belong to one era */
+/* system6 -> system7: 22 tokens morph, 31 switch at the midpoint, 10 belong to one era */
 [data-era][data-era-morph="system6-system7"] {
   --clio-disabled: color-mix(in srgb, #696969, #888888 calc(var(--clio-era-mix) * 100%));
   --clio-titlebar-height: round(nearest, calc(17px + (18px - 17px) * var(--clio-era-mix)), 1px);
@@ -14,7 +14,6 @@
   --clio-title-inactive-fg: color-mix(in srgb, #000000, #888888 calc(var(--clio-era-mix) * 100%));
   --clio-invalid: color-mix(in srgb, #000000, #cc0000 calc(var(--clio-era-mix) * 100%));
   --clio-popup-shadow: round(nearest, calc(1px + (2px - 1px) * var(--clio-era-mix)), 1px) round(nearest, calc(1px + (2px - 1px) * var(--clio-era-mix)), 1px) 0px round(nearest, calc(0px + (-1px - 0px) * var(--clio-era-mix)), 1px) #000000;
-  --clio-popup-padding: 0px round(nearest, calc(8px + (22px - 8px) * var(--clio-era-mix)), 1px) 0px round(nearest, calc(8px + (14px - 8px) * var(--clio-era-mix)), 1px);
   --clio-scrollbar-thumb-inset: round(nearest, calc(1px + (0px - 1px) * var(--clio-era-mix)), 1px);
   --clio-scrollbar-thumb-border: round(nearest, calc(1px + (0px - 1px) * var(--clio-era-mix)), 1px) solid color-mix(in srgb, #000000, transparent calc(var(--clio-era-mix) * 100%));
   --clio-scrollbar-thumb-shadow: inset round(nearest, calc(0px + (-1px - 0px) * var(--clio-era-mix)), 1px) round(nearest, calc(0px + (-1px - 0px) * var(--clio-era-mix)), 1px) 0px 0px color-mix(in srgb, transparent, #333366 calc(var(--clio-era-mix) * 100%)), inset round(nearest, calc(0px + (1px - 0px) * var(--clio-era-mix)), 1px) round(nearest, calc(0px + (1px - 0px) * var(--clio-era-mix)), 1px) 0px 0px color-mix(in srgb, transparent, #ccccff calc(var(--clio-era-mix) * 100%));
@@ -30,7 +29,7 @@
   --clio-separator-height: round(nearest, calc(1px + (3px - 1px) * var(--clio-era-mix)), 1px);
 }
 
-/* system7 -> drawingboard: 111 tokens morph, 94 switch at the midpoint, 127 belong to one era */
+/* system7 -> drawingboard: 108 tokens morph, 97 switch at the midpoint, 127 belong to one era */
 [data-era][data-era-morph="system7-drawingboard"] {
   --clio-ink: color-mix(in srgb, #000000, #313131 calc(var(--clio-era-mix) * 100%));
   --clio-paper: color-mix(in srgb, #ffffff, #e7ded6 calc(var(--clio-era-mix) * 100%));
@@ -39,7 +38,6 @@
   --clio-popup-disabled-fg: color-mix(in srgb, #000000, #8c8c8c calc(var(--clio-era-mix) * 100%));
   --clio-selection-bg: color-mix(in srgb, #000000, #ccccff clamp(0%, (var(--clio-era-mix) - 0.5) * 100000%, 100%));
   --clio-selection-fg: color-mix(in srgb, #ffffff, #000000 clamp(0%, (var(--clio-era-mix) - 0.5) * 100000%, 100%));
-  --clio-font-size-small: round(nearest, calc(9px + (10px - 9px) * var(--clio-era-mix)), 1px);
   --clio-border: 1px solid color-mix(in srgb, #000000, #555555 calc(var(--clio-era-mix) * 100%));
   --clio-field-height: round(nearest, calc(20px + (22px - 20px) * var(--clio-era-mix)), 1px);
   --clio-focus-offset: round(nearest, calc(2px + (0px - 2px) * var(--clio-era-mix)), 1px);
@@ -92,7 +90,6 @@
   --clio-popup-border: 1px solid color-mix(in srgb, #000000, transparent calc(var(--clio-era-mix) * 100%));
   --clio-popup-shadow: round(nearest, calc(2px + (0px - 2px) * var(--clio-era-mix)), 1px) round(nearest, calc(2px + (0px - 2px) * var(--clio-era-mix)), 1px) 0px round(nearest, calc(-1px + (0px - -1px) * var(--clio-era-mix)), 1px) color-mix(in srgb, #000000, transparent calc(var(--clio-era-mix) * 100%));
   --clio-popup-height: round(nearest, calc(18px + (20px - 18px) * var(--clio-era-mix)), 1px);
-  --clio-popup-padding: 0 round(nearest, calc(22px + (30px - 22px) * var(--clio-era-mix)), 1px) 0 round(nearest, calc(14px + (7px - 14px) * var(--clio-era-mix)), 1px);
   --clio-scrollbar-size: round(nearest, calc(15px + (16px - 15px) * var(--clio-era-mix)), 1px);
   --clio-scrollbar-thumb-length: round(nearest, calc(16px + (15px - 16px) * var(--clio-era-mix)), 1px);
   --clio-scrollbar-repeat-delay: calc(0ms + (200ms - 0ms) * var(--clio-era-mix));
@@ -108,7 +105,6 @@
   --clio-plain-dialog-border: 1px solid color-mix(in srgb, #000000, #333333 calc(var(--clio-era-mix) * 100%));
   --clio-plain-dialog-shadow: round(nearest, calc(2px + (7px - 2px) * var(--clio-era-mix)), 1px) round(nearest, calc(2px + (0px - 2px) * var(--clio-era-mix)), 1px) 0px 0px color-mix(in srgb, #000000, #777777 calc(var(--clio-era-mix) * 100%)), 0px round(nearest, calc(0px + (8px - 0px) * var(--clio-era-mix)), 1px) 0px 0px color-mix(in srgb, transparent, #777777 calc(var(--clio-era-mix) * 100%)), round(nearest, calc(0px + (7px - 0px) * var(--clio-era-mix)), 1px) round(nearest, calc(0px + (8px - 0px) * var(--clio-era-mix)), 1px) 0px 0px color-mix(in srgb, transparent, #777777 calc(var(--clio-era-mix) * 100%));
   --clio-details-bg: color-mix(in srgb, #ffffff, #e7ded6 calc(var(--clio-era-mix) * 100%));
-  --clio-details-font-size: round(nearest, calc(9px + (12px - 9px) * var(--clio-era-mix)), 1px);
   --clio-details-height: round(nearest, calc(17px + (20px - 17px) * var(--clio-era-mix)), 1px);
   --clio-details-padding: 0 round(nearest, calc(15px + (8px - 15px) * var(--clio-era-mix)), 1px);
   --clio-list-border: round(nearest, calc(1px + (2px - 1px) * var(--clio-era-mix)), 1px) solid color-mix(in srgb, #000000, #9c9c63 calc(var(--clio-era-mix) * 100%));
@@ -145,7 +141,7 @@
   --clio-scrollbar-track-color: color-mix(in srgb, #dddddd, #ece6e4 calc(var(--clio-era-mix) * 100%));
 }
 
-/* drawingboard -> platinum: 81 tokens morph, 56 switch at the midpoint, 75 belong to one era */
+/* drawingboard -> platinum: 80 tokens morph, 57 switch at the midpoint, 75 belong to one era */
 [data-era][data-era-morph="drawingboard-platinum"] {
   --clio-ink: color-mix(in srgb, #313131, #000000 calc(var(--clio-era-mix) * 100%));
   --clio-paper: color-mix(in srgb, #e7ded6, #dddddd calc(var(--clio-era-mix) * 100%));
@@ -190,7 +186,6 @@
   --clio-field-shadow: round(nearest, calc(0px + (-1px - 0px) * var(--clio-era-mix)), 1px) round(nearest, calc(0px + (-1px - 0px) * var(--clio-era-mix)), 1px) 0px 0px color-mix(in srgb, transparent, #888888 calc(var(--clio-era-mix) * 100%)), round(nearest, calc(0px + (1px - 0px) * var(--clio-era-mix)), 1px) round(nearest, calc(0px + (1px - 0px) * var(--clio-era-mix)), 1px) 0px 0px color-mix(in srgb, transparent, #ffffff calc(var(--clio-era-mix) * 100%));
   --clio-field-focus-shadow: 0px round(nearest, calc(0px + (-1px - 0px) * var(--clio-era-mix)), 1px) 0px round(nearest, calc(0px + (1px - 0px) * var(--clio-era-mix)), 1px) color-mix(in srgb, transparent, #6666cc calc(var(--clio-era-mix) * 100%)), 0px round(nearest, calc(0px + (1px - 0px) * var(--clio-era-mix)), 1px) 0px round(nearest, calc(0px + (1px - 0px) * var(--clio-era-mix)), 1px) color-mix(in srgb, transparent, #6666cc calc(var(--clio-era-mix) * 100%)), round(nearest, calc(0px + (-1px - 0px) * var(--clio-era-mix)), 1px) 0px 0px round(nearest, calc(0px + (1px - 0px) * var(--clio-era-mix)), 1px) color-mix(in srgb, transparent, #6666cc calc(var(--clio-era-mix) * 100%)), round(nearest, calc(0px + (1px - 0px) * var(--clio-era-mix)), 1px) 0px 0px round(nearest, calc(0px + (1px - 0px) * var(--clio-era-mix)), 1px) color-mix(in srgb, transparent, #6666cc calc(var(--clio-era-mix) * 100%));
   --clio-popup-border: 1px solid color-mix(in srgb, transparent, #000000 calc(var(--clio-era-mix) * 100%));
-  --clio-popup-padding: 0 round(nearest, calc(30px + (28px - 30px) * var(--clio-era-mix)), 1px) 0 7px;
   --clio-scrollbar-size: round(nearest, calc(16px + (15px - 16px) * var(--clio-era-mix)), 1px);
   --clio-scrollbar-thumb-length: round(nearest, calc(15px + (17px - 15px) * var(--clio-era-mix)), 1px);
   --clio-scrollbar-thumb-overlap: round(nearest, calc(0px + (1px - 0px) * var(--clio-era-mix)), 1px);
@@ -228,4 +223,18 @@
   --clio-scrollbar-thumb-color: color-mix(in srgb, #cdc6bd, #9999ff calc(var(--clio-era-mix) * 100%));
   --clio-scrollbar-track-color: color-mix(in srgb, #ece6e4, #aaaaaa calc(var(--clio-era-mix) * 100%));
   --clio-details-shadow: inset 0px round(nearest, calc(0px + (1px - 0px) * var(--clio-era-mix)), 1px) 0px 0px color-mix(in srgb, transparent, #ffffff calc(var(--clio-era-mix) * 100%)), inset 0px round(nearest, calc(0px + (-1px - 0px) * var(--clio-era-mix)), 1px) 0px 0px color-mix(in srgb, transparent, #aaaaaa calc(var(--clio-era-mix) * 100%));
+}
+
+/* Touch screens: the same sizes as at the eras. */
+@media (pointer: coarse) {
+  [data-era][data-era-morph] {
+    --clio-control-height: 36px;
+    --clio-popup-height: 36px;
+    --clio-field-height: 40px;
+    --clio-menubar-height: 32px;
+    --clio-menu-item-height: 32px;
+    --clio-list-row: 32px;
+    --clio-tab-height: 32px;
+    --clio-popup-arrow-top: round(down, 50%, 1px);   /* Mac OS 8 and 9's arrow, centred again */
+  }
 }
