@@ -442,6 +442,7 @@ export function Site({ pkg, components, examples, script, page, lang }: SiteProp
         keywords: pkg.keywords.join(", "),
         runtimePlatform: "Web browsers",
         isAccessibleForFree: true,
+        author: { "@type": "Person", "@id": "https://aaronlau.me/#aaron", name: "Aaron Lau", url: "https://aaronlau.me/" },
         hasPart: components.map((c) => ({ "@type": "WebPage", name: c.name, url: `${site}${lang.dir}${fileOf(c.id)}` })),
       },
       { "@type": "WebSite", "@id": `${site}#site`, name: "clio.css", url: site, inLanguage: langs.map((l) => l.tag) },
@@ -464,6 +465,7 @@ export function Site({ pkg, components, examples, script, page, lang }: SiteProp
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <title>{title}</title>
         <meta name="description" content={description} />
+        <meta name="author" content="Aaron Lau" />
         <link rel="canonical" href={url} />
         {langs.length > 1 && langs.map((l) => <link rel="alternate" hreflang={l.tag} href={`${site}${l.dir}${file}`} />)}
         {langs.length > 1 && <link rel="alternate" hreflang="x-default" href={`${site}${file}`} />}

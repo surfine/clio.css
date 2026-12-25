@@ -144,7 +144,7 @@ export const en: Text = {
     body: ({ repo }) => (
       <>
         <p>
-          MIT licence. <a href={repo}>Source on GitHub</a>.
+          Made by <a href="https://aaronlau.me/">Aaron Lau</a>. MIT licence. <a href={repo}>Source on GitHub</a>.
         </p>
         <p>
           Fonts: Clio Sans '84, Clio Text '84 and Clio Sans '97 are new fonts built from measured bitmaps. ChicagoFLF is by Robin Casady (public domain). Asap is by Omnibus-Type,
