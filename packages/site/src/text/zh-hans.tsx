@@ -141,7 +141,7 @@ export const zhHans: Text = {
     body: ({ repo }) => (
       <>
         <p>
-          MIT 许可。<a href={repo}>源代码在 GitHub</a>。
+          作者：<a href="https://aaronlau.me/">Aaron Lau</a>。MIT 许可。<a href={repo}>源代码在 GitHub</a>。
         </p>
         <p>
           字体：Clio Sans '84、Clio Text '84 和 Clio Sans '97 是按实测点阵新做的字体。ChicagoFLF 的作者是 Robin Casady（公有领域）。Asap 的作者是 Omnibus-Type，Clio Sans NX 取自

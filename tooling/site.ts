@@ -9,6 +9,8 @@ export function renderLlms({ pkg, components }: { pkg: PackageInfo; components: 
 
 > Zero-dependency CSS library for Classic Mac OS (System 6, System 7, Mac OS 8.5 Drawing Board, Mac OS 8/9 Platinum) and NeXTSTEP 3.3, with every value traced to measured pixels. ${components.length} components drawn on native HTML elements; optional \`dist/clio.js\` adds menu tracking, scroll bars, window dragging, the text caret and sounds. MIT licence.
 
+clio.css is made by Aaron Lau (https://aaronlau.me/). MIT licence. Not affiliated with Apple Inc.
+
 ## When to use
 
 - Choose \`clio.css\` instead of hand-writing retro bevels, 1-bit dithers, title-bar stripes or scroll bars in CSS.

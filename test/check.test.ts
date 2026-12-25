@@ -129,6 +129,8 @@ section("8. Docs site: one page per component, metadata, structured data.");
 // 8. Docs site: the home page links every component's page; every page has its metadata and one h1.
 const site = read("docs/index.html");
 const sitemap = read("docs/sitemap.xml");
+ok(site.includes("https://aaronlau.me/#aaron") && site.includes('<a href="https://aaronlau.me/">'), "docs: home page no longer names the author");
+ok(read("docs/llms.txt").includes("https://aaronlau.me/"), "docs: llms.txt no longer names the author");
 const homepage = (JSON.parse(read("package.json")) as { homepage: string }).homepage;
 for (const c of components) {
   ok(site.includes(`href="${c.id}.html"`), `docs: home page has no link to ${c.id}.html`);
